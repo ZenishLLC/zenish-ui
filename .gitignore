@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+.shots
+.planning
+public/r
+public/docs
+public/llms.txt
+src/generated
