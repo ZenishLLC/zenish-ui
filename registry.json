@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "zenish",
-  "homepage": "https://github.com/ZenishLLC/zenish-ui",
+  "homepage": "https://zenishllc.github.io/zenish-ui",
   "items": [
     {
       "name": "theme",
@@ -6232,6 +6232,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/alert-dialog",
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
@@ -8418,6 +8419,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/alert-dialog",
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",

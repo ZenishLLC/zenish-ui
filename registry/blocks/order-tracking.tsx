@@ -140,7 +140,7 @@ export function OrderTracking({
                 <MapPinIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <div>
                   <p className="font-medium text-foreground">Destination</p>
-                  <p className="mt-0.5 text-muted-foreground">412 Ballard Ave NW, Apt 4B, Seattle, WA 98107</p>
+                  <p className="mt-0.5 text-muted-foreground">412 Fernhollow Lane, Apt 4B, Seattle, WA 98107</p>
                 </div>
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border pt-3">

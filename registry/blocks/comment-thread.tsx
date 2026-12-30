@@ -230,6 +230,7 @@ export function CommentThread({
           </div>
 
           <form
+            method="post"
             className="flex flex-col gap-3 border-t border-border pt-4"
             onSubmit={(event) => {
               event.preventDefault();

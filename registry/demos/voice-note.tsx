@@ -1,5 +1,7 @@
 "use client";
 import { VoiceNote } from "@/components/ai/voice-note";
+
+/** The clip is synthetic speech, made for this demo with the open source Flite voice "kal". */
 export default function VoiceNoteDemo() {
   return (
     <VoiceNote

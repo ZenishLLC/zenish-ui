@@ -11,7 +11,7 @@ export default function TagInputDemo() {
       <TagInput
         id="invite"
         defaultValue={["jonas@northwind.example", "priya@northwind.example"]}
-        placeholder="name@company.com"
+        placeholder="name@example.com"
         validate={(tag) => (/^\S+@\S+\.\S+$/.test(tag) ? undefined : `${tag} is not an email address.`)}
       />
       <p className="mt-1.5 text-xs text-muted-foreground">Press Enter or paste a list.</p>

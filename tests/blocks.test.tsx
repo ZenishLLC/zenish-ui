@@ -23,6 +23,8 @@ import { NotificationCenter } from "@/components/blocks/notification-center";
 import { CartDrawer } from "@/components/blocks/cart-drawer";
 import { ProductGrid } from "@/components/blocks/product-grid";
 import { VerifyEmail } from "@/components/blocks/verify-email";
+import { SecuritySessions } from "@/components/blocks/security-sessions";
+import { SignIn } from "@/components/blocks/sign-in";
 import { Checkout } from "@/components/blocks/checkout";
 import { SeatMap } from "@/components/blocks/seat-map";
 
@@ -156,15 +158,16 @@ it("invites multiple team members via dialog and switches billing plans", async 
 
 it("creates scoped API keys, sends webhook test deliveries, and edits role matrices", async () => {
   const user = userEvent.setup();
-  render(<ApiKeys />);
+  render(<ApiKeys onCreate={async () => ({ id: "new", secret: "ksl_live_test" })} />);
+  expect(screen.queryByRole("button", { name: /^Rotate/ })).toBeNull();
   await user.click(screen.getByRole("button", { name: "Create API key" }));
   await user.type(screen.getByLabelText("Key name"), "Analytics sync");
   await user.click(screen.getByRole("button", { name: "Generate key" }));
-  expect(screen.getByText(/Copy your demo secret key now/)).toBeVisible();
+  expect(await screen.findByText(/Copy your secret key now/)).toBeVisible();
 
-  render(<Webhooks />);
+  render(<Webhooks onTest={async () => ({ id: "t", event: "ping.test", status: 200, duration: "9 ms", time: "Just now" })} />);
   await user.click(screen.getByRole("button", { name: /Send test to https:\/\/hooks\.quarrypay\.example\/v2\/billing/ }));
-  expect(screen.getByText("Just now")).toBeVisible();
+  expect(await screen.findByText("Just now")).toBeVisible();
 
   const onMatrix = vi.fn();
   render(<RolesPermissions onValueChange={onMatrix} />);
@@ -266,7 +269,7 @@ it("includes express shipping once in the checkout total", async () => {
     user = userEvent.setup();
   render(<Checkout onSubmit={save} />);
   await user.type(screen.getByLabelText("Billing email"), "lea@example.com");
-  await user.type(screen.getByLabelText("Delivery address"), "3 Mill St, Salem, OR 97301");
+  await user.type(screen.getByLabelText("Delivery address"), "3 Quillstone St, Salem, OR 97301");
   await user.click(screen.getByText("Express"));
   await user.click(screen.getByText("Place order"));
   expect(save).toHaveBeenCalledWith(expect.any(FormData), 26000);
@@ -344,4 +347,30 @@ it("says why a discount code was refused", async () => {
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Apply" }));
   expect(screen.getByText("Discount (10%)")).toBeVisible();
+});
+
+it("keeps a key and a session when the server refuses, and says so", async () => {
+  const user = userEvent.setup(),
+    refuse = () => Promise.reject(new Error("offline")),
+    changed = vi.fn();
+  const keys = render(<ApiKeys onRotate={refuse} onRevoke={refuse} onValueChange={changed} />);
+  await user.click(screen.getByRole("button", { name: "Rotate Ledger nightly sync" }));
+  expect(await screen.findByText(/was not rotated\. The old secret still works/)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Revoke Ledger nightly sync" }));
+  await user.click(await screen.findByRole("button", { name: "Revoke key" }));
+  expect(await screen.findByText(/was not revoked and still works/)).toBeInTheDocument();
+  keys.unmount();
+
+  render(<SecuritySessions onSignOut={refuse} onValueChange={changed} />);
+  await user.click(screen.getByRole("button", { name: "Sign out Pixel 9" }));
+  await user.click(await screen.findByRole("button", { name: "Sign out" }));
+  expect(await screen.findByText(/Nothing was signed out/)).toBeInTheDocument();
+  expect(changed).not.toHaveBeenCalled();
+});
+
+it("never puts a password or card number in a form's own request", () => {
+  const { container } = render(<><SignIn /><SignUp /><Checkout /></>);
+  for (const form of container.querySelectorAll("form")) expect(form).toHaveAttribute("method", "post");
+  const checkout = container.querySelector("[data-slot=checkout] form") as HTMLFormElement;
+  expect([...new FormData(checkout).keys()].filter((key) => /card|cvc|exp/i.test(key))).toEqual([]);
 });

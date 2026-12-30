@@ -77,7 +77,7 @@ export function OrderSummary({
               <div>
                 <p className="font-medium text-foreground">Shipping address</p>
                 <p className="mt-0.5 text-muted-foreground">Maya Lindholm</p>
-                <p className="text-muted-foreground">412 Ballard Ave NW, Seattle, WA 98107</p>
+                <p className="text-muted-foreground">412 Fernhollow Lane, Seattle, WA 98107</p>
               </div>
             </div>
             <div className="flex items-start gap-2.5 rounded-xl border border-border bg-tray/45 p-3.5 text-xs">

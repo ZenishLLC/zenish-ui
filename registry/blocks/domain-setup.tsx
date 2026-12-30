@@ -126,6 +126,7 @@ export function DomainSetup({
           <p className="mt-1 text-muted-foreground">{workspace} · Point DNS records at our edge network and manage TLS certificates.</p>
         </div>
         <form
+          method="post"
           noValidate
           className="flex w-full flex-wrap items-start gap-2 sm:w-auto"
           onSubmit={(event) => {

@@ -2,6 +2,7 @@
 
 import { KeyRoundIcon, LaptopIcon, LogOutIcon, MonitorIcon, ShieldCheckIcon, SmartphoneIcon, TabletIcon, TerminalIcon } from "lucide-react";
 import { type ComponentProps, useMemo, useState } from "react";
+import { Alert } from "@/components/ui/alert";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,12 +25,21 @@ export type SecuritySession = {
   authMethod: string;
 };
 
+export type SignInEvent = { id: string; time: string; event: string; location: string; ip: string; outcome: "Allowed" | "Blocked" };
+
 export type SecuritySessionsProps = Omit<
   ComponentProps<"section">,
   "heading" | "device" | "value" | "defaultValue" | "onValueChange"
 > & {
   heading?: string;
+  /** The browser in use now. */
   device?: string;
+  deviceDetail?: string;
+  /** Ends these sessions on your server. Throw when it fails. Without it, there are no sign-out buttons. */
+  onSignOut?: (ids: string[]) => Promise<void>;
+  /** Shown beside the session count. */
+  facts?: { label: string; value: string }[];
+  history?: SignInEvent[];
   /** Supports rich session records or legacy [device, location] tuples. */
   value?: (SecuritySession | [string, string])[];
   defaultValue?: (SecuritySession | [string, string])[];
@@ -44,12 +54,12 @@ const defaultSessions: SecuritySession[] = [
   { id: "s5", device: "Home desktop", client: "Chrome 132 · Windows", location: "Burnaby, CA", ip: "198.51.100.112", lastActive: "4 days ago", kind: "desktop", authMethod: "Password + 2FA" },
 ];
 
-const signInHistory = [
-  { id: "h1", time: "Today, 09:14", event: "Signed in with Passkey", location: "Vancouver, CA", ip: "198.51.100.24", outcome: "Allowed" as const },
-  { id: "h2", time: "Yesterday, 18:42", event: "OAuth token refreshed", location: "Portland, US", ip: "203.0.113.42", outcome: "Allowed" as const },
-  { id: "h3", time: "May 11, 22:19", event: "Unrecognized location sign-in attempt", location: "Frankfurt, DE", ip: "192.0.2.155", outcome: "Blocked" as const },
-  { id: "h4", time: "May 10, 08:55", event: "Signed in with Authenticator", location: "Seattle, US", ip: "198.51.100.89", outcome: "Allowed" as const },
-  { id: "h5", time: "May 8, 14:11", event: "Recovery codes downloaded", location: "Vancouver, CA", ip: "198.51.100.24", outcome: "Allowed" as const },
+const defaultHistory: SignInEvent[] = [
+  { id: "h1", time: "Today, 09:14", event: "Signed in with Passkey", location: "Vancouver, CA", ip: "198.51.100.24", outcome: "Allowed" },
+  { id: "h2", time: "Yesterday, 18:42", event: "OAuth token refreshed", location: "Portland, US", ip: "203.0.113.42", outcome: "Allowed" },
+  { id: "h3", time: "May 11, 22:19", event: "Unrecognized location sign-in attempt", location: "Frankfurt, DE", ip: "192.0.2.155", outcome: "Blocked" },
+  { id: "h4", time: "May 10, 08:55", event: "Signed in with Authenticator", location: "Seattle, US", ip: "198.51.100.89", outcome: "Allowed" },
+  { id: "h5", time: "May 8, 14:11", event: "Recovery codes downloaded", location: "Vancouver, CA", ip: "198.51.100.24", outcome: "Allowed" },
 ];
 
 const icons: Record<SessionDeviceKind, typeof LaptopIcon> = {
@@ -63,6 +73,10 @@ const icons: Record<SessionDeviceKind, typeof LaptopIcon> = {
 export function SecuritySessions({
   heading = "Security and sessions",
   device = "This browser · Chrome on macOS · Vancouver, CA",
+  deviceDetail = "IP 198.51.100.24 · Signed in with a passkey · Active now",
+  onSignOut,
+  facts = [],
+  history = defaultHistory,
   value,
   defaultValue = defaultSessions,
   onValueChange,
@@ -71,6 +85,7 @@ export function SecuritySessions({
 }: SecuritySessionsProps) {
   const [raw, change] = useAgentValue(value, defaultValue, onValueChange);
   const [notice, setNotice] = useState("");
+  const [failure, setFailure] = useState("");
 
   const sessions = useMemo<SecuritySession[]>(
     () =>
@@ -82,19 +97,16 @@ export function SecuritySessions({
     [raw],
   );
 
-  function revokeOne(id: string, label: string) {
-    change(
-      raw.filter((entry, idx) => {
-        const entryId = Array.isArray(entry) ? `legacy-${idx}` : entry.id;
-        return entryId !== id;
-      }),
-    );
-    setNotice(`Signed out of ${label}.`);
-  }
-
-  function revokeAllOthers() {
-    change([]);
-    setNotice("Signed out of all other sessions.");
+  async function signOut(ids: string[], done: string) {
+    setFailure("");
+    try {
+      await onSignOut?.(ids);
+    } catch (reason) {
+      setFailure("Nothing was signed out. Check your connection and try again.");
+      throw reason;
+    }
+    change(raw.filter((entry, idx) => !ids.includes(Array.isArray(entry) ? `legacy-${idx}` : entry.id)));
+    setNotice(done);
   }
 
   return (
@@ -112,7 +124,7 @@ export function SecuritySessions({
           <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
           <p className="mt-1 text-muted-foreground">Review signed-in devices, active CLI tokens and recent authentication activity.</p>
         </div>
-        <AlertDialog
+        {onSignOut ? <AlertDialog
           title="Sign out all other devices?"
           description={`This ends ${sessions.length} other active sessions immediately. Your current browser remains signed in.`}
           confirmLabel="Sign out others"
@@ -122,14 +134,17 @@ export function SecuritySessions({
               <LogOutIcon /> Sign out all other sessions
             </Button>
           }
-          onConfirm={revokeAllOthers}
-        />
+          onConfirm={() => signOut(sessions.map((session) => session.id), "Signed out of all other sessions.")}
+        /> : null}
       </header>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {failure ? <Alert tone="destructive" title={failure} /> : null}
+
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
         <Card className="p-4"><Stat label="Active sessions" value={String(sessions.length + 1)} /></Card>
-        <Card className="p-4"><Stat label="Passkeys enrolled" value="2" /></Card>
-        <Card className="col-span-2 p-4 sm:col-span-1"><Stat label="Two-factor auth" value="Enabled" /></Card>
+        {facts.map((fact) => (
+          <Card key={fact.label} className="p-4"><Stat label={fact.label} value={fact.value} /></Card>
+        ))}
       </div>
 
       {/* Active sessions */}
@@ -149,11 +164,8 @@ export function SecuritySessions({
                 <span className="font-medium">{device}</span>
                 <Badge tone="success" dot>Current session</Badge>
               </div>
-              <p className="mt-0.5 text-xs text-muted-foreground">IP 198.51.100.24 · Signed in with Passkey · Active now</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{deviceDetail}</p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs text-success">
-              <ShieldCheckIcon className="size-4" aria-hidden /> Verified
-            </span>
           </li>
 
           {sessions.length ? (
@@ -177,7 +189,7 @@ export function SecuritySessions({
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-xs text-muted-foreground tabular-nums">{session.lastActive}</span>
-                    <AlertDialog
+                    {onSignOut ? <AlertDialog
                       title={`Sign out of ${session.device}?`}
                       description="That device will need to authenticate again to access this workspace."
                       confirmLabel="Sign out"
@@ -187,8 +199,8 @@ export function SecuritySessions({
                           Sign out
                         </Button>
                       }
-                      onConfirm={() => revokeOne(session.id, session.device)}
-                    />
+                      onConfirm={() => signOut([session.id], `Signed out of ${session.device}.`)}
+                    /> : null}
                   </div>
                 </li>
               );
@@ -223,7 +235,7 @@ export function SecuritySessions({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {signInHistory.map((row) => (
+            {history.map((row) => (
               <TableRow key={row.id}>
                 <TableCell className="whitespace-normal font-medium">
                   {row.event}

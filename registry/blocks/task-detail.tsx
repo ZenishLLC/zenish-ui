@@ -240,6 +240,7 @@ export function TaskDetail({
                 ))}
               </ul>
               <form
+                method="post"
                 className="flex gap-2 border-t border-border pt-3"
                 onSubmit={(event) => {
                   event.preventDefault();
@@ -336,6 +337,7 @@ export function TaskDetail({
               </ol>
 
               <form
+                method="post"
                 className="flex flex-col gap-2 border-t border-border pt-4"
                 onSubmit={(event) => {
                   event.preventDefault();

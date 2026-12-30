@@ -49,7 +49,7 @@ export function HeroCentered({
         </a>
         <h1 className="text-5xl/[1.02] font-medium tracking-[-0.04em] text-balance sm:text-7xl/[0.98]">{title}</h1>
         <p className="mt-6 max-w-lg text-base/7 text-pretty text-muted-foreground sm:text-lg/8">{description}</p>
-        <form noValidate onSubmit={(event) => event.preventDefault()} className="mt-9 flex w-full max-w-md flex-col gap-2 sm:flex-row">
+        <form method="post" noValidate onSubmit={(event) => event.preventDefault()} className="mt-9 flex w-full max-w-md flex-col gap-2 sm:flex-row">
           <Input
             type="email"
             name="email"

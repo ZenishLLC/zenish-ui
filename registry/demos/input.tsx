@@ -11,7 +11,7 @@ export default function InputDemo() {
         <Input type="search" aria-label="Search invoices" placeholder="Search invoices" />
       </InputGroup>
       <InputGroup leading={<MailIcon />}>
-        <Input type="email" aria-label="Email" defaultValue="mara@northwind.dev" />
+        <Input type="email" aria-label="Email" defaultValue="mara@northwind.example" />
       </InputGroup>
     </div>
   );

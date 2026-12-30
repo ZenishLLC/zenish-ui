@@ -2,6 +2,7 @@
 
 import { ChevronDownIcon, ChevronRightIcon, PlusIcon, RefreshCwIcon, SendIcon, Trash2Icon, WebhookIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
+import { Alert } from "@/components/ui/alert";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,12 @@ export type WebhooksProps = Omit<
   value?: WebhookEndpoint[];
   defaultValue?: WebhookEndpoint[];
   onValueChange?: (next: WebhookEndpoint[]) => void;
+  /** Registers the endpoint and returns its signing secret. Without it, people cannot add endpoints here. */
+  onCreate?: (endpoint: { url: string; description: string; events: string[] }) => Promise<{ signingSecret: string }>;
+  /** Sends a real test event and returns what came back. Without it, there is no Send test button. */
+  onTest?: (url: string) => Promise<WebhookDelivery>;
+  /** Removes the endpoint on your server. Without it, there is no Remove button. */
+  onRemove?: (url: string) => Promise<void>;
 };
 
 const eventCatalog = [
@@ -104,6 +111,9 @@ export function Webhooks({
   value,
   defaultValue = defaultEndpoints,
   onValueChange,
+  onCreate,
+  onTest,
+  onRemove,
   className,
   ...rest
 }: WebhooksProps) {
@@ -114,9 +124,12 @@ export function Webhooks({
   const [descInput, setDescInput] = useState("");
   const [pickedEvents, setPickedEvents] = useState<string[]>(["invoice.paid", "invoice.failed"]);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState("");
+  const [failure, setFailure] = useState("");
   const [notice, setNotice] = useState("");
 
-  function addEndpoint() {
+  async function addEndpoint() {
+    if (busy || !onCreate) return;
     let parsed: URL;
     try {
       parsed = new URL(urlInput.trim());
@@ -133,15 +146,18 @@ export function Webhooks({
       setError("Select at least one event type.");
       return;
     }
-    const created: WebhookEndpoint = {
-      url: parsed.href,
-      enabled: true,
-      description: descInput.trim() || "Custom event consumer",
-      events: pickedEvents,
-      successRate: "100%",
-      signingSecret: `whsec_demo_${current.length + 10}f8a2c`,
-      deliveries: [],
-    };
+    const details = { url: parsed.href, description: descInput.trim(), events: pickedEvents };
+    setError("");
+    setBusy("create");
+    let created: WebhookEndpoint;
+    try {
+      created = { ...details, enabled: true, deliveries: [], ...(await onCreate(details)) };
+    } catch {
+      setError("The endpoint was not added. Try again.");
+      return;
+    } finally {
+      setBusy("");
+    }
     change([created, ...current]);
     setExpanded(created.url);
     setUrlInput("");
@@ -151,22 +167,20 @@ export function Webhooks({
     setNotice(`Registered endpoint ${created.url}.`);
   }
 
-  function sendTest(url: string) {
-    change(
-      current.map((item) =>
-        item.url === url
-          ? {
-              ...item,
-              deliveries: [
-                { id: `test-${(item.deliveries?.length ?? 0) + 1}`, event: item.events?.[0] ?? "ping.test", status: 200, duration: "112 ms", time: "Just now" },
-                ...(item.deliveries ?? []),
-              ],
-            }
-          : item,
-      ),
-    );
-    setExpanded(url);
-    setNotice(`Sent test event to ${url} (HTTP 200).`);
+  async function sendTest(url: string) {
+    if (busy || !onTest) return;
+    setFailure("");
+    setBusy(url);
+    try {
+      const delivery = await onTest(url);
+      change(current.map((item) => (item.url === url ? { ...item, deliveries: [delivery, ...(item.deliveries ?? [])] } : item)));
+      setExpanded(url);
+      setNotice(`Sent test event to ${url} (HTTP ${delivery.status}).`);
+    } catch {
+      setFailure(`The test event to ${url} was not sent. Try again.`);
+    } finally {
+      setBusy("");
+    }
   }
 
   const activeCount = current.filter((e) => e.enabled).length;
@@ -187,16 +201,17 @@ export function Webhooks({
           <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
           <p className="mt-1 max-w-2xl text-muted-foreground">{description}</p>
         </div>
-        <Dialog open={dialogOpen} onOpenChange={(next) => { setDialogOpen(next); if (!next) setError(""); }}>
+        {onCreate ? <Dialog open={dialogOpen} onOpenChange={(next) => { setDialogOpen(next); if (!next) setError(""); }}>
           <DialogTrigger render={<Button />}>
             <PlusIcon /> Add endpoint
           </DialogTrigger>
           <DialogContent>
             <form
+              method="post"
               noValidate
               onSubmit={(event) => {
                 event.preventDefault();
-                addEndpoint();
+                void addEndpoint();
               }}
             >
               <DialogHeader>
@@ -242,12 +257,14 @@ export function Webhooks({
                 <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit">Add endpoint</Button>
+                <Button type="submit" loading={busy === "create"}>Add endpoint</Button>
               </DialogFooter>
             </form>
           </DialogContent>
-        </Dialog>
+        </Dialog> : null}
       </header>
+
+      {failure ? <Alert tone="destructive" title={failure} /> : null}
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Card className="p-4"><Stat label="Active endpoints" value={`${activeCount} / ${current.length}`} /></Card>
@@ -295,9 +312,11 @@ export function Webhooks({
                     {item.successRate ? (
                       <span className="hidden text-xs text-muted-foreground tabular-nums sm:inline">{item.successRate} ok</span>
                     ) : null}
-                    <Button variant="outline" size="xs" aria-label={`Send test to ${item.url}`} onClick={() => sendTest(item.url)}>
-                      <SendIcon /> Send test
-                    </Button>
+                    {onTest ? (
+                      <Button variant="outline" size="xs" aria-label={`Send test to ${item.url}`} loading={busy === item.url} onClick={() => void sendTest(item.url)}>
+                        <SendIcon /> Send test
+                      </Button>
+                    ) : null}
                     <Switch
                       aria-label={`Enable ${item.url}`}
                       checked={item.enabled}
@@ -305,7 +324,7 @@ export function Webhooks({
                         change(current.map((entry) => (entry.url === item.url ? { ...entry, enabled } : entry)))
                       }
                     />
-                    <AlertDialog
+                    {onRemove ? <AlertDialog
                       title="Remove webhook endpoint?"
                       description={`Events will stop being sent to ${item.url}.`}
                       confirmLabel="Remove endpoint"
@@ -315,25 +334,32 @@ export function Webhooks({
                           <Trash2Icon />
                         </Button>
                       }
-                      onConfirm={() => {
+                      onConfirm={async () => {
+                        setFailure("");
+                        try {
+                          await onRemove(item.url);
+                        } catch (reason) {
+                          setFailure(`${item.url} was not removed and still receives events. Try again.`);
+                          throw reason;
+                        }
                         change(current.filter((entry) => entry.url !== item.url));
                         setNotice(`Removed ${item.url}.`);
                       }}
-                    />
+                    /> : null}
                   </div>
                 </div>
 
                 {isOpen ? (
                   <div className="border-t border-border bg-tray/60 px-4 py-3.5 sm:px-5">
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    {item.signingSecret ? <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-muted-foreground">Signing secret</span>
                       <div className="flex items-center gap-1.5">
                         <code className="rounded-md border border-border bg-card px-2 py-1 font-mono text-xs">
-                          {item.signingSecret ?? "whsec_demo_0000"}
+                          {item.signingSecret}
                         </code>
-                        <CopyButton value={item.signingSecret ?? "whsec_demo_0000"} aria-label="Copy signing secret" />
+                        <CopyButton value={item.signingSecret} aria-label="Copy signing secret" />
                       </div>
-                    </div>
+                    </div> : null}
                     <p className="mb-2 text-xs font-medium text-muted-foreground">Recent deliveries</p>
                     {item.deliveries?.length ? (
                       <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">

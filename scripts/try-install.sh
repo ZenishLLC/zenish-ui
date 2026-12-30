@@ -17,7 +17,11 @@ items=("$@")
 node -e '
   const { createServer } = require("node:http");
   const { readFile } = require("node:fs");
-  createServer((q, r) => readFile(process.argv[1] + q.url, (e, d) => r.writeHead(e ? 404 : 200, { "content-type": "application/json" }).end(d))).listen(Number(process.argv[2]), "127.0.0.1");
+  createServer((q, r) => {
+    const name = /^\/r\/([\w-]+\.json)$/.exec(q.url)?.[1];
+    if (!name) return r.writeHead(404).end();
+    readFile(`${process.argv[1]}/r/${name}`, (e, d) => r.writeHead(e ? 404 : 200, { "content-type": "application/json" }).end(d));
+  }).listen(Number(process.argv[2]), "127.0.0.1");
 ' "$repo/public" "$port" & server=$!
 
 mkdir -p "$app/src/app"; cd "$app"

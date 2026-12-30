@@ -39,6 +39,7 @@ export function MemoryPanel({ value, defaultValue = [], onValueChange, className
         </div>
       ))}
       <form
+        method="post"
         className="mt-3 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();

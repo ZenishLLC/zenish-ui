@@ -97,6 +97,7 @@ export function ForgotPassword({
             </div>
           ) : (
             <form
+              method="post"
               className="mt-6 grid gap-4"
               noValidate
               onSubmit={async (event) => {

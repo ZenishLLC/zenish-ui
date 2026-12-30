@@ -6,15 +6,22 @@ import { SignIn } from "@/components/blocks/sign-in";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export type SignInSplitProps = Omit<ComponentProps<"section">, "quote" | "credit" | "formProps"> & {
+export type SignInSplitProps = Omit<ComponentProps<"section">, "quote" | "credit" | "stats" | "formProps"> & {
   quote?: string;
   credit?: string;
+  /** Short figures under the quote. Only show numbers you can stand behind. */
+  stats?: { value: string; label: string }[];
   formProps?: ComponentProps<typeof SignIn>;
 };
 
 export function SignInSplit({
   quote = "“Every customs manifest, berth update and carrier handover is right where the morning shift expects it.”",
   credit = "Owen Park · Operations Director, Harborline Freight",
+  stats = [
+    { value: "14", label: "Terminals" },
+    { value: "38", label: "Ports" },
+    { value: "4.2M", label: "Containers tracked" },
+  ],
   formProps = {},
   className,
   ...rest
@@ -89,9 +96,9 @@ export function SignInSplit({
           </blockquote>
           <p className="text-xs text-muted-foreground">{credit}</p>
           <div className="grid grid-cols-3 gap-3 border-t border-border pt-4 text-xs">
-            <div><span className="block font-medium tabular-nums">99.98%</span><span className="text-muted-foreground">Uptime SLA</span></div>
-            <div><span className="block font-medium tabular-nums">4.2M</span><span className="text-muted-foreground">Tracked containers</span></div>
-            <div><span className="block font-medium">SOC 2 II</span><span className="text-muted-foreground">Audited annually</span></div>
+            {stats.map((stat) => (
+              <div key={stat.label}><span className="block font-medium tabular-nums">{stat.value}</span><span className="text-muted-foreground">{stat.label}</span></div>
+            ))}
           </div>
         </div>
       </aside>

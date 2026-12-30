@@ -124,14 +124,14 @@ export function CustomerProfile({
                 <Building2Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <div>
                   <p className="font-medium">Terms · Net 30</p>
-                  <p className="text-xs text-muted-foreground">Credit limit $25,000 · Tax ID 91-4082114</p>
+                  <p className="text-xs text-muted-foreground">Credit limit $25,000 · Tax ID ends 2114</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPinIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <div>
                   <p className="font-medium">Tacoma Roastery</p>
-                  <p className="text-xs text-muted-foreground">2140 Dock Street, Tacoma, WA 98402</p>
+                  <p className="text-xs text-muted-foreground">2140 Quillstone Street, Tacoma, WA 98402</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
@@ -206,6 +206,7 @@ export function CustomerProfile({
 
             <TabsPanel value="notes" className="flex flex-col gap-4 p-4 sm:p-5">
               <form
+                method="post"
                 className="flex flex-col gap-2"
                 onSubmit={(event) => {
                   event.preventDefault();

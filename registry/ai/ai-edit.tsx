@@ -97,7 +97,7 @@ export function AiEdit({
           </div>
         </div>
       ) : (
-        <form className="mt-3 flex gap-2" onSubmit={rewrite}>
+        <form method="post" className="mt-3 flex gap-2" onSubmit={rewrite}>
           <Input
             aria-label="Rewrite instructions"
             placeholder="Make it shorter"

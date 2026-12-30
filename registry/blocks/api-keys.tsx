@@ -33,11 +33,15 @@ export type ApiKeyItem = {
 
 export type ApiKeysProps = Omit<
   ComponentProps<"section">,
-  "heading" | "onCreate" | "onRevoke" | "value" | "defaultValue" | "onValueChange"
+  "heading" | "onCreate" | "onRotate" | "onRevoke" | "value" | "defaultValue" | "onValueChange"
 > & {
   heading?: string;
   workspace?: string;
-  onCreate?: (label: string) => Promise<{ id: string; secret: string }>;
+  /** Creates the key on your server. Without it, people cannot create keys here. */
+  onCreate?: (key: { label: string; env: "Live" | "Test"; scopes: string[]; expires: string }) => Promise<{ id: string; secret: string; expires?: string }>;
+  /** Replaces the secret on your server. Without it, there is no Rotate button. */
+  onRotate?: (id: string) => Promise<{ secret: string; expires?: string }>;
+  /** Turns the key off on your server. Without it, there is no Revoke button. */
   onRevoke?: (id: string) => Promise<void>;
   value?: ApiKeyItem[];
   defaultValue?: ApiKeyItem[];
@@ -59,6 +63,7 @@ export function ApiKeys({
   heading = "API keys",
   workspace = "Kestrel API",
   onCreate,
+  onRotate,
   onRevoke,
   value,
   defaultValue = defaultKeys,
@@ -77,6 +82,8 @@ export function ApiKeys({
   const [secret, setSecret] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [rotating, setRotating] = useState("");
+  const [failure, setFailure] = useState("");
   const [notice, setNotice] = useState("");
 
   const visible = useMemo(() => {
@@ -93,7 +100,7 @@ export function ApiKeys({
   const expiringCount = current.filter((k) => k.expiringSoon).length;
 
   async function handleCreate() {
-    if (busy) return;
+    if (busy || !onCreate) return;
     const label = draftLabel.trim();
     if (!label) {
       setError("Enter a descriptive name for this key.");
@@ -110,10 +117,7 @@ export function ApiKeys({
     setError("");
     setBusy(true);
     try {
-      const created = onCreate
-        ? await onCreate(label)
-        : { id: `k-${Date.now()}`, secret: `ksl_demo_${draftEnv.toLowerCase()}_${label.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12)}` };
-      const expiryLabel = draftExpiry === "30d" ? "Jun 14, 2027" : draftExpiry === "90d" ? "Aug 12, 2027" : "Never";
+      const created = await onCreate({ label, env: draftEnv, scopes: draftScopes, expires: draftExpiry });
       change([
         {
           id: created.id,
@@ -123,7 +127,7 @@ export function ApiKeys({
           scopes: draftScopes,
           lastUsed: "Never used",
           requests24h: 0,
-          expires: expiryLabel,
+          expires: created.expires ?? (draftExpiry === "never" ? "Never" : `in ${parseInt(draftExpiry)} days`),
         },
         ...current,
       ]);
@@ -138,11 +142,20 @@ export function ApiKeys({
     }
   }
 
-  function rotateKey(key: ApiKeyItem) {
-    const nextSecret = `ksl_demo_rot_${key.id.replace(/[^a-z0-9]/gi, "").slice(0, 8)}94`;
-    setSecret(nextSecret);
-    change(current.map((item) => (item.id === key.id ? { ...item, prefix: nextSecret.slice(0, 13), expiringSoon: false, expires: "Nov 15, 2027" } : item)));
-    setNotice(`Rotated key ${key.label}. Copy the new secret now.`);
+  async function rotateKey(key: ApiKeyItem) {
+    if (!onRotate || rotating) return;
+    setFailure("");
+    setRotating(key.id);
+    try {
+      const next = await onRotate(key.id);
+      setSecret(next.secret);
+      change(current.map((item) => (item.id === key.id ? { ...item, prefix: next.secret.slice(0, 13), expiringSoon: false, expires: next.expires ?? item.expires } : item)));
+      setNotice(`Rotated key ${key.label}. Copy the new secret now.`);
+    } catch {
+      setFailure(`${key.label} was not rotated. The old secret still works. Try again.`);
+    } finally {
+      setRotating("");
+    }
   }
 
   return (
@@ -160,12 +173,13 @@ export function ApiKeys({
           <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
           <p className="mt-1 text-muted-foreground">{workspace} · Server-side credentials with scoped access and rotation.</p>
         </div>
-        <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) setError(""); }}>
+        {onCreate ? <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) setError(""); }}>
           <DialogTrigger render={<Button />}>
             <PlusIcon /> Create API key
           </DialogTrigger>
           <DialogContent>
             <form
+              method="post"
               noValidate
               onSubmit={(event) => {
                 event.preventDefault();
@@ -237,7 +251,7 @@ export function ApiKeys({
               </DialogFooter>
             </form>
           </DialogContent>
-        </Dialog>
+        </Dialog> : null}
       </header>
 
       {/* Stats */}
@@ -248,9 +262,11 @@ export function ApiKeys({
         <Card className="p-4"><Stat label="Expiring soon" value={String(expiringCount)} /></Card>
       </div>
 
+      {failure ? <Alert tone="destructive" title={failure} /> : null}
+
       {/* One-time secret reveal */}
       {secret ? (
-        <Alert tone="warning" icon={<ShieldAlertIcon />} title="Copy your demo secret key now">
+        <Alert tone="warning" icon={<ShieldAlertIcon />} title="Copy your secret key now. It is shown only once.">
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <code className="min-w-0 flex-1 truncate rounded-lg border border-border bg-card px-2.5 py-1.5 font-mono text-xs text-foreground">
               {secret}
@@ -328,15 +344,16 @@ export function ApiKeys({
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <Button
+                  {onRotate ? <Button
                     variant="outline"
                     size="sm"
                     aria-label={`Rotate ${key.label}`}
-                    onClick={() => rotateKey(key)}
+                    loading={rotating === key.id}
+                    onClick={() => void rotateKey(key)}
                   >
                     <RefreshCwIcon /> Rotate
-                  </Button>
-                  <AlertDialog
+                  </Button> : null}
+                  {onRevoke ? <AlertDialog
                     title={`Revoke ${key.label}?`}
                     description="Requests authenticating with this key will immediately return HTTP 401."
                     confirmLabel="Revoke key"
@@ -347,11 +364,17 @@ export function ApiKeys({
                       </Button>
                     }
                     onConfirm={async () => {
-                      await onRevoke?.(key.id);
+                      setFailure("");
+                      try {
+                        await onRevoke(key.id);
+                      } catch (reason) {
+                        setFailure(`${key.label} was not revoked and still works. Try again.`);
+                        throw reason;
+                      }
                       change(current.filter((entry) => entry.id !== key.id));
                       setNotice(`Revoked ${key.label}.`);
                     }}
-                  />
+                  /> : null}
                 </div>
               </li>
             ))}

@@ -4,7 +4,8 @@
  *   skills/zenish-ui/*     agent skill (committed)
  *   public/r/*.json        hosted shadcn registry
  *   public/llms.txt, public/docs/*.md   agent docs
- *   src/generated/*        gallery imports and catalog
+ *   public/docs/*.md also covers the guides in docs/
+ *   src/generated/*        site data: catalog, props, search index and demo imports
  * Dependencies are read from imports, so metadata can never drift from code.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -13,10 +14,11 @@ import postcss, { type ChildNode, type Container } from "postcss";
 import { categories } from "../registry/meta/index.ts";
 import { presets, presetVars } from "../registry/meta/themes.ts";
 import type { ItemMeta } from "../registry/meta/types.ts";
+import { createReader, type Api } from "./read-props.ts";
 
 const root = join(import.meta.dirname, "..");
 const GITHUB = "ZenishLLC/zenish-ui";
-const HOMEPAGE = process.env.ZENISH_URL ?? "https://github.com/ZenishLLC/zenish-ui";
+const HOMEPAGE = "https://zenishllc.github.io/zenish-ui";
 const check = process.argv.includes("--check");
 const problems: string[] = [];
 
@@ -91,6 +93,8 @@ function audit(name: string, kind: Kind, code: string, path: string) {
   if (/\b(useState|useEffect|useRef|onClick|motion\/react|@base-ui)/.test(code) && !/^["']use client["']/.test(code)) {
     problems.push(`${path} is interactive but does not start with "use client"`);
   }
+  // Before the page is ready, a form without a method puts everything typed into the address bar.
+  if (/<form\b(?![^>]*\bmethod=)/.test(code) && !/role="search"/.test(code)) problems.push(`${path} has a form without method="post"`);
   if (/:\s*any\b|as any\b/.test(code)) problems.push(`${path} uses any`);
   if (!existsSync(join(root, "registry/demos", `${name}.tsx`))) problems.push(`${name} has no demo in registry/demos`);
 }
@@ -213,6 +217,7 @@ Zenish UI items are source files you install into the project and own. They need
 4. Read the installed file before using it. Its exported types are the API. Do not guess props.
 5. To see an item first, run \`npx shadcn@latest view ${GITHUB}/button\`.
 6. Run the app and look at the result in light and dark, and at 360px wide.
+7. Blocks start with sample data and may show success without a handler. Pass real data, connect every callback and check the result before calling it done.
 
 Files land in \`components/ui\`, \`components/ai\`, \`components/charts\` and \`components/blocks\`. If a file already exists, review the diff before overwriting it.
 
@@ -266,6 +271,34 @@ emit(
 );
 
 const listed = items.filter((i) => i.info);
+const readProps = createReader(sources);
+const api: Record<string, Api> = Object.fromEntries(listed.map((item) => [item.name, readProps(item.name)]));
+const cell = (text: string) => text.replaceAll("|", "\\|");
+
+/** The props reference as Markdown, for agents that read the docs instead of the source. */
+function propsMarkdown({ components, types }: Api) {
+  if (!components.length) return [];
+  return [
+    "## Props",
+    "",
+    ...components.flatMap((component) => [
+      `### ${component.name}`,
+      "",
+      ...(component.description ? [component.description, ""] : []),
+      ...(component.props.length
+        ? [
+            "| Prop | Type | Default | Notes |",
+            "| --- | --- | --- | --- |",
+            ...component.props.map((prop) => `| \`${prop.name}\`${prop.required ? " (required)" : ""} | \`${cell(prop.type)}\` | ${prop.fallback ? `\`${cell(prop.fallback)}\`` : ""} | ${cell(prop.description ?? "")} |`),
+            "",
+          ]
+        : []),
+      ...(component.extends.length ? [`${component.props.length ? "Also takes" : "Takes"} the props of ${component.extends.map((from) => (from.href ? `[${from.label}](${from.href})` : from.item ? `[${from.label}](${from.item}.md)` : `\`${from.label}\``)).join(" and ")}.`, ""] : []),
+    ]),
+    ...(types.length ? ["### Types", "", "```ts", types.map((type) => type.code).join("\n\n"), "```", ""] : []),
+  ];
+}
+
 for (const item of listed) {
   const demo = join(root, "registry/demos", `${item.name}.tsx`);
   const info = item.info!;
@@ -288,6 +321,7 @@ for (const item of listed) {
       existsSync(demo) ? readFileSync(demo, "utf8").trim() : "",
       "```",
       "",
+      ...propsMarkdown(api[item.name]!),
       "## Source",
       "",
       "```tsx",
@@ -296,6 +330,24 @@ for (const item of listed) {
     ].join("\n"),
   );
 }
+
+/** Guides live in docs/ with a small header. Order in the file name's header is order in the menu. */
+const guides = readdirSync(join(root, "docs"))
+  .filter((file) => file.endsWith(".md"))
+  .map((file) => {
+    const slug = file.replace(/\.md$/, "");
+    const [, head = "", body = ""] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(read(`docs/${file}`)) ?? [];
+    const field = (name: string) => new RegExp(`^${name}: (.+)$`, "m").exec(head)?.[1]?.trim() ?? "";
+    for (const name of ["title", "description", "section", "order"]) if (!field(name)) problems.push(`docs/${file} has no ${name} in its header`);
+    if (sources.has(slug)) problems.push(`docs/${file} has the same name as an item`);
+    for (const match of body.matchAll(/ZenishLLC\/zenish-ui\/([a-z0-9-]+)|zenish-ui\/components\/([a-z0-9-]+)|@zenish\/([a-z0-9-]+)/g)) {
+      const name = match[1] ?? match[2] ?? match[3];
+      if (name && !meta.has(name) && !["theme", "skill", ...presetItems.map((preset) => preset.name)].includes(name) && !/^(issues|discussions|blob|edit)$/.test(name)) problems.push(`docs/${file} mentions ${name}, which does not exist`);
+    }
+    return { slug, title: field("title"), description: field("description"), section: field("section"), order: Number(field("order")), body: body.trim() };
+  })
+  .sort((a, b) => a.order - b.order);
+for (const guide of guides) emit(`public/docs/${guide.slug}.md`, `# ${guide.title}\n\n${guide.description}\n\n${guide.body.replace(/ "(?:demo|accents)"\)/g, ")")}`);
 
 emit(
   "public/llms.txt",
@@ -312,6 +364,10 @@ emit(
     "## Rules",
     "",
     ...rules.split("\n"),
+    "",
+    "## Guides",
+    "",
+    ...guides.map((guide) => `- [${guide.title}](docs/${guide.slug}.md): ${guide.description}`),
     "",
     ...categories.filter((c) => c.items.length).flatMap((c) => [
       `## ${c.title}`,
@@ -333,6 +389,26 @@ emit(
         const found = items.find((x) => x.name === i.name);
         return { ...i, kind: found?.kind, npm: found?.npm ?? [], local: found?.local ?? [], path: found?.path };
       }),
+    })),
+  ),
+);
+// Every example in the guides is a full module, so the type checker reads them too.
+for (const guide of guides) {
+  for (const [i, [, code]] of [...guide.body.matchAll(/```tsx\n([\s\S]*?)```/g)].entries()) emit(`src/generated/examples/${guide.slug}-${i + 1}.tsx`, code!);
+}
+emit("src/generated/api.json", JSON.stringify(api));
+emit("src/generated/guides.json", json(guides));
+emit("src/generated/guide-menu.json", json(guides.map(({ slug, title, description, section }) => ({ slug, title, description, section }))));
+// The menu ships on every page, so it carries names only. Search text loads when it is needed.
+emit("src/generated/menu.json", JSON.stringify(categories.map((c) => ({ slug: c.slug, title: c.title, items: c.items.map((i) => ({ name: i.name, title: i.title })) }))));
+emit(
+  "src/generated/search.json",
+  JSON.stringify(
+    categories.map((c) => ({
+      slug: c.slug,
+      title: c.title,
+      description: c.description,
+      items: c.items.map((i) => ({ name: i.name, title: i.title, description: i.description, use: i.use, keywords: i.keywords ?? [], page: sources.get(i.name)?.kind === "blocks" || !!i.wide })),
     })),
   ),
 );

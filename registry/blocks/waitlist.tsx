@@ -63,6 +63,7 @@ export function Waitlist({
           </div>
         ) : (
           <form
+            method="post"
             className="mt-7 grid gap-5"
             noValidate
             onSubmit={async (event) => {

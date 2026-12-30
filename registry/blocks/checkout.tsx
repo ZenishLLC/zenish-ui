@@ -95,6 +95,7 @@ export function Checkout({
         </Card>
       ) : (
         <form
+          method="post"
           className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_23rem]"
           noValidate
           onSubmit={async (event) => {
@@ -149,7 +150,7 @@ export function Checkout({
                     rows={2}
                     autoComplete="street-address"
                     name="address"
-                    placeholder="3 Mill St, Salem, OR 97301"
+                    placeholder="3 Quillstone St, Salem, OR 97301"
                     required
                   />
                 </Field>
@@ -217,7 +218,6 @@ export function Checkout({
                   <div className="grid gap-4 rounded-xl border border-border bg-tray/50 p-4">
                     <Field label="Demo card number" description="Test value, never sent.">
                       <Input
-                        name="demoCard"
                         autoComplete="off"
                         inputMode="numeric"
                         defaultValue="4242 •••• •••• 4242"
@@ -225,10 +225,10 @@ export function Checkout({
                     </Field>
                     <div className="grid grid-cols-2 gap-3">
                       <Field label="Demo expiry">
-                        <Input name="demoExp" autoComplete="off" defaultValue="09 / 29" />
+                        <Input autoComplete="off" defaultValue="09 / 29" />
                       </Field>
                       <Field label="Demo security code">
-                        <Input name="demoCvc" autoComplete="off" defaultValue="123" />
+                        <Input autoComplete="off" defaultValue="123" />
                       </Field>
                     </div>
                   </div>

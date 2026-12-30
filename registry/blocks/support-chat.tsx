@@ -162,6 +162,7 @@ export function SupportChat({
 
             {/* Composer */}
             <form
+              method="post"
               className="flex flex-col gap-2 border-t border-border bg-card p-3"
               onSubmit={(event) => {
                 event.preventDefault();

@@ -169,6 +169,7 @@ export function TeamMembers({
           </DialogTrigger>
           <DialogContent>
             <form
+              method="post"
               noValidate
               onSubmit={(event) => {
                 event.preventDefault();
@@ -183,7 +184,7 @@ export function TeamMembers({
                 <Field label="Email addresses" error={inviteError} description={`${Math.max(0, seatLimit - seatsUsed)} seats remaining on Growth plan.`}>
                   <Textarea
                     rows={3}
-                    placeholder={"sam@company.com, alex@company.com"}
+                    placeholder={"sam@example.com, alex@example.com"}
                     value={inviteText}
                     onChange={(event) => {
                       setInviteText(event.target.value);

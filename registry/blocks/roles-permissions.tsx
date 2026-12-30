@@ -169,6 +169,7 @@ export function RolesPermissions({
             </DialogTrigger>
             <DialogContent className="max-w-sm">
               <form
+                method="post"
                 onSubmit={(event) => {
                   event.preventDefault();
                   addRole();

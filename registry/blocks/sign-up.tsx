@@ -139,6 +139,7 @@ export function SignUp({
               </div>
 
               <form
+                method="post"
                 className="grid gap-4"
                 noValidate
                 onSubmit={async (event) => {

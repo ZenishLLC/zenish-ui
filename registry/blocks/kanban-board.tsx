@@ -506,6 +506,7 @@ export function KanbanBoard({
 
                 {addingStage === stage ? (
                   <form
+                    method="post"
                     className="flex flex-col gap-2 rounded-[13px] border border-brand/40 bg-card p-3 shadow-xs"
                     onSubmit={(event) => {
                       event.preventDefault();

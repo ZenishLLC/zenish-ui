@@ -116,6 +116,7 @@ export function VerifyEmail({
             </div>
           ) : (
             <form
+              method="post"
               className="mt-6 grid gap-5"
               noValidate
               onSubmit={async (event) => {

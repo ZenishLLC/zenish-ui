@@ -16,7 +16,7 @@ export default function UptimeBarsDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>api.zenish.internal</CardTitle>
+        <CardTitle>api.northwind.example</CardTitle>
         <CardDescription>45-day availability across all edge regions</CardDescription>
         <CardAction>
           <Badge tone="success" dot>

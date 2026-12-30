@@ -90,7 +90,7 @@ export function ReviewList({
     () =>
       provided.map((entry, idx) =>
         Array.isArray(entry)
-          ? { id: `r-${idx}`, author: entry[0], score: entry[1], title: `${entry[1]} out of 5`, text: entry[2], date: "Recent", variant: "Standard", verified: true, helpful: 2 }
+          ? { id: `r-${idx}`, author: entry[0], score: entry[1], title: `${entry[1]} out of 5`, text: entry[2], date: "Recent", variant: "Standard", verified: false, helpful: 0 }
           : entry,
       ),
     [provided],
@@ -125,7 +125,7 @@ export function ReviewList({
     >
       <header>
         <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
-        <p className="mt-1 text-muted-foreground">No. 4 Gooseneck Stovetop Kettle · Verified buyer feedback</p>
+        <p className="mt-1 text-muted-foreground">No. 4 Gooseneck Stovetop Kettle · What buyers say</p>
       </header>
 
       {/* Rating breakdown summary */}
@@ -137,7 +137,7 @@ export function ReviewList({
           </div>
           <Rating readOnly value={average} />
           <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-            {list.length} verified reviews · {recommendPct}% recommend
+            {list.length} {list.length === 1 ? "review" : "reviews"}, {list.filter((review) => review.verified).length} from verified buyers · {recommendPct}% recommend
           </p>
         </div>
 

@@ -52,7 +52,7 @@ const defaultEvents: CalendarEvent[] = [
   { id: "ad-2", date: "2027-05-12", start: "00:00", end: "23:59", title: "Eastside timber sample delivery", category: "Site", allDay: true, location: "Receiving bay" },
   { id: "ev-1", date: "2027-05-10", start: "09:00", end: "10:30", title: "Structural brief · Oakview Library", category: "Client", location: "Studio Room A", attendees: ["Mina Sato", "Callum Reid", "Tessa Ward"], notes: "Walk through roof truss span updates." },
   { id: "ev-2", date: "2027-05-10", start: "09:30", end: "11:00", title: "Acoustic modeling check-in", category: "Studio", location: "Call link", attendees: ["Ravi Patel", "Mina Sato"], notes: "Compare timber baffle absorption charts." },
-  { id: "ev-3", date: "2027-05-11", start: "10:00", end: "11:30", title: "Site walkthrough · Mercer Loft", category: "Site", location: "410 Mercer St", attendees: ["Callum Reid", "Nora Hayes"], notes: "Bring laser measure and window schedule." },
+  { id: "ev-3", date: "2027-05-11", start: "10:00", end: "11:30", title: "Site walkthrough · Mercer Loft", category: "Site", location: "410 Larkmoor St", attendees: ["Callum Reid", "Nora Hayes"], notes: "Bring laser measure and window schedule." },
   { id: "ev-4", date: "2027-05-11", start: "13:30", end: "15:00", title: "Client materials sign-off", category: "Client", location: "Sample table", attendees: ["Mina Sato", "Nora Hayes", "Daniel Osei"], notes: "Confirm terrazzo and cedar finish samples." },
   { id: "ev-5", date: "2027-05-12", start: "09:00", end: "10:00", title: "Weekly studio standup", category: "Studio", location: "Main studio", attendees: ["Mina Sato", "Callum Reid", "Ravi Patel", "Nora Hayes"] },
   { id: "ev-6", date: "2027-05-12", start: "11:00", end: "12:30", title: "Facade daylight review", category: "Studio", location: "Studio Room B", attendees: ["Ravi Patel", "Tessa Ward"] },
@@ -61,7 +61,7 @@ const defaultEvents: CalendarEvent[] = [
   { id: "ev-8b", date: "2027-05-13", start: "14:00", end: "16:00", title: "Zoning board prep session", category: "Deadline", location: "Studio Room A", attendees: ["Mina Sato", "Callum Reid", "Tessa Ward"], notes: "Finalize elevation boards and sightline slides." },
   { id: "ev-9", date: "2027-05-14", start: "10:30", end: "12:00", title: "Landscape grading alignment", category: "Site", location: "Call link", attendees: ["Nora Hayes", "Ravi Patel"] },
   { id: "ev-10", date: "2027-05-14", start: "15:00", end: "16:30", title: "Studio crit & archive review", category: "Studio", location: "Pin-up wall", attendees: ["Mina Sato", "Callum Reid", "Ravi Patel", "Nora Hayes"] },
-  { id: "ev-11", date: "2027-05-15", start: "10:00", end: "11:30", title: "Open house · Mercer Loft", category: "Site", location: "410 Mercer St", attendees: ["Callum Reid", "Mina Sato"] },
+  { id: "ev-11", date: "2027-05-15", start: "10:00", end: "11:30", title: "Open house · Mercer Loft", category: "Site", location: "410 Larkmoor St", attendees: ["Callum Reid", "Mina Sato"] },
 ];
 
 const categoryStyle: Record<CalendarCategory, { surface: string; badge: "brand" | "success" | "warning" | "neutral" }> = {
@@ -463,6 +463,7 @@ export function WeekCalendar({
       <Dialog open={!!draft} onOpenChange={(open) => !open && setDraft(null)}>
         <DialogContent className="max-w-sm">
           <form
+            method="post"
             onSubmit={(event) => {
               event.preventDefault();
               saveDraft();

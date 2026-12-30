@@ -98,6 +98,7 @@ export function OnboardingFlow({
             </div>
           ) : (
             <form
+              method="post"
               noValidate
               className="flex flex-col gap-5"
               onSubmit={async (event) => {

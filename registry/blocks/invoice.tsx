@@ -90,8 +90,8 @@ export function Invoice({
             </svg>
             <div>
               <h1 className="text-lg font-medium tracking-tight">{company}</h1>
-              <p className="mt-0.5 text-xs text-muted-foreground">410 Mercer St, Suite 300 · Portland, OR 97205</p>
-              <p className="text-xs text-muted-foreground">billing@solsticearch.example · Tax ID 93-4021988</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">410 Larkmoor Street, Suite 300 · Portland, OR 97205</p>
+              <p className="text-xs text-muted-foreground">billing@solsticearch.example · Tax ID ends 1988</p>
             </div>
           </div>
 

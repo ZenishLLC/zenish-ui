@@ -191,6 +191,7 @@ export function ProjectList({
           </DialogTrigger>
           <DialogContent className="max-w-sm">
             <form
+              method="post"
               onSubmit={(event) => {
                 event.preventDefault();
                 createProject();

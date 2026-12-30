@@ -16,6 +16,7 @@ Zenish UI items are source files you install into the project and own. They need
 4. Read the installed file before using it. Its exported types are the API. Do not guess props.
 5. To see an item first, run `npx shadcn@latest view ZenishLLC/zenish-ui/button`.
 6. Run the app and look at the result in light and dark, and at 360px wide.
+7. Blocks start with sample data and may show success without a handler. Pass real data, connect every callback and check the result before calling it done.
 
 Files land in `components/ui`, `components/ai`, `components/charts` and `components/blocks`. If a file already exists, review the diff before overwriting it.
 

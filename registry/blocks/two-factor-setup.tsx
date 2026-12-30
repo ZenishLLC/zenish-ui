@@ -20,24 +20,16 @@ export type TwoFactorSetupProps = Omit<
   description?: string;
   action?: string;
   success?: string;
-  onSubmit?: (data: FormData) => void | Promise<void>;
+  /** Checks the six digits on your server. Throw when they do not match. */
+  onSubmit: (data: FormData) => void | Promise<void>;
   /** Secret from your server. The code and the typed key both use it. */
-  setupKey?: string;
+  setupKey: string;
+  /** One-time codes from your server. Leave out to hide that part. */
+  recoveryCodes?: string[];
   /** Names shown in the authenticator app. */
   issuer?: string;
   account?: string;
 };
-
-const recoveryCodes = [
-  "CIND-4821-KP",
-  "CIND-9034-MN",
-  "CIND-1762-VR",
-  "CIND-6510-QT",
-  "CIND-3398-LW",
-  "CIND-8204-HB",
-  "CIND-5419-DX",
-  "CIND-7683-FJ",
-];
 
 export function TwoFactorSetup({
   heading = "Set up two-factor sign-in",
@@ -45,7 +37,8 @@ export function TwoFactorSetup({
   action = "Enable two-factor sign-in",
   success = "Two-factor sign-in is now active.",
   onSubmit,
-  setupKey = "JBSW Y3DP EHPK 3PXP",
+  setupKey,
+  recoveryCodes = [],
   issuer = "Cinder Analytics",
   account = "nadia@cinderanalytics.example",
   className,
@@ -101,11 +94,12 @@ export function TwoFactorSetup({
             {complete ? (
               <div className="flex flex-col gap-4" role="status">
                 <Alert tone="success" icon={<CheckCircle2Icon />} title={success}>
-                  Store the backup recovery codes below in a password manager before leaving this screen.
+                  {recoveryCodes.length ? "Store the recovery codes below in a password manager before you leave." : `${issuer} will ask for a code the next time you sign in.`}
                 </Alert>
               </div>
             ) : (
               <form
+                method="post"
                 className="flex flex-col gap-4"
                 noValidate
                 onSubmit={async (event) => {
@@ -118,7 +112,7 @@ export function TwoFactorSetup({
                   if (Object.keys(issues).length) return;
                   setBusy(true);
                   try {
-                    await onSubmit?.(data);
+                    await onSubmit(data);
                     setComplete(true);
                   } catch {
                     setErrors({ form: "Code did not match. Wait for the next 30-second code and try again." });
@@ -141,8 +135,7 @@ export function TwoFactorSetup({
               </form>
             )}
 
-            {/* Recovery codes */}
-            <div className="rounded-2xl border border-border bg-tray/60 p-4">
+            {recoveryCodes.length ? <div className="rounded-2xl border border-border bg-tray/60 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-[13px] font-medium">Recovery codes</h2>
@@ -154,7 +147,12 @@ export function TwoFactorSetup({
                     type="button"
                     variant="outline"
                     size="xs"
-                    onClick={() => setNotice("Downloaded recovery-codes.txt.")}
+                    onClick={() => {
+                      const url = URL.createObjectURL(new Blob([`${recoveryCodes.join("\n")}\n`], { type: "text/plain" }));
+                      Object.assign(document.createElement("a"), { href: url, download: "recovery-codes.txt" }).click();
+                      URL.revokeObjectURL(url);
+                      setNotice("Downloaded recovery-codes.txt.");
+                    }}
                   >
                     <DownloadIcon /> Save .txt
                   </Button>
@@ -172,7 +170,7 @@ export function TwoFactorSetup({
                   I have saved these recovery codes in a safe place
                 </Checkbox>
               </div>
-            </div>
+            </div> : null}
           </div>
         </div>
       </Card>

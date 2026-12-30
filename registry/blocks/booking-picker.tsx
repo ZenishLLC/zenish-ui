@@ -200,6 +200,7 @@ export function BookingPicker({
               </div>
             ) : step === "confirm" ? (
               <form
+                method="post"
                 noValidate
                 className="flex flex-col gap-4"
                 onSubmit={(event) => {

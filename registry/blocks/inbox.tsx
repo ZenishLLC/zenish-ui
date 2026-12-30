@@ -719,6 +719,7 @@ export function Inbox({
             </div>
 
             <form
+              method="post"
               className="border-t border-border bg-card p-4 sm:px-6"
               onSubmit={(event) => {
                 event.preventDefault();

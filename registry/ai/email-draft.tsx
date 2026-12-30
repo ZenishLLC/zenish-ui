@@ -34,6 +34,7 @@ export function EmailDraft({
       {...props}
     >
       <form
+        method="post"
         onSubmit={(e) => {
           e.preventDefault();
           if (!sending) onSend(draft);

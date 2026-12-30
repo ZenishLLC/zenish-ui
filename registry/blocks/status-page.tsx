@@ -83,10 +83,11 @@ export function StatusPage({ company = "Northwind", services = defaultServices, 
             <DialogTrigger render={<Button variant="outline" size="sm" />}>Get updates</DialogTrigger>
             <DialogContent className="max-w-sm">
               <form
+                method="post"
                 noValidate
                 onSubmit={(event) => {
                   event.preventDefault();
-                  if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Enter an email address, such as name@company.com.");
+                  if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Enter an email address, such as name@example.com.");
                   onSubscribe?.(email);
                   setOpen(false);
                 }}
