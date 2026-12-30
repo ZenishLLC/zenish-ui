@@ -11,6 +11,9 @@ import { WeekCalendar, layoutDayEvents } from "@/components/blocks/week-calendar
 import { SettingsPage } from "@/components/blocks/settings-page";
 import { TeamMembers } from "@/components/blocks/team-members";
 import { BillingOverview } from "@/components/blocks/billing-overview";
+import { ApiKeys } from "@/components/blocks/api-keys";
+import { Webhooks } from "@/components/blocks/webhooks";
+import { RolesPermissions } from "@/components/blocks/roles-permissions";
 import { CartDrawer } from "@/components/blocks/cart-drawer";
 import { ProductGrid } from "@/components/blocks/product-grid";
 import { VerifyEmail } from "@/components/blocks/verify-email";
@@ -142,6 +145,24 @@ it("invites multiple team members via dialog and switches billing plans", async 
   await user.click(screen.getByRole("radio", { name: /Enterprise/ }));
   await user.click(screen.getByRole("button", { name: "Confirm plan" }));
   expect(onPlan).toHaveBeenCalledWith("enterprise", "monthly");
+});
+
+it("creates scoped API keys, sends webhook test deliveries, and edits role matrices", async () => {
+  const user = userEvent.setup();
+  render(<ApiKeys />);
+  await user.click(screen.getByRole("button", { name: "Create API key" }));
+  await user.type(screen.getByLabelText("Key name"), "Analytics sync");
+  await user.click(screen.getByRole("button", { name: "Generate key" }));
+  expect(screen.getByText(/Copy your demo secret key now/)).toBeVisible();
+
+  render(<Webhooks />);
+  await user.click(screen.getByRole("button", { name: /Send test to https:\/\/hooks\.quarrypay\.example\/v2\/billing/ }));
+  expect(screen.getByText("Just now")).toBeVisible();
+
+  const onMatrix = vi.fn();
+  render(<RolesPermissions onValueChange={onMatrix} />);
+  await user.click(screen.getAllByLabelText("Invite members for Editor")[0]!);
+  expect(onMatrix).toHaveBeenCalledOnce();
 });
 
 it("recalculates the subtotal when cart lines change", async () => {

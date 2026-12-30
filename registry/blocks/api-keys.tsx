@@ -1,133 +1,370 @@
 "use client";
+
+import { KeyIcon, PlusIcon, RefreshCwIcon, SearchIcon, ShieldAlertIcon, Trash2Icon } from "lucide-react";
+import { type ComponentProps, useMemo, useState } from "react";
+import { Alert } from "@/components/ui/alert";
 import { AlertDialog } from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { CopyButton } from "@/components/ui/copy-button";
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Field } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { List, ListItem } from "@/components/ui/list-item";
+import { Input, InputGroup } from "@/components/ui/input";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Select } from "@/components/ui/select";
+import { Stat } from "@/components/ui/stat";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
-import { KeyIcon } from "lucide-react";
-import { type ComponentProps, useState } from "react";
+
+export type ApiKeyItem = {
+  id: string;
+  label: string;
+  prefix?: string;
+  env?: "Live" | "Test";
+  scopes?: string[];
+  lastUsed?: string;
+  requests24h?: number;
+  expires?: string;
+  expiringSoon?: boolean;
+};
 
 export type ApiKeysProps = Omit<
   ComponentProps<"section">,
   "heading" | "onCreate" | "onRevoke" | "value" | "defaultValue" | "onValueChange"
 > & {
   heading?: string;
+  workspace?: string;
   onCreate?: (label: string) => Promise<{ id: string; secret: string }>;
   onRevoke?: (id: string) => Promise<void>;
-  value?: { id: string; label: string }[];
-  defaultValue?: { id: string; label: string }[];
-  onValueChange?: (next: { id: string; label: string }[]) => void;
+  value?: ApiKeyItem[];
+  defaultValue?: ApiKeyItem[];
+  onValueChange?: (next: ApiKeyItem[]) => void;
 };
+
+const allScopes = ["events:read", "events:write", "billing:read", "webhooks:manage"];
+
+const defaultKeys: ApiKeyItem[] = [
+  { id: "k-prod", label: "Production ingestion worker", prefix: "ksl_live_9a4f", env: "Live", scopes: ["events:write", "events:read"], lastUsed: "2 min ago", requests24h: 148200, expires: "Nov 12, 2027" },
+  { id: "k-billing", label: "Ledger nightly sync", prefix: "ksl_live_3c8e", env: "Live", scopes: ["billing:read"], lastUsed: "3 hours ago", requests24h: 4120, expires: "Jun 2, 2027", expiringSoon: true },
+  { id: "k-hooks", label: "Webhook dispatcher", prefix: "ksl_live_7b12", env: "Live", scopes: ["webhooks:manage", "events:read"], lastUsed: "14 min ago", requests24h: 29450, expires: "Never" },
+  { id: "k-ci", label: "CI integration runner", prefix: "ksl_test_4d90", env: "Test", scopes: ["events:read", "events:write"], lastUsed: "42 min ago", requests24h: 8910, expires: "Sep 1, 2027" },
+  { id: "k-stage", label: "Staging preview backend", prefix: "ksl_test_8e21", env: "Test", scopes: ["events:read", "billing:read"], lastUsed: "Yesterday", requests24h: 1340, expires: "Aug 15, 2027" },
+  { id: "k-cli", label: "Local developer CLI", prefix: "ksl_test_1f09", env: "Test", scopes: ["events:read"], lastUsed: "5 days ago", requests24h: 64, expires: "May 29, 2027", expiringSoon: true },
+];
+
 export function ApiKeys({
   heading = "API keys",
+  workspace = "Kestrel API",
   onCreate,
   onRevoke,
   value,
-  defaultValue = [{ id: "build", label: "Studio automation" }],
+  defaultValue = defaultKeys,
   onValueChange,
   className,
   ...rest
 }: ApiKeysProps) {
   const [current, change] = useAgentValue(value, defaultValue, onValueChange);
+  const [envFilter, setEnvFilter] = useState<"all" | "Live" | "Test">("all");
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [draftLabel, setDraftLabel] = useState("");
+  const [draftEnv, setDraftEnv] = useState<"Live" | "Test">("Live");
+  const [draftExpiry, setDraftExpiry] = useState("90d");
+  const [draftScopes, setDraftScopes] = useState<string[]>(["events:read", "events:write"]);
   const [secret, setSecret] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return current.filter((item) => {
+      if (envFilter !== "all" && (item.env ?? "Live") !== envFilter) return false;
+      if (!q) return true;
+      return `${item.label} ${item.prefix ?? ""} ${(item.scopes ?? []).join(" ")}`.toLowerCase().includes(q);
+    });
+  }, [current, envFilter, query]);
+
+  const totalCalls = current.reduce((sum, key) => sum + (key.requests24h ?? 0), 0);
+  const liveCount = current.filter((k) => (k.env ?? "Live") === "Live").length;
+  const expiringCount = current.filter((k) => k.expiringSoon).length;
+
+  async function handleCreate() {
+    if (busy) return;
+    const label = draftLabel.trim();
+    if (!label) {
+      setError("Enter a descriptive name for this key.");
+      return;
+    }
+    if (current.some((k) => k.label.toLowerCase() === label.toLowerCase())) {
+      setError("A key with that name already exists.");
+      return;
+    }
+    if (!draftScopes.length) {
+      setError("Select at least one permission scope.");
+      return;
+    }
+    setError("");
+    setBusy(true);
+    try {
+      const created = onCreate
+        ? await onCreate(label)
+        : { id: `k-${current.length + 1}`, secret: `ksl_demo_${draftEnv.toLowerCase()}_${label.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12)}` };
+      const expiryLabel = draftExpiry === "30d" ? "Jun 14, 2027" : draftExpiry === "90d" ? "Aug 12, 2027" : "Never";
+      change([
+        {
+          id: created.id,
+          label,
+          prefix: created.secret.slice(0, 13),
+          env: draftEnv,
+          scopes: draftScopes,
+          lastUsed: "Never used",
+          requests24h: 0,
+          expires: expiryLabel,
+        },
+        ...current,
+      ]);
+      setSecret(created.secret);
+      setDraftLabel("");
+      setOpen(false);
+      setNotice(`Created API key ${label}.`);
+    } catch {
+      setError("Key creation failed. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function rotateKey(key: ApiKeyItem) {
+    const nextSecret = `ksl_demo_rot_${key.id.replace(/[^a-z0-9]/gi, "").slice(0, 8)}94`;
+    setSecret(nextSecret);
+    change(current.map((item) => (item.id === key.id ? { ...item, prefix: nextSecret.slice(0, 13), expiringSoon: false, expires: "Nov 15, 2027" } : item)));
+    setNotice(`Rotated key ${key.label}. Copy the new secret now.`);
+  }
+
   return (
     <section
       data-slot="api-keys"
-      className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-2xl",
-        className,
-      )}
+      className={cn("mx-auto flex w-full max-w-5xl flex-col gap-5 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-8", className)}
       {...rest}
     >
-      <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-      <p className="mt-3 text-muted-foreground">
-        Keep keys on your server. Copy a new key before closing its preview.
+      <p role="status" className="sr-only">
+        {notice}
       </p>
-      <form
-        className="my-6 flex flex-wrap items-end gap-3"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (busy) return;
-          setError("");
-          const form = e.currentTarget;
-          const label = String(new FormData(form).get("label")).trim();
-          if (!label || current.some((k) => k.label === label)) {
-            setError("Enter a unique key name.");
-            return;
-          }
-          setBusy(true);
-          try {
-            const key = onCreate ? await onCreate(label) : { id: label, secret: "demo_only_" + label };
-            setSecret(key.secret);
-            change([...current, { label, id: key.id }]);
-            form.reset();
-          } catch {
-            setError("Key creation failed. Try again.");
-          } finally {
-            setBusy(false);
-          }
-        }}
-      >
-        <Field className="min-w-40 flex-1" label="Key name">
-          <Input name="label" autoComplete="off" placeholder="Prepress server" />
-        </Field>
-        <Button loading={busy} type="submit">
-          Create key
-        </Button>
-      </form>
-      {error && (
-        <p role="alert" className="mb-4 text-destructive">
-          {error}
-        </p>
-      )}
-      {secret && (
-        <div className="mb-5 flex items-center gap-2 rounded-xl bg-tray p-4">
-          <code className="min-w-0 flex-1">{secret}</code>
-          <CopyButton value={secret} aria-label="Copy secret" />
-          <Button variant="outline" onClick={() => setSecret("")}>
-            Hide
-          </Button>
+
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
+          <p className="mt-1 text-muted-foreground">{workspace} · Server-side credentials with scoped access and rotation.</p>
         </div>
-      )}
-      {current.length ? (
-        <List>
-          {current.map((k) => (
-            <ListItem
-              key={k.id}
-              media={<KeyIcon />}
-              title={k.label}
-              trailing={
-                <AlertDialog
-                  title={"Revoke " + k.label + "?"}
-                  description="Apps using this key will lose access."
-                  confirmLabel="Revoke key"
-                  trigger={
-                    <Button variant="outline" disabled={busy}>
-                      Revoke
-                    </Button>
-                  }
-                  onConfirm={async () => {
-                    try {
-                      await onRevoke?.(k.id);
-                      change(current.filter((x) => x.id !== k.id));
-                      setSecret("");
-                    } catch {
-                      setError("Revocation failed. Try again.");
+        <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) setError(""); }}>
+          <DialogTrigger render={<Button />}>
+            <PlusIcon /> Create API key
+          </DialogTrigger>
+          <DialogContent>
+            <form
+              noValidate
+              onSubmit={(event) => {
+                event.preventDefault();
+                void handleCreate();
+              }}
+            >
+              <DialogHeader>
+                <DialogTitle>Create API key</DialogTitle>
+                <DialogDescription>Secrets are shown once after creation. Keep them on your server.</DialogDescription>
+              </DialogHeader>
+              <DialogBody>
+                <Field label="Key name" error={error}>
+                  <Input
+                    autoFocus
+                    placeholder="Warehouse sync service"
+                    value={draftLabel}
+                    onValueChange={(next) => { setDraftLabel(next); setError(""); }}
+                  />
+                </Field>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field label="Environment">
+                    <Select
+                      aria-label="Environment"
+                      value={draftEnv}
+                      onValueChange={(next) => next && setDraftEnv(next as "Live" | "Test")}
+                      options={[
+                        { value: "Live", label: "Live" },
+                        { value: "Test", label: "Test" },
+                      ]}
+                    />
+                  </Field>
+                  <Field label="Expiration">
+                    <Select
+                      aria-label="Expiration"
+                      value={draftExpiry}
+                      onValueChange={(next) => next && setDraftExpiry(next)}
+                      options={[
+                        { value: "30d", label: "30 days" },
+                        { value: "90d", label: "90 days" },
+                        { value: "never", label: "Never" },
+                      ]}
+                    />
+                  </Field>
+                </div>
+                <fieldset className="flex flex-col gap-2">
+                  <legend className="mb-1 text-[13px] font-medium">Permission scopes</legend>
+                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-tray p-3">
+                    {allScopes.map((scope) => (
+                      <Checkbox
+                        key={scope}
+                        checked={draftScopes.includes(scope)}
+                        onCheckedChange={(checked) =>
+                          setDraftScopes((prev) => (checked ? [...prev, scope] : prev.filter((s) => s !== scope)))
+                        }
+                      >
+                        <span className="font-mono text-xs">{scope}</span>
+                      </Checkbox>
+                    ))}
+                  </div>
+                </fieldset>
+              </DialogBody>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" loading={busy}>
+                  Generate key
+                </Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
+      </header>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Card className="p-4"><Stat label="Active keys" value={String(current.length)} /></Card>
+        <Card className="p-4"><Stat label="Live credentials" value={String(liveCount)} /></Card>
+        <Card className="p-4"><Stat label="Requests (24h)" value={totalCalls.toLocaleString("en-US")} /></Card>
+        <Card className="p-4"><Stat label="Expiring soon" value={String(expiringCount)} /></Card>
+      </div>
+
+      {/* One-time secret reveal */}
+      {secret ? (
+        <Alert tone="warning" icon={<ShieldAlertIcon />} title="Copy your demo secret key now">
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <code className="min-w-0 flex-1 truncate rounded-lg border border-border bg-card px-2.5 py-1.5 font-mono text-xs text-foreground">
+              {secret}
+            </code>
+            <CopyButton value={secret} aria-label="Copy secret key" />
+            <Button variant="outline" size="sm" onClick={() => setSecret("")}>
+              Done
+            </Button>
+          </div>
+        </Alert>
+      ) : null}
+
+      {/* Filter toolbar */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        <SegmentedControl
+          size="sm"
+          aria-label="Filter by environment"
+          value={envFilter}
+          onValueChange={(next) => setEnvFilter(next as "all" | "Live" | "Test")}
+          options={[
+            { value: "all", label: `All (${current.length})` },
+            { value: "Live", label: `Live (${liveCount})` },
+            { value: "Test", label: `Test (${current.length - liveCount})` },
+          ]}
+        />
+        <InputGroup leading={<SearchIcon />} className="w-full sm:ms-auto sm:max-w-64">
+          <Input
+            type="search"
+            aria-label="Search API keys"
+            placeholder="Search keys or scopes"
+            value={query}
+            onValueChange={setQuery}
+          />
+        </InputGroup>
+      </div>
+
+      {/* Keys list */}
+      <Card className="overflow-hidden">
+        {visible.length ? (
+          <ul className="divide-y divide-border">
+            {visible.map((key) => (
+              <li key={key.id} className="flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-tray text-muted-foreground">
+                  <KeyIcon className="size-4" aria-hidden />
+                </span>
+                <div className="min-w-52 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium">{key.label}</span>
+                    <Badge tone={key.env === "Test" ? "neutral" : "brand"} size="sm">
+                      {key.env ?? "Live"}
+                    </Badge>
+                    {key.expiringSoon ? (
+                      <Badge tone="warning" size="sm" dot>
+                        Expires {key.expires}
+                      </Badge>
+                    ) : null}
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                    <code className="font-mono text-foreground/80">{key.prefix ?? "ksl_live_xxxx"}••••</code>
+                    <span>Last used {key.lastUsed ?? "recently"}</span>
+                    {key.requests24h !== undefined ? (
+                      <span className="tabular-nums">{key.requests24h.toLocaleString("en-US")} req / 24h</span>
+                    ) : null}
+                    {!key.expiringSoon && key.expires ? <span>Expires {key.expires}</span> : null}
+                  </div>
+                  {key.scopes?.length ? (
+                    <div className="mt-2 flex flex-wrap gap-1">
+                      {key.scopes.map((scope) => (
+                        <Badge key={scope} tone="outline" size="sm" className="font-mono font-normal">
+                          {scope}
+                        </Badge>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    aria-label={`Rotate ${key.label}`}
+                    onClick={() => rotateKey(key)}
+                  >
+                    <RefreshCwIcon /> Rotate
+                  </Button>
+                  <AlertDialog
+                    title={`Revoke ${key.label}?`}
+                    description="Requests authenticating with this key will immediately return HTTP 401."
+                    confirmLabel="Revoke key"
+                    tone="destructive"
+                    trigger={
+                      <Button variant="ghost" size="sm" aria-label={`Revoke ${key.label}`} disabled={busy}>
+                        <Trash2Icon /> Revoke
+                      </Button>
                     }
-                  }}
-                />
-              }
-            />
-          ))}
-        </List>
-      ) : (
-        <p>No active keys.</p>
-      )}
+                    onConfirm={async () => {
+                      await onRevoke?.(key.id);
+                      change(current.filter((entry) => entry.id !== key.id));
+                      setNotice(`Revoked ${key.label}.`);
+                    }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState
+            className="py-12"
+            icon={<KeyIcon />}
+            title="No matching API keys"
+            description="Create a new key or adjust your environment filter."
+          />
+        )}
+      </Card>
     </section>
   );
 }
