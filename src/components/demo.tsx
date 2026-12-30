@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type MouseEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type MouseEvent, type ReactNode } from "react";
 import { demos } from "../generated/demos";
 
 const cache = new Map<string, ComponentType>();
@@ -21,6 +21,18 @@ function stay(event: MouseEvent) {
   event.preventDefault();
 }
 
+/** `data-live` tells the page script that React now handles clicks in here. */
+function Stage({ children }: { children: ReactNode }) {
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(true), []);
+  // Popups render elsewhere on the page, but their clicks still reach this through React.
+  return (
+    <div data-demo data-live={live || undefined} className="contents" onClick={stay}>
+      {children}
+    </div>
+  );
+}
+
 /** Renders a demo once it nears the viewport. `eager` skips the wait. */
 export function Demo({ name, eager = false }: { name: string; eager?: boolean }) {
   const marker = useRef<HTMLSpanElement>(null);
@@ -37,10 +49,9 @@ export function Demo({ name, eager = false }: { name: string; eager?: boolean })
       <span ref={marker} className="absolute" aria-hidden />
       {View ? (
         <Suspense fallback={null}>
-          {/* Popups render elsewhere on the page, but their clicks still reach this through React. */}
-          <div data-demo className="contents" onClick={stay}>
+          <Stage>
             <View />
-          </div>
+          </Stage>
           <Ready />
         </Suspense>
       ) : null}
