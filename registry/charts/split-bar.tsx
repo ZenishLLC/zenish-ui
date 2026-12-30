@@ -31,7 +31,7 @@ export function SplitBar({
   data,
   format = "compact",
   height = 148,
-  barHeight = 14,
+  barHeight = 10,
   label = "Split bar",
   showBreakdown = true,
   loading = false,
@@ -78,9 +78,9 @@ export function SplitBar({
           onFocus={onFocus}
           onBlur={onBlur}
           onPointerLeave={() => setActiveIndex(null)}
-          className="flex h-full w-full flex-col justify-center gap-3.5 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="flex h-full w-full flex-col justify-center gap-2.5 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <div className="flex w-full gap-1" style={{ height: barHeight }}>
+          <div className="flex w-full gap-0.5" style={{ height: barHeight }}>
             {positive.map((seg, i) => {
               const pct = total > 0 ? (seg.value / total) * 100 : 0;
               const color = getSeriesColor(i, seg.color);
@@ -89,7 +89,7 @@ export function SplitBar({
                 <motion.div
                   key={seg.key}
                   onPointerEnter={() => setActiveIndex(i)}
-                  className="h-full min-w-1.5 cursor-pointer rounded-sm transition-opacity duration-150 first:rounded-s-full last:rounded-e-full"
+                  className="h-full min-w-1.5 cursor-pointer rounded-[2px] transition-opacity duration-150 first:rounded-s-[4px] last:rounded-e-[4px]"
                   style={{
                     width: `${pct}%`,
                     backgroundColor: color,
@@ -116,12 +116,12 @@ export function SplitBar({
                     key={seg.key}
                     onPointerEnter={() => setActiveIndex(i)}
                     className={cn(
-                      "flex items-center justify-between gap-3 py-1.5 text-xs transition-opacity duration-150",
+                      "flex items-center justify-between gap-3 py-2 text-[13px] transition-opacity duration-150",
                       isDimmed && "opacity-40",
                     )}
                   >
-                    <span className="flex min-w-0 items-center gap-2 font-medium text-foreground">
-                      <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden />
+                    <span className="flex min-w-0 items-center gap-2 text-foreground">
+                      <span className="size-2 shrink-0 rounded-[2.5px]" style={{ backgroundColor: color }} aria-hidden />
                       <span className="truncate">{seg.label}</span>
                     </span>
                     <span className="flex shrink-0 items-center gap-3 tabular-nums">

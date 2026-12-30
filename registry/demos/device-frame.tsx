@@ -1,26 +1,27 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { DeviceFrame } from "@/components/ui/device-frame";
-import { Stat } from "@/components/ui/stat";
+
+const tide = "M0 34c20 0 30-24 50-24s30 40 50 40 30-40 50-40 30 24 50 24";
 
 export default function DeviceFrameDemo() {
   return (
-    <div className="relative w-full max-w-md pe-10 pb-6">
+    <div className="grid w-full max-w-md grid-cols-[minmax(0,1fr)_7rem] items-end gap-4">
       <DeviceFrame address="tides.example">
-        <div className="grid h-52 grid-cols-2 gap-4 p-5">
-          <Stat label="High tide" value="14:20" />
-          <Stat label="Height" value="4.1 m" />
-          <svg viewBox="0 0 200 60" className="col-span-2 w-full" aria-hidden>
-            <path d="M0 40c25-34 50-34 75 0s50 34 75 0 40-30 50-20v40H0z" className="fill-chart-2/30" />
-            <path d="M0 40c25-34 50-34 75 0s50 34 75 0 40-30 50-20" className="fill-none stroke-chart-2" strokeWidth="2" />
+        <div className="flex h-52 flex-col p-5">
+          <p className="text-[13px] text-muted-foreground">Next high tide</p>
+          <p className="mt-0.5 text-3xl font-medium tracking-[-0.02em] tabular-nums">14:20</p>
+          <svg viewBox="0 0 200 60" preserveAspectRatio="none" className="mt-auto h-20 w-full" fill="none" aria-hidden>
+            <path d={`${tide}v26H0z`} className="fill-chart-1/12" />
+            <path d={tide} className="stroke-chart-1" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
       </DeviceFrame>
-      <DeviceFrame device="phone" className="absolute end-0 bottom-0 w-28 rounded-[1.5rem] p-1 [&>div]:rounded-[1.25rem]">
-        <div className="flex h-full flex-col items-center justify-center gap-1 pt-4 text-center">
-          <Badge size="sm" tone="success" dot>Rising</Badge>
-          <p className="text-lg font-medium tabular-nums">2.8 m</p>
+      <DeviceFrame device="phone" className="w-28 rounded-[1.5rem] p-1 [&>div]:rounded-[1.25rem]">
+        <div className="flex h-full flex-col px-3 pt-11 pb-4">
+          <p className="text-[11px] text-muted-foreground">Right now</p>
+          <p className="text-xl font-medium tracking-[-0.02em] tabular-nums">2.8 m</p>
+          <p className="mt-auto text-[11px] text-muted-foreground">Rising until 14:20</p>
         </div>
       </DeviceFrame>
     </div>

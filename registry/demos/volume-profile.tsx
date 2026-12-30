@@ -1,8 +1,7 @@
 "use client";
 
 import { VolumeProfile } from "@/components/charts/volume-profile";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
   { price: 148, buy: 1200, sell: 1800 },
@@ -19,18 +18,15 @@ export default function VolumeProfileDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Session volume profile</CardTitle>
-        <CardDescription>Traded shares by price bucket with value area</CardDescription>
-        <CardAction>
-          <Badge tone="brand">POC $145</Badge>
-        </CardAction>
+        <CardTitle>Where shares changed hands</CardTitle>
+        <CardDescription>Volume at each price today</CardDescription>
       </CardHeader>
       <CardContent>
         <VolumeProfile
           data={data}
           priceFormat={(v) => `$${Math.round(v)}`}
           height={196}
-          label="Session volume profile by price"
+          label="Volume traded at each price"
         />
       </CardContent>
     </Card>

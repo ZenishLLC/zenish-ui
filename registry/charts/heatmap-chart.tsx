@@ -143,7 +143,7 @@ export function HeatmapChart({
                       y={y}
                       width={cellW}
                       height={cellH}
-                      rx={Math.min(4, cellW / 3, cellH / 3)}
+                      rx={3}
                       fill={mixColor(color, pct, "var(--tray)")}
                       stroke={isActive ? "var(--foreground)" : "none"}
                       strokeWidth={isActive ? 1.5 : 0}

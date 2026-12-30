@@ -28,12 +28,12 @@ export function FaqSection({
     <section
       data-slot="faq-section"
       className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-5xl grid gap-8 md:grid-cols-[2fr_3fr]",
+        "mx-auto w-full max-w-6xl px-4 py-20 [overflow-wrap:anywhere] sm:px-6 sm:py-28 grid gap-8 md:grid-cols-[2fr_3fr]",
         className,
       )}
       {...rest}
     >
-      <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
+      <h2 className="text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
       <Accordion>
         {questions.map(([question, answer]) => (
           <AccordionItem key={question} value={question} title={question}>

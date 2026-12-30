@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
 import { ChartFrame, ChartTooltip } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, mixColor, truncateLabel, type ChartFormat } from "@/lib/chart-utils";
-import { instant, motionPresets } from "@/lib/motion";
+import { instant } from "@/lib/motion";
 
 export type FunnelStage = {
   id: string;
@@ -69,15 +69,13 @@ export function FunnelChart({
       {...props}
     >
       {({ width, height: h }) => {
-        const leftCol = Math.min(92, Math.max(66, width * 0.24));
-        const rightCol = Math.min(72, Math.max(54, width * 0.18));
-        const funnelW = Math.max(70, width - leftCol - rightCol);
-        const padY = 8;
-        const gap = 6;
-        const rowH = Math.max(18, (h - padY * 2 - gap * Math.max(0, stages.length - 1)) / stages.length);
-        const centerX = leftCol + funnelW / 2;
-
-        const widthFor = (val: number) => Math.max(14, (val / peak) * funnelW);
+        const slot = width / stages.length;
+        const barW = Math.max(14, slot * 0.58);
+        const top = 24;
+        const base = h - 38;
+        const heightFor = (value: number) => Math.max(2, (value / peak) * (base - top));
+        const activeX = activeIndex != null ? activeIndex * slot + barW / 2 : 0;
+        const maxChars = Math.max(4, Math.floor((slot - 6) / 5.8));
 
         return (
           <div className="relative h-full w-full">
@@ -93,73 +91,35 @@ export function FunnelChart({
               onPointerLeave={() => setActiveIndex(null)}
               className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
+              <line x1={0} x2={width} y1={base} y2={base} stroke="var(--input)" />
               {stages.map((stage, i) => {
-                const y = padY + i * (rowH + gap);
-                const topW = widthFor(stage.value);
+                const x = i * slot;
+                const barH = heightFor(stage.value);
                 const next = stages[i + 1];
-                const botW = next ? widthFor(next.value) : Math.max(12, topW * 0.82);
-                const x1L = centerX - topW / 2;
-                const x1R = centerX + topW / 2;
-                const x2L = centerX - botW / 2;
-                const x2R = centerX + botW / 2;
-                const midY = y + rowH * 0.55;
-                const pathD = `M ${x1L} ${y} L ${x1R} ${y} C ${x1R} ${midY}, ${x2R} ${midY}, ${x2R} ${y + rowH} L ${x2L} ${y + rowH} C ${x2L} ${midY}, ${x1L} ${midY}, ${x1L} ${y} Z`;
                 const color = stage.color ?? getSeriesColor(0);
-                const tint = Math.max(20, 92 - i * 16);
-                const isActive = activeIndex === i;
-                const isDimmed = activeIndex != null && !isActive;
-                const overallPct = firstVal > 0 ? Math.round((stage.value / firstVal) * 100) : 0;
-
+                const isDimmed = activeIndex != null && activeIndex !== i;
+                const share = firstVal > 0 ? Math.round((stage.value / firstVal) * 100) : 0;
                 return (
                   <motion.g
                     key={stage.id}
                     onPointerEnter={() => setActiveIndex(i)}
-                    style={{ opacity: isDimmed ? 0.32 : 1, transition: "opacity 150ms ease", cursor: "pointer" }}
-                    initial={reduced ? false : { opacity: 0, y: 4 }}
-                    animate={{ opacity: isDimmed ? 0.32 : 1, y: 0 }}
-                    transition={reduced ? instant : { ...motionPresets.settle, delay: i * 0.05 }}
+                    initial={reduced ? false : { opacity: 0 }}
+                    animate={{ opacity: isDimmed ? 0.4 : 1 }}
+                    transition={reduced ? instant : { duration: 0.25, delay: activeIndex == null ? i * 0.05 : 0 }}
                   >
-                    <text
-                      x={leftCol - 10}
-                      y={y + rowH / 2}
-                      dy="0.35em"
-                      textAnchor="end"
-                      fontSize={11}
-                      fontWeight={isActive ? 600 : 500}
-                      fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
-                    >
-                      {truncateLabel(stage.label, width < 310 ? 8 : 12)}
-                    </text>
-
-                    <path
-                      d={pathD}
-                      fill={mixColor(color, isActive ? Math.min(100, tint + 8) : tint)}
-                      stroke={isActive ? color : "none"}
-                      strokeWidth={isActive ? 1.5 : 0}
-                    />
-
-                    <text
-                      x={leftCol + funnelW + 10}
-                      y={y + rowH / 2 - 4}
-                      dy="0.35em"
-                      textAnchor="start"
-                      fontSize={11}
-                      fontWeight={600}
-                      fill="var(--foreground)"
-                      style={{ fontVariantNumeric: "tabular-nums" }}
-                    >
+                    <rect x={x} y={0} width={slot} height={h} fill="transparent" />
+                    {next ? (
+                      <polygon points={`${x + barW},${base - barH} ${x + slot},${base - heightFor(next.value)} ${x + slot},${base} ${x + barW},${base}`} fill={mixColor(color, 14)} />
+                    ) : null}
+                    <path d={`M${x} ${base}v${-(barH - 2)}q0 -2 2 -2h${barW - 4}q2 0 2 2v${barH - 2}z`} fill={color} />
+                    <text x={x} y={base - barH - 8} fontSize={12} fontWeight={500} fill="var(--foreground)" style={{ fontVariantNumeric: "tabular-nums" }}>
                       {formatChartValue(stage.value, format)}
                     </text>
-                    <text
-                      x={leftCol + funnelW + 10}
-                      y={y + rowH / 2 + 10}
-                      dy="0.35em"
-                      textAnchor="start"
-                      fontSize={11}
-                      fill="var(--muted-foreground)"
-                      style={{ fontVariantNumeric: "tabular-nums" }}
-                    >
-                      {overallPct}%
+                    <text x={x} y={base + 17} fontSize={11} fill="var(--foreground)">
+                      {truncateLabel(stage.label, maxChars)}
+                    </text>
+                    <text x={x} y={base + 32} fontSize={11} fill="var(--muted-foreground)" style={{ fontVariantNumeric: "tabular-nums" }}>
+                      {share}%
                     </text>
                   </motion.g>
                 );
@@ -168,8 +128,8 @@ export function FunnelChart({
 
             <ChartTooltip
               open={activeStage != null}
-              x={centerX}
-              y={activeIndex != null ? Math.min(h - 78, Math.max(8, padY + activeIndex * (rowH + gap))) : 10}
+              x={activeX}
+              y={10}
               containerWidth={width}
               title={activeStage?.label ?? ""}
               entries={
@@ -183,7 +143,7 @@ export function FunnelChart({
                       },
                       {
                         key: "step",
-                        label: "Step conv.",
+                        label: "From the step before",
                         value: stepConv,
                         color: activeStage.color ?? getSeriesColor(0),
                       },

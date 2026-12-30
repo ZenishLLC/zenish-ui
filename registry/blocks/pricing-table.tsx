@@ -1,10 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
-import { CheckIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
 export type PricingTableProps = Omit<
@@ -40,16 +38,9 @@ export function PricingTable({
   const [current, change] = useAgentValue(value, defaultValue, onValueChange);
   const [selected, setSelected] = useState("");
   return (
-    <section
-      data-slot="pricing-table"
-      className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-6xl",
-        className,
-      )}
-      {...rest}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-5">
-        <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
+    <section data-slot="pricing-table" className={cn("mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28", className)} {...rest}>
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 className="max-w-lg text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
         <SegmentedControl
           aria-label="Billing period"
           options={[
@@ -57,42 +48,43 @@ export function PricingTable({
             { value: "yearly", label: "Yearly" },
           ]}
           value={current}
-          onValueChange={(v) => {
-            change(v);
+          onValueChange={(next) => {
+            change(next);
             setSelected("");
           }}
         />
       </div>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
-        {plans.map((p, i) => (
-          <Card key={p.name} className={cn("flex flex-col gap-7 p-6", i === 1 && "ring-2 ring-brand")}>
-            <h3 className="text-lg font-medium">{p.name}</h3>
-            <p>
-              <span className="text-4xl font-medium tracking-tight tabular-nums">${p[current]}</span> /{" "}
-              {current === "yearly" ? "year" : "month"}
-            </p>
-            <ul className="grow space-y-3">
-              {p.features.map((f) => (
-                <li className="flex gap-2" key={f}>
-                  <CheckIcon className="size-4" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Button
-              variant={i === 1 ? "primary" : "outline"}
-              onClick={() => {
-                setSelected(p.name);
-                onSelect?.(p.name, current);
-              }}
-            >
-              Choose {p.name}
-            </Button>
-          </Card>
-        ))}
+      <div className="mt-12 grid gap-1.5 rounded-3xl bg-tray p-1.5 ring-1 ring-border/60 ring-inset md:grid-cols-3">
+        {plans.map((plan, i) => {
+          const featured = i === 1;
+          return (
+            <article key={plan.name} className={cn("flex flex-col rounded-[calc(var(--radius-3xl)-6px)] p-7", featured && "bg-card shadow-md ring-1 ring-border")}>
+              <h3 className="font-medium">{plan.name}</h3>
+              <p className="mt-5 flex items-baseline gap-1.5">
+                <span className="text-5xl font-medium tracking-[-0.04em] tabular-nums">${plan[current]}</span>
+                <span className="text-muted-foreground">a {current === "yearly" ? "year" : "month"}</span>
+              </p>
+              <ul className="mt-8 mb-8 grow divide-y divide-border border-y border-border">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="py-2.5">{feature}</li>
+                ))}
+              </ul>
+              <Button
+                size="lg"
+                variant={featured ? "primary" : "outline"}
+                onClick={() => {
+                  setSelected(plan.name);
+                  onSelect?.(plan.name, current);
+                }}
+              >
+                Choose {plan.name}
+              </Button>
+            </article>
+          );
+        })}
       </div>
-      <p role="status" className="mt-5">
-        {selected && selected + " selected · " + current}
+      <p role="status" className="mt-5 min-h-5 text-[13px] text-muted-foreground">
+        {selected ? `${selected} selected, billed ${current}.` : ""}
       </p>
     </section>
   );

@@ -54,7 +54,7 @@ export function ConnectedScatter({
   const { activeIndex, setActiveIndex, onKeyDown, onFocus, onBlur } = useChartInteraction({ count: data.length });
 
   const xDomain = computeNumericDomain(data.map((d) => d.x), { zeroBaseline: false, padding: 0.14 });
-  const yDomain = computeNumericDomain(data.map((d) => d.y), { zeroBaseline: false, padding: 0.14 });
+  const yDomain = computeNumericDomain(data.map((d) => d.y), { zeroBaseline: false, padding: 0.14, ceiling: yFormat === "percent" ? 100 : undefined });
   const active = activeIndex != null ? data[activeIndex] : undefined;
 
   const announcement = active
@@ -152,7 +152,7 @@ export function ConnectedScatter({
                           y={pt.sy > innerH * 0.55 ? pt.sy + 15 : pt.sy - 9}
                           textAnchor={pt.sx > innerW * 0.78 ? "end" : pt.sx < innerW * 0.22 ? "start" : "middle"}
                           fontSize={11}
-                          fontWeight={i === pts.length - 1 ? 600 : 400}
+                          fontWeight={i === pts.length - 1 ? 500 : 400}
                           fill={i === pts.length - 1 ? "var(--foreground)" : "var(--muted-foreground)"}
                         >
                           {pt.period}

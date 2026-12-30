@@ -115,7 +115,7 @@ export function IsometricBarChart({
                   const topY = yScale(val);
                   const baseY = innerH;
                   const colH = Math.max(4, baseY - topY);
-                  const color = getSeriesColor(i, item.color);
+                  const color = getSeriesColor(0, item.color);
                   const isActive = activeIndex === i;
                   const dimmed = activeIndex != null && !isActive;
 
@@ -124,9 +124,9 @@ export function IsometricBarChart({
                   const leftFace = `${cx - halfW},${topY} ${cx},${topY + isoY} ${cx},${topY + colH + isoY} ${cx - halfW},${topY + colH}`;
                   const rightFace = `${cx},${topY + isoY} ${cx + halfW},${topY} ${cx + halfW},${topY + colH} ${cx},${topY + colH + isoY}`;
 
-                  const topFill = mixColor(color, 72, "var(--card)");
+                  const topFill = mixColor(color, 62, "white");
                   const leftFill = color;
-                  const rightFill = mixColor(color, 74, "var(--foreground)");
+                  const rightFill = mixColor(color, 76, "black");
 
                   return (
                     <motion.g
@@ -139,14 +139,14 @@ export function IsometricBarChart({
                     >
                       <polygon points={leftFace} fill={leftFill} />
                       <polygon points={rightFace} fill={rightFill} />
-                      <polygon points={topFace} fill={topFill} stroke={mixColor(color, 90)} strokeWidth={0.5} />
+                      <polygon points={topFace} fill={topFill} />
 
                       <text
                         x={cx}
                         y={baseY + isoY + 15}
                         textAnchor="middle"
                         fontSize={11}
-                        fontWeight={isActive ? 600 : 400}
+                        fontWeight={isActive ? 500 : 400}
                         fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
                       >
                         {truncateLabel(item.label, width < 300 ? 5 : 8)}
@@ -170,7 +170,7 @@ export function IsometricBarChart({
                         key: active.id,
                         label: "Value",
                         value: formatChartValue(active.value, format),
-                        color: getSeriesColor(activeIndex ?? 0, active.color),
+                        color: getSeriesColor(0, active.color),
                       },
                     ]
                   : []

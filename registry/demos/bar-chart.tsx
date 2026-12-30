@@ -1,41 +1,37 @@
 "use client";
 
 import { BarChart } from "@/components/charts/bar-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
-  { region: "US-East", compute: 420, storage: 190 },
-  { region: "EU-West", compute: 360, storage: 165 },
-  { region: "AP-South", compute: 295, storage: 140 },
-  { region: "US-West", compute: 330, storage: 155 },
-  { region: "EU-North", compute: 240, storage: 110 },
+  { station: "Harbor", morning: 420, evening: 310 },
+  { station: "Market", morning: 260, evening: 385 },
+  { station: "Museum", morning: 115, evening: 240 },
+  { station: "Airport", morning: 330, evening: 205 },
+  { station: "Park", morning: 90, evening: 280 },
 ];
 
 const series = [
-  { key: "compute", label: "Compute" },
-  { key: "storage", label: "Storage" },
+  { key: "morning", label: "Morning" },
+  { key: "evening", label: "Evening" },
 ];
 
 export default function BarChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Cluster spend by region</CardTitle>
-        <CardDescription>Daily infrastructure cost in USD</CardDescription>
-        <CardAction>
-          <Badge tone="outline">5 regions</Badge>
-        </CardAction>
+        <CardTitle>Bike trips by station</CardTitle>
+        <CardDescription>Morning and evening, on a weekday</CardDescription>
       </CardHeader>
       <CardContent>
         <BarChart
           data={data}
           series={series}
-          index="region"
-          format="currency"
+          index="station"
+          format="number"
           layout="grouped"
           height={200}
-          label="Daily cluster spend by region"
+          label="Bike trips by station, morning and evening"
         />
       </CardContent>
     </Card>

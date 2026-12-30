@@ -1,10 +1,9 @@
 "use client";
-import { Avatar } from "@/components/ui/avatar";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Input, InputGroup } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
+import { SearchIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
 export type IntegrationsGridProps = Omit<
@@ -40,36 +39,32 @@ export function IntegrationsGrid({
     <section
       data-slot="integrations-grid"
       className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-5xl",
+        "mx-auto w-full max-w-6xl px-4 py-20 [overflow-wrap:anywhere] sm:px-6 sm:py-28",
         className,
       )}
       {...rest}
     >
-      <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-      <Input
-        aria-label="Find integrations"
-        type="search"
-        placeholder="Search integrations"
-        className="my-7 max-w-xs"
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {found.map(([name, copy]) => (
-          <Card key={name} className="p-5">
-            <div className="mb-6 flex items-center justify-between">
-              <Avatar name={name} />
-              <Switch
-                aria-label={name}
-                checked={current.includes(name)}
-                onCheckedChange={(v) => change(v ? [...current, name] : current.filter((n) => n !== name))}
-              />
-            </div>
-            <h3 className="font-medium">{name}</h3>
-            <p className="mt-1 text-muted-foreground">{copy}</p>
-          </Card>
-        ))}
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <h2 className="text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
+        <InputGroup leading={<SearchIcon />} className="sm:max-w-60">
+          <Input aria-label="Find integrations" type="search" placeholder="Search" value={query} onValueChange={setQuery} />
+        </InputGroup>
       </div>
-      {!found.length && <p role="status">No integrations found. Try another name.</p>}
+      {found.length ? (
+        <ul className="mt-12 grid overflow-hidden rounded-2xl border border-border bg-card sm:grid-cols-2 lg:grid-cols-3">
+          {found.map(([name, copy]) => (
+            <li key={name} className="-me-px -mb-px flex flex-col border-e border-b border-border p-6">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="font-medium">{name}</h3>
+                <Switch aria-label={name} checked={current.includes(name)} onCheckedChange={(on) => change(on ? [...current, name] : current.filter((entry) => entry !== name))} />
+              </div>
+              <p className="mt-1.5 max-w-52 text-pretty text-muted-foreground">{copy}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p role="status" className="mt-12 text-muted-foreground">Nothing matches “{query}”. Try another name.</p>
+      )}
     </section>
   );
 }

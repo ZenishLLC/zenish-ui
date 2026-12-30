@@ -4,7 +4,7 @@ import { arc as d3Arc } from "d3-shape";
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
-import { ChartFrame, ChartLegend } from "@/lib/chart-frame";
+import { ChartFrame, ChartKey } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, type ChartFormat } from "@/lib/chart-utils";
 import { instant, motionPresets } from "@/lib/motion";
 
@@ -43,11 +43,9 @@ export function RadialChart({
   ...props
 }: RadialChartProps) {
   const reduced = useReducedMotion();
-  const { activeIndex, setActiveIndex, hoveredSeries, setHoveredSeries, onKeyDown, onFocus, onBlur } =
-    useChartInteraction({ count: data.length });
+  const { activeIndex, setActiveIndex, onKeyDown, onFocus, onBlur } = useChartInteraction({ count: data.length });
 
-  const resolvedIndex =
-    activeIndex ?? (hoveredSeries != null ? data.findIndex((d) => d.key === hoveredSeries) : -1);
+  const resolvedIndex = activeIndex ?? -1;
   const activeItem = resolvedIndex >= 0 ? data[resolvedIndex] : data[0];
 
   const announcement =
@@ -71,33 +69,21 @@ export function RadialChart({
       empty={data.length === 0}
       emptyMessage={emptyMessage}
       className={className}
-      legend={
-        showLegend ? (
-          <ChartLegend
-            series={data.map((d, i) => ({ key: d.key, label: d.label, color: getSeriesColor(i, d.color) }))}
-            hoveredSeries={resolvedIndex >= 0 ? data[resolvedIndex]?.key : hoveredSeries}
-            onHoverSeries={(key) => {
-              setHoveredSeries(key);
-              if (key == null) setActiveIndex(null);
-            }}
-          />
-        ) : undefined
-      }
       {...props}
     >
       {({ width, height: h }) => {
-        const size = Math.min(width, h);
-        const outerMax = Math.max(36, size / 2 - 10);
+        const size = Math.min(showLegend ? width * 0.46 : width, h);
+        const outerMax = Math.max(36, size / 2 - 4);
         const count = data.length;
         const innerMin = outerMax * 0.42;
-        const gap = count > 3 ? 5 : 6;
-        const trackWidth = Math.max(6, Math.min(12, (outerMax - innerMin - gap * (count - 1)) / Math.max(1, count)));
+        const gap = 4;
+        const trackWidth = Math.max(5, Math.min(8, (outerMax - innerMin - gap * (count - 1)) / Math.max(1, count)));
 
         const sweepRad = (sweepAngle * Math.PI) / 180;
         const startAngle = -sweepRad / 2;
 
         return (
-          <div className="relative flex h-full w-full items-center justify-center">
+          <div className="relative flex h-full w-full items-center justify-center gap-[8%]">
             <svg
               width={size}
               height={h}
@@ -108,7 +94,7 @@ export function RadialChart({
               onFocus={onFocus}
               onBlur={onBlur}
               onPointerLeave={() => setActiveIndex(null)}
-              className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="block shrink-0 overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <g transform={`translate(${size / 2},${h / 2})`}>
                 {data.map((item, i) => {
@@ -120,7 +106,7 @@ export function RadialChart({
                   const isDimmed = resolvedIndex >= 0 && resolvedIndex !== i;
 
                   const bgPath =
-                    d3Arc()({
+                    d3Arc().cornerRadius(trackWidth / 2)({
                       innerRadius: rInner,
                       outerRadius: rOuter,
                       startAngle,
@@ -161,8 +147,8 @@ export function RadialChart({
                   <g pointerEvents="none" textAnchor="middle">
                     <text
                       y={-2}
-                      fontSize={19}
-                      fontWeight={600}
+                      fontSize={20}
+                      fontWeight={500}
                       fill="var(--foreground)"
                       style={{ fontVariantNumeric: "tabular-nums" }}
                     >
@@ -175,6 +161,13 @@ export function RadialChart({
                 ) : null}
               </g>
             </svg>
+            {showLegend ? (
+              <ChartKey
+                activeKey={resolvedIndex >= 0 ? data[resolvedIndex]?.key : null}
+                onActive={setActiveIndex}
+                rows={data.map((d, i) => ({ key: d.key, label: d.label, color: getSeriesColor(i, d.color), value: formatChartValue(d.value, format) }))}
+              />
+            ) : null}
           </div>
         );
       }}

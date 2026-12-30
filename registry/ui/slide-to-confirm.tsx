@@ -43,7 +43,7 @@ export function SlideToConfirm({ onConfirm, label, doneLabel = "Confirmed", disa
   };
   return (
     <div ref={track} data-slot="slide-to-confirm" className={cn("relative h-12 w-full max-w-72 overflow-hidden rounded-full bg-foreground/7 p-1 select-none", disabled && "pointer-events-none opacity-50", className)}>
-      <motion.div aria-hidden style={{ width: fill }} className={cn("absolute inset-y-0.5 start-0.5 rounded-full transition-colors duration-300", state === "done" ? "bg-success" : "bg-brand")} />
+      <motion.div aria-hidden style={{ width: fill }} className={cn("absolute inset-y-0 start-0 rounded-full transition-colors duration-300", state === "done" ? "bg-success" : "bg-control")} />
       <motion.span aria-hidden style={{ opacity: state === "idle" ? fade : 0 }} className="absolute inset-0 grid place-items-center ps-8 text-sm font-medium text-muted-foreground">
         {label}
       </motion.span>

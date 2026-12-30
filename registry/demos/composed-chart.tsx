@@ -1,8 +1,7 @@
 "use client";
 
 import { ComposedChart } from "@/components/charts/composed-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
   { week: "W1", booked: 42000, forecast: 39000 },
@@ -15,18 +14,15 @@ const data = [
 
 const series = [
   { key: "booked", label: "Booked", type: "bar" as const },
-  { key: "forecast", label: "Forecast", type: "line" as const, dashed: true },
+  { key: "forecast", label: "Plan", type: "line" as const, dashed: true, color: "var(--chart-3)" },
 ];
 
 export default function ComposedChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Weekly bookings vs forecast</CardTitle>
-        <CardDescription>Closed pipeline on one shared currency scale</CardDescription>
-        <CardAction>
-          <Badge tone="success">+9.0%</Badge>
-        </CardAction>
+        <CardTitle>Bookings</CardTitle>
+        <CardDescription>Each week, against the plan</CardDescription>
       </CardHeader>
       <CardContent>
         <ComposedChart
@@ -35,7 +31,7 @@ export default function ComposedChartDemo() {
           index="week"
           format="currency"
           height={200}
-          label="Weekly bookings against forecast"
+          label="Weekly bookings against the plan"
         />
       </CardContent>
     </Card>

@@ -1,4 +1,4 @@
-const taller = ["alert", "calendar", "color-picker", "data-table", "device-frame", "email-draft", "emoji-picker", "file-upload", "image-trail", "json-viewer", "orbit", "prize-wheel", "spotlight-card", "swipe-deck", "ticket", "tree-table"];
+const taller = ["alert", "alert-dialog", "calendar", "color-picker", "command-palette", "data-table", "date-picker", "device-frame", "dialog", "drawer", "email-draft", "emoji-picker", "file-upload", "image-trail", "json-viewer", "menu", "navigation-menu", "orbit", "popover", "prize-wheel", "radial-menu", "spotlight-card", "swipe-deck", "ticket", "tour", "tree-table", "user-menu"];
 const tallest = ["folder", "lightbox", "masonry", "notification-stack"];
 
 /** Height of a preview in the gallery. Known before the preview loads, so the page never jumps. */

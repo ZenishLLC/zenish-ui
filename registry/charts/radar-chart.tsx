@@ -159,7 +159,7 @@ export function RadarChart({
                       dy="0.35em"
                       textAnchor={anchor}
                       fontSize={11}
-                      fontWeight={isActive ? 600 : 400}
+                      fontWeight={isActive ? 500 : 400}
                       fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
                     >
                       {truncateLabel(axis, width < 310 ? 7 : 11)}

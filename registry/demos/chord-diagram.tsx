@@ -1,14 +1,13 @@
 "use client";
 
 import { ChordDiagram } from "@/components/charts/chord-diagram";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const groups = [
-  { id: "us-east", label: "US-East" },
-  { id: "eu-west", label: "EU-West" },
-  { id: "ap-south", label: "AP-South" },
-  { id: "us-west", label: "US-West" },
+  { id: "us-east", label: "Harbor" },
+  { id: "eu-west", label: "Old Town" },
+  { id: "ap-south", label: "Hillside" },
+  { id: "us-west", label: "Airport" },
 ];
 
 const matrix = [
@@ -22,19 +21,16 @@ export default function ChordDiagramDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Cross-region replication</CardTitle>
-        <CardDescription>Daily gigabytes synced between clusters</CardDescription>
-        <CardAction>
-          <Badge tone="outline">GB / day</Badge>
-        </CardAction>
+        <CardTitle>Trips between districts</CardTitle>
+        <CardDescription>Rides a day, in hundreds</CardDescription>
       </CardHeader>
       <CardContent>
         <ChordDiagram
           groups={groups}
           matrix={matrix}
-          format={(v) => `${Math.round(v)} GB`}
-          height={196}
-          label="Cross-region replication flow"
+          format={(v) => `${Math.round(v)}`}
+          height={184}
+          label="Trips between districts"
         />
       </CardContent>
     </Card>

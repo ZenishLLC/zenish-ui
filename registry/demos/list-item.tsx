@@ -13,7 +13,7 @@ export default function ListItemDemo() {
       <ListItem media={<CreditCardIcon />} title="Billing" description="Team plan, renews on March 4" trailing={more} render={<a href="#billing" />} />
       <ListItem media={<GlobeIcon />} title="Language" trailing={<>English {more}</>} render={<button type="button" />} />
       <ListItem media={<BellIcon />} title="Notifications" description="Mentions and review requests" trailing={<Switch defaultChecked aria-label="Notifications" />} />
-      <ListItem media={<ShieldIcon />} title="Two-factor sign-in" trailing={<><Badge tone="warning">Off</Badge> {more}</>} render={<a href="#security" />} />
+      <ListItem media={<ShieldIcon />} title="Two-factor sign-in" trailing={<><Badge tone="warning" dot>Off</Badge> {more}</>} render={<a href="#security" />} />
     </List>
   );
 }

@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { LayersIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
 export type WaitlistProps = Omit<
@@ -17,6 +16,8 @@ export type WaitlistProps = Omit<
   success?: string;
   onSubmit?: (data: FormData) => void | Promise<void>;
 };
+const papers = ["oklch(0.93 0.02 85)", "oklch(0.86 0.05 80)", "oklch(0.74 0.09 45)", "oklch(0.6 0.08 25)", "oklch(0.52 0.06 160)", "oklch(0.42 0.06 235)", "oklch(0.98 0.004 90)"];
+
 export function Waitlist({
   heading = "Reserve early access",
   description = "Join the next group of studios testing Fold’s paper stock library.",
@@ -33,30 +34,23 @@ export function Waitlist({
     <section
       data-slot="waitlist"
       className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-4xl grid items-center gap-10 md:grid-cols-2",
+        "mx-auto grid w-full max-w-6xl items-center gap-x-16 gap-y-10 px-4 py-20 [overflow-wrap:anywhere] sm:px-6 sm:py-28 md:grid-cols-2",
         className,
       )}
       {...rest}
     >
-      <div className="rounded-3xl bg-tray">
-        <svg
-          aria-hidden
-          viewBox="0 0 400 320"
-          className="w-full text-foreground"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.2"
-        >
-          <circle cx="280" cy="94" r="49" fill="currentColor" />
-          {Array.from({ length: 24 }, (_, i) => (
-            <path key={i} d={`M0 ${125 + i * 5} Q82 ${30 + i * 9} 184 ${154 + i * 5} T400 ${136 + i * 6}`} />
-          ))}
-        </svg>
-      </div>
+      <svg aria-hidden viewBox="0 0 440 400" className="w-full rounded-3xl bg-tray ring-1 ring-border/60 ring-inset">
+        {/* A fan of paper samples. */}
+        {papers.map((paper, i) => (
+          <g key={paper} transform={`rotate(${-39 + i * 13} 220 470)`}>
+            <rect x="164" y="104" width="112" height="380" rx="3" fill={paper} stroke="black" strokeOpacity="0.09" />
+            <circle cx="220" cy="124" r="4.5" fill="black" fillOpacity="0.16" />
+          </g>
+        ))}
+      </svg>
       <div>
-        <LayersIcon aria-hidden className="mb-7 size-8" />
-        <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-        <p className="mt-3 max-w-lg text-pretty leading-6 text-muted-foreground">{description}</p>
+        <h2 className="text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
+        <p className="mt-3 max-w-md text-base/7 text-pretty text-muted-foreground">{description}</p>
         {complete ? (
           <div className="mt-7" role="status">
             <Alert tone="success" title={success} />
@@ -64,7 +58,7 @@ export function Waitlist({
         ) : (
           <form
             method="post"
-            className="mt-7 grid gap-5"
+            className="mt-8 grid max-w-md gap-4"
             noValidate
             onSubmit={async (event) => {
               event.preventDefault();
@@ -94,7 +88,7 @@ export function Waitlist({
                 {errors.form}
               </p>
             )}
-            <Button type="submit" loading={busy} size="lg">
+            <Button type="submit" loading={busy} size="lg" className="justify-self-start">
               {action}
             </Button>
           </form>

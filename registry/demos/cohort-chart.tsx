@@ -1,8 +1,7 @@
 "use client";
 
 import { CohortChart } from "@/components/charts/cohort-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
   { cohort: "Jan 1", size: 420, retention: [100, 74, 61, 53, 48, 45] },
@@ -16,18 +15,15 @@ export default function CohortChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Weekly workspace retention</CardTitle>
-        <CardDescription>Percentage of active teams returning each week</CardDescription>
-        <CardAction>
-          <Badge tone="success">+12 pts W1</Badge>
-        </CardAction>
+        <CardTitle>Members who come back</CardTitle>
+        <CardDescription>Share still active, by week joined</CardDescription>
       </CardHeader>
       <CardContent>
         <CohortChart
           data={data}
-          periodLabels={["W0", "W1", "W2", "W3", "W4", "W5"]}
+          periodLabels={["Joined", "Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5"]}
           height={198}
-          label="Weekly workspace retention cohort matrix"
+          label="Members still active by week joined"
         />
       </CardContent>
     </Card>

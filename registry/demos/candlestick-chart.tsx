@@ -1,8 +1,7 @@
 "use client";
 
 import { CandlestickChart, type CandlePoint } from "@/components/charts/candlestick-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data: CandlePoint[] = [
   { period: "09:30", open: 142.4, high: 144.2, low: 141.6, close: 143.8 },
@@ -21,18 +20,15 @@ export default function CandlestickChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>ACME · Intraday 30m</CardTitle>
-        <CardDescription>Open, high, low and close session candles</CardDescription>
-        <CardAction>
-          <Badge tone="success">+4.07%</Badge>
-        </CardAction>
+        <CardTitle>Cove Paper</CardTitle>
+        <CardDescription>Today, every half hour</CardDescription>
       </CardHeader>
       <CardContent>
         <CandlestickChart
           data={data}
           format={(v) => `$${v.toFixed(1)}`}
           height={208}
-          label="ACME intraday candlestick chart"
+          label="Cove Paper share price today"
         />
       </CardContent>
     </Card>

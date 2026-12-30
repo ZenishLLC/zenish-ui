@@ -238,7 +238,7 @@ function GlobeCanvas({
           const len = Math.hypot(x, y, z) || 1;
           const lift = 1 + Math.sin(t * Math.PI) * 0.14;
           const rp = rotatePoint({ x: (x / len) * lift, y: (y / len) * lift, z: (z / len) * lift }, lonRad, latRad);
-          if (rp.z > -0.1) {
+          if (rp.z > 0.02 && Math.hypot(rp.x, rp.y) <= 1.08) {
             const sx = cx + rp.x * radius;
             const sy = cy - rp.y * radius;
             if (!started) {

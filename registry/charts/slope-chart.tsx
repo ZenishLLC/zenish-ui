@@ -92,8 +92,9 @@ export function SlopeChart({
       {...props}
     >
       {({ width, height: h }) => {
-        const sideW = Math.min(112, Math.max(76, width * 0.3));
-        const margin = { top: 24, right: sideW, bottom: 14, left: sideW };
+        const maxChars = width < 320 ? 8 : 14;
+        const longest = data.reduce((most, item) => Math.max(most, Math.min(maxChars, item.label.length)), 0);
+        const margin = { top: 26, right: 44, bottom: 8, left: Math.ceil(longest * 6.2) + 46 };
         const innerW = Math.max(48, width - margin.left - margin.right);
         const innerH = Math.max(40, h - margin.top - margin.bottom);
 
@@ -110,7 +111,6 @@ export function SlopeChart({
           6,
           innerH - 6,
         );
-        const maxChars = width < 320 ? 7 : 10;
 
         return (
           <div className="relative h-full w-full">
@@ -130,10 +130,10 @@ export function SlopeChart({
                 <line x1={0} x2={0} y1={0} y2={innerH} stroke="var(--border)" strokeWidth={1} />
                 <line x1={innerW} x2={innerW} y1={0} y2={innerH} stroke="var(--border)" strokeWidth={1} />
 
-                <text x={0} y={-10} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--muted-foreground)">
+                <text x={0} y={-10} textAnchor="middle" fontSize={11} fill="var(--muted-foreground)">
                   {startLabel}
                 </text>
-                <text x={innerW} y={-10} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--muted-foreground)">
+                <text x={innerW} y={-10} textAnchor="middle" fontSize={11} fill="var(--muted-foreground)">
                   {endLabel}
                 </text>
 
@@ -170,9 +170,9 @@ export function SlopeChart({
                         y={startLabelY[i]!}
                         dy="0.34em"
                         textAnchor="end"
-                        fontSize={11}
-                        fontWeight={isActive ? 600 : 400}
-                        fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
+                        fontSize={12}
+                        fontWeight={isActive ? 500 : 400}
+                        fill="var(--foreground)"
                         style={{ fontVariantNumeric: "tabular-nums" }}
                       >
                         {`${truncateLabel(item.label, maxChars)} ${formatChartValue(item.start, format)}`}
@@ -182,8 +182,8 @@ export function SlopeChart({
                         y={endLabelY[i]!}
                         dy="0.34em"
                         textAnchor="start"
-                        fontSize={11}
-                        fontWeight={isActive ? 600 : 500}
+                        fontSize={12}
+                        fontWeight={500}
                         fill="var(--foreground)"
                         style={{ fontVariantNumeric: "tabular-nums" }}
                       >

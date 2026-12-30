@@ -4,12 +4,12 @@ import { TiltCard } from "@/components/ui/tilt-card";
 
 export default function TiltCardDemo() {
   return (
-    <TiltCard className="flex aspect-[1.586] w-full max-w-80 flex-col justify-between bg-[linear-gradient(135deg,oklch(0.34_0.03_264),oklch(0.19_0.015_264))] p-5 text-white shadow-xl">
+    <TiltCard className="flex aspect-[1.586] w-full max-w-80 flex-col justify-between bg-[oklch(0.27_0.012_60)] p-5 text-white shadow-xl">
       <div className="flex items-start justify-between">
         <span className="font-medium">Northwind</span>
         <svg viewBox="0 0 36 28" className="w-9" aria-hidden>
-          <rect width="36" height="28" rx="6" fill="oklch(0.84 0.07 85)" />
-          <path d="M0 10h11v8H0M36 10H25v8h11M11 0v28M25 0v28" fill="none" stroke="oklch(0.6 0.07 80)" />
+          <rect width="36" height="28" rx="6" fill="oklch(0.86 0.045 90)" />
+          <path d="M0 10h11v8H0M36 10H25v8h11M11 0v28M25 0v28" fill="none" stroke="oklch(0.6 0.045 85)" />
         </svg>
       </div>
       <div>

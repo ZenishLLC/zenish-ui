@@ -7,16 +7,14 @@ export type TicketProps = Omit<ComponentProps<"article">, "title"> & {
   facts: { label: string; value: ReactNode }[];
   /** Below the tear line: a code, a barcode or a button. */
   stub?: ReactNode;
-  accent?: string;
 };
 
 /** Notches are cut from the shape itself, so it sits on any background. */
-export function Ticket({ className, title, subtitle, facts, stub, accent = "var(--brand)", ...props }: TicketProps) {
+export function Ticket({ className, title, subtitle, facts, stub, ...props }: TicketProps) {
   const cut = "[mask-composite:intersect] [mask-repeat:no-repeat]";
   return (
     <article data-slot="ticket" className={cn("w-full max-w-72 drop-shadow-md", className)} {...props}>
       <div className={cn("overflow-hidden rounded-t-3xl bg-card", cut)} style={{ maskImage: "radial-gradient(circle 9px at 0 100%, transparent 98%, black), radial-gradient(circle 9px at 100% 100%, transparent 98%, black)" }}>
-        <div className="h-1.5" style={{ background: accent }} />
         <div className="p-5">
           <h3 className="text-xl font-medium tracking-tight text-balance">{title}</h3>
           {subtitle ? <p className="mt-0.5 text-[13px] text-muted-foreground">{subtitle}</p> : null}
@@ -32,7 +30,7 @@ export function Ticket({ className, title, subtitle, facts, stub, accent = "var(
       </div>
       {stub ? (
         <div className={cn("relative rounded-b-3xl bg-card p-5", cut)} style={{ maskImage: "radial-gradient(circle 9px at 0 0, transparent 98%, black), radial-gradient(circle 9px at 100% 0, transparent 98%, black)" }}>
-          <span aria-hidden className="absolute inset-x-4 top-0 border-t-2 border-dashed border-foreground/15" />
+          <span aria-hidden className="absolute inset-x-4 top-0 border-t border-dashed border-foreground/25" />
           {stub}
         </div>
       ) : null}
@@ -53,7 +51,7 @@ export function TicketBars({ value, className }: { value: string; className?: st
   });
   return (
     <div className={cn("text-center", className)}>
-      <svg viewBox={`0 0 ${x} 30`} preserveAspectRatio="none" className="h-11 w-full fill-foreground" aria-hidden>
+      <svg viewBox={`0 0 ${x} 30`} preserveAspectRatio="none" className="h-9 w-full fill-foreground" aria-hidden>
         {bars.map((bar) => (
           <rect key={bar.at} x={bar.at} width={bar.width} height="30" />
         ))}

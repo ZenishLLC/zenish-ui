@@ -97,9 +97,9 @@ export function RangeAreaChart({
         showLegend ? (
           <ChartLegend
             series={[
-              { key: "actual", label: "Actual / median", color },
-              { key: "inner", label: "50% band", color: mixColor(color, 44) },
-              { key: "outer", label: "90% band", color: mixColor(color, 20) },
+              { key: "actual", label: "Expected", color },
+              { key: "inner", label: "Likely", color: mixColor(color, 44) },
+              { key: "outer", label: "Possible", color: mixColor(color, 20) },
             ]}
           />
         ) : undefined

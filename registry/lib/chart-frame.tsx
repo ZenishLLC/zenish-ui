@@ -144,6 +144,24 @@ export function ChartLegend({ series, hoveredSeries, onHoverSeries, className }:
   );
 }
 
+export type ChartKeyRow = { key: string; label: string; value: string; note?: string; color: string };
+
+/** Names and values beside a round chart, where a legend on top would leave half the card empty. */
+export function ChartKey({ rows, activeKey, onActive }: { rows: readonly ChartKeyRow[]; activeKey?: string | null; onActive?: (index: number | null) => void }) {
+  return (
+    <ul data-slot="chart-key" onPointerLeave={() => onActive?.(null)} className="flex min-w-0 flex-1 flex-col divide-y divide-border text-[13px]">
+      {rows.map((row, i) => (
+        <li key={row.key} onPointerEnter={() => onActive?.(i)} className={cn("flex items-center gap-2 py-2 transition-opacity duration-150", activeKey != null && activeKey !== row.key && "opacity-45")}>
+          <span className="size-2 shrink-0 rounded-[2.5px]" style={{ backgroundColor: row.color }} aria-hidden />
+          <span className="min-w-0 flex-1 truncate">{row.label}</span>
+          <span className="font-medium tabular-nums">{row.value}</span>
+          {row.note ? <span className="min-w-8 text-end text-muted-foreground tabular-nums">{row.note}</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export type ChartTooltipEntry = {
   key: string;
   label: string;

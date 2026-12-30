@@ -1,14 +1,13 @@
 "use client";
 
 import { RaceBarChart } from "@/components/charts/race-bar-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const entities = [
-  { key: "edge", label: "Edge" },
-  { key: "workers", label: "Workers" },
-  { key: "db", label: "Database" },
-  { key: "queues", label: "Queues" },
+  { key: "edge", label: "Harbor" },
+  { key: "workers", label: "Old Town" },
+  { key: "db", label: "Hillside" },
+  { key: "queues", label: "Airport" },
 ];
 
 const frames = [
@@ -23,19 +22,16 @@ export default function RaceBarChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Platform throughput race</CardTitle>
-        <CardDescription>Millions of daily events processed by tier</CardDescription>
-        <CardAction>
-          <Badge tone="brand">Interactive</Badge>
-        </CardAction>
+        <CardTitle>Bike trips by district</CardTitle>
+        <CardDescription>Thousands a year</CardDescription>
       </CardHeader>
       <CardContent>
         <RaceBarChart
           frames={frames}
           entities={entities}
-          format={(v) => `${Math.round(v)}M`}
+          format={(v) => `${Math.round(v)}`}
           height={206}
-          label="Platform throughput race by tier"
+          label="Bike trips by district over the years"
         />
       </CardContent>
     </Card>

@@ -2,34 +2,42 @@
 
 import { Halftone } from "@/components/ui/halftone";
 
-/** Paints a moonlit hill. Pass an image URL to use a photo. */
+/** Paints a vase and a bowl lit from the left. Pass an image URL to use a photo. */
 function scene(pen: CanvasRenderingContext2D, size: number) {
-  const sky = pen.createLinearGradient(0, 0, 0, size);
-  sky.addColorStop(0, "#555");
-  sky.addColorStop(0.75, "#eee");
-  pen.fillStyle = sky;
+  const at = (n: number) => n * size;
+  const wall = pen.createLinearGradient(0, 0, size, size);
+  wall.addColorStop(0, "#fff");
+  wall.addColorStop(1, "#b5b5b5");
+  pen.fillStyle = wall;
   pen.fillRect(0, 0, size, size);
-  const moon = pen.createRadialGradient(size * 0.62, size * 0.3, 0, size * 0.66, size * 0.34, size * 0.2);
-  moon.addColorStop(0, "#fff");
-  moon.addColorStop(1, "#bbb");
-  pen.fillStyle = moon;
+  pen.fillStyle = "#8f8f8f";
+  pen.fillRect(0, at(0.74), size, at(0.26));
+  const shade = (from: number, to: number) => {
+    const light = pen.createLinearGradient(at(from), 0, at(to), 0);
+    light.addColorStop(0, "#9a9a9a");
+    light.addColorStop(0.28, "#efefef");
+    light.addColorStop(1, "#0c0c0c");
+    return light;
+  };
+  pen.fillStyle = shade(0.16, 0.56);
   pen.beginPath();
-  pen.arc(size * 0.66, size * 0.34, size * 0.17, 0, 7);
+  pen.moveTo(at(0.29), at(0.14));
+  pen.lineTo(at(0.43), at(0.14));
+  pen.bezierCurveTo(at(0.41), at(0.32), at(0.57), at(0.36), at(0.57), at(0.56));
+  pen.bezierCurveTo(at(0.57), at(0.74), at(0.46), at(0.82), at(0.36), at(0.82));
+  pen.bezierCurveTo(at(0.26), at(0.82), at(0.15), at(0.74), at(0.15), at(0.56));
+  pen.bezierCurveTo(at(0.15), at(0.36), at(0.31), at(0.32), at(0.29), at(0.14));
   pen.fill();
-  ["#8a8a8a", "#4c4c4c", "#111"].forEach((shade, i) => {
-    pen.fillStyle = shade;
-    pen.beginPath();
-    pen.moveTo(0, size);
-    for (let x = 0; x <= size; x++) pen.lineTo(x, size * (0.62 + i * 0.12) + Math.sin((x / size) * (5 + i * 2) + i * 2) * size * 0.06);
-    pen.lineTo(size, size);
-    pen.fill();
-  });
+  pen.fillStyle = shade(0.56, 0.9);
+  pen.beginPath();
+  pen.arc(at(0.73), at(0.64), at(0.17), 0, Math.PI);
+  pen.fill();
 }
 
 export default function HalftoneDemo() {
   return (
-    <div className="w-72 overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-      <Halftone source={scene} alt="A full moon over three hills" />
+    <div className="w-72 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <Halftone source={scene} alt="A vase and a bowl" />
     </div>
   );
 }

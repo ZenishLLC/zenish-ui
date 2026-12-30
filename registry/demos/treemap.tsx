@@ -1,31 +1,27 @@
 "use client";
 
 import { Treemap } from "@/components/charts/treemap";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
-  { id: "pg", label: "Postgres", value: 420, group: "Data" },
-  { id: "obj", label: "Object Store", value: 290, group: "Data" },
-  { id: "k8s", label: "Compute", value: 360, group: "Runtime" },
-  { id: "edge", label: "Edge Workers", value: 185, group: "Runtime" },
-  { id: "logs", label: "Log Archive", value: 140, group: "Observability" },
-  { id: "traces", label: "Traces", value: 95, group: "Observability" },
-  { id: "cdn", label: "Egress", value: 115, group: "Network" },
+  { id: "rent", label: "Rent", value: 1450, group: "Home" },
+  { id: "energy", label: "Energy", value: 310, group: "Home" },
+  { id: "care", label: "Childcare", value: 980, group: "Family" },
+  { id: "school", label: "School", value: 260, group: "Family" },
+  { id: "food", label: "Groceries", value: 720, group: "Food" },
+  { id: "out", label: "Eating out", value: 280, group: "Food" },
+  { id: "car", label: "Car", value: 420, group: "Travel" },
 ];
 
 export default function TreemapDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Cloud spend allocation</CardTitle>
-        <CardDescription>Monthly cost by subsystem in USD</CardDescription>
-        <CardAction>
-          <Badge tone="outline">$1.6K / mo</Badge>
-        </CardAction>
+        <CardTitle>Household budget</CardTitle>
+        <CardDescription>April</CardDescription>
       </CardHeader>
       <CardContent>
-        <Treemap data={data} format="currency" height={214} label="Monthly cloud spend treemap" />
+        <Treemap data={data} format="currency" height={214} label="Household budget for April" />
       </CardContent>
     </Card>
   );

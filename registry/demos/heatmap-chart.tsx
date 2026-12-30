@@ -1,17 +1,16 @@
 "use client";
 
 import { HeatmapChart, type HeatmapCell } from "@/components/charts/heatmap-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-const hours = ["00h", "04h", "08h", "12h", "16h", "20h"];
+const hours = ["6 am", "9 am", "12 pm", "3 pm", "6 pm", "9 pm"];
 const matrix = [
-  [12, 18, 54, 82, 76, 38],
-  [14, 16, 61, 91, 84, 42],
-  [11, 20, 65, 96, 88, 45],
-  [15, 19, 59, 89, 80, 41],
-  [10, 14, 48, 72, 62, 29],
+  [62, 38, 54, 24, 82, 31],
+  [58, 41, 49, 28, 91, 36],
+  [66, 35, 57, 31, 96, 40],
+  [54, 39, 52, 26, 87, 33],
+  [44, 30, 47, 35, 58, 14],
 ];
 
 const data: HeatmapCell[] = days.flatMap((row, ri) =>
@@ -22,11 +21,8 @@ export default function HeatmapChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Deploy frequency by hour</CardTitle>
-        <CardDescription>Production releases per 4-hour window (UTC)</CardDescription>
-        <CardAction>
-          <Badge tone="brand">Peak 12h</Badge>
-        </CardAction>
+        <CardTitle>Busiest hours</CardTitle>
+        <CardDescription>Swimmers in the pool, on weekdays</CardDescription>
       </CardHeader>
       <CardContent>
         <HeatmapChart
@@ -34,7 +30,7 @@ export default function HeatmapChartDemo() {
           rows={days}
           columns={hours}
           height={188}
-          label="Deploy frequency heatmap by weekday and hour"
+          label="Swimmers by weekday and hour"
         />
       </CardContent>
     </Card>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { useId, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
 import { ChartFrame, ChartTooltip } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, truncateLabel, type ChartFormat } from "@/lib/chart-utils";
@@ -109,7 +109,7 @@ function computeSankeyLayout(
   const colStep = maxCol > 0 ? (width - nodeWidth) / maxCol : 0;
   const positioned = new Map<string, LayoutNode>();
 
-  nodes.forEach((n, idx) => {
+  nodes.forEach((n) => {
     const col = colMap.get(n.id) ?? 0;
     const val = Math.max(incoming.get(n.id) ?? 0, outgoing.get(n.id) ?? 0);
     positioned.set(n.id, {
@@ -119,7 +119,7 @@ function computeSankeyLayout(
       x: col * colStep,
       y: 0,
       h: Math.max(6, val * scale),
-      color: getSeriesColor(idx, n.color),
+      color: getSeriesColor(0, n.color),
     });
   });
 
@@ -166,14 +166,13 @@ export function SankeyChart({
   format = "compact",
   height = 220,
   label = "Sankey diagram",
-  nodeWidth = 10,
-  nodeGap = 12,
+  nodeWidth = 6,
+  nodeGap = 14,
   loading = false,
   emptyMessage,
   className,
   ...props
 }: SankeyChartProps) {
-  const uid = useId().replace(/:/g, "");
   const reduced = useReducedMotion();
   const { activeIndex, setActiveIndex, onKeyDown, onFocus, onBlur } = useChartInteraction({ count: links.length });
 
@@ -202,7 +201,7 @@ export function SankeyChart({
       {...props}
     >
       {({ width, height: h }) => {
-        const padX = 4;
+        const padX = 0;
         const padY = 8;
         const innerW = Math.max(60, width - padX * 2);
         const innerH = Math.max(40, h - padY * 2);
@@ -223,15 +222,6 @@ export function SankeyChart({
               onPointerLeave={() => setActiveIndex(null)}
               className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              <defs>
-                {layout.links.map((lk, i) => (
-                  <linearGradient key={i} id={`${uid}-flow-${i}`} x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor={lk.sourceColor} />
-                    <stop offset="100%" stopColor={lk.targetColor} />
-                  </linearGradient>
-                ))}
-              </defs>
-
               <g transform={`translate(${padX},${padY})`}>
                 {layout.links.map((lk, i) => {
                   const midX = (lk.sx + lk.tx) / 2;
@@ -243,11 +233,11 @@ export function SankeyChart({
                       key={`${lk.source}-${lk.target}-${i}`}
                       d={pathD}
                       fill="none"
-                      stroke={`url(#${uid}-flow-${i})`}
+                      stroke={isActive ? lk.sourceColor : "var(--foreground)"}
                       strokeWidth={lk.thickness}
-                      strokeOpacity={isActive ? 0.62 : isDimmed ? 0.1 : 0.28}
+                      strokeOpacity={isActive ? 0.45 : isDimmed ? 0.05 : 0.09}
                       onPointerEnter={() => setActiveIndex(i)}
-                      style={{ transition: "stroke-opacity 150ms ease", cursor: "pointer" }}
+                      style={{ transition: "stroke-opacity 150ms ease, stroke 150ms ease", cursor: "pointer" }}
                       initial={reduced ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={reduced ? instant : { duration: 0.4, delay: Math.min(0.2, i * 0.02) }}
@@ -257,19 +247,18 @@ export function SankeyChart({
 
                 {layout.nodes.map((node) => {
                   const isRight = node.col === layout.maxCol && layout.maxCol > 0;
-                  const labelX = isRight ? node.x - 6 : node.x + nodeWidth + 6;
+                  const labelX = isRight ? node.x - 8 : node.x + nodeWidth + 8;
                   const anchor = isRight ? "end" : "start";
                   const maxChars = width < 320 ? 9 : 14;
                   return (
                     <g key={node.id}>
-                      <rect x={node.x} y={node.y} width={nodeWidth} height={node.h} rx={3} fill={node.color} />
+                      <rect x={node.x} y={node.y} width={nodeWidth} height={node.h} rx={2} fill={node.color} />
                       <text
                         x={labelX}
                         y={node.y + node.h / 2}
                         dy="0.35em"
                         textAnchor={anchor}
-                        fontSize={11}
-                        fontWeight={500}
+                        fontSize={12}
                         fill="var(--foreground)"
                       >
                         {truncateLabel(node.label, maxChars)}

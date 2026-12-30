@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
-import { ChartFrame, ChartLegend, ChartTooltip } from "@/lib/chart-frame";
+import { ChartFrame, ChartKey, ChartTooltip } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, type ChartFormat } from "@/lib/chart-utils";
 import { instant, motionPresets } from "@/lib/motion";
 
@@ -91,36 +91,21 @@ export function WaffleChart({
       empty={positive.length === 0}
       emptyMessage={emptyMessage}
       className={className}
-      legend={
-        showLegend ? (
-          <ChartLegend
-            series={positive.map((d, i) => ({
-              key: d.key,
-              label: `${d.label} (${total > 0 ? Math.round((d.value / total) * 100) : 0}%)`,
-              color: getSeriesColor(i, d.color),
-            }))}
-            hoveredSeries={activeSlice?.key ?? hoveredSeries}
-            onHoverSeries={(key) => {
-              setHoveredSeries(key);
-              if (key == null) setActiveIndex(null);
-            }}
-          />
-        ) : undefined
-      }
       {...props}
     >
       {({ width, height: h }) => {
-        const gap = 3.5;
-        const cellSize = Math.max(8, Math.min((width - gap * (columns - 1)) / columns, (h - gap * (rows - 1)) / rows));
+        const gap = 2.5;
+        const room = showLegend ? width * 0.48 : width;
+        const cellSize = Math.max(6, Math.min((room - gap * (columns - 1)) / columns, (h - gap * (rows - 1)) / rows));
         const gridW = cellSize * columns + gap * (columns - 1);
         const gridH = cellSize * rows + gap * (rows - 1);
-        const ox = (width - gridW) / 2;
+        const ox = showLegend ? 0 : (width - gridW) / 2;
         const oy = (h - gridH) / 2;
 
         return (
-          <div className="relative h-full w-full">
+          <div className="relative flex h-full w-full items-center gap-[8%]">
             <svg
-              width={width}
+              width={showLegend ? gridW : width}
               height={h}
               role="img"
               aria-label={label}
@@ -129,7 +114,7 @@ export function WaffleChart({
               onFocus={onFocus}
               onBlur={onBlur}
               onPointerLeave={() => setActiveIndex(null)}
-              className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="block shrink-0 overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <g transform={`translate(${ox},${oy})`}>
                 {cells.map((cell, idx) => {
@@ -143,7 +128,7 @@ export function WaffleChart({
                       y={row * (cellSize + gap)}
                       width={cellSize}
                       height={cellSize}
-                      rx={Math.min(4, cellSize * 0.25)}
+                      rx={2}
                       fill={cell.color}
                       onPointerEnter={() => setActiveIndex(cell.sliceIndex)}
                       style={{ opacity: isDimmed ? 0.2 : 0.92, transition: "opacity 150ms ease", cursor: "pointer" }}
@@ -155,6 +140,13 @@ export function WaffleChart({
                 })}
               </g>
             </svg>
+            {showLegend ? (
+              <ChartKey
+                activeKey={activeSlice?.key ?? hoveredSeries}
+                onActive={(i) => setHoveredSeries(i == null ? null : positive[i]!.key)}
+                rows={positive.map((d, i) => ({ key: d.key, label: d.label, color: getSeriesColor(i, d.color), value: `${total > 0 ? Math.round((d.value / total) * 100) : 0}%` }))}
+              />
+            ) : null}
 
             <ChartTooltip
               open={activeSlice != null}

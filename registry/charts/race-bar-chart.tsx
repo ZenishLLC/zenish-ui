@@ -3,6 +3,8 @@
 import { PauseIcon, PlayIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState, type ComponentProps } from "react";
+import { Button } from "@/components/ui/button";
+import { Slider } from "@/components/ui/slider";
 import { ChartFrame } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, type ChartFormat } from "@/lib/chart-utils";
 import { instant, motionPresets } from "@/lib/motion";
@@ -113,19 +115,19 @@ export function RaceBarChart({
                   key={item.key}
                   layout={!reduced}
                   transition={reduced ? instant : motionPresets.glide}
-                  className="grid grid-cols-[68px_1fr_52px] items-center gap-2.5 text-xs"
+                  className="grid grid-cols-[72px_1fr_48px] items-center gap-2 text-[13px]"
                 >
-                  <span className="truncate text-end font-medium text-muted-foreground">{item.label}</span>
-                  <div className="h-5 w-full overflow-hidden rounded-md bg-tray">
+                  <span className="truncate text-muted-foreground">{item.label}</span>
+                  <div className="h-4 w-full">
                     <motion.div
-                      className="h-full rounded-md"
+                      className="h-full rounded-[3px]"
                       style={{ backgroundColor: item.color }}
                       initial={false}
                       animate={{ width: `${pct}%` }}
                       transition={reduced ? instant : motionPresets.glide}
                     />
                   </div>
-                  <span className="text-end font-semibold text-foreground tabular-nums">
+                  <span className="text-end font-medium text-foreground tabular-nums">
                     {formatChartValue(item.value, format)}
                   </span>
                 </motion.div>
@@ -133,34 +135,31 @@ export function RaceBarChart({
             })}
           </div>
 
-          <div className="flex items-center gap-2.5 border-t border-border pt-2">
-            <button
-              type="button"
+          <div className="flex items-center gap-3 border-t border-border pt-3">
+            <Button
+              variant="outline"
+              size="icon-sm"
               aria-label={playing ? "Pause race" : "Play race"}
               onClick={() => {
                 if (!playing && frameIdx >= lastIdx) setFrameIdx(0);
                 setPlaying((p) => !p);
               }}
-              className="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-card text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              {playing ? <PauseIcon className="size-3.5" /> : <PlayIcon className="size-3.5" />}
-            </button>
-
-            <input
-              type="range"
+              {playing ? <PauseIcon /> : <PlayIcon />}
+            </Button>
+            <Slider
               aria-label="Timeline period"
               min={0}
               max={lastIdx}
               step={1}
               value={frameIdx}
-              onChange={(e) => {
+              onValueChange={(next) => {
                 setPlaying(false);
-                setFrameIdx(Number(e.target.value));
+                setFrameIdx(next);
               }}
-              className="h-1.5 flex-1 cursor-pointer accent-brand"
             />
 
-            <span className="w-12 shrink-0 text-end text-xs font-medium text-foreground tabular-nums">
+            <span className="shrink-0 text-end text-[13px] text-foreground tabular-nums">
               {current?.period ?? ""}
             </span>
           </div>

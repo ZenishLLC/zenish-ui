@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { ChartFrame } from "@/lib/chart-frame";
 import { formatChartValue, type ChartFormat } from "@/lib/chart-utils";
-import { instant, motionPresets } from "@/lib/motion";
+import { instant } from "@/lib/motion";
 
 export type GaugeTone = "brand" | "success" | "warning" | "destructive";
 
@@ -43,7 +43,7 @@ export function Gauge({
   caption,
   tone = "brand",
   sweepAngle = 220,
-  showTicks = true,
+  showTicks = false,
   loading = false,
   className,
   ...props
@@ -75,11 +75,13 @@ export function Gauge({
         const endAngle = sweepRad / 2;
         const valueAngle = startAngle + sweepRad * ratio;
 
-        const radius = Math.max(46, Math.min(width / 2 - 24, h * 0.54));
-        const thickness = Math.max(10, Math.min(15, radius * 0.19));
+        // The arc ends below the center by this share of the radius, so it can be sized to fill the box.
+        const drop = Math.max(0, -Math.cos(sweepRad / 2));
+        const radius = Math.max(46, Math.min(width / 2 - 12, (h - 34) / (1 + drop)));
+        const thickness = Math.max(6, Math.min(9, radius * 0.09));
         const innerR = radius - thickness;
         const cx = width / 2;
-        const cy = sweepAngle <= 190 ? h * 0.72 : h * 0.58;
+        const cy = radius + 6;
 
         const trackD =
           d3Arc().cornerRadius(thickness / 2)({
@@ -117,14 +119,13 @@ export function Gauge({
         const targetMark =
           targetRatio != null
             ? {
-                p1: toXY(startAngle + sweepRad * targetRatio, innerR - 3),
+                p1: toXY(startAngle + sweepRad * targetRatio, innerR - 4),
                 p2: toXY(startAngle + sweepRad * targetRatio, radius + 4),
               }
             : null;
 
-        const minPt = toXY(startAngle, radius + 13);
-        const maxPt = toXY(endAngle, radius + 13);
-        const tipPt = toXY(valueAngle, innerR + thickness / 2);
+        const minPt = toXY(startAngle, innerR + thickness / 2);
+        const maxPt = toXY(endAngle, innerR + thickness / 2);
 
         return (
           <svg
@@ -173,43 +174,31 @@ export function Gauge({
                   x2={targetMark.p2.x}
                   y2={targetMark.p2.y}
                   stroke="var(--foreground)"
-                  strokeWidth={2}
+                  strokeWidth={1.5}
                   strokeLinecap="round"
                 />
               ) : null}
 
-              {/* Precision pointer bead on the arc tip */}
-              <motion.circle
-                cx={tipPt.x}
-                cy={tipPt.y}
-                r={thickness * 0.34}
-                fill="var(--card)"
-                stroke={color}
-                strokeWidth={2}
-                initial={reduced ? false : { scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={reduced ? instant : motionPresets.snap}
-              />
-
               <text
-                y={-2}
+                y={-radius * 0.12}
                 textAnchor="middle"
-                fontSize={radius < 68 ? 20 : 24}
-                fontWeight={600}
+                fontSize={radius < 68 ? 24 : 32}
+                letterSpacing="-0.02em"
+                fontWeight={500}
                 fill="var(--foreground)"
                 style={{ fontVariantNumeric: "tabular-nums" }}
               >
                 {formatChartValue(clamped, format)}
               </text>
               {caption ? (
-                <text y={18} textAnchor="middle" fontSize={12} fill="var(--muted-foreground)">
+                <text y={-radius * 0.12 + 20} textAnchor="middle" fontSize={12} fill="var(--muted-foreground)">
                   {caption}
                 </text>
               ) : null}
 
               <text
                 x={minPt.x}
-                y={minPt.y + 4}
+                y={minPt.y + 22}
                 textAnchor="middle"
                 fontSize={11}
                 fill="var(--muted-foreground)"
@@ -219,7 +208,7 @@ export function Gauge({
               </text>
               <text
                 x={maxPt.x}
-                y={maxPt.y + 4}
+                y={maxPt.y + 22}
                 textAnchor="middle"
                 fontSize={11}
                 fill="var(--muted-foreground)"

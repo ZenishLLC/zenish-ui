@@ -106,7 +106,7 @@ export function BarList({
               >
                 <motion.div
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 start-0 rounded-lg"
+                  className="pointer-events-none absolute inset-y-0 start-0 rounded-[4px]"
                   style={{
                     width: `${Math.max(4, ratio * 100)}%`,
                     backgroundColor: mixColor(itemColor, isActive ? 24 : 15),

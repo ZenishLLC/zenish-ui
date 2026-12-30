@@ -22,6 +22,7 @@ import {
   getSmartLinearTicks,
 } from "@/lib/chart-scales";
 import {
+  barPath,
   buildDataSummary,
   estimateYAxisWidth,
   formatAxisTick,
@@ -69,7 +70,7 @@ export function BarChart({
   orientation = "vertical",
   fill = "solid",
   highlightMax = false,
-  radius = 4,
+  radius = 3,
   showGrid = true,
   showLegend = true,
   loading = false,
@@ -167,7 +168,6 @@ export function BarChart({
         // A label may use the whole gap to the next one, at about 6.2px a character.
         const labelRoom = Math.max(4, Math.floor(((catTicks.length > 1 ? catTicks[1]!.pos - catTicks[0]!.pos : innerW) - 6) / 6.2));
 
-        const zeroPos = horizontal ? xScale!(0) : yScale!(0);
         const activeCenter = activeIndex != null ? (catScale(labels[activeIndex]!) ?? 0) + band / 2 : 0;
 
         return (
@@ -291,20 +291,17 @@ export function BarChart({
                         }
 
                         const corner = Math.min(radius, rw / 2, rh / 2);
+                        const below = (row[si] ?? 0) < 0;
 
                         return (
-                          <motion.rect
+                          <motion.path
                             key={s.key}
-                            x={rx}
-                            y={ry}
-                            width={rw}
-                            height={rh}
-                            rx={corner}
+                            d={barPath(rx, ry, rw, rh, horizontal ? (below ? "left" : "right") : below ? "bottom" : "top", isStacked && si < series.length - 1 ? 0 : corner)}
                             fill={barFill}
                             style={{
                               opacity: dimmed ? 0.22 : 1,
                               transition: "opacity 150ms ease",
-                              transformOrigin: horizontal ? `${zeroPos}px ${ry + rh / 2}px` : `${rx + rw / 2}px ${zeroPos}px`,
+                              transformOrigin: horizontal ? (below ? "100% 50%" : "0% 50%") : below ? "50% 0%" : "50% 100%",
                             }}
                             initial={reduced ? false : horizontal ? { scaleX: 0 } : { scaleY: 0 }}
                             animate={horizontal ? { scaleX: 1 } : { scaleY: 1 }}

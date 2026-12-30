@@ -1,8 +1,7 @@
 "use client";
 
 import { OrderBook } from "@/components/charts/order-book";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const bids = [
   { price: 99.9, size: 120 },
@@ -28,11 +27,8 @@ export default function OrderBookDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Order book depth</CardTitle>
-        <CardDescription>Cumulative resting liquidity around mid price</CardDescription>
-        <CardAction>
-          <Badge tone="outline">Mid $99.95</Badge>
-        </CardAction>
+        <CardTitle>Buy and sell orders</CardTitle>
+        <CardDescription>Shares waiting at each price</CardDescription>
       </CardHeader>
       <CardContent>
         <OrderBook
@@ -40,7 +36,7 @@ export default function OrderBookDemo() {
           asks={asks}
           priceFormat={(v) => `$${v.toFixed(1)}`}
           height={196}
-          label="Order book depth chart"
+          label="Shares waiting at each price"
         />
       </CardContent>
     </Card>

@@ -43,7 +43,7 @@ export function NavigationMenu({ items, renderLink, className, "aria-label": ari
                           render={renderLink?.(link.href)}
                           className="group/link flex gap-3 rounded-xl p-2.5 outline-none hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                         >
-                          {link.icon ? <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-card text-muted-foreground shadow-xs transition-colors group-hover/link:text-foreground [&_svg]:size-4">{link.icon}</span> : null}
+                          {link.icon ? <span className="mt-0.5 shrink-0 text-muted-foreground transition-colors group-hover/link:text-foreground [&_svg]:size-4.5">{link.icon}</span> : null}
                           <span>
                             <span className="block text-[13px] font-medium">{link.label}</span>
                             {link.description ? <span className="block text-xs text-pretty text-muted-foreground">{link.description}</span> : null}

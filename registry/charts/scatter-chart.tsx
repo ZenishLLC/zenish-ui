@@ -75,7 +75,7 @@ export function ScatterChart({
 
   const colorMap = new Map(resolvedSeries.map((s, i) => [s.key, getSeriesColor(i, s.color)]));
   const xDomain = computeNumericDomain(sorted.map((p) => p.x), { zeroBaseline: false, padding: 0.1 });
-  const yDomain = computeNumericDomain(sorted.map((p) => p.y), { zeroBaseline: false, padding: 0.12 });
+  const yDomain = computeNumericDomain(sorted.map((p) => p.y), { zeroBaseline: false, padding: 0.12, ceiling: yFormat === "percent" ? 100 : undefined });
   const sizes = sorted.map((p) => p.size).filter((v): v is number => typeof v === "number" && Number.isFinite(v));
   const hasBubbles = sizes.length > 0;
   const rScale = scaleSqrt()

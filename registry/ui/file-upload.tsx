@@ -70,12 +70,12 @@ export function FileUpload({ items = [], onFiles, onRemove, onRetry, accept, mul
         }}
         className={cn(
           "group flex cursor-default flex-col items-center rounded-2xl border border-dashed border-foreground/20 bg-card px-6 py-7 text-center transition-[border-color,background-color] duration-200 ease-out hover:border-foreground/35 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
-          over && "border-brand bg-[color-mix(in_oklab,var(--brand)_5%,var(--card))]",
+          over && "border-foreground bg-foreground/[0.03]",
           disabled && "pointer-events-none opacity-50",
         )}
       >
-        <span className={cn("mb-3 grid size-10 place-items-center rounded-xl border border-border bg-card text-muted-foreground shadow-sm transition-[translate,color] duration-300 ease-spring", over && "-translate-y-1 text-brand")}>
-          <UploadIcon className="size-4.5" />
+        <span className={cn("mb-2.5 text-muted-foreground transition-[translate,color] duration-300 ease-spring", over && "-translate-y-1 text-foreground")}>
+          <UploadIcon className="size-5" strokeWidth={1.5} />
         </span>
         <span className="text-sm font-medium">{over ? "Drop to upload" : "Drop files here or browse"}</span>
         {hint ? <span className="mt-0.5 text-[13px] text-muted-foreground">{hint}</span> : null}
@@ -100,7 +100,7 @@ export function FileUpload({ items = [], onFiles, onRemove, onRetry, accept, mul
           {items.map((item) => (
             <motion.li key={item.id} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={reduce ? instant : motionPresets.glide} className="overflow-hidden">
               <div className="flex items-center gap-3 py-1.5">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-foreground/6 text-muted-foreground [&_svg]:size-4">{iconFor(item.name)}</span>
+                <span className="shrink-0 text-muted-foreground [&_svg]:size-4.5">{iconFor(item.name)}</span>
                 <div className="min-w-0 flex-1">
                   <div className="flex justify-between gap-3 text-[13px]">
                     <span className="truncate font-medium">{item.name}</span>
@@ -112,7 +112,7 @@ export function FileUpload({ items = [], onFiles, onRemove, onRetry, accept, mul
                     <p className="text-xs text-muted-foreground">Uploaded</p>
                   ) : (
                     <div role="progressbar" aria-label={`Uploading ${item.name}`} aria-valuenow={Math.round(item.progress)} className="mt-1.5 h-1 overflow-hidden rounded-full bg-foreground/9">
-                      <div className="h-full rounded-full bg-brand transition-[width] duration-300 ease-out" style={{ width: `${item.progress}%` }} />
+                      <div className="h-full rounded-full bg-control transition-[width] duration-300 ease-out" style={{ width: `${item.progress}%` }} />
                     </div>
                   )}
                 </div>

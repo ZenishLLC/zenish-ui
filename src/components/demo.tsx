@@ -2,6 +2,7 @@
 
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type MouseEvent, type ReactNode } from "react";
 import { demos } from "../generated/demos";
+import { openDemo } from "../lib/open-demo";
 
 const cache = new Map<string, ComponentType>();
 function load(name: string) {
@@ -52,7 +53,7 @@ export function Demo({ name, eager = false }: { name: string; eager?: boolean })
           <Stage>
             <View />
           </Stage>
-          <Ready />
+          <Ready name={name} />
         </Suspense>
       ) : null}
     </>
@@ -60,6 +61,12 @@ export function Demo({ name, eager = false }: { name: string; eager?: boolean })
 }
 
 /** Marks the page once the demo has mounted, so the visual checks know when to look. */
-function Ready() {
+function Ready({ name }: { name: string }) {
+  useEffect(() => {
+    if (location.hash !== "#open") return;
+    // A moment for the demo to take its final size, so popups land in the right place.
+    const timer = setTimeout(() => openDemo(name), 120);
+    return () => clearTimeout(timer);
+  }, [name]);
   return <span data-ready hidden />;
 }

@@ -24,7 +24,7 @@ export type UptimeBarsProps = Omit<ComponentProps<"figure">, "children"> & {
 };
 
 const statusColor: Record<UptimeStatus, string> = {
-  operational: "var(--success)",
+  operational: "color-mix(in oklab, var(--success) 72%, var(--card))",
   degraded: "var(--warning)",
   outage: "var(--destructive)",
   maintenance: "var(--muted-foreground)",
@@ -83,7 +83,7 @@ export function UptimeBars({
       {...props}
     >
       {({ width, height: h }) => {
-        const barH = Math.max(28, h - 42);
+        const barH = Math.max(24, h - 34);
         const gap = data.length > 40 ? 2 : 3;
         const barW = Math.max(3, (width - gap * Math.max(0, data.length - 1)) / Math.max(1, data.length));
         const activeX = activeIndex != null ? activeIndex * (barW + gap) + barW / 2 : 0;
@@ -112,20 +112,18 @@ export function UptimeBars({
                     y={isActive ? 0 : 4}
                     width={barW}
                     height={isActive ? barH + 4 : barH}
-                    rx={Math.min(3, barW / 2)}
+                    rx={Math.min(1.5, barW / 2)}
                     fill={statusColor[day.status]}
                     onPointerEnter={() => setActiveIndex(i)}
-                    style={{ opacity: dimmed ? 0.35 : 0.92, transition: "opacity 120ms ease, y 120ms ease", cursor: "pointer" }}
+                    style={{ opacity: dimmed ? 0.4 : 1, transition: "opacity 120ms ease, y 120ms ease", cursor: "pointer" }}
                   />
                 );
               })}
             </svg>
 
-            <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground tabular-nums">
+            <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums">
               <span>{startLabel ?? `${data.length} days ago`}</span>
-              <span className="h-px flex-1 bg-border" aria-hidden />
               <span className="font-medium text-foreground">{avgUptime.toFixed(2)}% uptime</span>
-              <span className="h-px flex-1 bg-border" aria-hidden />
               <span>{endLabel}</span>
             </div>
 

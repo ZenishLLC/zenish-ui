@@ -1,8 +1,7 @@
 "use client";
 
 import { DitherChart } from "@/components/charts/dither-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
   { label: "Mon", value: 38 },
@@ -18,18 +17,15 @@ export default function DitherChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Build minutes consumed</CardTitle>
-        <CardDescription>Ordered Bayer-dithered daily CI workload</CardDescription>
-        <CardAction>
-          <Badge tone="outline">402 min</Badge>
-        </CardAction>
+        <CardTitle>Rain this week</CardTitle>
+        <CardDescription>Millimeters a day</CardDescription>
       </CardHeader>
       <CardContent>
         <DitherChart
           data={data}
-          format={(v) => `${Math.round(v)}m`}
+          format={(v) => `${Math.round(v)} mm`}
           height={204}
-          label="Daily CI build minutes dither chart"
+          label="Rain this week in millimeters"
         />
       </CardContent>
     </Card>

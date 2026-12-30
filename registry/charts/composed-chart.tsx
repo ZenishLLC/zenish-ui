@@ -16,11 +16,11 @@ import {
 } from "@/lib/chart-frame";
 import { buildBandScale, buildLinearYScale, computeNumericDomain, findNearestIndex, getSmartLinearTicks } from "@/lib/chart-scales";
 import {
+  barPath,
   buildDataSummary,
   estimateYAxisWidth,
   formatChartValue,
   getSeriesColor,
-  mixColor,
   readIndexLabel,
   readNumeric,
   thinTickIndices,
@@ -192,15 +192,11 @@ export function ComposedChart({
                         const bh = Math.abs(yScale(v) - zeroY);
                         if (bh <= 0.4) return null;
                         return (
-                          <motion.rect
+                          <motion.path
                             key={di}
-                            x={bx}
-                            y={by}
-                            width={barW}
-                            height={bh}
-                            rx={Math.min(4, barW / 2, bh / 2)}
-                            fill={mixColor(color, 82)}
-                            style={{ transformOrigin: `${bx + barW / 2}px ${zeroY}px` }}
+                            d={barPath(bx, by, barW, bh, by < zeroY ? "top" : "bottom")}
+                            fill={color}
+                            style={{ transformOrigin: by < zeroY ? "50% 100%" : "50% 0%" }}
                             initial={reduced ? false : { scaleY: 0 }}
                             animate={{ scaleY: 1 }}
                             transition={reduced ? instant : { ...motionPresets.settle, delay: Math.min(0.2, di * 0.02) }}

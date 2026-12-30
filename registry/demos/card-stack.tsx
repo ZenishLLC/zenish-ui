@@ -14,7 +14,7 @@ export default function CardStackDemo() {
       items={passes.map((pass) => ({
         id: pass.id,
         content: (
-          <span className="flex size-full flex-col justify-between p-4 text-white" style={{ background: `linear-gradient(150deg, color-mix(in oklab, var(${pass.hue}) 78%, black), color-mix(in oklab, var(${pass.hue}) 52%, black))` }}>
+          <span className="flex size-full flex-col justify-between p-4 text-white" style={{ background: `color-mix(in oklab, var(${pass.hue}) 62%, black)` }}>
             <span className="flex justify-between font-medium">
               {pass.label} <span className="font-mono text-xs/5 font-normal">{pass.code}</span>
             </span>

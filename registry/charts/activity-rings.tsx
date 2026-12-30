@@ -4,10 +4,9 @@ import { arc as d3Arc } from "d3-shape";
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
-import { ChartFrame } from "@/lib/chart-frame";
+import { ChartFrame, ChartKey } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, mixColor, type ChartFormat } from "@/lib/chart-utils";
 import { instant, motionPresets } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 
 export type ActivityRingItem = {
   key: string;
@@ -68,8 +67,8 @@ export function ActivityRings({
         const compact = width < 300;
         const ringSize = Math.min(h - 4, compact ? 124 : 164);
         const outerMax = ringSize / 2 - 4;
-        const gap = 5;
-        const ringW = Math.max(8, Math.min(13, (outerMax * 0.62 - gap * Math.max(0, data.length - 1)) / Math.max(1, data.length)));
+        const gap = 4;
+        const ringW = Math.max(7, Math.min(10, (outerMax * 0.62 - gap * Math.max(0, data.length - 1)) / Math.max(1, data.length)));
 
         return (
           <div
@@ -80,7 +79,7 @@ export function ActivityRings({
             onFocus={onFocus}
             onBlur={onBlur}
             onPointerLeave={() => setActiveIndex(null)}
-            className="flex h-full w-full items-center justify-between gap-4 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="flex h-full w-full items-center justify-center gap-[8%] rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <svg width={ringSize} height={ringSize} aria-hidden="true" className="shrink-0 overflow-visible">
               <g transform={`translate(${ringSize / 2},${ringSize / 2})`}>
@@ -140,35 +139,16 @@ export function ActivityRings({
               </g>
             </svg>
 
-            <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-              {data.map((item, i) => {
-                const color = getSeriesColor(i, item.color);
-                const pct = item.goal > 0 ? Math.round((item.value / item.goal) * 100) : 0;
-                const dimmed = activeIndex != null && activeIndex !== i;
-                return (
-                  <div
-                    key={item.key}
-                    onPointerEnter={() => setActiveIndex(i)}
-                    className={cn(
-                      "flex flex-col gap-0.5 transition-opacity duration-150",
-                      dimmed && "opacity-40",
-                    )}
-                  >
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="flex min-w-0 items-center gap-1.5 font-medium text-foreground">
-                        <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden />
-                        <span className="truncate">{item.label}</span>
-                      </span>
-                      <span className="shrink-0 font-semibold text-foreground tabular-nums">{pct}%</span>
-                    </div>
-                    <div className="ps-3.5 text-[11px] text-muted-foreground tabular-nums">
-                      {formatChartValue(item.value, format)} / {formatChartValue(item.goal, format)}
-                      {item.unit ? ` ${item.unit}` : ""}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <ChartKey
+              activeKey={activeIndex != null ? data[activeIndex]?.key : null}
+              onActive={setActiveIndex}
+              rows={data.map((item, i) => ({
+                key: item.key,
+                label: item.label,
+                color: getSeriesColor(i, item.color),
+                value: `${formatChartValue(item.value, format)} of ${formatChartValue(item.goal, format)}${item.unit ? ` ${item.unit}` : ""}`,
+              }))}
+            />
           </div>
         );
       }}

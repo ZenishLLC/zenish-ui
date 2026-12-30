@@ -29,13 +29,14 @@ export function SiteFooter({
 }: SiteFooterProps) {
   const link = "w-fit rounded-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   return (
-    <footer data-slot="site-footer" className={cn("w-full overflow-hidden border-t border-border", className)} {...props}>
+    <footer data-slot="site-footer" className={cn("w-full border-t border-border", className)} {...props}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-x-8 gap-y-12 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,2fr)]">
           <div className="flex flex-col items-start">
-            <p className="max-w-64 text-lg/7 font-medium tracking-tight text-balance">{tagline}</p>
+            <p className="text-lg font-medium tracking-tight">{brand}</p>
+            <p className="mt-1.5 max-w-56 text-pretty text-muted-foreground">{tagline}</p>
             <a href={status.href} className={cn(link, "mt-6 flex items-center gap-2 text-[13px]")}>
-              <span aria-hidden className="size-2 rounded-full bg-success ring-4 ring-success/15" /> {status.label}
+              <span aria-hidden className="size-1.5 rounded-full bg-success" /> {status.label}
             </a>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -61,11 +62,6 @@ export function SiteFooter({
           {extra ? <div className="ms-auto">{extra}</div> : null}
         </div>
       </div>
-      <svg aria-hidden viewBox="0 0 100 22" className="mx-auto block w-full max-w-6xl fill-foreground/5 select-none">
-        <text x="50" y="25" textAnchor="middle" fontSize="33" fontWeight="600" letterSpacing="-1.8" textLength={brand.length > 6 ? 98 : undefined} lengthAdjust="spacingAndGlyphs">
-          {brand}
-        </text>
-      </svg>
     </footer>
   );
 }

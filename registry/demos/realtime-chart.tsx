@@ -1,8 +1,7 @@
 "use client";
 
 import { RealtimeChart } from "@/components/charts/realtime-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const initial = [
   118, 122, 120, 125, 131, 128, 124, 129, 135, 133, 138, 141, 137, 134, 139, 144,
@@ -18,21 +17,15 @@ export default function RealtimeChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Edge ingress stream</CardTitle>
-        <CardDescription>Live megabits per second across POPs</CardDescription>
-        <CardAction>
-          <Badge tone="success" dot="pulse">
-            Live
-          </Badge>
-        </CardAction>
+        <CardTitle>Solar output</CardTitle>
       </CardHeader>
       <CardContent>
         <RealtimeChart
           initialData={initial}
           nextValue={nextPoint}
-          unit="Mb/s"
+          unit="kW"
           height={196}
-          label="Live edge ingress bandwidth"
+          label="Live solar output"
         />
       </CardContent>
     </Card>

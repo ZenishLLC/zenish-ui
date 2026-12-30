@@ -264,7 +264,7 @@ export function NetworkGraph({
                       y={node.y + node.r + 12}
                       textAnchor="middle"
                       fontSize={11}
-                      fontWeight={isActive ? 600 : 400}
+                      fontWeight={isActive ? 500 : 400}
                       fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
                     >
                       {truncateLabel(node.label, width < 300 ? 7 : 11)}

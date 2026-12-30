@@ -29,3 +29,19 @@ export function PageThumb({ name, title }: { name: string; title: string }) {
     </div>
   );
 }
+
+/** An inert view of a small demo with its popup already open. Kept in a frame, so popups stay inside the card. */
+export function OpenThumb({ name, title }: { name: string; title: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => entry?.isIntersecting && setNear(true), { rootMargin: "200px" });
+    observer.observe(box.current!);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="absolute inset-0" inert>
+      {near ? <iframe src={asset(`/preview/${name}/#open`)} title={`${title}, open`} tabIndex={-1} className="size-full border-0" /> : null}
+    </div>
+  );
+}

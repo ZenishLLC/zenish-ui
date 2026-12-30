@@ -4,7 +4,7 @@ import { arc as d3Arc } from "d3-shape";
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
-import { ChartFrame, ChartLegend } from "@/lib/chart-frame";
+import { ChartFrame, ChartKey } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, mixColor, type ChartFormat } from "@/lib/chart-utils";
 import { instant, motionPresets } from "@/lib/motion";
 
@@ -122,6 +122,8 @@ export function Sunburst({
   const displayVal = activeArc ? formatChartValue(activeArc.value, format) : formatChartValue(total, format);
   const displaySub = activeArc ? activeArc.label : centerLabel;
 
+  const keyRows = data.map((d, i) => ({ key: d.id, label: d.label, color: getSeriesColor(i, d.color), value: formatChartValue(nodeTotal(d), format) }));
+
   return (
     <ChartFrame
       data-slot="sunburst"
@@ -133,30 +135,18 @@ export function Sunburst({
       empty={arcs.length === 0}
       emptyMessage={emptyMessage}
       className={className}
-      legend={
-        showLegend ? (
-          <ChartLegend
-            series={data.map((d, i) => ({ key: d.id, label: d.label, color: getSeriesColor(i, d.color) }))}
-            hoveredSeries={activeArc?.rootId ?? hoveredSeries}
-            onHoverSeries={(key) => {
-              setHoveredSeries(key);
-              if (key == null) setActiveIndex(null);
-            }}
-          />
-        ) : undefined
-      }
       {...props}
     >
       {({ width, height: h }) => {
-        const size = Math.min(width, h);
-        const outerMax = Math.max(40, size / 2 - 8);
+        const size = Math.min(showLegend ? width * 0.48 : width, h);
+        const outerMax = Math.max(40, size / 2 - 3);
         const innerStart = outerMax * 0.44;
         const levels = maxDepth + 1;
         const ringGap = 2.5;
         const ringW = Math.max(10, (outerMax - innerStart - ringGap * (levels - 1)) / levels);
 
         return (
-          <div className="relative flex h-full w-full items-center justify-center">
+          <div className="relative flex h-full w-full items-center justify-center gap-[8%]">
             <svg
               width={size}
               height={h}
@@ -167,7 +157,7 @@ export function Sunburst({
               onFocus={onFocus}
               onBlur={onBlur}
               onPointerLeave={() => setActiveIndex(null)}
-              className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="block shrink-0 overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <g transform={`translate(${size / 2},${h / 2})`}>
                 {arcs.map((item, i) => {
@@ -204,7 +194,7 @@ export function Sunburst({
                   <text
                     y={-2}
                     fontSize={size < 180 ? 15 : 18}
-                    fontWeight={600}
+                    fontWeight={500}
                     fill="var(--foreground)"
                     style={{ fontVariantNumeric: "tabular-nums" }}
                   >
@@ -216,6 +206,9 @@ export function Sunburst({
                 </g>
               </g>
             </svg>
+            {showLegend ? (
+              <ChartKey activeKey={activeArc?.rootId ?? hoveredSeries} onActive={(i) => setHoveredSeries(i == null ? null : keyRows[i]!.key)} rows={keyRows} />
+            ) : null}
           </div>
         );
       }}

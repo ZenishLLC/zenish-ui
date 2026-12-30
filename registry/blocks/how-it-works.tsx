@@ -1,56 +1,28 @@
-"use client";
-import { Badge } from "@/components/ui/badge";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
-import { type ComponentProps } from "react";
 
-export type HowItWorksProps = Omit<ComponentProps<"section">, "heading" | "steps"> & {
+export type HowItWorksProps = Omit<ComponentProps<"section">, "children"> & {
   heading?: string;
-  steps?: [string, string, string, string][];
+  steps?: { title: string; text: string; /** What someone has in hand after this step. */ result?: string }[];
 };
-export function HowItWorks({
-  heading = "How a print run works",
-  steps = [
-    [
-      "Brief",
-      "Set the specifications",
-      "Choose stock, binding and trim size. Attach the working files for your printer.",
-      "A5 · 96 pages · sewn",
-    ],
-    [
-      "Proof",
-      "Check the printed sheet",
-      "Mark corrections directly on the proof and request a fresh copy.",
-      "Page 14 · widen gutter",
-    ],
-    [
-      "Print",
-      "Release the edition",
-      "Approve the last revision and confirm how many copies to bind.",
-      "500 copies · 20 cartons",
-    ],
-  ],
-  className,
-  ...rest
-}: HowItWorksProps) {
+
+const defaultSteps = [
+  { title: "Tell us about the book", text: "Choose the paper, the binding and the size, then send your files.", result: "A price, the same day" },
+  { title: "Check the proof", text: "We post you one bound copy. Write on it, or approve it as it is.", result: "A real copy, in a week" },
+  { title: "Print the edition", text: "Say how many. We print, bind and pack them by hand.", result: "Boxes at your door, in three weeks" },
+];
+
+export function HowItWorks({ heading = "How a print run works", steps = defaultSteps, className, ...props }: HowItWorksProps) {
   return (
-    <section
-      data-slot="how-it-works"
-      className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-5xl grid gap-12 md:grid-cols-[2fr_3fr]",
-        className,
-      )}
-      {...rest}
-    >
-      <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-      <ol className="divide-y">
-        {steps.map(([id, title, copy, example], i) => (
-          <li key={id} className="flex gap-5 py-7 first:pt-0">
-            <span className="font-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <h3 className="text-xl font-medium">{title}</h3>
-              <p className="my-3 leading-6 text-muted-foreground">{copy}</p>
-              <Badge>{example}</Badge>
-            </div>
+    <section data-slot="how-it-works" className={cn("mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28", className)} {...props}>
+      <h2 className="max-w-lg text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
+      <ol className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-3">
+        {steps.map((step, i) => (
+          <li key={step.title} className="flex flex-col border-t border-foreground pt-5">
+            <span aria-hidden className="text-4xl font-medium tracking-[-0.03em] tabular-nums">{i + 1}</span>
+            <h3 className="mt-10 text-lg font-medium">{step.title}</h3>
+            <p className="mt-1.5 text-pretty text-muted-foreground">{step.text}</p>
+            {step.result ? <p className="mt-5">{step.result}</p> : null}
           </li>
         ))}
       </ol>

@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { LayersIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
 export type NewsletterSignupProps = Omit<
@@ -33,22 +32,23 @@ export function NewsletterSignup({
     <section
       data-slot="newsletter-signup"
       className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-lg",
+        "mx-auto grid w-full max-w-6xl items-end gap-x-16 gap-y-8 px-4 py-20 [overflow-wrap:anywhere] sm:px-6 sm:py-28 md:grid-cols-2",
         className,
       )}
       {...rest}
     >
-      <LayersIcon aria-hidden className="mb-7 size-8" />
-      <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-      <p className="mt-3 max-w-lg text-pretty leading-6 text-muted-foreground">{description}</p>
+      <div>
+        <h2 className="text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
+        <p className="mt-3 max-w-md text-base/7 text-pretty text-muted-foreground">{description}</p>
+      </div>
       {complete ? (
-        <div className="mt-7" role="status">
+        <div role="status">
           <Alert tone="success" title={success} />
         </div>
       ) : (
         <form
           method="post"
-          className="mt-7 grid gap-5"
+          className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end [&>[role=alert]]:col-span-full"
           noValidate
           onSubmit={async (event) => {
             event.preventDefault();
@@ -71,14 +71,14 @@ export function NewsletterSignup({
           }}
         >
           <Field label="Email address" error={errors.email}>
-            <Input name="email" required type="email" autoComplete="email" />
+            <Input name="email" inputSize="lg" required type="email" autoComplete="email" placeholder="you@example.com" />
           </Field>
           {errors.form && (
             <p role="alert" className="text-destructive">
               {errors.form}
             </p>
           )}
-          <Button type="submit" loading={busy} size="lg">
+          <Button type="submit" loading={busy} size="lg" className="justify-self-start">
             {action}
           </Button>
         </form>

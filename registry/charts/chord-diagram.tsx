@@ -4,7 +4,7 @@ import { arc as d3Arc } from "d3-shape";
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
-import { ChartFrame, ChartLegend, ChartTooltip } from "@/lib/chart-frame";
+import { ChartFrame, ChartKey, ChartTooltip } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, type ChartFormat } from "@/lib/chart-utils";
 import { instant, motionPresets } from "@/lib/motion";
 
@@ -165,6 +165,8 @@ export function ChordDiagram({
       ? `${label}. ${groups.length} groups with ${formatChartValue(grandTotal, format)} total flow.`
       : `${label}. No relationships available.`;
 
+  const keyRows = arcs.map((a) => ({ key: a.group.id, label: a.group.label, color: a.color, value: formatChartValue(matrix[a.index]?.reduce((sum, v) => sum + v, 0) ?? 0, format) }));
+
   return (
     <ChartFrame
       data-slot="chord-diagram"
@@ -176,24 +178,12 @@ export function ChordDiagram({
       empty={arcs.length === 0}
       emptyMessage={emptyMessage}
       className={className}
-      legend={
-        showLegend ? (
-          <ChartLegend
-            series={arcs.map((a) => ({ key: a.group.id, label: a.group.label, color: a.color }))}
-            hoveredSeries={activeArc?.group.id ?? hoveredSeries}
-            onHoverSeries={(key) => {
-              setHoveredSeries(key);
-              if (key == null) setActiveIndex(null);
-            }}
-          />
-        ) : undefined
-      }
       {...props}
     >
       {({ width, height: h }) => {
-        const size = Math.min(width, h);
-        const outerR = Math.max(40, size / 2 - 10);
-        const innerR = outerR - 11;
+        const size = Math.min(showLegend ? width * 0.48 : width, h);
+        const outerR = Math.max(40, size / 2 - 3);
+        const innerR = outerR - 7;
         const ribbonR = innerR - 3;
 
         const topFlows =
@@ -212,7 +202,7 @@ export function ChordDiagram({
             : [];
 
         return (
-          <div className="relative flex h-full w-full items-center justify-center">
+          <div className="relative flex h-full w-full items-center justify-center gap-[8%]">
             <svg
               width={size}
               height={h}
@@ -223,7 +213,7 @@ export function ChordDiagram({
               onFocus={onFocus}
               onBlur={onBlur}
               onPointerLeave={() => setActiveIndex(null)}
-              className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="block shrink-0 overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <g transform={`translate(${size / 2},${h / 2})`}>
                 {ribbons.map((rb, idx) => {
@@ -270,6 +260,9 @@ export function ChordDiagram({
                 })}
               </g>
             </svg>
+            {showLegend ? (
+              <ChartKey activeKey={activeArc?.group.id ?? hoveredSeries} onActive={(i) => setHoveredSeries(i == null ? null : keyRows[i]!.key)} rows={keyRows} />
+            ) : null}
 
             <ChartTooltip
               open={activeArc != null && topFlows.length > 0}

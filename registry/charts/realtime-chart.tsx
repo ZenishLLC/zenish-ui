@@ -3,7 +3,9 @@
 import { PauseIcon, PlayIcon } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { Button } from "@/components/ui/button";
 import { ChartFrame } from "@/lib/chart-frame";
+import { buildLinearYScale, getSmartLinearTicks } from "@/lib/chart-scales";
 import { formatChartValue, type ChartFormat } from "@/lib/chart-utils";
 
 export type RealtimeChartProps = Omit<ComponentProps<"figure">, "children"> & {
@@ -121,7 +123,7 @@ function RealtimeCanvas({
   onToggle,
   canStream,
 }: RealtimeCanvasProps) {
-  const drawH = Math.max(80, height - 34);
+  const drawH = Math.max(80, height - 42);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -143,26 +145,24 @@ function RealtimeCanvas({
 
       ctx.clearRect(0, 0, width, drawH);
 
-      const pad = { top: 10, right: 10, bottom: 14, left: 42 };
+      const pad = { top: 10, right: 10, bottom: 14, left: 34 };
       const innerW = Math.max(20, width - pad.left - pad.right);
       const innerH = Math.max(20, drawH - pad.top - pad.bottom);
 
       const min = Math.min(...buffer);
       const max = Math.max(...buffer);
       const span = max > min ? max - min : 1;
-      const lo = min - span * 0.14;
-      const hi = max + span * 0.14;
+      const scale = buildLinearYScale([min - span * 0.14, max + span * 0.14], innerH, 4);
+      const [lo = 0, hi = 1] = scale.domain();
 
       const xFor = (i: number) => pad.left + (buffer.length <= 1 ? innerW / 2 : (i / (buffer.length - 1)) * innerW);
       const yFor = (v: number) => pad.top + innerH - ((v - lo) / (hi - lo)) * innerH;
 
       // Grid lines + Y ticks
-      ctx.font = "11px Inter, system-ui, sans-serif";
-      ctx.textAlign = "right";
+      ctx.font = `11px ${getComputedStyle(canvas).fontFamily}`;
+      ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      const ticks = 3;
-      for (let t = 0; t <= ticks; t++) {
-        const val = lo + ((hi - lo) * t) / ticks;
+      for (const val of getSmartLinearTicks(scale, 4)) {
         const y = yFor(val);
         ctx.strokeStyle = gridColor;
         ctx.lineWidth = 1;
@@ -172,7 +172,7 @@ function RealtimeCanvas({
         ctx.stroke();
 
         ctx.fillStyle = labelColor;
-        ctx.fillText(formatChartValue(Math.round(val), format), pad.left - 8, y);
+        ctx.fillText(formatChartValue(val, format), 0, y);
       }
 
       if (buffer.length > 1) {
@@ -182,7 +182,7 @@ function RealtimeCanvas({
         grad.addColorStop(1, "transparent");
 
         ctx.save();
-        ctx.globalAlpha = 0.22;
+        ctx.globalAlpha = 0.14;
         ctx.beginPath();
         ctx.moveTo(xFor(0), pad.top + innerH);
         buffer.forEach((v, i) => ctx.lineTo(xFor(i), yFor(v)));
@@ -231,10 +231,10 @@ function RealtimeCanvas({
   return (
     <div className="flex h-full w-full flex-col justify-between gap-2">
       <canvas ref={canvasRef} style={{ width, height: drawH }} className="block rounded-lg" aria-hidden="true" />
-      <div className="flex items-center justify-between border-t border-border pt-2 text-xs">
+      <div className="flex items-center justify-between border-t border-border pt-3 text-[13px]">
         <div className="flex items-center gap-2 tabular-nums">
           <span
-            className="size-2 rounded-full"
+            className="size-1.5 rounded-full"
             style={{ backgroundColor: paused ? "var(--muted-foreground)" : `var(${colorVar})` }}
             aria-hidden
           />
@@ -246,15 +246,10 @@ function RealtimeCanvas({
         </div>
 
         {canStream ? (
-          <button
-            type="button"
-            aria-label={paused ? "Resume stream" : "Pause stream"}
-            onClick={onToggle}
-            className="inline-flex h-6 items-center gap-1 rounded-md border border-border bg-card px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {paused ? <PlayIcon className="size-3" /> : <PauseIcon className="size-3" />}
+          <Button variant="outline" size="xs" aria-label={paused ? "Resume stream" : "Pause stream"} onClick={onToggle}>
+            {paused ? <PlayIcon /> : <PauseIcon />}
             {paused ? "Resume" : "Pause"}
-          </button>
+          </Button>
         ) : null}
       </div>
     </div>

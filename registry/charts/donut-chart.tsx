@@ -4,7 +4,7 @@ import { arc as d3Arc, pie as d3Pie, type PieArcDatum } from "d3-shape";
 import { motion, useReducedMotion } from "motion/react";
 import type { ComponentProps } from "react";
 import { useChartInteraction } from "@/hooks/use-chart-interaction";
-import { ChartFrame, ChartLegend } from "@/lib/chart-frame";
+import { ChartFrame, ChartKey } from "@/lib/chart-frame";
 import { formatChartValue, getSeriesColor, type ChartFormat } from "@/lib/chart-utils";
 import { instant, motionPresets } from "@/lib/motion";
 
@@ -36,9 +36,9 @@ export function DonutChart({
   format = "compact",
   height = 220,
   label = "Donut chart",
-  innerRadius = 0.66,
-  padAngle = 0.03,
-  cornerRadius = 5,
+  innerRadius = 0.74,
+  padAngle = 0.022,
+  cornerRadius = 3,
   centerLabel = "Total",
   centerValue,
   showLegend = true,
@@ -50,11 +50,9 @@ export function DonutChart({
   const reduced = useReducedMotion();
   const positive = data.filter((d) => Number.isFinite(d.value) && d.value > 0);
   const total = positive.reduce((sum, d) => sum + d.value, 0);
-  const { activeIndex, setActiveIndex, hoveredSeries, setHoveredSeries, onKeyDown, onFocus, onBlur } =
-    useChartInteraction({ count: positive.length });
+  const { activeIndex, setActiveIndex, onKeyDown, onFocus, onBlur } = useChartInteraction({ count: positive.length });
 
-  const resolvedIndex =
-    activeIndex ?? (hoveredSeries != null ? positive.findIndex((d) => d.key === hoveredSeries) : -1);
+  const resolvedIndex = activeIndex ?? -1;
   const activeSlice = resolvedIndex >= 0 ? positive[resolvedIndex] : undefined;
 
   const pieGen = d3Pie<DonutSlice>()
@@ -79,7 +77,7 @@ export function DonutChart({
     ? formatChartValue(activeSlice.value, format)
     : (centerValue ?? formatChartValue(total, format));
   const displaySub = activeSlice
-    ? `${activeSlice.label} · ${total > 0 ? Math.round((activeSlice.value / total) * 100) : 0}%`
+    ? `${activeSlice.label}, ${total > 0 ? Math.round((activeSlice.value / total) * 100) : 0}%`
     : centerLabel;
 
   return (
@@ -93,23 +91,11 @@ export function DonutChart({
       empty={positive.length === 0}
       emptyMessage={emptyMessage}
       className={className}
-      legend={
-        showLegend ? (
-          <ChartLegend
-            series={positive.map((d, i) => ({ key: d.key, label: d.label, color: getSeriesColor(i, d.color) }))}
-            hoveredSeries={activeSlice?.key ?? hoveredSeries}
-            onHoverSeries={(key) => {
-              setHoveredSeries(key);
-              if (key == null) setActiveIndex(null);
-            }}
-          />
-        ) : undefined
-      }
       {...props}
     >
       {({ width, height: h }) => {
-        const size = Math.min(width, h);
-        const outerR = Math.max(24, size / 2 - 10);
+        const size = Math.min(showLegend ? width * 0.46 : width, h);
+        const outerR = Math.max(24, size / 2 - 4);
         const innerR = Math.max(0, Math.min(outerR - 6, outerR * innerRadius));
         const arcGen = d3Arc<PieArcDatum<DonutSlice>>()
           .innerRadius(innerR)
@@ -121,7 +107,7 @@ export function DonutChart({
           .cornerRadius(cornerRadius);
 
         return (
-          <div className="relative flex h-full w-full items-center justify-center">
+          <div className="relative flex h-full w-full items-center justify-center gap-[8%]">
             <svg
               width={size}
               height={h}
@@ -132,7 +118,7 @@ export function DonutChart({
               onFocus={onFocus}
               onBlur={onBlur}
               onPointerLeave={() => setActiveIndex(null)}
-              className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="block shrink-0 overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <g transform={`translate(${size / 2},${h / 2})`}>
                 {arcs.map((datum, i) => {
@@ -162,8 +148,8 @@ export function DonutChart({
                   <g pointerEvents="none" textAnchor="middle">
                     <text
                       y={-3}
-                      fontSize={size < 180 ? 17 : 20}
-                      fontWeight={600}
+                      fontSize={size < 150 ? 18 : 22}
+                      fontWeight={500}
                       fill="var(--foreground)"
                       style={{ fontVariantNumeric: "tabular-nums" }}
                     >
@@ -176,6 +162,13 @@ export function DonutChart({
                 ) : null}
               </g>
             </svg>
+            {showLegend ? (
+              <ChartKey
+                activeKey={activeSlice?.key}
+                onActive={setActiveIndex}
+                rows={positive.map((d, i) => ({ key: d.key, label: d.label, color: getSeriesColor(i, d.color), value: formatChartValue(d.value, format), note: width < 300 ? undefined : `${Math.round((d.value / total) * 100)}%` }))}
+              />
+            ) : null}
           </div>
         );
       }}

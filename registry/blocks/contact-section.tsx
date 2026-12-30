@@ -5,7 +5,6 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import { LayersIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 
 export type ContactSectionProps = Omit<
@@ -17,6 +16,8 @@ export type ContactSectionProps = Omit<
   action?: string;
   success?: string;
   onSubmit?: (data: FormData) => void | Promise<void>;
+  /** Other ways to reach you. */
+  details?: { label: string; value: string }[];
 };
 export function ContactSection({
   heading = "Talk to a printer",
@@ -24,6 +25,11 @@ export function ContactSection({
   action = "Send inquiry",
   success = "Your inquiry is ready for review.",
   onSubmit,
+  details = [
+    { label: "Write", value: "hello@eastpier.example" },
+    { label: "Visit", value: "Pier 4, weekdays from 9 until 5" },
+    { label: "Reply", value: "Within one working day" },
+  ],
   className,
   ...rest
 }: ContactSectionProps) {
@@ -34,22 +40,31 @@ export function ContactSection({
     <section
       data-slot="contact-section"
       className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-xl",
+        "mx-auto grid w-full max-w-6xl gap-x-16 gap-y-10 px-4 py-20 [overflow-wrap:anywhere] sm:px-6 sm:py-28 md:grid-cols-2",
         className,
       )}
       {...rest}
     >
-      <LayersIcon aria-hidden className="mb-7 size-8" />
-      <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-      <p className="mt-3 max-w-lg text-pretty leading-6 text-muted-foreground">{description}</p>
+      <div>
+        <h2 className="text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
+        <p className="mt-3 max-w-sm text-base/7 text-pretty text-muted-foreground">{description}</p>
+        <dl className="mt-10 grid max-w-sm gap-4">
+          {details.map((detail) => (
+            <div key={detail.label} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 border-t border-border pt-4">
+              <dt className="text-muted-foreground">{detail.label}</dt>
+              <dd>{detail.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
       {complete ? (
-        <div className="mt-7" role="status">
+        <div role="status">
           <Alert tone="success" title={success} />
         </div>
       ) : (
         <form
           method="post"
-          className="mt-7 grid gap-5"
+          className="grid gap-5"
           noValidate
           onSubmit={async (event) => {
             event.preventDefault();
@@ -87,7 +102,7 @@ export function ContactSection({
               {errors.form}
             </p>
           )}
-          <Button type="submit" loading={busy} size="lg">
+          <Button type="submit" loading={busy} size="lg" className="justify-self-start">
             {action}
           </Button>
         </form>

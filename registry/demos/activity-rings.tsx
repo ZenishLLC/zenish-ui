@@ -1,27 +1,22 @@
 "use client";
 
 import { ActivityRings } from "@/components/charts/activity-rings";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
-  { key: "deploys", label: "Deploys", value: 18, goal: 20, unit: "ships" },
-  { key: "reviews", label: "Reviews", value: 34, goal: 30, unit: "PRs" },
-  { key: "tests", label: "Coverage", value: 86, goal: 100, unit: "%" },
+  { key: "deploys", label: "Running", value: 18, goal: 20, unit: "km" },
+  { key: "reviews", label: "Reading", value: 6, goal: 5, unit: "h" },
+  { key: "tests", label: "Sleep", value: 48, goal: 56, unit: "h" },
 ];
 
 export default function ActivityRingsDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Weekly engineering cadence</CardTitle>
-        <CardDescription>Progress toward sprint delivery targets</CardDescription>
-        <CardAction>
-          <Badge tone="brand">Week 42</Badge>
-        </CardAction>
+        <CardTitle>This week</CardTitle>
       </CardHeader>
       <CardContent>
-        <ActivityRings data={data} height={184} label="Weekly engineering cadence rings" />
+        <ActivityRings data={data} height={168} label="Weekly goals" />
       </CardContent>
     </Card>
   );

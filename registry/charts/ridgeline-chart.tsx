@@ -72,7 +72,10 @@ export function RidgelineChart({
     >
       {({ width, height: h }) => {
         const longestLabel = data.reduce((m, d) => Math.max(m, Math.min(9, d.label.length)), 4);
-        const margin = { top: 22, right: 12, bottom: 24, left: Math.min(72, Math.max(46, Math.ceil(longestLabel * 6.8) + 10)) };
+        // The first ridge rises above its own row, so the plot starts lower.
+        const lift = overlap - 1;
+        const top = data.length ? Math.max(8, (((h - 24) / data.length) * lift + 6) / (1 + lift / data.length)) : 8;
+        const margin = { top, right: 12, bottom: 24, left: Math.min(72, Math.max(46, Math.ceil(longestLabel * 6.8) + 10)) };
         const innerW = Math.max(40, width - margin.left - margin.right);
         const innerH = Math.max(40, h - margin.top - margin.bottom);
 
@@ -105,8 +108,8 @@ export function RidgelineChart({
                   const c = getSeriesColor(ri, row.color);
                   return (
                     <linearGradient key={row.id} id={`${uid}-ridge-${ri}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={c} stopOpacity={0.34} />
-                      <stop offset="100%" stopColor={mixColor(c, 12)} stopOpacity={0.85} />
+                      <stop offset="0%" stopColor={c} stopOpacity={0.28} />
+                      <stop offset="100%" stopColor={mixColor(c, 10)} stopOpacity={0.85} />
                     </linearGradient>
                   );
                 })}
@@ -150,11 +153,11 @@ export function RidgelineChart({
                       <path d={areaD} fill={`url(#${uid}-ridge-${ri})`} />
                       <path d={lineD} fill="none" stroke={color} strokeWidth={isActive ? 2.1 : 1.5} />
                       <text
-                        x={-8}
+                        x={-margin.left}
                         y={baselineY - 3}
-                        textAnchor="end"
+                        textAnchor="start"
                         fontSize={11}
-                        fontWeight={isActive ? 600 : 400}
+                        fontWeight={isActive ? 500 : 400}
                         fill={isActive ? "var(--foreground)" : "var(--muted-foreground)"}
                       >
                         {truncateLabel(row.label, 9)}

@@ -1,8 +1,7 @@
 "use client";
 
 import { RangeAreaChart } from "@/components/charts/range-area-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
   { period: "Jan", actual: 42000, median: 42000, low: 42000, high: 42000, innerLow: 42000, innerHigh: 42000 },
@@ -19,18 +18,15 @@ export default function RangeAreaChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Revenue forecast fan</CardTitle>
-        <CardDescription>Observed ARR with 50% and 90% projection bands</CardDescription>
-        <CardAction>
-          <Badge tone="brand">Q2–Q3</Badge>
-        </CardAction>
+        <CardTitle>Revenue forecast</CardTitle>
+        <CardDescription>Shading shows the likely range</CardDescription>
       </CardHeader>
       <CardContent>
         <RangeAreaChart
           data={data}
           format="currency"
           height={196}
-          label="Revenue forecast fan with confidence bands"
+          label="Revenue forecast with likely range"
         />
       </CardContent>
     </Card>

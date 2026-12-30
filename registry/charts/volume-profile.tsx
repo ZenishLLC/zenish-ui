@@ -94,13 +94,13 @@ export function VolumeProfile({
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <ChartLegend
               series={[
-                { key: "buy", label: "Buy vol", color: "var(--chart-1)" },
-                { key: "sell", label: "Sell vol", color: "var(--chart-4)" },
+                { key: "buy", label: "Bought", color: "var(--chart-1)" },
+                { key: "sell", label: "Sold", color: "var(--chart-4)" },
               ]}
             />
             {pocBucket ? (
               <span className="text-[11px] font-medium text-foreground tabular-nums">
-                POC {formatChartValue(pocBucket.price, priceFormat)}
+                Most at {formatChartValue(pocBucket.price, priceFormat)}
               </span>
             ) : null}
           </div>
@@ -198,7 +198,7 @@ export function VolumeProfile({
                           dy="0.34em"
                           textAnchor="end"
                           fontSize={11}
-                          fontWeight={isPoc ? 600 : 400}
+                          fontWeight={isPoc ? 500 : 400}
                           fill={isPoc ? "var(--foreground)" : "var(--muted-foreground)"}
                           style={{ fontVariantNumeric: "tabular-nums" }}
                         >

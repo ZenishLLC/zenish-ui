@@ -3,13 +3,15 @@ import { readNumeric, type ChartDatum } from "@/lib/chart-utils";
 
 export type DomainOptions = {
   zeroBaseline?: boolean;
+  /** The scale never goes past this, such as 100 for a share. */
+  ceiling?: number;
   padding?: number;
   domain?: [number, number];
 };
 
 /** Computes a non-degenerate numeric domain for empty, single-point, zero and negative series. */
 export function computeNumericDomain(values: readonly number[], options: DomainOptions = {}): [number, number] {
-  const { zeroBaseline = true, padding = 0.08, domain } = options;
+  const { zeroBaseline = true, padding = 0.08, domain, ceiling = Infinity } = options;
   if (domain) return domain;
 
   const finite = values.filter((v) => Number.isFinite(v));
@@ -33,7 +35,7 @@ export function computeNumericDomain(values: readonly number[], options: DomainO
   const span = max - min;
   const pad = span * padding;
   const lo = zeroBaseline && min === 0 ? 0 : min - pad;
-  const hi = zeroBaseline && max === 0 ? 0 : max + pad;
+  const hi = zeroBaseline && max === 0 ? 0 : max <= ceiling ? Math.min(ceiling, max + pad) : max + pad;
   return [lo, hi];
 }
 
@@ -98,9 +100,11 @@ export function buildPointScale(labels: readonly string[], size: number, padding
 export function getSmartLinearTicks(scale: ScaleLinear<number, number>, maxTicks = 5): number[] {
   const [low = 0, high = 0] = scale.domain();
   const near = (a = NaN, b = NaN) => Math.abs(a - b) < Math.abs(high - low) * 1e-6;
-  for (let count = Math.max(2, maxTicks); count > 0; count--) {
-    const ticks = scale.ticks(count);
-    if (ticks.length > 1 && ticks.length <= maxTicks + 1 && near(ticks[0], low) && near(ticks.at(-1), high)) return ticks;
+  for (const [least, most] of [[4, maxTicks + 1], [4, maxTicks + 2], [2, maxTicks + 1]] as const) {
+    for (let count = Math.max(2, maxTicks); count > 0; count--) {
+      const ticks = scale.ticks(count);
+      if (ticks.length >= least && ticks.length <= most && near(ticks[0], low) && near(ticks.at(-1), high)) return ticks;
+    }
   }
   const ticks = scale.ticks(Math.max(2, maxTicks));
   const step = Math.ceil(ticks.length / (maxTicks + 1));

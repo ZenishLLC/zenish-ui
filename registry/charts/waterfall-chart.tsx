@@ -187,7 +187,7 @@ export function WaterfallChart({
                       y={yTop}
                       width={band}
                       height={barH}
-                      rx={Math.min(4, band / 2, barH / 2)}
+                      rx={Math.min(2, band / 2, barH / 2)}
                       fill={step.color}
                       initial={reduced ? false : { opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}

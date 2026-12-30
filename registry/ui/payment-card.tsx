@@ -15,7 +15,7 @@ export type PaymentCardProps = {
   className?: string;
 };
 
-const face = "absolute inset-0 overflow-hidden rounded-3xl bg-[linear-gradient(140deg,oklch(0.36_0.035_264),oklch(0.2_0.02_264)_60%,oklch(0.26_0.05_258))] text-white shadow-xl backface-hidden";
+const face = "absolute inset-0 overflow-hidden rounded-3xl bg-[oklch(0.29_0.02_160)] text-white shadow-xl backface-hidden";
 
 /** Mirrors a card form as people type and turns over for the security code. */
 export function PaymentCard({ number = "", name = "", expiry = "", code = "", flipped = false, bank = "Northwind", className }: PaymentCardProps) {
@@ -27,14 +27,14 @@ export function PaymentCard({ number = "", name = "", expiry = "", code = "", fl
       <motion.div className="relative size-full transform-3d" initial={false} animate={{ rotateY: flipped ? 180 : 0 }} transition={reduce ? instant : motionPresets.settle}>
         <div className={cn(face, "flex flex-col justify-between p-5")}>
           <svg viewBox="0 0 320 200" preserveAspectRatio="none" className="absolute inset-0 size-full stroke-white/8" fill="none" aria-hidden>
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <path key={i} d={`M-10 ${120 + i * 16}C80 ${60 + i * 18} 190 ${190 + i * 8} 330 ${70 + i * 20}`} />
+            {Array.from({ length: 9 }, (_, i) => (
+              <circle key={i} cx="320" cy="0" r={36 + i * 26} />
             ))}
           </svg>
           <div className="relative flex items-start justify-between">
             <svg viewBox="0 0 40 30" className="w-10" aria-hidden>
-              <rect width="40" height="30" rx="6" fill="oklch(0.84 0.07 85)" />
-              <path d="M0 10h13v10H0M40 10H27v10h13M13 0v30M27 0v30" fill="none" stroke="oklch(0.62 0.07 80)" />
+              <rect width="40" height="30" rx="6" fill="oklch(0.86 0.045 90)" />
+              <path d="M0 10h13v10H0M40 10H27v10h13M13 0v30M27 0v30" fill="none" stroke="oklch(0.6 0.045 85)" />
             </svg>
             <span className="font-medium">{bank}</span>
           </div>

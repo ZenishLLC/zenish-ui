@@ -1,18 +1,13 @@
 "use client";
 
 import { Gauge } from "@/components/charts/gauge";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function GaugeDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Cluster saturation</CardTitle>
-        <CardDescription>Peak CPU allocation vs 80% target ceiling</CardDescription>
-        <CardAction>
-          <Badge tone="brand">Target 80%</Badge>
-        </CardAction>
+        <CardTitle>Reservoir</CardTitle>
       </CardHeader>
       <CardContent>
         <Gauge
@@ -21,10 +16,10 @@ export default function GaugeDemo() {
           max={100}
           target={80}
           format="percent"
-          caption="CPU headroom ok"
+          caption="Summer target is 80%"
           tone="brand"
-          height={196}
-          label="Cluster CPU saturation"
+          height={184}
+          label="Reservoir level"
         />
       </CardContent>
     </Card>

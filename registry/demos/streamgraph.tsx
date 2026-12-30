@@ -1,8 +1,7 @@
 "use client";
 
 import { Streamgraph } from "@/components/charts/streamgraph";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
   { month: "Jan", web: 28, ios: 18, cli: 12, api: 22 },
@@ -15,30 +14,27 @@ const data = [
 ];
 
 const series = [
-  { key: "api", label: "API" },
-  { key: "web", label: "Web" },
-  { key: "ios", label: "Mobile" },
-  { key: "cli", label: "CLI" },
+  { key: "api", label: "Electronic" },
+  { key: "web", label: "Folk" },
+  { key: "ios", label: "Jazz" },
+  { key: "cli", label: "Classical" },
 ];
 
 export default function StreamgraphDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Client traffic rhythm</CardTitle>
-        <CardDescription>Daily active sessions in thousands by surface</CardDescription>
-        <CardAction>
-          <Badge tone="outline">7 months</Badge>
-        </CardAction>
+        <CardTitle>Listening by genre</CardTitle>
+        <CardDescription>Hours a month</CardDescription>
       </CardHeader>
       <CardContent>
         <Streamgraph
           data={data}
           series={series}
           index="month"
-          format={(v) => `${Math.round(v)}K`}
+          format={(v) => `${Math.round(v)} h`}
           height={196}
-          label="Client traffic streamgraph"
+          label="Listening time by genre"
         />
       </CardContent>
     </Card>

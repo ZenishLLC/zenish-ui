@@ -24,13 +24,13 @@ export function TeamSection({
     <section
       data-slot="team-section"
       className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-5xl grid gap-12 md:grid-cols-2",
+        "mx-auto w-full max-w-6xl px-4 py-20 [overflow-wrap:anywhere] sm:px-6 sm:py-28 grid gap-12 md:grid-cols-2",
         className,
       )}
       {...rest}
     >
       <div>
-        <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
+        <h2 className="text-3xl/[1.1] font-medium tracking-[-0.03em] text-balance sm:text-4xl/[1.08]">{heading}</h2>
         <p className="mt-3 max-w-lg text-pretty leading-6 text-muted-foreground">{description}</p>
       </div>
       <div className="grid grid-cols-2 gap-8">

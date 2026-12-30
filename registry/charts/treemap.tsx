@@ -79,7 +79,7 @@ export function Treemap({
   format = "compact",
   height = 220,
   label = "Treemap",
-  gap = 4,
+  gap = 3,
   loading = false,
   emptyMessage,
   className,
@@ -139,15 +139,16 @@ export function Treemap({
               className="block overflow-visible rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {tiles.map((tile, i) => {
-                const tx = tile.x + gap / 2;
-                const ty = tile.y + gap / 2;
-                const tw = Math.max(2, tile.w - gap);
-                const th = Math.max(2, tile.h - gap);
+                // Outer tiles stay flush with the card, so the gap is only between tiles.
+                const tx = tile.x + (tile.x > 0.5 ? gap / 2 : 0);
+                const ty = tile.y + (tile.y > 0.5 ? gap / 2 : 0);
+                const tw = Math.max(2, tile.x + tile.w - tx - (tile.x + tile.w < width - 0.5 ? gap / 2 : 0));
+                const th = Math.max(2, tile.y + tile.h - ty - (tile.y + tile.h < h - 0.5 ? gap / 2 : 0));
                 const isActive = activeIndex === i;
                 const isDimmed = activeIndex != null && !isActive;
                 const showTitle = tw >= 54 && th >= 28;
                 const showValue = tw >= 54 && th >= 44;
-                const maxChars = Math.max(4, Math.floor((tw - 14) / 6.8));
+                const maxChars = Math.max(4, Math.floor((tw - 18) / 5.7));
 
                 return (
                   <motion.g
@@ -163,23 +164,21 @@ export function Treemap({
                       y={ty}
                       width={tw}
                       height={th}
-                      rx={8}
-                      fill={mixColor(tile.color, isActive ? 24 : 15)}
-                      stroke={isActive ? tile.color : mixColor(tile.color, 36)}
-                      strokeWidth={isActive ? 1.5 : 1}
+                      rx={5}
+                      fill={mixColor(tile.color, isActive ? 34 : 22)}
                     />
-                    <rect x={tx + 1} y={ty + 1} width={Math.min(3.5, tw - 2)} height={Math.max(2, th - 2)} rx={1.5} fill={tile.color} />
                     {showTitle ? (
-                      <text x={tx + 10} y={ty + 18} fontSize={11} fontWeight={600} fill="var(--foreground)">
+                      <text x={tx + 10} y={ty + 19} fontSize={12} fontWeight={500} fill="var(--foreground)">
                         {truncateLabel(tile.label, maxChars)}
                       </text>
                     ) : null}
                     {showValue ? (
                       <text
                         x={tx + 10}
-                        y={ty + 34}
+                        y={ty + 35}
                         fontSize={11}
-                        fill="var(--muted-foreground)"
+                        fill="var(--foreground)"
+                        fillOpacity={0.7}
                         style={{ fontVariantNumeric: "tabular-nums" }}
                       >
                         {formatChartValue(tile.value, format)}

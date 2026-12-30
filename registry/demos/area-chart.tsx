@@ -1,34 +1,30 @@
 "use client";
 
 import { AreaChart } from "@/components/charts/area-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
-  { month: "Jan", organic: 18400, referral: 9200 },
-  { month: "Feb", organic: 21100, referral: 10800 },
-  { month: "Mar", organic: 19800, referral: 12400 },
-  { month: "Apr", organic: 24900, referral: 13600 },
-  { month: "May", organic: 28200, referral: 15100 },
-  { month: "Jun", organic: 31600, referral: 16800 },
-  { month: "Jul", organic: 29400, referral: 18200 },
-  { month: "Aug", organic: 35800, referral: 19500 },
+  { month: "Jan", online: 18400, door: 9200 },
+  { month: "Feb", online: 21100, door: 10800 },
+  { month: "Mar", online: 19800, door: 12400 },
+  { month: "Apr", online: 24900, door: 13600 },
+  { month: "May", online: 28200, door: 15100 },
+  { month: "Jun", online: 31600, door: 16800 },
+  { month: "Jul", online: 29400, door: 18200 },
+  { month: "Aug", online: 35800, door: 19500 },
 ];
 
 const series = [
-  { key: "organic", label: "Organic" },
-  { key: "referral", label: "Referral" },
+  { key: "online", label: "Online" },
+  { key: "door", label: "At the door" },
 ];
 
 export default function AreaChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Monthly recurring revenue</CardTitle>
-        <CardDescription>Net expansion by channel</CardDescription>
-        <CardAction>
-          <Badge tone="success">+18.4%</Badge>
-        </CardAction>
+        <CardTitle>Ticket sales</CardTitle>
+        <CardDescription>Online and at the door</CardDescription>
       </CardHeader>
       <CardContent>
         <AreaChart
@@ -39,7 +35,7 @@ export default function AreaChartDemo() {
           fill="gradient"
           stacked
           height={200}
-          label="Monthly recurring revenue by channel"
+          label="Ticket sales online and at the door"
         />
       </CardContent>
     </Card>

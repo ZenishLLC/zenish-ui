@@ -1,43 +1,38 @@
 "use client";
 
 import { LineChart } from "@/components/charts/line-chart";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const data = [
-  { day: "Mon", p95: 142, baseline: 178 },
-  { day: "Tue", p95: 138, baseline: 174 },
-  { day: "Wed", p95: 156, baseline: 180 },
-  { day: "Thu", p95: 129, baseline: 172 },
-  { day: "Fri", p95: 121, baseline: 168 },
-  { day: "Sat", p95: 114, baseline: 160 },
-  { day: "Sun", p95: 118, baseline: 164 },
+  { day: "Mon", now: 42, before: 58 },
+  { day: "Tue", now: 38, before: 54 },
+  { day: "Wed", now: 51, before: 61 },
+  { day: "Thu", now: 29, before: 52 },
+  { day: "Fri", now: 24, before: 48 },
+  { day: "Sat", now: 17, before: 40 },
+  { day: "Sun", now: 19, before: 43 },
 ];
 
 const series = [
-  { key: "p95", label: "This week" },
-  { key: "baseline", label: "Prior 30d avg", comparison: true },
+  { key: "now", label: "This week" },
+  { key: "before", label: "Last month", comparison: true },
 ];
 
 export default function LineChartDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Edge latency (P95)</CardTitle>
-        <CardDescription>Milliseconds across primary regions</CardDescription>
-        <CardAction>
-          <Badge tone="brand">118 ms</Badge>
-        </CardAction>
+        <CardTitle>Time to first reply</CardTitle>
+        <CardDescription>Support inbox, in minutes</CardDescription>
       </CardHeader>
       <CardContent>
         <LineChart
           data={data}
           series={series}
           index="day"
-          format={(v) => `${Math.round(v)} ms`}
-          dots
+          format={(v) => `${Math.round(v)} min`}
           height={200}
-          label="Edge P95 latency compared to 30-day average"
+          label="Time to first reply compared with last month"
         />
       </CardContent>
     </Card>

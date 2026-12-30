@@ -68,7 +68,7 @@ export function Select<Value extends string = string>({
                   <SelectPrimitive.ItemText className="truncate">{option.label}</SelectPrimitive.ItemText>
                   {option.description ? <span className="text-xs text-muted-foreground">{option.description}</span> : null}
                 </span>
-                <SelectPrimitive.ItemIndicator className="ms-2 text-brand">
+                <SelectPrimitive.ItemIndicator className="ms-2 text-foreground">
                   <CheckIcon />
                 </SelectPrimitive.ItemIndicator>
               </SelectPrimitive.Item>

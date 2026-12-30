@@ -1,8 +1,7 @@
 "use client";
 
 import { CalendarHeatmap, type CalendarDay } from "@/components/charts/calendar-heatmap";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { createSeededRandom } from "@/lib/chart-utils";
 
 const rng = createSeededRandom(42);
@@ -13,7 +12,7 @@ const data: CalendarDay[] = Array.from({ length: 140 }, (_, i) => {
   const dow = dt.getUTCDay();
   const weekend = dow === 0 || dow === 6;
   const r = rng();
-  const value = weekend ? (r > 0.65 ? Math.floor(r * 5) : 0) : Math.floor(r * 14);
+  const value = weekend ? (r > 0.65 ? Math.floor(r * 5) * 5 : 0) : Math.floor(r * 14) * 5;
   return { date: iso, value };
 });
 
@@ -21,18 +20,15 @@ export default function CalendarHeatmapDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Commit cadence</CardTitle>
-        <CardDescription>Merged pull requests over 20 weeks</CardDescription>
-        <CardAction>
-          <Badge tone="success">Active</Badge>
-        </CardAction>
+        <CardTitle>Piano practice</CardTitle>
+        <CardDescription>Minutes a day since January</CardDescription>
       </CardHeader>
       <CardContent>
         <CalendarHeatmap
           data={data}
-          unit="merges"
+          unit="minutes"
           height={146}
-          label="Commit activity calendar heatmap"
+          label="Minutes of piano practice a day"
         />
       </CardContent>
     </Card>

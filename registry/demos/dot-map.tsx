@@ -1,8 +1,7 @@
 "use client";
 
 import { DotMap } from "@/components/charts/dot-map";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const markers = [
   { id: "sfo", label: "San Francisco", lon: -122.4, lat: 37.8, value: 38400 },
@@ -17,20 +16,15 @@ export default function DotMapDemo() {
   return (
     <Card className="w-full max-w-[448px]">
       <CardHeader>
-        <CardTitle>Active edge regions</CardTitle>
-        <CardDescription>Requests per minute by point of presence</CardDescription>
-        <CardAction>
-          <Badge tone="success" dot>
-            6 online
-          </Badge>
-        </CardAction>
+        <CardTitle>Studios</CardTitle>
+        <CardDescription>Visitors last month</CardDescription>
       </CardHeader>
       <CardContent>
         <DotMap
           markers={markers}
-          metricLabel="Requests / min"
+          metricLabel="Visitors"
           height={196}
-          label="Active edge regions dot map"
+          label="Studios around the world"
         />
       </CardContent>
     </Card>

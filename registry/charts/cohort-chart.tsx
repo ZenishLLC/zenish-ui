@@ -161,7 +161,7 @@ export function CohortChart({
                           dy="0.34em"
                           textAnchor="middle"
                           fontSize={11}
-                          fontWeight={cell.ci === 0 ? 600 : 500}
+                          fontWeight={cell.ci === 0 ? 500 : 500}
                           fill="var(--foreground)"
                           style={{ fontVariantNumeric: "tabular-nums" }}
                         >

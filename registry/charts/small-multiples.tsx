@@ -74,7 +74,7 @@ export function SmallMultiples({
       {({ width }) => {
         const cols = width < 300 ? 2 : columns;
         const rows = Math.max(1, Math.ceil(data.length / cols));
-        const chartH = Math.max(46, Math.floor((height - (rows - 1) * 8) / rows) - 34);
+        const chartH = Math.max(46, Math.floor((height - (rows - 1) * 20) / rows) - 26);
 
         return (
           <div
@@ -85,19 +85,18 @@ export function SmallMultiples({
             onFocus={onFocus}
             onBlur={onBlur}
             onPointerLeave={() => setActiveIndex(null)}
-            className="grid h-full w-full gap-2 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="grid h-full w-full gap-x-6 gap-y-5 rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
           >
             {data.map((series, si) => {
-              const color = getSeriesColor(si, series.color);
+              const color = getSeriesColor(0, series.color);
               const vals = series.values;
               const shownIdx = activeIndex ?? Math.max(0, vals.length - 1);
               const shownVal = vals[shownIdx] ?? 0;
 
-              const svgW = Math.max(80, Math.floor((width - (cols - 1) * 8) / cols) - 18);
-              const pad = 4;
-              const innerW = Math.max(20, svgW - pad * 2);
-              const innerH = Math.max(20, chartH - pad * 2);
+              const svgW = Math.max(80, Math.floor((width - (cols - 1) * 24) / cols));
+              const innerW = svgW;
+              const innerH = Math.max(20, chartH - 4);
               const yScale = buildLinearYScale(sharedDomain, innerH, 2);
               const xFor = (i: number) => (vals.length <= 1 ? innerW / 2 : (i / (vals.length - 1)) * innerW);
               const pts = vals.map((v, i) => ({ x: xFor(i), y: yScale(v) }));
@@ -121,11 +120,11 @@ export function SmallMultiples({
               return (
                 <div
                   key={series.id}
-                  className="flex min-w-0 flex-col justify-between rounded-xl border border-border bg-tray/50 px-2.5 py-2"
+                  className="flex min-w-0 flex-col justify-between"
                 >
-                  <div className="flex items-baseline justify-between gap-2 text-xs">
-                    <span className="truncate font-medium text-muted-foreground">{series.label}</span>
-                    <span className="shrink-0 font-semibold text-foreground tabular-nums">
+                  <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                    <span className="truncate text-muted-foreground">{series.label}</span>
+                    <span className="shrink-0 font-medium text-foreground tabular-nums">
                       {formatChartValue(shownVal, format)}
                     </span>
                   </div>
@@ -141,11 +140,12 @@ export function SmallMultiples({
                   >
                     <defs>
                       <linearGradient id={`${uid}-sm-${si}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={color} stopOpacity={0.28} />
+                        <stop offset="0%" stopColor={color} stopOpacity={0.16} />
                         <stop offset="100%" stopColor={color} stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
-                    <g transform={`translate(${pad},${pad})`}>
+                    <g transform="translate(0,3)">
+                      <line x1={0} x2={innerW} y1={innerH} y2={innerH} stroke="var(--border)" />
                       {areaD ? <path d={areaD} fill={`url(#${uid}-sm-${si})`} /> : null}
                       {lineD ? (
                         <path d={lineD} fill="none" stroke={color} strokeWidth={1.65} strokeLinecap="round" />

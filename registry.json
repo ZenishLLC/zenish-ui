@@ -439,8 +439,7 @@
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-utils",
         "ZenishLLC/zenish-ui/motion",
-        "ZenishLLC/zenish-ui/use-chart-interaction",
-        "ZenishLLC/zenish-ui/utils"
+        "ZenishLLC/zenish-ui/use-chart-interaction"
       ],
       "files": [
         {
@@ -2214,9 +2213,6 @@
       "type": "registry:block",
       "title": "Contact section",
       "description": "A contact form with a project brief and inline validation.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/button",
@@ -2389,7 +2385,6 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/shader-gradient",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3077,14 +3072,9 @@
       "type": "registry:block",
       "title": "Feature bento",
       "description": "An asymmetric group of feature previews.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/bar-chart",
-        "ZenishLLC/zenish-ui/beam",
         "ZenishLLC/zenish-ui/dot-map",
         "ZenishLLC/zenish-ui/reactions",
         "ZenishLLC/zenish-ui/utils"
@@ -3548,10 +3538,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/dot-field",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/rating",
         "ZenishLLC/zenish-ui/status-button",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -3602,10 +3589,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/shader-gradient",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3694,7 +3678,6 @@
       "title": "How it works",
       "description": "A numbered sequence with concrete examples.",
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3925,9 +3908,10 @@
       "type": "registry:block",
       "title": "Integrations grid",
       "description": "Searchable app connections with independent switches.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/switch",
         "ZenishLLC/zenish-ui/use-agent-value",
@@ -4645,9 +4629,6 @@
       "type": "registry:block",
       "title": "Newsletter signup",
       "description": "An email subscription form with a confirmation state.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/button",
@@ -5140,6 +5121,9 @@
       "type": "registry:block",
       "title": "Plan comparison",
       "description": "A compact feature matrix with labeled rows and columns.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5229,12 +5213,8 @@
       "type": "registry:block",
       "title": "Pricing table",
       "description": "Plans with switchable monthly and annual totals.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -5618,9 +5598,11 @@
         "motion"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-utils",
-        "ZenishLLC/zenish-ui/motion"
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/slider"
       ],
       "files": [
         {
@@ -5852,7 +5834,9 @@
         "motion"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
         "ZenishLLC/zenish-ui/chart-utils"
       ],
       "files": [
@@ -8361,9 +8345,6 @@
       "type": "registry:block",
       "title": "Waitlist",
       "description": "An illustrated early access form with a confirmation message.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/button",

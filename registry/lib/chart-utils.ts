@@ -35,7 +35,7 @@ export function getSeriesColor(index: number, color?: string): string {
 }
 
 export function mixColor(color: string, percent: number, base = "var(--card)"): string {
-  return `color-mix(in oklch, ${color} ${percent}%, ${base})`;
+  return `color-mix(in oklab, ${color} ${percent}%, ${base})`;
 }
 
 const numFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -165,4 +165,11 @@ export function createSeededRandom(seed: number): () => number {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** A bar with a softly rounded end and a square base, so it stands on its axis. */
+export function barPath(x: number, y: number, width: number, height: number, end: "top" | "bottom" | "right" | "left" = "top", radius = 3): string {
+  const r = Math.max(0, Math.min(radius, width / 2, height / 2));
+  const [tl, tr, br, bl] = { top: [r, r, 0, 0], bottom: [0, 0, r, r], right: [0, r, r, 0], left: [r, 0, 0, r] }[end] as [number, number, number, number];
+  return `M${x + tl} ${y}h${width - tl - tr}q${tr} 0 ${tr} ${tr}v${height - tr - br}q0 ${br} ${-br} ${br}h${-(width - br - bl)}q${-bl} 0 ${-bl} ${-bl}v${-(height - bl - tl)}q0 ${-tl} ${tl} ${-tl}z`;
 }

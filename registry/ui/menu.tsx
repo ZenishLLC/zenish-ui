@@ -64,7 +64,7 @@ export function MenuCheckboxItem({ className, children, ...props }: ComponentPro
   return (
     <MenuPrimitive.CheckboxItem className={cn(itemSurface, className)} {...props}>
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      <MenuPrimitive.CheckboxItemIndicator className="text-brand">
+      <MenuPrimitive.CheckboxItemIndicator className="text-foreground">
         <CheckIcon />
       </MenuPrimitive.CheckboxItemIndicator>
     </MenuPrimitive.CheckboxItem>
@@ -75,7 +75,7 @@ export function MenuRadioItem({ className, children, ...props }: ComponentProps<
   return (
     <MenuPrimitive.RadioItem className={cn(itemSurface, className)} {...props}>
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      <MenuPrimitive.RadioItemIndicator className="text-brand">
+      <MenuPrimitive.RadioItemIndicator className="text-foreground">
         <CheckIcon />
       </MenuPrimitive.RadioItemIndicator>
     </MenuPrimitive.RadioItem>

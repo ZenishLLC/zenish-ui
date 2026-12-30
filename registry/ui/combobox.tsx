@@ -40,7 +40,7 @@ function Options({ empty = "No matches. Try another word." }: { empty?: ReactNod
                   <span className="truncate">{option.label}</span>
                   {option.description ? <span className="truncate text-xs text-muted-foreground">{option.description}</span> : null}
                 </span>
-                <ComboboxPrimitive.ItemIndicator className="text-brand">
+                <ComboboxPrimitive.ItemIndicator className="text-foreground">
                   <CheckIcon />
                 </ComboboxPrimitive.ItemIndicator>
               </ComboboxPrimitive.Item>
