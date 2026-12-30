@@ -12,6 +12,14 @@ export const blocks: Category = {
     {"name": "verify-email", "title": "Verify email", "description": "Verify your email with inline validation and a confirmation.", "use": "enter the six digits from the message sent to lea@example.com."},
     {"name": "two-factor-setup", "title": "Two factor setup", "description": "Set up two-factor sign-in with inline validation and a confirmation.", "use": "add this setup key to your authenticator app, then enter its current code."},
     {"name": "workspace-switcher", "title": "Workspace switcher", "description": "A searchable list with an active workspace indicator.", "use": "switching between team accounts."},
-    {"name": "onboarding-checklist", "title": "Onboarding checklist", "description": "A setup checklist with live completion progress.", "use": "tracking the first tasks in a new workspace."}
+    {"name": "onboarding-checklist", "title": "Onboarding checklist", "description": "A setup checklist with live completion progress.", "use": "tracking the first tasks in a new workspace."},
+    {"name": "onboarding-flow", "title": "Onboarding flow", "description": "A three-step workspace setup with a review screen.", "use": "reviewing a new workspace before confirming."},
+    {"name": "import-wizard", "title": "Import wizard", "description": "CSV selection with duplicate handling and a final review.", "use": "reviewing a contact file before confirming."},
+    {"name": "settings-page", "title": "Settings page", "description": "Tabbed profile, notification and theme preferences.", "use": "editing personal settings."},
+    {"name": "notification-preferences", "title": "Notification preferences", "description": "Individual email preferences with a delivery schedule.", "use": "choosing which updates reach an inbox."},
+    {"name": "roles-permissions", "title": "Roles permissions", "description": "A role selector and editable permission list.", "use": "configuring workspace capabilities."},
+    {"name": "team-members", "title": "Team members", "description": "Member roles and pending invitations with duplicate checks.", "use": "managing a small team."},
+    {"name": "security-sessions", "title": "Security sessions", "description": "A device list with individual session revocation.", "use": "reviewing recent sign-ins."},
+    {"name": "danger-zone", "title": "Danger zone", "description": "A name-confirmed destructive action.", "use": "requesting workspace removal."}
   ],
 };

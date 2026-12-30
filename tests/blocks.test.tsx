@@ -31,3 +31,18 @@ it("quotes annual seats at the discounted rate", async () => {
   await userEvent.click(screen.getByText("Save estimate"));
   expect(select).toHaveBeenCalledWith(5, 720, "yearly");
 });
+import { OnboardingFlow } from "@/components/blocks/onboarding-flow";
+it("validates workspace details and retains them through review", async () => {
+  const save = vi.fn(),
+    user = userEvent.setup();
+  render(<OnboardingFlow onSubmit={save} />);
+  await user.click(screen.getByText("Continue"));
+  expect(screen.getByRole("alert")).toHaveTextContent("Enter a workspace name");
+  await user.type(screen.getByLabelText("Workspace name"), "Oak Press");
+  await user.click(screen.getByText("Continue"));
+  await user.click(screen.getByText("Review artwork"));
+  await user.click(screen.getByText("Continue"));
+  expect(screen.getByText("Oak Press")).toBeVisible();
+  await user.click(screen.getByText("Create workspace"));
+  expect(save).toHaveBeenCalledWith("Oak Press", "Review artwork");
+});

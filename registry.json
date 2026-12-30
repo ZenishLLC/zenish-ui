@@ -1335,6 +1335,30 @@
       ]
     },
     {
+      "name": "danger-zone",
+      "type": "registry:block",
+      "title": "Danger zone",
+      "description": "A name-confirmed destructive action.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert-dialog",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/danger-zone.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/danger-zone.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data table",
@@ -2043,6 +2067,31 @@
       ]
     },
     {
+      "name": "import-wizard",
+      "type": "registry:block",
+      "title": "Import wizard",
+      "description": "CSV selection with duplicate handling and a final review.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/file-upload",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/stepper",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/import-wizard.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/import-wizard.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "inline-citations",
       "type": "registry:component",
       "title": "Inline citations",
@@ -2571,6 +2620,30 @@
       ]
     },
     {
+      "name": "notification-preferences",
+      "type": "registry:block",
+      "title": "Notification preferences",
+      "description": "Individual email preferences with a delivery schedule.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/notification-preferences.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/notification-preferences.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number field",
@@ -2632,6 +2705,32 @@
           "path": "registry/blocks/onboarding-checklist.tsx",
           "type": "registry:block",
           "target": "components/blocks/onboarding-checklist.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "onboarding-flow",
+      "type": "registry:block",
+      "title": "Onboarding flow",
+      "description": "A three-step workspace setup with a review screen.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/stepper",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/onboarding-flow.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/onboarding-flow.tsx"
         }
       ],
       "categories": [
@@ -3136,6 +3235,29 @@
       ]
     },
     {
+      "name": "roles-permissions",
+      "type": "registry:block",
+      "title": "Roles permissions",
+      "description": "A role selector and editable permission list.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/roles-permissions.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/roles-permissions.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "run-controls",
       "type": "registry:component",
       "title": "Run controls",
@@ -3245,6 +3367,33 @@
       ]
     },
     {
+      "name": "security-sessions",
+      "type": "registry:block",
+      "title": "Security sessions",
+      "description": "A device list with individual session revocation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert-dialog",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/security-sessions.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/security-sessions.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented control",
@@ -3307,6 +3456,34 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "settings-page",
+      "type": "registry:block",
+      "title": "Settings page",
+      "description": "Tabbed profile, notification and theme preferences.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings-page.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/settings-page.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -3847,6 +4024,35 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "team-members",
+      "type": "registry:block",
+      "title": "Team members",
+      "description": "Member roles and pending invitations with duplicate checks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/team-members.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team-members.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
