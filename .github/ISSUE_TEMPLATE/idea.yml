@@ -1,0 +1,11 @@
+name: Suggest an item or change
+description: Something you needed and could not find.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you building, and what is missing?
+      description: Describe the job. We may already have an item that fits.
+    validations:
+      required: true

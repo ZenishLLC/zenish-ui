@@ -1,0 +1,23 @@
+name: Something is broken
+description: An item looks wrong, does not work or fails to install.
+labels: [bug]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Which item?
+      placeholder: date-picker
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps, a short code sample or a screenshot help most.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser and framework
+      placeholder: Safari 26, Next.js 16
