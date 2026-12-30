@@ -5,8 +5,8 @@ export default function KnowledgeSourcesDemo() {
     <KnowledgeSources
       defaultValue={["Field guide"]}
       sources={[
-        { name: "Field guide", detail: "24 pages · Updated today" },
-        { name: "Trip reports", detail: "42 documents · Updated yesterday" },
+        { name: "Field guide", detail: "24 pages on local trails" },
+        { name: "Trip reports", detail: "42 reports from this season" },
         { name: "Maps", detail: "Indexing 6 files", indexing: true },
       ]}
     />

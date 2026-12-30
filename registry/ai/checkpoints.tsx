@@ -1,8 +1,8 @@
 "use client";
 import { type ComponentProps } from "react";
-import { HistoryIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type CheckpointsProps = Omit<ComponentProps<"div">, keyof CheckpointsData> & CheckpointsData;
@@ -13,16 +13,15 @@ type CheckpointsData = {
 };
 export function Checkpoints({ items, current, onRestore, className, ...props }: CheckpointsProps) {
   return (
-    <div data-slot="checkpoints" className={cn("w-full max-w-sm min-w-0 text-sm wrap-anywhere", className)} {...props}>
+    <Card data-slot="checkpoints" className={cn("w-full max-w-md divide-y text-sm wrap-anywhere", className)} {...props}>
       {items.map((i) => (
-        <div key={i.id} className="flex items-center gap-3 border-b py-3 last:border-0">
-          <HistoryIcon className="size-4 shrink-0 text-muted-foreground" />
-          <div className="grow">
+        <div key={i.id} className="flex items-center gap-3 px-(--pad) py-3.5">
+          <div className="grow font-medium">
             {i.label}
-            <p className="text-xs text-muted-foreground">{i.time}</p>
+            <p className="text-[13px] font-normal text-muted-foreground">{i.time}</p>
           </div>
           {current === i.id ? (
-            <Badge>Current</Badge>
+            <Badge tone="success" dot>Current</Badge>
           ) : (
             <Button size="sm" variant="outline" onClick={() => onRestore(i.id)}>
               Restore
@@ -30,6 +29,6 @@ export function Checkpoints({ items, current, onRestore, className, ...props }: 
           )}
         </div>
       ))}
-    </div>
+    </Card>
   );
 }

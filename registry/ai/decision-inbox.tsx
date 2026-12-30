@@ -2,7 +2,7 @@
 import { type ComponentProps } from "react";
 import { ChevronRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type DecisionInboxProps = Omit<ComponentProps<"div">, keyof DecisionInboxData> & DecisionInboxData;
@@ -12,28 +12,28 @@ type DecisionInboxData = {
 };
 export function DecisionInbox({ items, onReview, className, ...props }: DecisionInboxProps) {
   return (
-    <div data-slot="decision-inbox" className={cn("w-full max-w-xs text-sm", className)} {...props}>
-      <h3 className="mb-2 flex items-center gap-2 font-medium">
-        Waiting for you <Badge>{items.length}</Badge>
+    <Card data-slot="decision-inbox" className={cn("w-full max-w-md divide-y text-sm wrap-anywhere", className)} {...props}>
+      <h3 className="px-(--pad) py-4 font-medium">
+        Waiting for your review
       </h3>
       {items.map((i) => (
         <Button
           variant="ghost"
           key={i.id}
           onClick={() => onReview(i.id)}
-          className="h-auto w-full justify-start gap-3 px-2 py-2 text-start whitespace-normal"
+          className="h-auto w-full justify-start gap-3 rounded-none px-(--pad) py-3.5 text-start whitespace-normal last:rounded-b-2xl focus-visible:-outline-offset-2"
         >
-          <span className="size-1.5 shrink-0 rounded-full bg-brand" />
           <span className="grow">
             {i.request}
-            <span className="block text-xs font-normal text-muted-foreground">
-              {i.actor} · {i.age}
+            <span className="mt-0.5 block text-[13px] font-normal text-muted-foreground">
+              {i.actor}
             </span>
           </span>
-          <ChevronRightIcon />
+          <span className="text-[13px] font-normal text-muted-foreground tabular-nums">{i.age}</span>
+          <ChevronRightIcon aria-hidden className="text-muted-foreground rtl:rotate-180" />
         </Button>
       ))}
-      {!items.length && <p>No pending decisions</p>}
-    </div>
+      {!items.length && <p className="px-(--pad) py-4 text-muted-foreground">No pending decisions</p>}
+    </Card>
   );
 }
