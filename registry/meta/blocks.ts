@@ -28,6 +28,15 @@ export const blocks: Category = {
     {"name": "project-list", "title": "Project list", "description": "A sortable project directory with search and status.", "use": "finding a project by client or title."},
     {"name": "task-detail", "title": "Task detail", "description": "Editable task title, owner and completion state.", "use": "tracking a production assignment."},
     {"name": "activity-feed", "title": "Activity feed", "description": "A dated timeline with a person filter.", "use": "reviewing recent workspace changes."},
-    {"name": "kanban-board", "title": "Kanban board", "description": "A board with drag and drop and keyboard-accessible move menus.", "use": "organizing tasks by production stage."}
+    {"name": "kanban-board", "title": "Kanban board", "description": "A board with drag and drop and keyboard-accessible move menus.", "use": "organizing tasks by production stage."},
+    {"name": "inbox", "title": "Inbox", "description": "Message previews and a reading pane with read indicators.", "use": "triaging incoming mail."},
+    {"name": "comment-thread", "title": "Comment thread", "description": "Attributed comments and a validated reply form.", "use": "discussing a proof."},
+    {"name": "support-chat", "title": "Support chat", "description": "A conversation with a reply composer and retry state.", "use": "answering support requests."},
+    {"name": "notification-center", "title": "Notification center", "description": "Read tracking and an unread filter.", "use": "catching up on account updates."},
+    {"name": "file-manager", "title": "File manager", "description": "Local file selection with a searchable list and removal.", "use": "assembling attachments for a project."},
+    {"name": "week-calendar", "title": "Week calendar", "description": "A navigable weekly agenda with dated events.", "use": "planning production slots."},
+    {"name": "booking-picker", "title": "Booking picker", "description": "A calendar and time slots with a confirmation step.", "use": "scheduling appointments."},
+    {"name": "customer-profile", "title": "Customer profile", "description": "Customer information, lifetime spend and order links.", "use": "reviewing a client relationship."},
+    {"name": "search-results", "title": "Search results", "description": "Live search with category filters and linked results.", "use": "searching across projects and documentation."}
   ],
 };
