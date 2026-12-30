@@ -237,14 +237,17 @@ it("recalculates the subtotal when cart lines change", async () => {
   expect(screen.getByRole("status")).toHaveTextContent("$48.00");
 });
 
-it("combines category and price filters and recovers from an empty result", async () => {
+it("combines category and price facets, updates filter chips, and recovers from empty state", async () => {
+  const user = userEvent.setup();
   render(<ProductGrid />);
-  await userEvent.click(screen.getByText("Prints"));
-  expect(screen.getByText("West Pier")).toBeVisible();
-  await userEvent.click(screen.getByText("Under $20"));
-  expect(screen.getByRole("status")).toHaveTextContent("No editions match");
-  await userEvent.click(screen.getByText("Books"));
-  expect(screen.getByText("Pocket atlas")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: /Metal/ }));
+  expect(screen.getByText("Gooseneck stovetop kettle")).toBeVisible();
+  await user.click(screen.getByRole("checkbox", { name: "Under $40" }));
+  expect(screen.getByText("No pieces match these filters")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Reset filters" }));
+  expect(screen.getByText("Stoneware espresso cup set")).toBeVisible();
+  await user.click(screen.getAllByRole("button", { name: "Quick add" })[0]!);
+  expect(screen.getByText("Bag (1)")).toBeVisible();
 });
 
 it("submits a complete one-time code including the leading zero", async () => {
