@@ -54,7 +54,7 @@ it("quotes annual seats at the discounted rate", async () => {
   render(<PricingCalculator onSelect={select} />);
   await userEvent.click(screen.getByLabelText("Increase"));
   await userEvent.click(screen.getByRole("radio", { name: "Yearly" }));
-  await userEvent.click(screen.getByText("Save estimate"));
+  await userEvent.click(screen.getByText("Continue with this plan"));
   expect(select).toHaveBeenCalledWith(5, 720, "yearly");
 });
 

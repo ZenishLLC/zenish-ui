@@ -1549,7 +1549,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/list-item",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -1645,8 +1644,6 @@
       "title": "Changelog",
       "description": "A release timeline with version numbers and dates.",
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
-        "ZenishLLC/zenish-ui/timeline",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3118,13 +3115,10 @@
       "title": "Feature tabs",
       "description": "Tabbed workflow examples with a sample record.",
       "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
-        "ZenishLLC/zenish-ui/progress",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3564,7 +3558,6 @@
       "registryDependencies": [
         "ZenishLLC/zenish-ui/area-chart",
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/utils"
@@ -5189,7 +5182,6 @@
       "description": "A seat estimate with annual and monthly billing.",
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/number-field",
         "ZenishLLC/zenish-ui/number-ticker",
@@ -7449,7 +7441,6 @@
       "title": "Team section",
       "description": "An editorial team introduction and roster.",
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
