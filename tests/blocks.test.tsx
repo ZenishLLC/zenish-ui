@@ -17,6 +17,9 @@ import { RolesPermissions } from "@/components/blocks/roles-permissions";
 import { TaskDetail } from "@/components/blocks/task-detail";
 import { FileManager } from "@/components/blocks/file-manager";
 import { SearchResults } from "@/components/blocks/search-results";
+import { ImportWizard } from "@/components/blocks/import-wizard";
+import { BookingPicker } from "@/components/blocks/booking-picker";
+import { NotificationCenter } from "@/components/blocks/notification-center";
 import { CartDrawer } from "@/components/blocks/cart-drawer";
 import { ProductGrid } from "@/components/blocks/product-grid";
 import { VerifyEmail } from "@/components/blocks/verify-email";
@@ -186,6 +189,41 @@ it("filters faceted search results and highlights matches", async () => {
   expect(screen.getByRole("status")).toHaveTextContent("8 results");
   await user.click(screen.getByRole("checkbox", { name: "Docs" }));
   expect(screen.getByRole("status")).toHaveTextContent("3 results");
+});
+
+it("maps CSV columns, resolves row errors, and completes import", async () => {
+  const user = userEvent.setup();
+  const submit = vi.fn();
+  render(<ImportWizard onSubmit={submit} />);
+  await user.click(screen.getByRole("button", { name: /Continue/ }));
+  expect(screen.getByText("Resolve validation errors")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: /Continue/ }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Fix or skip the 2 remaining row errors");
+  await user.clear(screen.getByLabelText("Email for Marcus Grant"));
+  await user.type(screen.getByLabelText("Email for Marcus Grant"), "marcus@cinder.example");
+  await user.click(screen.getAllByRole("button", { name: "Skip" })[1]!);
+  await user.click(screen.getByRole("button", { name: /Continue/ }));
+  expect(screen.getByText("Preview and duplicate handling")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Import 142 contacts" }));
+  expect(submit).toHaveBeenCalledOnce();
+  expect(screen.getByText(/142 contacts imported/)).toBeVisible();
+});
+
+it("completes booking picker steps and inline notification approvals", async () => {
+  const user = userEvent.setup();
+  const onBook = vi.fn();
+  render(<BookingPicker onBook={onBook} />);
+  await user.click(screen.getByRole("radio", { name: "10:30" }));
+  await user.click(screen.getByRole("button", { name: "Continue with 10:30" }));
+  await user.type(screen.getByLabelText("Your name"), "Jordan Patel");
+  await user.type(screen.getByLabelText("Work email"), "jordan@cedar.example");
+  await user.click(screen.getByRole("button", { name: "Confirm booking" }));
+  expect(onBook).toHaveBeenCalledOnce();
+  expect(screen.getByText("Booking confirmed")).toBeVisible();
+
+  render(<NotificationCenter />);
+  await user.click(screen.getAllByRole("button", { name: "Approve" })[0]!);
+  expect(screen.getByText("Approved")).toBeVisible();
 });
 
 it("recalculates the subtotal when cart lines change", async () => {
