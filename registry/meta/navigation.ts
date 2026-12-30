@@ -16,5 +16,6 @@ export const navigation: Category = {
     { name: "table-of-contents", title: "Table of contents", description: "Section links with a marker that follows the reader.", use: "docs and long articles.", keywords: ["toc", "scrollspy"] },
     { name: "bottom-nav", title: "Bottom navigation", description: "A floating tab bar whose active item widens to show its name.", use: "the main sections of a phone app.", avoid: "desktop; use sidebar.", keywords: ["tab bar", "mobile nav"] },
     { name: "menubar", title: "Menubar", description: "A row of menus like a desktop app.", use: "editors and tools with many commands.", avoid: "websites; use navigation-menu.", keywords: ["file menu", "desktop"] },
+    { name: "user-menu", title: "User menu", description: "An account button for a sidebar or header, with its menu.", use: "profile, settings and sign out.", keywords: ["account", "profile menu", "avatar menu"] },
   ],
 };

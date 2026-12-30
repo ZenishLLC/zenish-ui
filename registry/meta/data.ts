@@ -36,5 +36,10 @@ export const data: Category = {
     { name: "poll", title: "Poll", description: "A question whose results appear once someone votes.", use: "quick opinions inside a post or page.", keywords: ["vote", "survey"] },
     { name: "flip-card", title: "Flip card", description: "A card that turns over to show its back.", use: "flashcards and short reveals.", avoid: "information people need to compare.", keywords: ["flashcard", "3d"] },
     { name: "expandable-text", title: "Expandable text", description: "Long text that folds after a few lines and glides open.", use: "reviews, bios and descriptions.", keywords: ["read more", "truncate", "clamp"] },
+    { name: "collapsible", title: "Collapsible", description: "One section that opens and closes.", use: "advanced options and long details.", avoid: "several sections; use accordion.", keywords: ["disclosure", "toggle", "fold"] },
+    { name: "tree-table", title: "Tree table", description: "A table whose rows open to show their parts.", use: "budgets, bills of materials and nested totals.", avoid: "flat records; use data-table.", keywords: ["nested rows", "hierarchy", "treegrid"] },
+    { name: "link-card", title: "Link card", description: "A link shown with its picture, title and site.", use: "pasted links, related articles and resources.", avoid: "links inside a sentence; use hover-card.", keywords: ["unfurl", "bookmark", "embed"] },
+    { name: "masonry", title: "Masonry", description: "Uneven cards packed into even columns.", use: "photo boards and mixed notes.", avoid: "rows people compare; use a grid.", keywords: ["pinterest", "gallery", "waterfall"] },
+    { name: "terminal", title: "Terminal", description: "A command line session that types itself out.", use: "showing a command and its result on a docs or launch page.", avoid: "code people read closely; use code-block.", keywords: ["cli", "console", "command line"] },
   ],
 };

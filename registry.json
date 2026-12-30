@@ -1843,6 +1843,28 @@
       ]
     },
     {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "One section that opens and closes.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",
@@ -2891,6 +2913,27 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "expanding-search",
+      "type": "registry:ui",
+      "title": "Expanding search",
+      "description": "A search icon that opens into a field.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/expanding-search.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -3983,6 +4026,27 @@
       ]
     },
     {
+      "name": "link-card",
+      "type": "registry:ui",
+      "title": "Link card",
+      "description": "A link shown with its picture, title and site.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/link-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
       "name": "list-item",
       "type": "registry:ui",
       "title": "List item",
@@ -4100,6 +4164,24 @@
       ],
       "categories": [
         "motion"
+      ]
+    },
+    {
+      "name": "masonry",
+      "type": "registry:ui",
+      "title": "Masonry",
+      "description": "Uneven cards packed into even columns.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/masonry.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
       ]
     },
     {
@@ -5472,6 +5554,25 @@
       ],
       "categories": [
         "charts"
+      ]
+    },
+    {
+      "name": "range-histogram",
+      "type": "registry:ui",
+      "title": "Range histogram",
+      "description": "A range slider under the shape of the data.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/slider",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/range-histogram.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -7111,6 +7212,29 @@
       ]
     },
     {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "A command line session that types itself out.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/terminal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
       "name": "testimonial-spotlight",
       "type": "registry:block",
       "title": "Testimonial spotlight",
@@ -7536,6 +7660,28 @@
       ]
     },
     {
+      "name": "tree-table",
+      "type": "registry:ui",
+      "title": "Tree table",
+      "description": "A table whose rows open to show their parts.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/table",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tree-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
       "name": "tree-view",
       "type": "registry:ui",
       "title": "Tree view",
@@ -7709,6 +7855,29 @@
           "path": "registry/hooks/use-chart-size.ts",
           "type": "registry:hook"
         }
+      ]
+    },
+    {
+      "name": "user-menu",
+      "type": "registry:ui",
+      "title": "User menu",
+      "description": "An account button for a sidebar or header, with its menu.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/user-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "navigation"
       ]
     },
     {

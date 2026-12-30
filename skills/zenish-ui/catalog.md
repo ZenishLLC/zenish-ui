@@ -48,6 +48,8 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **mention-input**: A text box that finds people when you type @ and marks their names. Use it for comments and team messages.
 - **scrub-input**: A compact number field whose label is dragged to change it. Use it for size and position in design tools and inspectors. Not for ordinary forms; use number-field.
 - **shortcut-recorder**: A field that captures a key combination. Use it for letting people change keyboard shortcuts.
+- **expanding-search**: A search icon that opens into a field. Use it for search in a crowded toolbar. Not for pages where search is the main task; use input.
+- **range-histogram**: A range slider under the shape of the data. Use it for price and size filters. Not for ranges with no data to show; use slider.
 
 ## Navigation
 
@@ -62,6 +64,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **table-of-contents**: Section links with a marker that follows the reader. Use it for docs and long articles.
 - **bottom-nav**: A floating tab bar whose active item widens to show its name. Use it for the main sections of a phone app. Not for desktop; use sidebar.
 - **menubar**: A row of menus like a desktop app. Use it for editors and tools with many commands. Not for websites; use navigation-menu.
+- **user-menu**: An account button for a sidebar or header, with its menu. Use it for profile, settings and sign out.
 
 ## Overlays
 
@@ -124,6 +127,11 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **poll**: A question whose results appear once someone votes. Use it for quick opinions inside a post or page.
 - **flip-card**: A card that turns over to show its back. Use it for flashcards and short reveals. Not for information people need to compare.
 - **expandable-text**: Long text that folds after a few lines and glides open. Use it for reviews, bios and descriptions.
+- **collapsible**: One section that opens and closes. Use it for advanced options and long details. Not for several sections; use accordion.
+- **tree-table**: A table whose rows open to show their parts. Use it for budgets, bills of materials and nested totals. Not for flat records; use data-table.
+- **link-card**: A link shown with its picture, title and site. Use it for pasted links, related articles and resources. Not for links inside a sentence; use hover-card.
+- **masonry**: Uneven cards packed into even columns. Use it for photo boards and mixed notes. Not for rows people compare; use a grid.
+- **terminal**: A command line session that types itself out. Use it for showing a command and its result on a docs or launch page. Not for code people read closely; use code-block.
 
 ## AI and agents
 

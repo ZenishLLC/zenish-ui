@@ -34,5 +34,7 @@ export const forms: Category = {
     { name: "mention-input", title: "Mention input", description: "A text box that finds people when you type @ and marks their names.", use: "comments and team messages.", keywords: ["at mention", "autocomplete", "tagging"] },
     { name: "scrub-input", title: "Scrub input", description: "A compact number field whose label is dragged to change it.", use: "size and position in design tools and inspectors.", avoid: "ordinary forms; use number-field.", keywords: ["drag number", "inspector"] },
     { name: "shortcut-recorder", title: "Shortcut recorder", description: "A field that captures a key combination.", use: "letting people change keyboard shortcuts.", keywords: ["hotkey", "keybinding"] },
+    { name: "expanding-search", title: "Expanding search", description: "A search icon that opens into a field.", use: "search in a crowded toolbar.", avoid: "pages where search is the main task; use input.", keywords: ["search bar", "toolbar"] },
+    { name: "range-histogram", title: "Range histogram", description: "A range slider under the shape of the data.", use: "price and size filters.", avoid: "ranges with no data to show; use slider.", keywords: ["price filter", "distribution", "facet"] },
   ],
 };
