@@ -277,6 +277,28 @@
       ]
     },
     {
+      "name": "auto-height",
+      "type": "registry:ui",
+      "title": "Auto height",
+      "description": "A box that glides to the height of its content.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/auto-height.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -316,6 +338,27 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:ui",
+      "title": "Border beam",
+      "description": "A light that travels around an edge.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/border-beam.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -499,6 +542,21 @@
       ]
     },
     {
+      "name": "confetti",
+      "type": "registry:ui",
+      "title": "Confetti",
+      "description": "A burst of paper from a button or point.",
+      "files": [
+        {
+          "path": "registry/ui/confetti.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy button",
@@ -631,6 +689,27 @@
       ]
     },
     {
+      "name": "dot-field",
+      "type": "registry:ui",
+      "title": "Dot field",
+      "description": "A dot grid that parts around the pointer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dot-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -758,6 +837,28 @@
       ]
     },
     {
+      "name": "icon-swap",
+      "type": "registry:ui",
+      "title": "Icon swap",
+      "description": "One icon turning into another in place.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/icon-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "image-compare",
       "type": "registry:ui",
       "title": "Image compare",
@@ -840,6 +941,29 @@
       ]
     },
     {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "Like button",
+      "description": "A heart that pops, with a rolling count.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/number-ticker",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/like-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ]
+    },
+    {
       "name": "list-item",
       "type": "registry:ui",
       "title": "List item",
@@ -858,6 +982,45 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "magnetic",
+      "type": "registry:ui",
+      "title": "Magnetic",
+      "description": "A wrapper that pulls its child toward the pointer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/magnetic.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A looping row that pauses on hover and focus.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/marquee.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -940,6 +1103,28 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number ticker",
+      "description": "Digits that roll to a new value in any number format.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/number-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -1136,6 +1321,27 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "title": "Scroll progress",
+      "description": "A line that fills as the page scrolls.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scroll-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -1356,6 +1562,24 @@
       ]
     },
     {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "title": "Spotlight card",
+      "description": "A card whose edge lights up near the pointer.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/spotlight-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "stat",
       "type": "registry:ui",
       "title": "Stat",
@@ -1482,6 +1706,88 @@
       ]
     },
     {
+      "name": "text-morph",
+      "type": "registry:ui",
+      "title": "Text morph",
+      "description": "Text whose shared letters slide to their new place.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-morph.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "Text reveal",
+      "description": "Text that arrives word by word or letter by letter, once, in view.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "text-scramble",
+      "type": "registry:ui",
+      "title": "Text scramble",
+      "description": "Letters that settle from random glyphs.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-scramble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "text-shimmer",
+      "type": "registry:ui",
+      "title": "Text shimmer",
+      "description": "A light that passes across muted text.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/text-shimmer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -1522,6 +1828,27 @@
       ],
       "categories": [
         "actions"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt card",
+      "description": "A surface that leans toward the pointer with a soft glare.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tilt-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -1649,6 +1976,27 @@
       ],
       "categories": [
         "navigation"
+      ]
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:ui",
+      "title": "Typewriter",
+      "description": "Words typed and replaced in a slot that never changes width.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/typewriter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {

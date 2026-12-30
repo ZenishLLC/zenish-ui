@@ -19,5 +19,6 @@ export const actions: Category = {
     { name: "slide-to-confirm", title: "Slide to confirm", description: "A handle dragged across a track, with pending and done states.", use: "payments and other commitments, mostly on phones.", keywords: ["swipe to pay", "slide"] },
     { name: "reactions", title: "Reactions", description: "Emoji counts with rolling numbers and a springy picker.", use: "quick responses to messages and posts.", keywords: ["emoji", "like"] },
     { name: "theme-toggle", title: "Theme toggle", description: "Light, dark and system, remembered between visits.", use: "letting people choose a theme.", keywords: ["dark mode", "appearance"] },
+    { name: "like-button", title: "Like button", description: "A heart that pops, with a rolling count.", use: "liking or saving one thing.", avoid: "several kinds of response; use reactions.", keywords: ["heart", "favorite"] },
   ],
 };
