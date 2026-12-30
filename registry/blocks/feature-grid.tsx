@@ -1,51 +1,43 @@
-"use client";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { BellRingIcon, FileCheckIcon, HistoryIcon, KeyRoundIcon, LanguagesIcon, SearchIcon, ShareIcon, WifiOffIcon } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { BookIcon, CalendarIcon, CheckIcon, FolderIcon, LayersIcon, LockIcon } from "lucide-react";
-import { type ComponentProps } from "react";
 
-export type FeatureGridProps = Omit<ComponentProps<"section">, "heading" | "features"> & {
-  heading?: string;
-  features?: [string, string][];
+export type FeatureGridProps = Omit<ComponentProps<"section">, "title"> & {
+  title?: string;
+  description?: string;
+  features?: { icon: ReactNode; title: string; text: string }[];
 };
-export function FeatureGrid({
-  heading = "Everything between layout and delivery",
-  features = [
-    ["Job jackets", "Gather artwork, paper specs and delivery notes in one brief."],
-    ["Proof history", "Compare each revision with the last file you sent."],
-    ["Press calendar", "Reserve a slot before you promise a delivery date."],
-    ["Private links", "Share a proof without sharing your whole archive."],
-    ["Sign-offs", "Keep a dated record of who approved each page."],
-    ["Print archive", "Reorder a past edition with the original settings."],
-  ],
-  className,
-  ...rest
-}: FeatureGridProps) {
-  const icons = [FolderIcon, LayersIcon, CalendarIcon, LockIcon, CheckIcon, BookIcon];
+
+const defaultFeatures = [
+  { icon: <SearchIcon />, title: "Search inside scans", text: "Find a word in a photo of a page." },
+  { icon: <WifiOffIcon />, title: "Works offline", text: "Read and edit on a plane. It syncs when you land." },
+  { icon: <HistoryIcon />, title: "Every version kept", text: "Go back to any day, or to one paragraph." },
+  { icon: <ShareIcon />, title: "Links that expire", text: "Share for an hour, a week or until Friday." },
+  { icon: <FileCheckIcon />, title: "Signatures built in", text: "Send, sign and file without another tool." },
+  { icon: <LanguagesIcon />, title: "31 languages", text: "Translate a document and keep its layout." },
+  { icon: <BellRingIcon />, title: "Quiet reminders", text: "A nudge before a contract renews, not after." },
+  { icon: <KeyRoundIcon />, title: "Keys you hold", text: "Files are encrypted before they leave your device." },
+];
+
+/** Hairlines instead of boxes, so eight ideas read as one list. */
+export function FeatureGrid({ title = "The small things, done properly", description = "Folio handles the parts of paperwork that nobody wants to think about.", features = defaultFeatures, className, ...props }: FeatureGridProps) {
   return (
-    <section
-      data-slot="feature-grid"
-      className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-6xl",
-        className,
-      )}
-      {...rest}
-    >
-      <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map(([title, copy], i) => {
-          const SymbolIcon = icons[i % icons.length] ?? FolderIcon;
-          return (
-            <SpotlightCard key={title}>
-              <div className="p-6">
-                <SymbolIcon className="mb-10 size-6" />
-                <h3 className="text-lg font-medium">{title}</h3>
-                <p className="mt-2 leading-6 text-muted-foreground">{copy}</p>
-              </div>
-            </SpotlightCard>
-          );
-        })}
+    <section data-slot="feature-grid" className={cn("mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28", className)} {...props}>
+      <div className="mb-14 max-w-xl">
+        <h2 className="text-4xl/[1.08] font-medium tracking-[-0.03em] text-balance">{title}</h2>
+        <p className="mt-4 text-base/7 text-pretty text-muted-foreground">{description}</p>
       </div>
+      <ul className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+        {features.map((feature) => (
+          <li key={feature.title} className="group/feature border-b border-border py-7 sm:px-6 sm:odd:border-e lg:border-e lg:nth-[4n]:border-e-0 lg:nth-[4n+1]:ps-0 lg:nth-[4n]:pe-0 max-lg:sm:odd:ps-0 max-lg:sm:even:pe-0">
+            <span aria-hidden className="flex text-muted-foreground transition-colors duration-300 group-hover/feature:text-brand [&_svg]:size-5.5 [&_svg]:stroke-[1.6]">
+              {feature.icon}
+            </span>
+            <h3 className="mt-6 font-medium">{feature.title}</h3>
+            <p className="mt-1 text-pretty text-muted-foreground">{feature.text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

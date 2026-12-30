@@ -5,9 +5,13 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 const vertex = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-const fragment = `precision mediump float;
+const fragment = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 size;uniform float time;uniform vec3 a,b,c,d;uniform float grain;
-float hash(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5);}
+float hash(vec2 q){vec3 r=fract(vec3(q.xyx)*.1031);r+=dot(r,r.yzx+33.33);return fract((r.x+r.y)*r.z);}
 void main(){
   vec2 uv=gl_FragCoord.xy/size;float ratio=size.x/size.y;vec2 q=vec2(uv.x*ratio,uv.y);
   for(float i=1.;i<4.;i++){q.x+=.32/i*sin(i*1.7*q.y+time*.35+i);q.y+=.28/i*cos(i*1.5*q.x+time*.28);}

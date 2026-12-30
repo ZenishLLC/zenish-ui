@@ -53,7 +53,9 @@ for (const kind of Object.keys(types) as Kind[]) {
   }
 }
 
-const pkg = JSON.parse(read("package.json")) as { dependencies: Record<string, string> };
+const pkg = JSON.parse(read("package.json")) as { dependencies: Record<string, string>; devDependencies: Record<string, string> };
+/** Packages without bundled types need their @types package in the reader's project too. */
+const typesFor = (npm: string[]) => npm.map((name) => `@types/${name}`).filter((name) => pkg.devDependencies[name]);
 const builtin = new Set(["react", "react-dom", "next"]);
 
 function scan(code: string, where: string) {
@@ -152,6 +154,7 @@ function registryItem(item: (typeof items)[number], address: (name: string) => s
     title: item.info?.title ?? item.name,
     description: item.info?.description ?? "Shared helper used by Zenish components.",
     ...(item.npm.length ? { dependencies: item.npm } : {}),
+    ...(typesFor(item.npm).length ? { devDependencies: typesFor(item.npm) } : {}),
     ...(item.local.length ? { registryDependencies: item.local.map(address) } : {}),
     files: [
       {

@@ -1,70 +1,71 @@
-"use client";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { LayersIcon } from "lucide-react";
-import { type ComponentProps } from "react";
 
-export type SiteFooterProps = Omit<ComponentProps<"section">, "heading" | "description" | "groups"> & {
-  heading?: string;
-  description?: string;
-  groups?: { title: string; links: [string, string][] }[];
+export type SiteFooterProps = Omit<ComponentProps<"footer">, "children"> & {
+  brand?: string;
+  tagline?: string;
+  groups?: { title: string; links: { label: string; href: string }[] }[];
+  status?: { label: string; href: string };
+  legal?: { label: string; href: string }[];
+  /** Theme toggle, language menu or social links. */
+  extra?: ReactNode;
 };
+
+const links = (entries: string[]) => entries.map((label) => ({ label, href: `/${label.toLowerCase().replace(/\s+/g, "-")}` }));
+
 export function SiteFooter({
-  heading = "Fold",
-  description = "Production tools for small presses.",
+  brand = "Tern",
+  tagline = "Route planning for people who actually drive the van.",
   groups = [
-    {
-      title: "Explore",
-      links: [
-        ["Products", "/products"],
-        ["Pricing", "/pricing"],
-        ["Journal", "/journal"],
-        ["Studio", "/studio"],
-      ],
-    },
-    {
-      title: "Help",
-      links: [
-        ["Contact", "/contact"],
-        ["Print guide", "/guide"],
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        ["Privacy", "/privacy"],
-        ["Terms", "/terms"],
-      ],
-    },
+    { title: "Product", links: links(["Routes", "Drivers", "Tracking", "Billing", "Pricing"]) },
+    { title: "Learn", links: links(["Guides", "Events", "Updates", "API reference"]) },
+    { title: "Company", links: links(["About", "Careers", "Press", "Contact"]) },
   ],
+  status = { label: "Everything is running", href: "/status" },
+  legal = links(["Privacy", "Terms", "Security"]),
+  extra,
   className,
-  ...rest
+  ...props
 }: SiteFooterProps) {
+  const link = "w-fit rounded-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   return (
-    <section
-      data-slot="site-footer"
-      className={cn(
-        "mx-auto w-full px-5 py-12 text-sm [overflow-wrap:anywhere] sm:px-8 sm:py-20 max-w-6xl",
-        className,
-      )}
-      {...rest}
-    >
-      <footer className="grid grid-cols-2 gap-9 border-t pt-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <div className="col-span-2 md:col-span-1">
-          <LayersIcon aria-hidden className="mb-7 size-8" />
-          <h2 className="text-balance text-3xl font-medium tracking-tight">{heading}</h2>
-          <p className="mt-3 max-w-lg text-pretty leading-6 text-muted-foreground">{description}</p>
-        </div>
-        {groups.map((g) => (
-          <nav key={g.title} aria-label={g.title} className="flex flex-col items-start gap-4">
-            <h3 className="font-medium">{g.title}</h3>
-            {g.links.map(([label, url]) => (
-              <a key={url} href={url} className="text-muted-foreground hover:text-foreground">
-                {label}
-              </a>
+    <footer data-slot="site-footer" className={cn("w-full overflow-hidden border-t border-border", className)} {...props}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid gap-x-8 gap-y-12 py-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,2fr)]">
+          <div className="flex flex-col items-start">
+            <p className="max-w-64 text-lg/7 font-medium tracking-tight text-balance">{tagline}</p>
+            <a href={status.href} className={cn(link, "mt-6 flex items-center gap-2 text-[13px]")}>
+              <span aria-hidden className="size-2 rounded-full bg-success ring-4 ring-success/15" /> {status.label}
+            </a>
+          </div>
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {groups.map((group) => (
+              <nav key={group.title} aria-label={group.title} className="flex flex-col gap-3">
+                <h2 className="font-medium">{group.title}</h2>
+                {group.links.map((entry) => (
+                  <a key={entry.label} href={entry.href} className={link}>
+                    {entry.label}
+                  </a>
+                ))}
+              </nav>
             ))}
-          </nav>
-        ))}
-      </footer>
-    </section>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border py-6 text-[13px]">
+          <span className="text-muted-foreground">© {brand}</span>
+          {legal.map((entry) => (
+            <a key={entry.label} href={entry.href} className={link}>
+              {entry.label}
+            </a>
+          ))}
+          {extra ? <div className="ms-auto">{extra}</div> : null}
+        </div>
+      </div>
+      <svg aria-hidden viewBox="0 0 100 22" className="mx-auto block w-full max-w-6xl fill-foreground/5 select-none">
+        <text x="50" y="25" textAnchor="middle" fontSize="33" fontWeight="600" letterSpacing="-1.8" textLength={brand.length > 6 ? 98 : undefined} lengthAdjust="spacingAndGlyphs">
+          {brand}
+        </text>
+      </svg>
+    </footer>
   );
 }

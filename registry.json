@@ -300,6 +300,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-utils",
@@ -749,6 +752,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-scales",
@@ -1171,6 +1177,9 @@
       "dependencies": [
         "d3-shape"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-scales",
@@ -1196,6 +1205,9 @@
       "dependencies": [
         "d3-shape",
         "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -1487,6 +1499,9 @@
       "dependencies": [
         "d3-scale"
       ],
+      "devDependencies": [
+        "@types/d3-scale"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-utils"
       ],
@@ -1658,6 +1673,9 @@
       "dependencies": [
         "d3-shape",
         "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -1848,6 +1866,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-scales",
@@ -1930,6 +1951,9 @@
       "dependencies": [
         "d3-shape",
         "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -2107,6 +2131,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/shader-gradient",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2410,6 +2435,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-utils",
@@ -2708,8 +2736,16 @@
       "type": "registry:block",
       "title": "Feature bento",
       "description": "An asymmetric group of feature previews.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/bar-chart",
+        "ZenishLLC/zenish-ui/beam",
+        "ZenishLLC/zenish-ui/dot-map",
+        "ZenishLLC/zenish-ui/reactions",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2732,7 +2768,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/spotlight-card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2752,12 +2787,13 @@
       "title": "Feature tabs",
       "description": "Tabbed workflow examples with a sample record.",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/tabs",
-        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/progress",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2972,6 +3008,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-utils",
@@ -3085,7 +3124,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/dot-field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/rating",
+        "ZenishLLC/zenish-ui/status-button",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3108,12 +3151,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/area-chart",
         "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3136,7 +3178,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/shader-gradient",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3176,6 +3221,9 @@
       "description": "Multi-band folded area rows for compact comparison of positive and negative series.",
       "dependencies": [
         "d3-shape"
+      ],
+      "devDependencies": [
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -3631,6 +3679,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-scales",
@@ -3697,10 +3748,8 @@
       "type": "registry:block",
       "title": "Logo cloud",
       "description": "A responsive strip of typographic wordmarks.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/marquee",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -4262,6 +4311,10 @@
       "dependencies": [
         "d3-scale",
         "d3-shape"
+      ],
+      "devDependencies": [
+        "@types/d3-scale",
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -4874,6 +4927,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-utils",
@@ -4920,6 +4976,9 @@
       "dependencies": [
         "d3-shape",
         "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -5125,6 +5184,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-utils",
@@ -5241,6 +5303,9 @@
       "dependencies": [
         "d3-scale",
         "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-scale"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -5685,9 +5750,6 @@
       "type": "registry:block",
       "title": "Site footer",
       "description": "Grouped site links and a company signature.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5711,8 +5773,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/accordion",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/drawer",
+        "ZenishLLC/zenish-ui/navigation-menu",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5823,6 +5887,9 @@
       "dependencies": [
         "d3-shape"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-scales",
@@ -5908,6 +5975,9 @@
       "dependencies": [
         "d3-shape",
         "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-scales",
@@ -6081,8 +6151,11 @@
       "type": "registry:block",
       "title": "Stats band",
       "description": "A ruled strip of publication figures.",
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/number-ticker",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -6202,6 +6275,9 @@
         "d3-shape",
         "motion"
       ],
+      "devDependencies": [
+        "@types/d3-shape"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
         "ZenishLLC/zenish-ui/chart-scales",
@@ -6267,6 +6343,9 @@
       "dependencies": [
         "d3-shape",
         "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-shape"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/chart-frame",
@@ -6560,7 +6639,14 @@
       "type": "registry:block",
       "title": "Testimonial spotlight",
       "description": "A large pull quote paired with a print illustration.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/motion",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -6581,8 +6667,6 @@
       "description": "A responsive collection of attributed quotes.",
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/list-item",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [

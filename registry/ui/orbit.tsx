@@ -12,7 +12,7 @@ export type OrbitProps = Omit<ComponentProps<"div">, "children"> & {
 /** Items circle a center and stay upright. Pauses under the pointer. */
 export function Orbit({ className, center, rings, size = 300, style, ...props }: OrbitProps) {
   return (
-    <div data-slot="orbit" className={cn("group/orbit relative grid aspect-square max-w-full place-items-center overflow-clip [overflow-clip-margin:4px]", className)} style={{ width: size, ...style }} {...props}>
+    <div data-slot="orbit" className={cn("group/orbit relative grid aspect-square max-w-full place-items-center overflow-clip", className)} style={{ width: size, ...style }} {...props}>
       <style href="zenish-orbit" precedence="default">{"@keyframes zenish-orbit{to{rotate:360deg}}"}</style>
       <div className="relative z-1">{center}</div>
       {rings.map((ring, r) => {

@@ -9,7 +9,7 @@ export default function ScrubInputDemo() {
   const bind = (key: keyof typeof box) => ({ value: box[key], onValueChange: (value: number | null) => setBox({ ...box, [key]: value ?? 0 }) });
   return (
     <Card className="w-full max-w-md flex-row overflow-hidden">
-      <div className="grid h-56 flex-1 place-items-center overflow-hidden bg-tray">
+      <div className="grid h-56 flex-1 place-items-center overflow-hidden bg-foreground/4">
         <div className="bg-brand shadow-lg" style={{ width: box.w, height: box.h, borderRadius: box.r, rotate: `${box.a}deg` }} />
       </div>
       <div className="flex w-44 flex-col gap-3 border-s border-border p-3.5">
