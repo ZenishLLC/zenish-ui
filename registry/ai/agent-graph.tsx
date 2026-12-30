@@ -63,7 +63,7 @@ export function AgentGraph({
         {edges
           .filter(([a]) => a === current)
           .map(([, b]) => b)
-          .join(" and ") || "no other workers"}
+          .join(" and ") || "no other agents"}
       </p>
     </Card>
   );

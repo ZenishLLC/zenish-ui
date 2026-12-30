@@ -5,7 +5,8 @@ export default function ModelPickerDemo() {
   return (
     <Card className="w-full max-w-md gap-1 p-(--pad) text-sm">
       <h3 className="font-medium">Model for this conversation</h3>
-      <ModelPicker inline
+      <ModelPicker
+        inline
         defaultValue="large"
         models={[
           { id: "fast", name: "Fast", detail: "Short replies and quick edits" },

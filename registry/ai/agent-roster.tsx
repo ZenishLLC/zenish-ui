@@ -38,7 +38,7 @@ export function AgentRoster({
             {a.name}
             <span className="mt-0.5 block truncate text-[13px] font-normal text-muted-foreground">{a.task}</span>
           </span>
-          <AgentStatus className="w-20" state={a.state} />
+          <AgentStatus className="w-18" state={a.state} />
         </Button>
       ))}
     </Card>

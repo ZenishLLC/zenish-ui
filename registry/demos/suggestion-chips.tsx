@@ -12,19 +12,19 @@ export default function SuggestionChipsDemo() {
         <p className="mt-1 text-[13px] text-muted-foreground">Six transcripts from the checkout study</p>
       </div>
       <SuggestionChips
-          items={[
-            { label: "Summarize" },
-            { label: "Find themes" },
-            { label: "Draft a recap" },
-          ]}
-          onPick={set}
-        />
-        <Input
-          aria-label="Prompt"
-          placeholder="Ask about these interviews"
-          value={text}
-          onChange={(e) => set(e.target.value)}
-        />
+        items={[
+          { label: "Summarize" },
+          { label: "Find themes" },
+          { label: "Draft a recap" },
+        ]}
+        onPick={set}
+      />
+      <Input
+        aria-label="Prompt"
+        placeholder="Ask about these interviews"
+        value={text}
+        onChange={(e) => set(e.target.value)}
+      />
     </Card>
   );
 }

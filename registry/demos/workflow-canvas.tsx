@@ -32,19 +32,19 @@ export default function WorkflowCanvasDemo() {
   const [edges, setEdges] = useState(lines);
   return (
     <div className="p-4 sm:p-8">
-    <WorkflowCanvas
-      className="h-[min(42rem,90dvh)] md:h-[28rem]"
-      direction={vertical ? "down" : "right"}
-      label="Insurance claim"
-      nodes={vertical ? nodes.map((n) => ({ ...n, x: n.y, y: n.x / 2 })) : nodes}
-      edges={edges}
-      onNodesChange={(next) => setNodes(vertical ? next.map((n) => ({ ...n, x: n.y * 2, y: n.x })) : next)}
-      onConnect={(edge) => setEdges((list) => [...list, edge])}
-      onDelete={(id) => {
-        setNodes((list) => list.filter((node) => node.id !== id));
-        setEdges((list) => list.filter((edge) => edge.from !== id && edge.to !== id));
-      }}
-    />
+      <WorkflowCanvas
+        className="h-[min(42rem,90dvh)] md:h-[28rem]"
+        direction={vertical ? "down" : "right"}
+        label="Insurance claim"
+        nodes={vertical ? nodes.map((n) => ({ ...n, x: n.y, y: n.x / 2 })) : nodes}
+        edges={edges}
+        onNodesChange={(next) => setNodes(vertical ? next.map((n) => ({ ...n, x: n.y * 2, y: n.x })) : next)}
+        onConnect={(edge) => setEdges((list) => [...list, edge])}
+        onDelete={(id) => {
+          setNodes((list) => list.filter((node) => node.id !== id));
+          setEdges((list) => list.filter((edge) => edge.from !== id && edge.to !== id));
+        }}
+      />
     </div>
   );
 }

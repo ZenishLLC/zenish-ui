@@ -11,7 +11,7 @@ import { ChangeSummary } from "@/components/ai/change-summary";
 import { RunControls } from "@/components/ai/run-controls";
 import { TaskList } from "@/components/ai/task-list";
 import { TraceWaterfall } from "@/components/ai/trace-waterfall";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Stat } from "@/components/ui/stat";
@@ -43,7 +43,7 @@ export type AgentConsoleProps = {
 const defaultAgents: ConsoleAgent[] = [
   {
     name: "Mason",
-    goal: "Move refunds to their own worker",
+    goal: "Give refunds a separate worker",
     task: "Running tests",
     state: "working",
     elapsed: "6m 12s",
@@ -51,7 +51,7 @@ const defaultAgents: ConsoleAgent[] = [
     tokens: "212K",
     tasks: [
       { id: "read", label: "Read the refund service", done: true },
-      { id: "split", label: "Split the queue consumer", done: true },
+      { id: "split", label: "Move refunds to a separate queue", done: true },
       { id: "test", label: "Run the payment tests" },
       { id: "note", label: "Write the rollout note" },
     ],
@@ -76,7 +76,7 @@ const defaultAgents: ConsoleAgent[] = [
   {
     name: "Quill",
     goal: "Draft the February changelog",
-    task: "Waiting for approval",
+    task: "Needs approval",
     state: "blocked",
     elapsed: "3m 40s",
     cost: "$0.19",
@@ -117,8 +117,8 @@ const defaultAgents: ConsoleAgent[] = [
   },
 ];
 const defaultApprovals: ConsoleApproval[] = [
-  { id: "publish", agent: "Quill", action: "Publish the February changelog?", detail: "It goes live on the public site and to 2,140 subscribers.", approveLabel: "Publish" },
-  { id: "migrate", agent: "Mason", action: "Run the queue migration on staging?", detail: "Staging refunds pause for about a minute.", approveLabel: "Run migration" },
+  { id: "publish", agent: "Quill", action: "Publish the February changelog?", detail: "This will email 2,140 subscribers and update the site.", approveLabel: "Publish" },
+  { id: "migrate", agent: "Mason", action: "Update the staging queue?", detail: "Staging refunds pause for about a minute.", approveLabel: "Run migration" },
 ];
 
 export function AgentConsole({ title = "Agents", agents = defaultAgents, approvals = defaultApprovals, onDecide, onControl, onOpenFile }: AgentConsoleProps) {
@@ -142,17 +142,26 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
     onControl?.(agent.name, "resume");
   };
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_21rem]">
-      <aside className="border-b border-border bg-sidebar p-3 lg:border-e lg:border-b-0">
-        <h1 className="px-2.5 pt-1 pb-3 font-medium">{title}</h1>
-        <AgentRoster className="max-w-none" agents={agents.map((entry) => ({ name: entry.name, task: entry.task, state: paused.includes(entry.name) || stopped.includes(entry.name) ? "idle" : entry.state }))} value={agent.name} onValueChange={setName} />
+    <div data-slot="agent-console" className="mx-auto grid w-full max-w-6xl items-start gap-6 px-4 py-6 sm:px-6 sm:py-8 md:grid-cols-[19rem_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-x-8">
+      <aside className="min-w-0">
+        <h1 className="mb-4 text-2xl font-medium tracking-tight">{title}</h1>
+        <AgentRoster
+          className="max-w-none"
+          agents={agents.map((entry) => ({
+            name: entry.name,
+            task: stopped.includes(entry.name) ? "Stopped" : paused.includes(entry.name) ? "Paused" : entry.task,
+            state: paused.includes(entry.name) || stopped.includes(entry.name) ? "idle" : entry.state,
+          }))}
+          value={agent.name}
+          onValueChange={setName}
+        />
       </aside>
-      <main className="flex min-w-0 flex-col gap-6 p-4 sm:p-6">
-        <header className="flex flex-wrap items-start justify-between gap-4">
+      <main className="flex min-w-0 flex-col gap-6 md:col-start-2 md:row-span-2 md:row-start-1">
+        <header className="flex flex-wrap items-center justify-between gap-4 md:min-h-12">
           <div className="flex min-w-0 items-center gap-3">
-            <AgentAvatar name={agent.name} state={active && !isPaused ? "working" : "idle"} />
+            <AgentAvatar aria-hidden name={agent.name} className="size-11" />
             <div className="min-w-0">
-              <h2 className="text-lg/6 font-medium tracking-tight text-balance">{agent.goal}</h2>
+              <h2 className="text-xl/6 font-medium tracking-tight text-balance">{agent.goal}</h2>
               <p className="mt-0.5 flex items-center gap-2 text-[13px] text-muted-foreground">
                 {agent.name} <AgentStatus state={resting ? "idle" : agent.state} />
               </p>
@@ -161,6 +170,7 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
           {active ? (
             <RunControls
               paused={isPaused}
+              showElapsed={false}
               elapsed={agent.elapsed}
               onPause={() => { setPaused([...paused, agent.name]); onControl?.(agent.name, "pause"); }}
               onResume={resume}
@@ -172,21 +182,21 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
             </Button>
           ) : null}
         </header>
-        <div className="grid grid-cols-3 gap-4 border-y border-border py-4">
+        <Card className="grid grid-cols-3 divide-x py-4 [&>*]:px-3 sm:[&>*]:px-(--pad)">
           <Stat label="Elapsed" value={agent.elapsed} />
           <Stat label="Tokens" value={agent.tokens} />
           <Stat label="Cost" value={agent.cost} />
-        </div>
-        <Tabs key={agent.name} defaultValue="trace" className="gap-5">
+        </Card>
+        <Tabs key={agent.name} defaultValue="trace" className="gap-4">
           <TabsList variant="underline" aria-label="Run details">
             <Tab value="trace">Trace</Tab>
-            <Tab value="log">Log</Tab>
+            <Tab value="log">Activity</Tab>
             <Tab value="changes">
-              Changes <Badge size="sm">{agent.files.length}</Badge>
+              Changes ({agent.files.length})
             </Tab>
           </TabsList>
           <TabsPanel value="trace">
-            <TraceWaterfall className="max-w-none" spans={agent.spans} unit="s" />
+            <TraceWaterfall className="max-w-none" defaultValue={agent.spans.at(-1)?.id} spans={agent.spans} unit="s" />
           </TabsPanel>
           <TabsPanel value="log">
             <ActivityLog className="max-w-none" events={agent.events} />
@@ -195,25 +205,35 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
             {agent.files.length ? <ChangeSummary className="max-w-none" files={agent.files} onSelect={(path) => onOpenFile?.(path)} /> : <EmptyState title="No files changed" description="This run only read the project." />}
           </TabsPanel>
         </Tabs>
-      </main>
-      <aside aria-label="Your attention" className="flex min-w-0 flex-col gap-8 border-t border-border p-4 sm:p-6 lg:col-start-2 xl:col-start-3 xl:border-s xl:border-t-0 xl:p-5">
-        <section aria-labelledby="needs-you">
-          <h2 id="needs-you" className="mb-3 flex items-center gap-2 text-sm font-medium">
-            Needs you {pending.length ? <Badge tone="brand" size="sm">{pending.length}</Badge> : null}
-          </h2>
-          {pending.length ? (
-            <div className="flex flex-col gap-3">
-              {pending.map((item) => (
-                <ApprovalCard key={item.id} className="max-w-none" action={item.action} detail={<>{item.detail} Asked by {item.agent}.</>} approveLabel={item.approveLabel} rejectLabel="Not now" onApprove={() => decide(item.id, true)} onReject={() => decide(item.id, false)} />
-              ))}
-            </div>
-          ) : (
-            <p className="rounded-xl bg-tray px-4 py-6 text-center text-[13px] text-muted-foreground" role="status">Nothing is waiting on you.</p>
-          )}
-        </section>
         <section aria-label={`${agent.name}'s plan`}>
           <TaskList key={agent.name} className="max-w-none" tasks={agent.tasks} defaultValue={agent.tasks.filter((task) => task.done).map((task) => task.id)} />
         </section>
+      </main>
+      <aside aria-labelledby="needs-you" className="min-w-0">
+        <h2 id="needs-you" className="mb-3 text-sm font-medium">Waiting for your review</h2>
+        {pending.length ? (
+          <Card className="divide-y">
+            {pending.map((item) => (
+              <div key={item.id} className="pt-4">
+                <div className="flex items-center gap-2 px-(--pad) text-[13px] text-muted-foreground">
+                  <AgentAvatar aria-hidden name={item.agent} className="size-5" />
+                  {item.agent}
+                </div>
+                <ApprovalCard
+                  className="max-w-none rounded-none border-0 bg-transparent pt-2 shadow-none"
+                  action={item.action}
+                  detail={item.detail}
+                  approveLabel={item.approveLabel}
+                  rejectLabel="Not now"
+                  onApprove={() => decide(item.id, true)}
+                  onReject={() => decide(item.id, false)}
+                />
+              </div>
+            ))}
+          </Card>
+        ) : (
+          <p className="py-4 text-[13px] text-muted-foreground" role="status">Nothing is waiting on you.</p>
+        )}
       </aside>
     </div>
   );

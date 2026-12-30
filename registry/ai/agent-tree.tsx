@@ -10,7 +10,7 @@ export type AgentTreeProps = Omit<ComponentProps<"ul">, keyof AgentTreeData> & A
 type AgentTreeData = { nodes: AgentNode[] };
 export function AgentTree({ nodes, className, ...props }: AgentTreeProps) {
   return (
-    <ul data-slot="agent-tree" className={cn("w-full max-w-md rounded-2xl border bg-card px-(--pad) py-1 text-sm wrap-anywhere shadow-xs [--pad:1.25rem]", className)} {...props}>
+    <ul data-slot="agent-tree" className={cn("w-full max-w-md divide-y rounded-2xl border bg-card px-(--pad) py-1 text-sm wrap-anywhere shadow-xs [--pad:1.25rem]", className)} {...props}>
       {nodes.map((n) => (
         <li key={n.name}>
           <Collapsible.Root defaultOpen>

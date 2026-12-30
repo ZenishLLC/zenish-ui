@@ -68,12 +68,21 @@ export function TraceWaterfall({
                     style={{ insetInlineStart: (s.start / end) * 100 + "%", width: (s.duration / end) * 100 + "%" }}
                     className={cn(
                       "absolute h-full min-w-px truncate rounded-md border-e-2 border-card text-start text-xs transition-colors hover:brightness-95 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-ring",
+                      layout === "waterfall" && !s.lane && "@container/bar overflow-visible",
                       chosen === s.id
-                        ? "bg-[color-mix(in_oklab,var(--brand)_17%,var(--card))] font-medium text-foreground before:absolute before:inset-y-0 before:start-0 before:w-1 before:bg-brand"
+                        ? "bg-[color-mix(in_oklab,var(--brand)_17%,var(--card))] font-medium text-foreground before:absolute before:inset-y-0 before:start-0 before:w-1 before:rounded-s-md before:bg-brand"
                         : "bg-[color-mix(in_oklab,var(--foreground)_8%,var(--card))] text-foreground",
                     )}
                   >
-                    <span className="px-2">{s.label}</span>
+                    <span className={cn(
+                      "block truncate px-2",
+                      layout === "waterfall" && !s.lane && [
+                        "@max-[4rem]/bar:absolute @max-[4rem]/bar:top-1/2 @max-[4rem]/bar:max-w-24 @max-[4rem]/bar:-translate-y-1/2 @max-[4rem]/bar:bg-card",
+                        s.start / end < 0.5 ? "@max-[4rem]/bar:start-full" : "@max-[4rem]/bar:end-full",
+                      ],
+                    )}>
+                      {s.label}
+                    </span>
                   </button>
                 </Tooltip>
               ))}
