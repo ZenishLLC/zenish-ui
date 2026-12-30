@@ -29,6 +29,7 @@ export function RadialMenu({ children, items, className }: RadialMenuProps) {
         <ContextMenu.Positioner align="center" side="bottom" sideOffset={-100} collisionPadding={8} className="z-50 outline-none">
           <ContextMenu.Popup className="relative size-50 rounded-full outline-none transition-[opacity,scale,rotate] duration-250 ease-out data-ending-style:scale-80 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-60 data-starting-style:-rotate-20 data-starting-style:opacity-0">
             <svg viewBox="0 0 200 200" className="absolute inset-0 overflow-visible drop-shadow-lg" aria-hidden>
+              <circle cx="100" cy="100" r="66" fill="none" strokeWidth="64" className="stroke-popover" />
               {items.map((item, i) => (
                 <path key={item.label} d={wedge(i)} strokeWidth="4" strokeLinejoin="round" className={cn("transition-colors duration-150", at === item.label ? "fill-brand stroke-brand" : "fill-popover stroke-popover")} />
               ))}

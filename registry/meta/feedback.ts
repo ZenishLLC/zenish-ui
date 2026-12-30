@@ -15,5 +15,6 @@ export const feedback: Category = {
     { name: "countdown", title: "Countdown", description: "Days to seconds with rolling digits.", use: "launches, sales and deadlines.", keywords: ["timer", "clock"] },
     { name: "loader", title: "Loader", description: "Six animated ways to wait that scale with text.", use: "a page, panel or button that is loading.", avoid: "content whose shape is known; use skeleton.", keywords: ["spinner", "dots", "loading animation"] },
     { name: "notification-stack", title: "Notification stack", description: "Notifications resting in a pile that fans out, with swipe to dismiss.", use: "grouping several notices from one source.", avoid: "a full history; use notification-center.", keywords: ["notifications", "pile", "ios"] },
+    { name: "pull-to-refresh", title: "Pull to refresh", description: "A scroll area that reloads when pulled past its top.", use: "feeds and lists on phones.", keywords: ["refresh", "mobile"] },
   ],
 };

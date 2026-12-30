@@ -89,6 +89,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **countdown**: Days to seconds with rolling digits. Use it for launches, sales and deadlines.
 - **loader**: Six animated ways to wait that scale with text. Use it for a page, panel or button that is loading. Not for content whose shape is known; use skeleton.
 - **notification-stack**: Notifications resting in a pile that fans out, with swipe to dismiss. Use it for grouping several notices from one source. Not for a full history; use notification-center.
+- **pull-to-refresh**: A scroll area that reloads when pulled past its top. Use it for feeds and lists on phones.
 
 ## Data display
 
@@ -122,6 +123,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **device-frame**: A browser window or phone around your content. Use it for screenshots on marketing pages.
 - **poll**: A question whose results appear once someone votes. Use it for quick opinions inside a post or page.
 - **flip-card**: A card that turns over to show its back. Use it for flashcards and short reveals. Not for information people need to compare.
+- **expandable-text**: Long text that folds after a few lines and glides open. Use it for reviews, bios and descriptions.
 
 ## AI and agents
 
@@ -199,6 +201,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **email-draft**: Editable recipient, subject and body with an explicit send action. Use it for reviewing a generated email before sending.
 - **comparison-answer**: A side-by-side feature table with a recommendation. Use it for answering a choice between alternatives.
 - **ai-edit**: Selection-based rewrite previews with accept and reject controls. Use it for editing a passage without replacing the surrounding text.
+- **workflow-canvas**: A pannable canvas of nodes people can move, connect and watch run. Use it for building automations and agent flows. Not for a fixed picture of a flow; use agent-graph.
 
 ## Charts
 
@@ -247,6 +250,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **dot-globe**: Canvas-rendered orthographic dotted world globe with drag rotation, hubs and geodesic arcs. Use it for showcasing global edge networks, distributed traffic or regional presence. Not for precise regional comparisons where all continents must be visible at once (use dot-map).
 - **network-graph**: Deterministic node-link topology graph with ego-network hover and keyboard highlighting. Use it for mapping service dependencies, entity links or small cluster topologies. Not for strict directional pipelines with flow magnitudes (use sankey-chart).
 - **dot-map**: Schematic SVG world dot grid with glowing regional markers and hover inspection. Use it for displaying global locations, points of presence or regional activity in one view. Not for choropleth country shading or street-level mapping.
+- **gantt-chart**: Tasks on a time line with progress, owners and dependencies. Use it for project plans and schedules. Not for a single list of dates; use timeline.
 
 ## Motion and text
 
@@ -274,6 +278,9 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **shader-gradient**: Slow ribbons of color drawn on the GPU. Use it for the backdrop of one hero or cover. Not for behind body text.
 - **sound**: Twelve quiet interface sounds with a remembered mute. Use it for optional feedback for key moments. Not for every click; people will turn it off.
 - **progressive-blur**: Blur that builds up toward one edge. Use it for the end of a scrolling list or text over a picture.
+- **image-trail**: Pictures that fall behind the pointer as it moves. Use it for a portfolio or launch page moment. Not for product screens.
+- **halftone**: A picture rebuilt from dots in the text color. Use it for portraits and covers with a print feel. Not for pictures people need to see in detail.
+- **prize-wheel**: A wheel that spins to a result your server picked. Use it for giveaways and playful rewards. Not for anything involving money without legal review.
 
 ## Dashboards and agent screens
 

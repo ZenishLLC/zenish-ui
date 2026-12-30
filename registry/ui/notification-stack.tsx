@@ -43,7 +43,7 @@ export function NotificationStack({ items, onDismiss, onClear, onSelect, title, 
               layout={!reduce}
               inert={!spread && i > 0}
               initial={{ opacity: 0, y: -24, scale: 0.94 }}
-              animate={{ opacity: !spread && i > 2 ? 0 : 1, y: 0, scale: spread ? 1 : 1 - Math.min(i, 3) * 0.05 }}
+              animate={{ opacity: !spread && i > 2 ? 0 : 1, y: spread ? 0 : Math.min(i, 3) * 10, scale: spread ? 1 : 1 - Math.min(i, 3) * 0.05 }}
               exit={{ opacity: 0, x: 60 }}
               transition={spring}
               drag={spread && !reduce ? "x" : false}
@@ -51,8 +51,8 @@ export function NotificationStack({ items, onDismiss, onClear, onSelect, title, 
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.7}
               onDragEnd={(_, info) => Math.abs(info.offset.x) > 90 && onDismiss(item.id)}
-              style={{ gridRow: spread ? i + 1 : 1, gridColumn: 1, zIndex: items.length - i, marginTop: spread ? (i ? 8 : 0) : Math.min(i, 3) * 11 }}
-              className="group/note relative touch-pan-y rounded-2xl border border-border bg-popover text-popover-foreground shadow-md"
+              style={{ gridRow: spread ? i + 1 : 1, gridColumn: 1, zIndex: items.length - i, marginTop: spread && i ? 8 : 0 }}
+              className="group/note relative origin-bottom touch-pan-y rounded-2xl border border-border bg-popover text-popover-foreground shadow-md"
             >
               <button
                 type="button"

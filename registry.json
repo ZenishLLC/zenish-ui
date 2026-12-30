@@ -2796,6 +2796,24 @@
       ]
     },
     {
+      "name": "expandable-text",
+      "type": "registry:ui",
+      "title": "Expandable text",
+      "description": "Long text that folds after a few lines and glides open.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/expandable-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
       "name": "faq-section",
       "type": "registry:block",
       "title": "FAQ section",
@@ -3124,6 +3142,26 @@
       ]
     },
     {
+      "name": "gantt-chart",
+      "type": "registry:component",
+      "title": "Gantt chart",
+      "description": "Tasks on a time line with progress, owners and dependencies.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/gantt-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/gantt-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "gauge",
       "type": "registry:component",
       "title": "Gauge",
@@ -3192,6 +3230,24 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "halftone",
+      "type": "registry:ui",
+      "title": "Halftone",
+      "description": "A picture rebuilt from dots in the text color.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/halftone.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -3471,6 +3527,28 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:ui",
+      "title": "Image trail",
+      "description": "Pictures that fall behind the pointer as it moves.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/image-trail.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -4842,6 +4920,28 @@
       ]
     },
     {
+      "name": "prize-wheel",
+      "type": "registry:ui",
+      "title": "Prize wheel",
+      "description": "A wheel that spins to a result your server picked.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/prize-wheel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "product-grid",
       "type": "registry:block",
       "title": "Product grid",
@@ -5061,6 +5161,31 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:ui",
+      "title": "Pull to refresh",
+      "description": "A scroll area that reloads when pulled past its top.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pull-to-refresh.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
       ]
     },
     {
@@ -7874,6 +7999,30 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "workflow-canvas",
+      "type": "registry:component",
+      "title": "Workflow canvas",
+      "description": "A pannable canvas of nodes people can move, connect and watch run.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/workflow-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/ai/workflow-canvas.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {

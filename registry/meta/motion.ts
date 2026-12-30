@@ -29,5 +29,8 @@ export const motion: Category = {
     { name: "shader-gradient", title: "Shader gradient", description: "Slow ribbons of color drawn on the GPU.", use: "the backdrop of one hero or cover.", avoid: "behind body text.", keywords: ["webgl", "background", "mesh gradient"] },
     { name: "sound", title: "Sound", description: "Twelve quiet interface sounds with a remembered mute.", use: "optional feedback for key moments.", avoid: "every click; people will turn it off.", keywords: ["audio", "feedback", "ui sounds"] },
     { name: "progressive-blur", title: "Progressive blur", description: "Blur that builds up toward one edge.", use: "the end of a scrolling list or text over a picture.", keywords: ["fade", "blur", "scroll edge"] },
+    { name: "image-trail", title: "Image trail", description: "Pictures that fall behind the pointer as it moves.", use: "a portfolio or launch page moment.", avoid: "product screens.", keywords: ["cursor", "hover"] },
+    { name: "halftone", title: "Halftone", description: "A picture rebuilt from dots in the text color.", use: "portraits and covers with a print feel.", avoid: "pictures people need to see in detail.", keywords: ["dots", "print", "image effect"] },
+    { name: "prize-wheel", title: "Prize wheel", description: "A wheel that spins to a result your server picked.", use: "giveaways and playful rewards.", avoid: "anything involving money without legal review.", keywords: ["spin", "giveaway", "game"] },
   ],
 };

@@ -448,5 +448,6 @@ export const agents: Category = {
       description: "Selection-based rewrite previews with accept and reject controls.",
       use: "editing a passage without replacing the surrounding text.",
     },
+    { name: "workflow-canvas", title: "Workflow canvas", description: "A pannable canvas of nodes people can move, connect and watch run.", use: "building automations and agent flows.", avoid: "a fixed picture of a flow; use agent-graph.", keywords: ["node editor", "flow builder", "automation"] },
   ],
 };

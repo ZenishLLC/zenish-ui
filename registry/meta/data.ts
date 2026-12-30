@@ -35,5 +35,6 @@ export const data: Category = {
     { name: "device-frame", title: "Device frame", description: "A browser window or phone around your content.", use: "screenshots on marketing pages.", keywords: ["mockup", "browser", "phone"] },
     { name: "poll", title: "Poll", description: "A question whose results appear once someone votes.", use: "quick opinions inside a post or page.", keywords: ["vote", "survey"] },
     { name: "flip-card", title: "Flip card", description: "A card that turns over to show its back.", use: "flashcards and short reveals.", avoid: "information people need to compare.", keywords: ["flashcard", "3d"] },
+    { name: "expandable-text", title: "Expandable text", description: "Long text that folds after a few lines and glides open.", use: "reviews, bios and descriptions.", keywords: ["read more", "truncate", "clamp"] },
   ],
 };
