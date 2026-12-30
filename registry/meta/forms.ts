@@ -31,5 +31,8 @@ export const forms: Category = {
     { name: "signature-pad", title: "Signature pad", description: "A pad that turns drawing into smooth vector paths, with undo.", use: "signing agreements and deliveries.", keywords: ["sign", "draw"] },
     { name: "wheel-picker", title: "Wheel picker", description: "A drum of options that snaps into place.", use: "times, dates and sizes on phones.", avoid: "long lists on desktop; use select.", keywords: ["ios picker", "drum", "scroll picker"] },
     { name: "filter-chips", title: "Filter chips", description: "Toggles that join into one shape when neighbors are on.", use: "quick filters above a list.", avoid: "one choice from a set; use segmented-control.", keywords: ["tags", "multi-select", "filters"] },
+    { name: "mention-input", title: "Mention input", description: "A text box that finds people when you type @ and marks their names.", use: "comments and team messages.", keywords: ["at mention", "autocomplete", "tagging"] },
+    { name: "scrub-input", title: "Scrub input", description: "A compact number field whose label is dragged to change it.", use: "size and position in design tools and inspectors.", avoid: "ordinary forms; use number-field.", keywords: ["drag number", "inspector"] },
+    { name: "shortcut-recorder", title: "Shortcut recorder", description: "A field that captures a key combination.", use: "letting people change keyboard shortcuts.", keywords: ["hotkey", "keybinding"] },
   ],
 };

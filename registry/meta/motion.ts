@@ -21,5 +21,12 @@ export const motion: Category = {
     { name: "icon-swap", title: "Icon swap", description: "One icon turning into another in place.", use: "toggles such as play and pause.", keywords: ["icon morph", "transition"] },
     { name: "auto-height", title: "Auto height", description: "A box that glides to the height of its content.", use: "forms and panels whose content changes.", keywords: ["resize", "animate height"] },
     { name: "scroll-progress", title: "Scroll progress", description: "A line that fills as the page scrolls.", use: "long articles.", keywords: ["reading progress"] },
+    { name: "split-flap", title: "Split flap", description: "Letters that flip like a departure board.", use: "arrivals, scores and short status text.", avoid: "sentences.", keywords: ["flip board", "airport", "flap"] },
+    { name: "card-stack", title: "Card stack", description: "Cards resting in a pile that slide out when picked.", use: "passes, cards and tickets.", avoid: "long lists.", keywords: ["wallet", "pile"] },
+    { name: "orbit", title: "Orbit", description: "Items circling a center while staying upright.", use: "showing what connects to a product.", avoid: "navigation.", keywords: ["integrations", "circle"] },
+    { name: "beam", title: "Beam", description: "A line between two elements with light moving along it.", use: "diagrams of how systems connect.", keywords: ["connector", "integration", "data flow"] },
+    { name: "spoiler", title: "Spoiler", description: "Words hidden under dust that scatters when pressed.", use: "answers, plot twists and surprises.", avoid: "private data; do not send it to the page at all.", keywords: ["hidden text", "reveal", "particles"] },
+    { name: "shader-gradient", title: "Shader gradient", description: "Slow ribbons of color drawn on the GPU.", use: "the backdrop of one hero or cover.", avoid: "behind body text.", keywords: ["webgl", "background", "mesh gradient"] },
+    { name: "sound", title: "Sound", description: "Twelve quiet interface sounds with a remembered mute.", use: "optional feedback for key moments.", avoid: "every click; people will turn it off.", keywords: ["audio", "feedback", "ui sounds"] },
   ],
 };

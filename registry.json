@@ -976,6 +976,27 @@
       ]
     },
     {
+      "name": "beam",
+      "type": "registry:ui",
+      "title": "Beam",
+      "description": "A line between two elements with light moving along it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/beam.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "beeswarm",
       "type": "registry:component",
       "title": "Beeswarm",
@@ -1302,6 +1323,28 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "Card stack",
+      "description": "Cards resting in a pile that slide out when picked.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -2946,6 +2989,30 @@
       ]
     },
     {
+      "name": "gooey-menu",
+      "type": "registry:ui",
+      "title": "Gooey menu",
+      "description": "Actions that pull out of one round button like drops of ink.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/tooltip",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/gooey-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ]
+    },
+    {
       "name": "guardrail-funnel",
       "type": "registry:component",
       "title": "Guardrail funnel",
@@ -3736,6 +3803,27 @@
       ]
     },
     {
+      "name": "mention-input",
+      "type": "registry:ui",
+      "title": "Mention input",
+      "description": "A text box that finds people when you type @ and marks their names.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/mention-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -4146,6 +4234,24 @@
       ],
       "categories": [
         "blocks"
+      ]
+    },
+    {
+      "name": "orbit",
+      "type": "registry:ui",
+      "title": "Orbit",
+      "description": "Items circling a center while staying upright.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/orbit.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -4652,6 +4758,37 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "qr",
+      "type": "registry:lib",
+      "title": "qr",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/lib/qr.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR code",
+      "description": "A real, scannable code in dots or squares, with room for a mark.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/qr",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
       ]
     },
     {
@@ -5190,6 +5327,27 @@
       ]
     },
     {
+      "name": "scrub-input",
+      "type": "registry:ui",
+      "title": "Scrub input",
+      "description": "A compact number field whose label is dragged to change it.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scrub-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
       "name": "search-results",
       "type": "registry:block",
       "title": "Search results",
@@ -5354,6 +5512,51 @@
       ],
       "categories": [
         "blocks"
+      ]
+    },
+    {
+      "name": "shader-gradient",
+      "type": "registry:ui",
+      "title": "Shader gradient",
+      "description": "Slow ribbons of color drawn on the GPU.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/shader-gradient.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:ui",
+      "title": "Shortcut recorder",
+      "description": "A field that captures a key combination.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/kbd",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/shortcut-recorder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -5661,6 +5864,21 @@
       ]
     },
     {
+      "name": "sound",
+      "type": "registry:ui",
+      "title": "Sound",
+      "description": "Twelve quiet interface sounds with a remembered mute.",
+      "files": [
+        {
+          "path": "registry/ui/sound.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "source-cards",
       "type": "registry:component",
       "title": "Source cards",
@@ -5778,6 +5996,48 @@
       ]
     },
     {
+      "name": "split-flap",
+      "type": "registry:ui",
+      "title": "Split flap",
+      "description": "Letters that flip like a departure board.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/split-flap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
+      "name": "spoiler",
+      "type": "registry:ui",
+      "title": "Spoiler",
+      "description": "Words hidden under dust that scatters when pressed.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/spoiler.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
+      ]
+    },
+    {
       "name": "spotlight-card",
       "type": "registry:ui",
       "title": "Spotlight card",
@@ -5834,6 +6094,30 @@
       ],
       "categories": [
         "marketing"
+      ]
+    },
+    {
+      "name": "status-button",
+      "type": "registry:ui",
+      "title": "Status button",
+      "description": "A button that goes from label to progress to result, changing width as it moves.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/status-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
       ]
     },
     {
@@ -6025,6 +6309,28 @@
       ],
       "categories": [
         "blocks"
+      ]
+    },
+    {
+      "name": "swipe-actions",
+      "type": "registry:ui",
+      "title": "Swipe actions",
+      "description": "A row that slides aside to show its actions.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/swipe-actions.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
       ]
     },
     {
@@ -6598,6 +6904,31 @@
       "files": [
         {
           "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
+      ]
+    },
+    {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "A spotlight that steps through parts of the page.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tour.tsx",
           "type": "registry:ui"
         }
       ],

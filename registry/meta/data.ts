@@ -26,5 +26,6 @@ export const data: Category = {
     { name: "json-viewer", title: "JSON viewer", description: "A folding tree of JSON with copy.", use: "API responses, logs and settings.", keywords: ["code", "tree", "debug"] },
     { name: "swipe-deck", title: "Swipe deck", description: "Cards thrown left or right, with buttons and undo.", use: "quick yes or no sorting.", keywords: ["tinder", "cards", "triage"] },
     { name: "audio-player", title: "Audio player", description: "Playback with seeking, speed and skip.", use: "podcasts, music and recordings.", avoid: "short clips in a chat; use voice-note.", keywords: ["podcast", "music"] },
+    { name: "qr-code", title: "QR code", description: "A real, scannable code in dots or squares, with room for a mark.", use: "opening a link or joining a network from a phone.", keywords: ["barcode", "scan"] },
   ],
 };

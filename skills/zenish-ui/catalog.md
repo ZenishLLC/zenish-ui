@@ -13,6 +13,9 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **reactions**: Emoji counts with rolling numbers and a springy picker. Use it for quick responses to messages and posts.
 - **theme-toggle**: Light, dark and system, remembered between visits. Use it for letting people choose a theme.
 - **like-button**: A heart that pops, with a rolling count. Use it for liking or saving one thing. Not for several kinds of response; use reactions.
+- **status-button**: A button that goes from label to progress to result, changing width as it moves. Use it for saving, sending and publishing. Not for actions that open something; use button.
+- **gooey-menu**: Actions that pull out of one round button like drops of ink. Use it for two to four quick actions floating over content. Not for long lists; use menu.
+- **swipe-actions**: A row that slides aside to show its actions. Use it for archive and delete in lists on phones.
 
 ## Forms
 
@@ -42,6 +45,9 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **signature-pad**: A pad that turns drawing into smooth vector paths, with undo. Use it for signing agreements and deliveries.
 - **wheel-picker**: A drum of options that snaps into place. Use it for times, dates and sizes on phones. Not for long lists on desktop; use select.
 - **filter-chips**: Toggles that join into one shape when neighbors are on. Use it for quick filters above a list. Not for one choice from a set; use segmented-control.
+- **mention-input**: A text box that finds people when you type @ and marks their names. Use it for comments and team messages.
+- **scrub-input**: A compact number field whose label is dragged to change it. Use it for size and position in design tools and inspectors. Not for ordinary forms; use number-field.
+- **shortcut-recorder**: A field that captures a key combination. Use it for letting people change keyboard shortcuts.
 
 ## Navigation
 
@@ -65,6 +71,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **popover**: A small anchored panel for settings or a short form. Use it for controls that belong to one button. Not for plain text hints; use tooltip.
 - **hover-card**: A preview that appears when someone rests on a link. Use it for previewing a person, page or record behind a link. Not for information found nowhere else.
 - **command-palette**: A keyboard-first search over commands, with groups and shortcuts. Use it for fast access to actions and pages in an app.
+- **tour**: A spotlight that steps through parts of the page. Use it for introducing a new screen in under five steps. Not for permanent help; use tooltip or docs.
 
 ## Feedback
 
@@ -100,6 +107,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **json-viewer**: A folding tree of JSON with copy. Use it for API responses, logs and settings.
 - **swipe-deck**: Cards thrown left or right, with buttons and undo. Use it for quick yes or no sorting.
 - **audio-player**: Playback with seeking, speed and skip. Use it for podcasts, music and recordings. Not for short clips in a chat; use voice-note.
+- **qr-code**: A real, scannable code in dots or squares, with room for a mark. Use it for opening a link or joining a network from a phone.
 
 ## AI and agents
 
@@ -244,6 +252,13 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **icon-swap**: One icon turning into another in place. Use it for toggles such as play and pause.
 - **auto-height**: A box that glides to the height of its content. Use it for forms and panels whose content changes.
 - **scroll-progress**: A line that fills as the page scrolls. Use it for long articles.
+- **split-flap**: Letters that flip like a departure board. Use it for arrivals, scores and short status text. Not for sentences.
+- **card-stack**: Cards resting in a pile that slide out when picked. Use it for passes, cards and tickets. Not for long lists.
+- **orbit**: Items circling a center while staying upright. Use it for showing what connects to a product. Not for navigation.
+- **beam**: A line between two elements with light moving along it. Use it for diagrams of how systems connect.
+- **spoiler**: Words hidden under dust that scatters when pressed. Use it for answers, plot twists and surprises. Not for private data; do not send it to the page at all.
+- **shader-gradient**: Slow ribbons of color drawn on the GPU. Use it for the backdrop of one hero or cover. Not for behind body text.
+- **sound**: Twelve quiet interface sounds with a remembered mute. Use it for optional feedback for key moments. Not for every click; people will turn it off.
 
 ## Dashboards and agent screens
 

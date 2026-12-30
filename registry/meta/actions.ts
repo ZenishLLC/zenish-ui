@@ -20,5 +20,8 @@ export const actions: Category = {
     { name: "reactions", title: "Reactions", description: "Emoji counts with rolling numbers and a springy picker.", use: "quick responses to messages and posts.", keywords: ["emoji", "like"] },
     { name: "theme-toggle", title: "Theme toggle", description: "Light, dark and system, remembered between visits.", use: "letting people choose a theme.", keywords: ["dark mode", "appearance"] },
     { name: "like-button", title: "Like button", description: "A heart that pops, with a rolling count.", use: "liking or saving one thing.", avoid: "several kinds of response; use reactions.", keywords: ["heart", "favorite"] },
+    { name: "status-button", title: "Status button", description: "A button that goes from label to progress to result, changing width as it moves.", use: "saving, sending and publishing.", avoid: "actions that open something; use button.", keywords: ["loading button", "stateful button", "async"] },
+    { name: "gooey-menu", title: "Gooey menu", description: "Actions that pull out of one round button like drops of ink.", use: "two to four quick actions floating over content.", avoid: "long lists; use menu.", keywords: ["fab", "speed dial", "liquid"] },
+    { name: "swipe-actions", title: "Swipe actions", description: "A row that slides aside to show its actions.", use: "archive and delete in lists on phones.", keywords: ["swipe to delete", "list row"] },
   ],
 };

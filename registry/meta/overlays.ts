@@ -13,5 +13,6 @@ export const overlays: Category = {
     { name: "popover", title: "Popover", description: "A small anchored panel for settings or a short form.", use: "controls that belong to one button.", avoid: "plain text hints; use tooltip.", keywords: ["dropdown"] },
     { name: "hover-card", title: "Hover card", description: "A preview that appears when someone rests on a link.", use: "previewing a person, page or record behind a link.", avoid: "information found nowhere else.", keywords: ["preview", "link preview"] },
     { name: "command-palette", title: "Command palette", description: "A keyboard-first search over commands, with groups and shortcuts.", use: "fast access to actions and pages in an app.", keywords: ["cmdk", "spotlight", "search"] },
+    { name: "tour", title: "Tour", description: "A spotlight that steps through parts of the page.", use: "introducing a new screen in under five steps.", avoid: "permanent help; use tooltip or docs.", keywords: ["onboarding", "walkthrough", "coach marks"] },
   ],
 };
