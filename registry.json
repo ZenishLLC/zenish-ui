@@ -211,6 +211,33 @@
       }
     },
     {
+      "name": "activity-rings",
+      "type": "registry:component",
+      "title": "Activity rings",
+      "description": "Concentric goal progress rings paired with a tabular target readout.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/activity-rings.tsx",
+          "type": "registry:component",
+          "target": "components/charts/activity-rings.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "area-chart",
       "type": "registry:component",
       "title": "Area chart",
@@ -337,6 +364,31 @@
       ]
     },
     {
+      "name": "brush-chart",
+      "type": "registry:component",
+      "title": "Brush chart",
+      "description": "Focus-and-context time series chart with a draggable overview zoom window.",
+      "dependencies": [
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/brush-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/brush-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "bump-chart",
       "type": "registry:component",
       "title": "Bump chart",
@@ -401,6 +453,28 @@
           "path": "registry/charts/calendar-heatmap.tsx",
           "type": "registry:component",
           "target": "components/charts/calendar-heatmap.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "type": "registry:component",
+      "title": "Candlestick chart",
+      "description": "Financial OHLC candle chart with bullish/bearish coloring and crosshair inspection.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/candlestick-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/candlestick-chart.tsx"
         }
       ],
       "categories": [
@@ -880,6 +954,32 @@
       ]
     },
     {
+      "name": "order-book",
+      "type": "registry:component",
+      "title": "Order book",
+      "description": "Cumulative bid and ask market depth chart with mid-price divider and spread readout.",
+      "dependencies": [
+        "d3-scale",
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/order-book.tsx",
+          "type": "registry:component",
+          "target": "components/charts/order-book.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "race-bar-chart",
       "type": "registry:component",
       "title": "Race bar chart",
@@ -949,6 +1049,57 @@
           "path": "registry/charts/radial-chart.tsx",
           "type": "registry:component",
           "target": "components/charts/radial-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "range-area-chart",
+      "type": "registry:component",
+      "title": "Range area chart",
+      "description": "Forecast fan chart combining observed actuals, median line and confidence bands.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/range-area-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/range-area-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "realtime-chart",
+      "type": "registry:component",
+      "title": "Realtime chart",
+      "description": "Canvas-backed live streaming telemetry chart with pause/resume and reduced-motion support.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/realtime-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/realtime-chart.tsx"
         }
       ],
       "categories": [
@@ -1324,6 +1475,26 @@
       ]
     },
     {
+      "name": "uptime-bars",
+      "type": "registry:component",
+      "title": "Uptime bars",
+      "description": "Daily availability status strip with incident tooltips and rolling uptime percentage.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/uptime-bars.tsx",
+          "type": "registry:component",
+          "target": "components/charts/uptime-bars.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "use-chart-interaction",
       "type": "registry:hook",
       "title": "use-chart-interaction",
@@ -1361,6 +1532,28 @@
           "path": "registry/lib/utils.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "volume-profile",
+      "type": "registry:component",
+      "title": "Volume profile",
+      "description": "Horizontal price-bucketed buy/sell volume histogram marking Point of Control and value area.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/volume-profile.tsx",
+          "type": "registry:component",
+          "target": "components/charts/volume-profile.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {

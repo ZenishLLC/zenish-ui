@@ -149,8 +149,8 @@ export function ConnectedScatter({
                       {isEndpoint ? (
                         <text
                           x={pt.sx}
-                          y={pt.sy - 9}
-                          textAnchor={pt.sx > innerW * 0.8 ? "end" : pt.sx < innerW * 0.2 ? "start" : "middle"}
+                          y={pt.sy > innerH * 0.55 ? pt.sy + 15 : pt.sy - 9}
+                          textAnchor={pt.sx > innerW * 0.78 ? "end" : pt.sx < innerW * 0.22 ? "start" : "middle"}
                           fontSize={11}
                           fontWeight={i === pts.length - 1 ? 600 : 400}
                           fill={i === pts.length - 1 ? "var(--foreground)" : "var(--muted-foreground)"}
