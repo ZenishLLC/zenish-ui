@@ -16,7 +16,7 @@ export async function Code({ code, lang = "tsx", className }: { code: string; la
 export function Command({ value, className }: { value: string; className?: string }) {
   return (
     <div className={cn("flex min-w-0 items-center rounded-xl border border-border bg-card py-1.5 ps-3.5 pe-1.5 shadow-xs", className)}>
-      <code dir="ltr" tabIndex={0} className="min-w-0 flex-1 overflow-x-auto py-1 font-mono text-[12.5px] whitespace-nowrap outline-none [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-ring">
+      <code dir="ltr" tabIndex={0} className="min-w-0 flex-1 overflow-x-auto py-1 font-mono text-xs whitespace-nowrap outline-none [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-ring">
         {value}
       </code>
       <CopyButton value={value} aria-label="Copy command" />

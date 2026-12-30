@@ -11,22 +11,22 @@ import { allItems, catalog, installCommand } from "@/site/lib/catalog";
 
 /** Column by column, so tall and short pieces interlock. */
 const wall = [
-  ["prompt-input", "area-chart", "date-picker", "reactions"],
+  ["prompt-input", "area-chart", "date-picker", "timeline"],
   ["tool-call", "calendar", "slider", "trace-waterfall"],
   ["donut-chart", "approval-card", "number-ticker", "file-upload"],
 ];
 const heights: Record<string, string> = {
-  "prompt-input": "h-60",
+  "prompt-input": "h-56",
   "area-chart": "h-84",
-  "date-picker": "h-56",
-  reactions: "h-44",
-  "tool-call": "h-64",
+  "date-picker": "h-52",
+  timeline: "h-84",
+  "tool-call": "h-60",
   calendar: "h-92",
-  slider: "h-52",
-  "trace-waterfall": "h-72",
-  "donut-chart": "h-84",
-  "approval-card": "h-60",
-  "number-ticker": "h-52",
+  slider: "h-56",
+  "trace-waterfall": "h-68",
+  "donut-chart": "h-92",
+  "approval-card": "h-56",
+  "number-ticker": "h-48",
   "file-upload": "h-80",
 };
 const find = (name: string) => allItems.find((item) => item.name === name);

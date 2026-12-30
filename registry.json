@@ -340,6 +340,37 @@
       ]
     },
     {
+      "name": "agent-console",
+      "type": "registry:block",
+      "title": "Agent console",
+      "description": "A team of agents with live progress, a trace of each run and approvals to answer.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/activity-log",
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/agent-roster",
+        "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/approval-card",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/change-summary",
+        "ZenishLLC/zenish-ui/empty-state",
+        "ZenishLLC/zenish-ui/run-controls",
+        "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/task-list",
+        "ZenishLLC/zenish-ui/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/agent-console.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/agent-console.tsx"
+        }
+      ],
+      "categories": [
+        "dashboards"
+      ]
+    },
+    {
       "name": "agent-graph",
       "type": "registry:component",
       "title": "Agent graph",
@@ -560,6 +591,34 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "analytics-dashboard",
+      "type": "registry:block",
+      "title": "Analytics dashboard",
+      "description": "Metrics that double as tabs for one large chart, with ranked lists below.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/bar-list",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/line-chart",
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/analytics-dashboard.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/analytics-dashboard.tsx"
+        }
+      ],
+      "categories": [
+        "dashboards"
       ]
     },
     {
@@ -1156,6 +1215,38 @@
       ]
     },
     {
+      "name": "chat-app",
+      "type": "registry:block",
+      "title": "Chat app",
+      "description": "Chat history, a conversation with tool calls and sources, and a composer that streams a reply.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/chat-history",
+        "ZenishLLC/zenish-ui/message",
+        "ZenishLLC/zenish-ui/message-actions",
+        "ZenishLLC/zenish-ui/message-scroller",
+        "ZenishLLC/zenish-ui/model-picker",
+        "ZenishLLC/zenish-ui/prompt-input",
+        "ZenishLLC/zenish-ui/sidebar",
+        "ZenishLLC/zenish-ui/source-cards",
+        "ZenishLLC/zenish-ui/suggestion-chips",
+        "ZenishLLC/zenish-ui/tool-call"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/chat-app.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/chat-app.tsx"
+        }
+      ],
+      "categories": [
+        "dashboards"
+      ]
+    },
+    {
       "name": "chat-history",
       "type": "registry:component",
       "title": "Chat history",
@@ -1552,6 +1643,38 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "dashboard-overview",
+      "type": "registry:block",
+      "title": "Overview dashboard",
+      "description": "A business home with key figures, revenue by period, top products and recent orders.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/area-chart",
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/bar-list",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/data-table",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/sidebar",
+        "ZenishLLC/zenish-ui/sparkline",
+        "ZenishLLC/zenish-ui/stat"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/dashboard-overview.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dashboard-overview.tsx"
+        }
+      ],
+      "categories": [
+        "dashboards"
       ]
     },
     {
@@ -2012,6 +2135,35 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "finance-dashboard",
+      "type": "registry:block",
+      "title": "Finance dashboard",
+      "description": "Balance, cash flow, budgets and searchable transactions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/bar-chart",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/data-table",
+        "ZenishLLC/zenish-ui/number-ticker",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/finance-dashboard.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/finance-dashboard.tsx"
+        }
+      ],
+      "categories": [
+        "dashboards"
       ]
     },
     {
@@ -3984,6 +4136,36 @@
       ]
     },
     {
+      "name": "status-page",
+      "type": "registry:block",
+      "title": "Status page",
+      "description": "Overall health, uptime per service and an incident history.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/dialog",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/timeline",
+        "ZenishLLC/zenish-ui/uptime-bars",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/status-page.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/status-page.tsx"
+        }
+      ],
+      "categories": [
+        "dashboards"
+      ]
+    },
+    {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
@@ -4644,6 +4826,32 @@
       ],
       "categories": [
         "charts"
+      ]
+    },
+    {
+      "name": "usage-dashboard",
+      "type": "registry:block",
+      "title": "AI usage dashboard",
+      "description": "Spend against a limit, tokens by model and cost by project.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/bar-chart",
+        "ZenishLLC/zenish-ui/bar-list",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/data-table",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/usage-dashboard.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/usage-dashboard.tsx"
+        }
+      ],
+      "categories": [
+        "dashboards"
       ]
     },
     {

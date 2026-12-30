@@ -79,6 +79,17 @@ async function worker() {
       await tab.waitForFunction(() => !document.querySelector("[data-preview]") || !!document.querySelector("[data-preview] [data-ready]"), undefined, { timeout: 10_000 });
       await tab.evaluate(() => document.fonts.ready);
       await tab.waitForTimeout(900);
+      if (page) {
+        // Previews load as they come near, so walk the page once.
+        await tab.evaluate(async () => {
+          for (let y = 0; y < document.body.scrollHeight; y += 500) {
+            scrollTo(0, y);
+            await new Promise((done) => setTimeout(done, 60));
+          }
+          scrollTo(0, 0);
+        });
+        await tab.waitForTimeout(1200);
+      }
       if (open) {
         await tab.evaluate(() => document.querySelectorAll("[aria-hidden=true]").forEach((e) => e.setAttribute("data-always-hidden", "")));
         await tab.locator("main button, main [role=combobox]").first().click();

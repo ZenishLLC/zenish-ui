@@ -229,3 +229,13 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **icon-swap**: One icon turning into another in place. Use it for toggles such as play and pause.
 - **auto-height**: A box that glides to the height of its content. Use it for forms and panels whose content changes.
 - **scroll-progress**: A line that fills as the page scrolls. Use it for long articles.
+
+## Dashboards and agent screens
+
+- **dashboard-overview**: A business home with key figures, revenue by period, top products and recent orders. Use it for the first page of a store or SaaS admin.
+- **analytics-dashboard**: Metrics that double as tabs for one large chart, with ranked lists below. Use it for website and product analytics.
+- **finance-dashboard**: Balance, cash flow, budgets and searchable transactions. Use it for banking, bookkeeping and spend tools.
+- **usage-dashboard**: Spend against a limit, tokens by model and cost by project. Use it for showing teams what their model usage costs.
+- **status-page**: Overall health, uptime per service and an incident history. Use it for telling customers whether a service is working.
+- **chat-app**: Chat history, a conversation with tool calls and sources, and a composer that streams a reply. Use it for the main screen of an AI assistant.
+- **agent-console**: A team of agents with live progress, a trace of each run and approvals to answer. Use it for supervising several agents at once.

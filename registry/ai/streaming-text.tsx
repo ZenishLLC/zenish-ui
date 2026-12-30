@@ -1,10 +1,24 @@
 "use client";
-import { type ComponentProps } from "react";
+import { type ComponentProps, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export type StreamingTextProps = Omit<ComponentProps<"span">, keyof StreamingTextData> & StreamingTextData;
 type StreamingTextData = { text: string; streaming?: boolean; lines?: number };
 export function StreamingText({ text, streaming = true, lines = 1, className, ...props }: StreamingTextProps) {
+  // Only text that streamed is announced. Older messages stay plain, so a long chat has one live region.
+  const [live, setLive] = useState(streaming);
+  if (streaming && !live) setLive(true);
+  if (!live) {
+    return (
+      <span
+        data-slot="streaming-text"
+        className={cn("block max-w-sm whitespace-pre-wrap text-sm leading-6 wrap-anywhere", className)}
+        {...props}
+      >
+        {text}
+      </span>
+    );
+  }
   return (
     <span
       data-slot="streaming-text"
