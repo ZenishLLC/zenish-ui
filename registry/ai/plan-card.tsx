@@ -2,25 +2,26 @@
 import { type ComponentProps } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type PlanCardProps = Omit<ComponentProps<"div">, keyof PlanCardData> & PlanCardData;
 type PlanCardData = { goal: string; steps: string[]; onStart: () => void; onRevise: () => void };
 export function PlanCard({ goal, steps, onStart, onRevise, className, ...props }: PlanCardProps) {
   return (
-    <div
+    <Card
       data-slot="plan-card"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card p-4 text-sm shadow-sm wrap-anywhere",
+        "w-full max-w-md p-(--pad) text-sm wrap-anywhere",
         className,
       )}
       {...props}
     >
       <h3 className="font-medium">{goal}</h3>
-      <ol className="my-4 grid gap-2.5">
+      <ol className="mt-4 grid divide-y border-t">
         {steps.map((s, i) => (
-          <li key={i} className="flex gap-2.5 text-[13px]">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-tray text-xs tabular-nums">
+          <li key={i} className="flex gap-3 py-3">
+            <span className="grid size-5 shrink-0 place-items-center text-muted-foreground text-[13px] tabular-nums">
               {i + 1}
             </span>
             {s}
@@ -32,9 +33,9 @@ export function PlanCard({ goal, steps, onStart, onRevise, className, ...props }
           Revise
         </Button>
         <Button onClick={onStart}>
-          Start plan <ArrowRightIcon />
+          Start plan <ArrowRightIcon className="rtl:rotate-180" />
         </Button>
       </div>
-    </div>
+    </Card>
   );
 }
