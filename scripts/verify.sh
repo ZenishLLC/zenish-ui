@@ -43,7 +43,8 @@ if [ ${#closed[@]} -gt 0 ]; then
   shoot phone "${closed[@]}" --width 360
   [ ${#open[@]} -gt 0 ] && start opened node scripts/shoot.ts "${open[@]}" --open
 elif [ ${#pages[@]} -eq 0 ]; then
-  for i in 1 2; do start "shots$i" node scripts/shoot.ts --shard "$i/2"; done
+  # Mostly waiting on animations, so more pages than cores is fine.
+  for i in 1 2 3 4; do start "shots$i" node scripts/shoot.ts --shard "$i/4"; done
 fi
 for page in "${pages[@]}"; do
   name="${page//\//_}"
