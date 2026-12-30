@@ -46,3 +46,16 @@ it("validates workspace details and retains them through review", async () => {
   await user.click(screen.getByText("Create workspace"));
   expect(save).toHaveBeenCalledWith("Oak Press", "Review artwork");
 });
+import { KanbanBoard } from "@/components/blocks/kanban-board";
+it("moves a task with the keyboard", async () => {
+  const user = userEvent.setup(),
+    move = vi.fn();
+  render(<KanbanBoard onValueChange={move} />);
+  screen.getByRole("button", { name: "Move Order cover stock" }).focus();
+  await user.keyboard("{ArrowDown}");
+  const option = await screen.findByRole("menuitem", { name: "In progress" });
+  expect(option).toHaveFocus();
+  await user.keyboard("{Enter}");
+  expect(move.mock.calls[0]?.[0][0].stage).toBe("In progress");
+  expect(screen.getByRole("status")).toHaveTextContent("Order cover stock moved to In progress");
+});

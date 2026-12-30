@@ -20,6 +20,14 @@ export const blocks: Category = {
     {"name": "roles-permissions", "title": "Roles permissions", "description": "A role selector and editable permission list.", "use": "configuring workspace capabilities."},
     {"name": "team-members", "title": "Team members", "description": "Member roles and pending invitations with duplicate checks.", "use": "managing a small team."},
     {"name": "security-sessions", "title": "Security sessions", "description": "A device list with individual session revocation.", "use": "reviewing recent sign-ins."},
-    {"name": "danger-zone", "title": "Danger zone", "description": "A name-confirmed destructive action.", "use": "requesting workspace removal."}
+    {"name": "danger-zone", "title": "Danger zone", "description": "A name-confirmed destructive action.", "use": "requesting workspace removal."},
+    {"name": "api-keys", "title": "API keys", "description": "A key manager with one-time display and revocation.", "use": "managing named API credentials."},
+    {"name": "webhooks", "title": "Webhooks", "description": "HTTPS endpoint registration with pause and remove controls.", "use": "managing outbound event destinations."},
+    {"name": "domain-setup", "title": "Domain setup", "description": "DNS record instructions with copy and verification states.", "use": "connecting a custom hostname."},
+    {"name": "billing-overview", "title": "Billing overview", "description": "Current subscription, seat usage and linked invoices.", "use": "reviewing workspace costs."},
+    {"name": "project-list", "title": "Project list", "description": "A sortable project directory with search and status.", "use": "finding a project by client or title."},
+    {"name": "task-detail", "title": "Task detail", "description": "Editable task title, owner and completion state.", "use": "tracking a production assignment."},
+    {"name": "activity-feed", "title": "Activity feed", "description": "A dated timeline with a person filter.", "use": "reviewing recent workspace changes."},
+    {"name": "kanban-board", "title": "Kanban board", "description": "A board with drag and drop and keyboard-accessible move menus.", "use": "organizing tasks by production stage."}
   ],
 };

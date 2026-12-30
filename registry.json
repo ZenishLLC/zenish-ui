@@ -233,6 +233,28 @@
       ]
     },
     {
+      "name": "activity-feed",
+      "type": "registry:block",
+      "title": "Activity feed",
+      "description": "A dated timeline with a person filter.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/timeline",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/activity-feed.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/activity-feed.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "activity-log",
       "type": "registry:component",
       "title": "Activity log",
@@ -563,6 +585,35 @@
       ]
     },
     {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "API keys",
+      "description": "A key manager with one-time display and revocation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert-dialog",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/copy-button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/api-keys.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/api-keys.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "approval-card",
       "type": "registry:component",
       "title": "Approval card",
@@ -715,6 +766,33 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "billing-overview",
+      "type": "registry:block",
+      "title": "Billing overview",
+      "description": "Current subscription, seat usage and linked invoices.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/billing-overview.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/billing-overview.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -1517,6 +1595,29 @@
       ]
     },
     {
+      "name": "domain-setup",
+      "type": "registry:block",
+      "title": "Domain setup",
+      "description": "DNS record instructions with copy and verification states.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/copy-button",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/domain-setup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/domain-setup.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "dot-field",
       "type": "registry:ui",
       "title": "Dot field",
@@ -2176,6 +2277,34 @@
       ],
       "categories": [
         "marketing"
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "Kanban board",
+      "description": "A board with drag and drop and keyboard-accessible move menus.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/kanban-board.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/kanban-board.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -2981,6 +3110,27 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "project-list",
+      "type": "registry:block",
+      "title": "Project list",
+      "description": "A sortable project directory with search and status.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/data-table",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/project-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/project-list.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -4006,6 +4156,32 @@
       ]
     },
     {
+      "name": "task-detail",
+      "type": "registry:block",
+      "title": "Task detail",
+      "description": "Editable task title, owner and completion state.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/inline-edit",
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/task-detail.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/task-detail.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "task-list",
       "type": "registry:component",
       "title": "Task list",
@@ -4733,6 +4909,34 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "webhooks",
+      "type": "registry:block",
+      "title": "Webhooks",
+      "description": "HTTPS endpoint registration with pause and remove controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/webhooks.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/webhooks.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
