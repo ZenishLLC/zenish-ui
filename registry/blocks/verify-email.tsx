@@ -76,7 +76,7 @@ export function VerifyEmail({
           <Avatar name={brand} size="sm" shape="square" />
           <span className="font-medium">{brand}</span>
         </div>
-        <h1 className="mt-8 text-2xl font-medium tracking-tight text-balance">{complete ? success : heading}</h1>
+        <h1 className="mt-8 text-2xl font-medium tracking-tight text-balance">{complete ? success : draft === null ? heading : "Change your email"}</h1>
 
         {complete ? (
           <p role="status" className="mt-1.5 text-muted-foreground">

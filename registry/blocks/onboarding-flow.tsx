@@ -90,7 +90,7 @@ export function OnboardingFlow({
     ["Used for", choice],
     ["Team size", labelOf(sizes, teamSize)],
     ["Data stored in", labelOf(regions, region)],
-    ["Starts with", picked.length ? picked.join(", ") : "Nothing, a blank workspace"],
+    ["Starts with", picked.length ? picked.map((item, i) => (i ? item[0]!.toLowerCase() + item.slice(1) : item)).join(", ") : "Nothing, a blank workspace"],
   ];
   const identity = (
     <div className="flex items-center gap-3.5">
@@ -106,7 +106,7 @@ export function OnboardingFlow({
     <section data-slot="onboarding-flow" className={cn("grid min-h-dvh w-full place-items-center px-5 py-12 text-sm [overflow-wrap:anywhere]", className)} {...rest}>
       <div className="w-full max-w-lg">
         <h1 className="text-2xl font-medium tracking-tight text-balance">{step === 3 ? success : heading}</h1>
-        <ol className="mt-6 mb-8 grid grid-cols-3 gap-2" aria-label="Steps">
+        <ol hidden={step === 3} className="mt-6 mb-8 grid grid-cols-3 gap-2" aria-label="Steps">
           {labels.map((label, i) => (
             <li key={label} aria-current={i === step ? "step" : undefined} className={cn("border-t-2 pt-2 text-[13px] transition-colors duration-300", i <= step ? "border-control" : "border-border text-muted-foreground", i === step && "font-medium")}>
               {label}
@@ -116,7 +116,7 @@ export function OnboardingFlow({
         </ol>
 
         {step === 3 ? (
-          <div role="status">
+          <div role="status" className="mt-6">
             {identity}
             <Button
               variant="outline"

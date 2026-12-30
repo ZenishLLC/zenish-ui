@@ -51,7 +51,7 @@ const allScopes: Record<string, string> = {
   "billing:read": "Read billing",
   "webhooks:manage": "Manage webhooks",
 };
-const columns = "lg:grid-cols-[minmax(0,1fr)_8.5rem_6rem_6.5rem_7rem_8.5rem]";
+const columns = "lg:grid-cols-[minmax(0,1fr)_10rem_6.5rem_7rem_7rem_8.5rem]";
 
 const defaultKeys: ApiKeyItem[] = [
   { id: "k-prod", label: "Production server", prefix: "ksl_live_9a4f", env: "Live", scopes: ["events:write", "events:read"], lastUsed: "2 min ago", requests24h: 148200, expires: "Nov 12, 2027" },
@@ -282,7 +282,7 @@ export function ApiKeys({
             <div aria-hidden className={cn("hidden gap-x-4 border-b border-border px-(--pad) py-2.5 text-xs font-medium text-muted-foreground lg:grid", columns)}>
               <span>Key</span>
               <span>Can</span>
-              <span className="text-end">Requests today</span>
+              <span className="pe-3 text-end">Requests today</span>
               <span>Last used</span>
               <span>Expires</span>
             </div>
@@ -294,10 +294,10 @@ export function ApiKeys({
                     <code className="font-mono text-xs">{key.prefix ?? "ksl_live"}…</code>
                   </div>
                   <span className="max-lg:col-span-2">{(key.scopes ?? []).map((scope, i) => (i ? (allScopes[scope] ?? scope).toLowerCase() : (allScopes[scope] ?? scope))).join(", ")}</span>
-                  <span className="tabular-nums max-lg:hidden lg:text-end">{key.requests24h?.toLocaleString("en-US")}</span>
+                  <span className="tabular-nums max-lg:hidden lg:pe-3 lg:text-end">{key.requests24h?.toLocaleString("en-US")}</span>
                   <span className="tabular-nums"><span className="lg:sr-only">Used </span>{key.lastUsed ?? "Recently"}</span>
                   <span className="tabular-nums">
-                    {key.expiringSoon ? <Badge dot tone="warning" className="text-[13px]">{key.expires}</Badge> : <><span className="lg:sr-only">Expires </span>{key.expires ?? "Never"}</>}
+                    {key.expiringSoon ? <Badge dot tone="warning" className="text-[13px]"><span className="lg:sr-only">Expires </span>{key.expires}</Badge> : <><span className="lg:sr-only">Expires </span>{key.expires ?? "Never"}</>}
                   </span>
                   <div className="-me-2.5 flex max-lg:col-span-2 max-lg:-ms-2.5 lg:justify-end">
                     {onRotate ? (

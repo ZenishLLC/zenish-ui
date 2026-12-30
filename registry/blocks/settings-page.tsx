@@ -311,7 +311,7 @@ export function SettingsPage({ heading = "Settings", value, defaultValue = defau
 
       {dirty ? (
         <div role="region" aria-label="Unsaved changes" className="fixed inset-x-4 bottom-4 z-40 mx-auto flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-border bg-popover py-2.5 ps-4 pe-2.5 text-sm shadow-lg transition-[opacity,translate] duration-200 ease-out starting:translate-y-3 starting:opacity-0">
-          {error.save ? <span role="alert" className="text-destructive">{error.save}</span> : <span>You have unsaved changes</span>}
+          {error.save ? <span role="alert" className="text-destructive">{error.save}</span> : <span className="max-sm:text-[13px]/4.5">You have unsaved changes</span>}
           <div className="flex shrink-0 gap-1.5">
             <Button
               variant="ghost"

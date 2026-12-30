@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRightIcon, PlusIcon } from "lucide-react";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, Fragment, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -234,7 +234,7 @@ export function Webhooks({
                 </Field>
                 <fieldset>
                   <legend className="mb-2.5 text-[13px] font-medium">Call it for</legend>
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid gap-2.5 sm:grid-cols-2">
                     {eventCatalog.map((name) => (
                       <Checkbox key={name} checked={pickedEvents.includes(name)} onCheckedChange={(on) => setPickedEvents((prev) => (on ? [...prev, name] : prev.filter((item) => item !== name)))}>
                         <span className="font-mono text-xs">{name}</span>
@@ -280,7 +280,7 @@ export function Webhooks({
                       >
                         <ChevronRightIcon className={cn("mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-200 rtl:-scale-x-100", open && "rotate-90")} aria-hidden />
                         <span className="min-w-0">
-                          <span className="block font-medium">{item.url.replace("https://", "")}</span>
+                          <span className="block font-medium">{item.url.replace("https://", "").split("/").map((part, i) => <Fragment key={i}>{i ? <>/<wbr /></> : null}{part}</Fragment>)}</span>
                           {item.description ? <span className="block text-[13px] text-muted-foreground">{item.description}</span> : null}
                         </span>
                       </button>

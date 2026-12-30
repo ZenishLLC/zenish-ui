@@ -2,7 +2,6 @@
 
 import { DownloadIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardFooter } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -79,10 +78,10 @@ export function TwoFactorSetup({
     <section data-slot="two-factor-setup" className={cn("grid min-h-dvh w-full place-items-center px-4 py-10 text-sm [overflow-wrap:anywhere] sm:px-6", className)} {...rest}>
       <p role="status" className="sr-only">{notice}</p>
       <div className="w-full max-w-2xl">
-        <h1 className="text-2xl font-medium tracking-tight text-balance">{heading}</h1>
-        <p className="mt-1 text-pretty text-muted-foreground">{description}</p>
+        <h1 className="text-2xl font-medium tracking-tight text-balance">{complete ? success : heading}</h1>
+        <p role={complete ? "status" : undefined} className="mt-1 text-pretty text-muted-foreground">{complete ? `${issuer} will ask for a code the next time you sign in.` : description}</p>
 
-        <Card className="mt-6">
+        <Card className="mt-6" hidden={complete && !recoveryCodes.length}>
           <form
             method="post"
             noValidate
@@ -91,7 +90,7 @@ export function TwoFactorSetup({
               void submit(new FormData(event.currentTarget));
             }}
           >
-            <div className="grid items-center gap-x-10 gap-y-6 p-(--pad) sm:grid-cols-[13rem_minmax(0,1fr)]">
+            <div hidden={complete} className="grid items-center gap-x-10 gap-y-6 p-(--pad) sm:grid-cols-[13rem_minmax(0,1fr)]">
               <QrCode
                 className="w-full max-w-52 rounded-xl p-3 shadow-none max-sm:mx-auto"
                 label="Set up your authenticator app"
@@ -106,21 +105,14 @@ export function TwoFactorSetup({
                     <CopyButton value={secret} aria-label="Copy setup key" />
                   </p>
                 </div>
-                {complete ? (
-                  <div role="status">
-                    <Badge dot tone="success" className="text-sm">{success}</Badge>
-                    <p className="mt-0.5 text-[13px] text-muted-foreground">{issuer} will ask for a code the next time you sign in.</p>
-                  </div>
-                ) : (
-                  <Field label="Enter the six digits it shows" error={errors.code}>
-                    <OtpInput name="code" required aria-label="Authenticator code" />
-                  </Field>
-                )}
+                <Field label="Enter the six digits it shows" error={errors.code}>
+                  <OtpInput name="code" required aria-label="Authenticator code" />
+                </Field>
               </div>
             </div>
 
             {recoveryCodes.length ? (
-              <div className="grid gap-x-10 gap-y-4 border-t border-border p-(--pad) sm:grid-cols-[13rem_minmax(0,1fr)]">
+              <div className={cn("grid gap-x-10 gap-y-4 border-border p-(--pad) sm:grid-cols-[13rem_minmax(0,1fr)]", !complete && "border-t")}>
                 <div>
                   <h2 className="font-medium">Recovery codes</h2>
                   <p className="mt-0.5 text-[13px] text-pretty text-muted-foreground">Each one signs you in once if you lose your phone.</p>

@@ -256,7 +256,7 @@ export function ImportWizard({
           )}
 
           <CardFooter className="flex-wrap justify-end">
-            {error ? <p role="alert" className="me-auto text-destructive">{error}</p> : null}
+            {error ? <p role="alert" className="me-auto text-destructive max-sm:w-full">{error}</p> : null}
             {step ? (
               <Button
                 variant="outline"
