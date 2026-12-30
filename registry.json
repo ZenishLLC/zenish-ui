@@ -1150,6 +1150,29 @@
       ]
     },
     {
+      "name": "cta-section",
+      "type": "registry:block",
+      "title": "CTA section",
+      "description": "A compact call to action with supporting text.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/cta-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/cta-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Data table",
@@ -1438,6 +1461,26 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "faq-section",
+      "type": "registry:block",
+      "title": "FAQ section",
+      "description": "An expandable list of customer questions.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/accordion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -2471,6 +2514,25 @@
       ]
     },
     {
+      "name": "plan-comparison",
+      "type": "registry:block",
+      "title": "Plan comparison",
+      "description": "A compact feature matrix with labeled rows and columns.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/plan-comparison.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/plan-comparison.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -2490,6 +2552,58 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "pricing-calculator",
+      "type": "registry:block",
+      "title": "Pricing calculator",
+      "description": "A seat estimate with annual and monthly billing.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/number-field",
+        "ZenishLLC/zenish-ui/number-ticker",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/pricing-calculator.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/pricing-calculator.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing table",
+      "description": "Plans with switchable monthly and annual totals.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/pricing-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/pricing-table.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -3248,6 +3362,26 @@
       ]
     },
     {
+      "name": "stats-band",
+      "type": "registry:block",
+      "title": "Stats band",
+      "description": "A ruled strip of publication figures.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/stats-band.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/stats-band.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",
@@ -3432,6 +3566,47 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "testimonial-spotlight",
+      "type": "registry:block",
+      "title": "Testimonial spotlight",
+      "description": "A large pull quote paired with a print illustration.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/testimonial-spotlight.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/testimonial-spotlight.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "testimonial-wall",
+      "type": "registry:block",
+      "title": "Testimonial wall",
+      "description": "A responsive collection of attributed quotes.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/testimonial-wall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/testimonial-wall.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
