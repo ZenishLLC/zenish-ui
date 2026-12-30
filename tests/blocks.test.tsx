@@ -24,6 +24,7 @@ import { CartDrawer } from "@/components/blocks/cart-drawer";
 import { ProductGrid } from "@/components/blocks/product-grid";
 import { VerifyEmail } from "@/components/blocks/verify-email";
 import { Checkout } from "@/components/blocks/checkout";
+import { SeatMap } from "@/components/blocks/seat-map";
 
 it("keeps incomplete signups local and accepts valid details", async () => {
   const user = userEvent.setup(),
@@ -226,15 +227,15 @@ it("completes booking picker steps and inline notification approvals", async () 
   expect(screen.getByText("Approved")).toBeVisible();
 });
 
-it("recalculates the subtotal when cart lines change", async () => {
+it("recalculates the subtotal and promo discount when cart lines change", async () => {
   const user = userEvent.setup();
   render(<CartDrawer />);
   await user.click(screen.getByText(/View cart/));
-  expect(await screen.findByText("$49.00")).toBeVisible();
+  expect(await screen.findByRole("status")).toHaveTextContent("$185.00");
   await user.click(screen.getAllByLabelText("Increase")[0]!);
-  expect(screen.getByText("$73.00")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Remove Pocket atlas" }));
-  expect(screen.getByRole("status")).toHaveTextContent("$48.00");
+  expect(screen.getByRole("status")).toHaveTextContent("$303.00");
+  await user.click(screen.getByRole("button", { name: "Remove Covered butter dish" }));
+  expect(screen.getByRole("status")).toHaveTextContent("$274.00");
 });
 
 it("combines category and price facets, updates filter chips, and recovers from empty state", async () => {
@@ -260,7 +261,7 @@ it("submits a complete one-time code including the leading zero", async () => {
   expect(save.mock.calls[0]?.[0].get("code")).toBe("012345");
 });
 
-it("includes express shipping once in the invoice total", async () => {
+it("includes express shipping once in the checkout total", async () => {
   const save = vi.fn(),
     user = userEvent.setup();
   render(<Checkout onSubmit={save} />);
@@ -268,6 +269,21 @@ it("includes express shipping once in the invoice total", async () => {
   await user.type(screen.getByLabelText("Delivery address"), "3 Mill St, Salem, OR 97301");
   await user.click(screen.getByText("Express"));
   await user.click(screen.getByText("Place order"));
-  expect(save).toHaveBeenCalledWith(expect.any(FormData), 6300);
+  expect(save).toHaveBeenCalledWith(expect.any(FormData), 26000);
   expect(save.mock.calls[0]?.[0].get("delivery")).toBe("Express");
+});
+
+it("navigates seat map with arrow keys and sums zone prices", async () => {
+  const user = userEvent.setup();
+  const onSelect = vi.fn();
+  render(<SeatMap onSelect={onSelect} />);
+  const b4 = screen.getByRole("button", { name: /Seat B4/ });
+  b4.focus();
+  await user.keyboard("{ArrowDown}");
+  const c4 = screen.getByRole("button", { name: /Seat C4/ });
+  expect(c4).toHaveFocus();
+  await user.click(screen.getByRole("button", { name: /Seat C3/ }));
+  expect(screen.getByRole("button", { name: "Confirm 3 seats" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Confirm 3 seats" }));
+  expect(onSelect).toHaveBeenCalledWith(["B4", "B5", "C3"]);
 });

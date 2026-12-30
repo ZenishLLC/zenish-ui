@@ -254,7 +254,7 @@
       "name": "activity-feed",
       "type": "registry:block",
       "title": "Activity feed",
-      "description": "A dated timeline with a person filter.",
+      "description": "Date-grouped event timeline with category, search and teammate filters.",
       "dependencies": [
         "lucide-react"
       ],
@@ -700,7 +700,7 @@
       "name": "api-keys",
       "type": "registry:block",
       "title": "API keys",
-      "description": "A key manager with one-time display and revocation.",
+      "description": "Scoped credential manager with environment filter, rotation, one-time secret reveal and revocation.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1021,7 +1021,7 @@
       "name": "billing-overview",
       "type": "registry:block",
       "title": "Billing overview",
-      "description": "Current subscription, seat usage and linked invoices.",
+      "description": "Plan card, usage meters, payment method, spend chart, invoices and plan switcher dialog.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1076,7 +1076,7 @@
       "name": "booking-picker",
       "type": "registry:block",
       "title": "Booking picker",
-      "description": "A calendar and time slots with a confirmation step.",
+      "description": "Host summary, duration and time zone selectors, calendar slots, confirm step and success state.",
       "dependencies": [
         "lucide-react"
       ],
@@ -1383,14 +1383,19 @@
       "name": "cart-drawer",
       "type": "registry:block",
       "title": "Cart drawer",
-      "description": "A shopping drawer with adjustable quantities and live subtotal.",
+      "description": "Slide-over bag with free-shipping meter, quantity controls, promo code and live totals.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/drawer",
+        "ZenishLLC/zenish-ui/empty-state",
+        "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/number-field",
+        "ZenishLLC/zenish-ui/progress",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -1590,14 +1595,19 @@
       "name": "checkout",
       "type": "registry:block",
       "title": "Checkout",
-      "description": "An invoice checkout with customer details and delivery options.",
+      "description": "Multi-section checkout with address, delivery speed, demo payment fields and sticky order summary.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/textarea",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -1784,7 +1794,7 @@
       "name": "comment-thread",
       "type": "registry:block",
       "title": "Comment thread",
-      "description": "Attributed comments and a validated reply form.",
+      "description": "Threaded comments with nested replies, reactions, resolve toggle and @mentions.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2114,7 +2124,7 @@
       "name": "customer-profile",
       "type": "registry:block",
       "title": "Customer profile",
-      "description": "Customer information, lifetime spend and order links.",
+      "description": "Account KPIs, stakeholder directory, itemized orders, internal notes and timeline.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2145,7 +2155,7 @@
       "name": "danger-zone",
       "type": "registry:block",
       "title": "Danger zone",
-      "description": "A name-confirmed destructive action.",
+      "description": "Archive export, ownership transfer, traffic pause and name-confirmed workspace deletion.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2387,7 +2397,7 @@
       "name": "domain-setup",
       "type": "registry:block",
       "title": "Domain setup",
-      "description": "DNS record instructions with copy and verification states.",
+      "description": "Custom domain cards, copyable CNAME/TXT/CAA records, DNS verification and HSTS toggle.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2809,7 +2819,7 @@
       "name": "file-manager",
       "type": "registry:block",
       "title": "File manager",
-      "description": "Local file selection with a searchable list and removal.",
+      "description": "List and grid drive with folders, breadcrumb, multi-select, upload and details rail.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2933,7 +2943,7 @@
       "name": "forgot-password",
       "type": "registry:block",
       "title": "Forgot password",
-      "description": "An email form with a neutral confirmation message.",
+      "description": "Centered password recovery form with neutral confirmation and resend action.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3299,7 +3309,7 @@
       "name": "import-wizard",
       "type": "registry:block",
       "title": "Import wizard",
-      "description": "CSV selection with duplicate handling and a final review.",
+      "description": "CSV column mapping, inline error fixes, duplicate handling and record preview.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3330,7 +3340,7 @@
       "name": "inbox",
       "type": "registry:block",
       "title": "Inbox",
-      "description": "Message previews and a reading pane with read indicators.",
+      "description": "Three-pane mail client with folders, search, bulk actions, attachments, replies and j/k navigation.",
       "dependencies": [
         "lucide-react"
       ],
@@ -3448,12 +3458,16 @@
       "name": "invoice",
       "type": "registry:block",
       "title": "Invoice",
-      "description": "A printable invoice with recipient and line items.",
+      "description": "Print-ready document invoice with studio header, line items, retainer credit and payment instructions.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/copy-button",
+        "ZenishLLC/zenish-ui/table",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3519,7 +3533,7 @@
       "name": "kanban-board",
       "type": "registry:block",
       "title": "Kanban board",
-      "description": "A board with drag and drop and keyboard-accessible move menus.",
+      "description": "Four-column sprint board with pointer drag slots, keyboard moves, WIP limits, filters and inline creation.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4088,7 +4102,7 @@
       "name": "notification-center",
       "type": "registry:block",
       "title": "Notification center",
-      "description": "Read tracking and an unread filter.",
+      "description": "Date-grouped alerts with unread filters and inline approval actions.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4117,7 +4131,7 @@
       "name": "notification-preferences",
       "type": "registry:block",
       "title": "Notification preferences",
-      "description": "Individual email preferences with a delivery schedule.",
+      "description": "Channel routing matrix, email digest cadence and quiet hours schedule.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4192,7 +4206,7 @@
       "name": "onboarding-checklist",
       "type": "registry:block",
       "title": "Onboarding checklist",
-      "description": "A setup checklist with live completion progress.",
+      "description": "Grouped setup guide with live progress, time estimates and inline actions.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4221,7 +4235,7 @@
       "name": "onboarding-flow",
       "type": "registry:block",
       "title": "Onboarding flow",
-      "description": "A three-step workspace setup with a review screen.",
+      "description": "Three-step workspace setup with slug preview, region, templates and review.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4280,11 +4294,12 @@
       "name": "order-summary",
       "type": "registry:block",
       "title": "Order summary",
-      "description": "An itemized order with shipping and final total.",
+      "description": "Itemized order confirmation with shipping details, discounts, tax and total paid.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
@@ -4304,14 +4319,16 @@
       "name": "order-tracking",
       "type": "registry:block",
       "title": "Order tracking",
-      "description": "A shipment milestone list with a tracking reference.",
+      "description": "Drawn parcel route map, copyable tracking reference, delivery timeline and package contents.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/copy-button",
         "ZenishLLC/zenish-ui/stepper",
+        "ZenishLLC/zenish-ui/switch",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -4556,7 +4573,7 @@
       "name": "product-grid",
       "type": "registry:block",
       "title": "Product grid",
-      "description": "An illustrated catalog with category and price filtering.",
+      "description": "Illustrated storefront with category and price facets, active chips, sorting and quick add.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4588,7 +4605,7 @@
       "name": "product-page",
       "type": "registry:block",
       "title": "Product page",
-      "description": "An illustrated product detail with edition and quantity choices.",
+      "description": "Multi-view product gallery, finish and size options, stock, delivery strip and details accordion.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4663,7 +4680,7 @@
       "name": "project-list",
       "type": "registry:block",
       "title": "Project list",
-      "description": "A sortable project directory with search and status.",
+      "description": "Filterable project directory with table and card views, progress bars and creation dialog.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5095,7 +5112,7 @@
       "name": "review-list",
       "type": "registry:block",
       "title": "Review list",
-      "description": "Customer ratings with a calculated average and score filter.",
+      "description": "Rating breakdown bars, star and photo filters, sorting, customer photos and helpful votes.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5153,7 +5170,7 @@
       "name": "roles-permissions",
       "type": "registry:block",
       "title": "Roles and permissions",
-      "description": "A role selector and editable permission list.",
+      "description": "Editable role capability matrix with grouped scopes and custom role creation.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5345,7 +5362,7 @@
       "name": "search-results",
       "type": "registry:block",
       "title": "Search results",
-      "description": "Live search with category filters and linked results.",
+      "description": "Faceted workspace search with category counts, author filters and highlighted matches.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5376,9 +5393,15 @@
       "name": "seat-map",
       "type": "registry:block",
       "title": "Seat map",
-      "description": "A seat selection grid with an aisle and unavailable places.",
+      "description": "Zoned venue chart with stage arc, accessible seats, arrow-key navigation and ticket summary.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5397,7 +5420,7 @@
       "name": "security-sessions",
       "type": "registry:block",
       "title": "Security sessions",
-      "description": "A device list with individual session revocation.",
+      "description": "Signed-in device inventory, bulk sign-out and recent authentication log.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5492,7 +5515,7 @@
       "name": "settings-page",
       "type": "registry:block",
       "title": "Settings page",
-      "description": "Tabbed profile, notification and theme preferences.",
+      "description": "Side navigation, profile photo, locale, notification matrix, miniature theme previews and unsaved save bar.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5550,7 +5573,7 @@
       "name": "sign-in",
       "type": "registry:block",
       "title": "Sign in",
-      "description": "An email and password form with a recovery link.",
+      "description": "Centered sign-in card with passkey, SSO, email validation and remember state.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5580,7 +5603,7 @@
       "name": "sign-in-split",
       "type": "registry:block",
       "title": "Split sign-in",
-      "description": "A sign-in form alongside a full-height illustrated panel.",
+      "description": "A sign-in form alongside a full-height illustrated route panel and metrics.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5604,7 +5627,7 @@
       "name": "sign-up",
       "type": "registry:block",
       "title": "Sign up",
-      "description": "A registration form with a password strength meter.",
+      "description": "Registration card with passkey, SSO, password strength meter and overview rail.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6179,7 +6202,7 @@
       "name": "support-chat",
       "type": "registry:block",
       "title": "Support chat",
-      "description": "A conversation with a reply composer and retry state.",
+      "description": "Floating support chat window and launcher bubble with quick topics and retry state.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6333,7 +6356,7 @@
       "name": "task-detail",
       "type": "registry:block",
       "title": "Task detail",
-      "description": "Editable task title, owner and completion state.",
+      "description": "Editable title and description, subtasks progress, attachments, activity feed and properties rail.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6389,7 +6412,7 @@
       "name": "team-members",
       "type": "registry:block",
       "title": "Team members",
-      "description": "Member roles and pending invitations with duplicate checks.",
+      "description": "Seat meter, searchable member directory, multi-email invite dialog and pending actions.",
       "dependencies": [
         "lucide-react"
       ],
@@ -6869,7 +6892,7 @@
       "name": "two-factor-setup",
       "type": "registry:block",
       "title": "Two-factor setup",
-      "description": "A copyable setup key and a six-digit challenge.",
+      "description": "Example QR preview, copyable setup key, six-digit challenge and recovery codes.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7018,7 +7041,7 @@
       "name": "verify-email",
       "type": "registry:block",
       "title": "Verify email",
-      "description": "A six-digit verification form with paste support.",
+      "description": "Six-digit code verification with paste support, resend and email change.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7280,7 +7303,7 @@
       "name": "webhooks",
       "type": "registry:block",
       "title": "Webhooks",
-      "description": "HTTPS endpoint registration with pause and remove controls.",
+      "description": "Signed HTTPS endpoints with event subscriptions, test sends and recent delivery logs.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7315,7 +7338,7 @@
       "name": "week-calendar",
       "type": "registry:block",
       "title": "Week calendar",
-      "description": "A navigable weekly agenda with dated events.",
+      "description": "Hourly time grid with side-by-side overlaps, all-day row, now line, popovers and phone day view.",
       "dependencies": [
         "lucide-react"
       ],
@@ -7365,7 +7388,7 @@
       "name": "workspace-switcher",
       "type": "registry:block",
       "title": "Workspace switcher",
-      "description": "A searchable list with an active workspace indicator.",
+      "description": "Searchable organization list with roles, plans, invites and workspace creation.",
       "dependencies": [
         "lucide-react"
       ],

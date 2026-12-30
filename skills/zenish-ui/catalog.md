@@ -257,48 +257,48 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 
 ## App screens
 
-- **sign-in**: An email and password form with a recovery link. Use it for signing in to an existing account.
-- **sign-in-split**: A sign-in form alongside a full-height illustrated panel. Use it for a branded workspace entrance.
-- **sign-up**: A registration form with a password strength meter. Use it for creating an account with a name and email address.
-- **forgot-password**: An email form with a neutral confirmation message. Use it for requesting a password reset link.
-- **verify-email**: A six-digit verification form with paste support. Use it for confirming an email address.
-- **two-factor-setup**: A copyable setup key and a six-digit challenge. Use it for enrolling an authenticator app.
-- **workspace-switcher**: A searchable list with an active workspace indicator. Use it for switching between team accounts.
-- **onboarding-checklist**: A setup checklist with live completion progress. Use it for tracking the first tasks in a new workspace.
-- **onboarding-flow**: A three-step workspace setup with a review screen. Use it for reviewing a new workspace before confirming.
-- **import-wizard**: CSV selection with duplicate handling and a final review. Use it for reviewing a contact file before confirming.
-- **settings-page**: Tabbed profile, notification and theme preferences. Use it for editing personal settings.
-- **notification-preferences**: Individual email preferences with a delivery schedule. Use it for choosing which updates reach an inbox.
-- **roles-permissions**: A role selector and editable permission list. Use it for configuring workspace capabilities.
-- **team-members**: Member roles and pending invitations with duplicate checks. Use it for managing a small team.
-- **security-sessions**: A device list with individual session revocation. Use it for reviewing recent sign-ins.
-- **danger-zone**: A name-confirmed destructive action. Use it for requesting workspace removal.
-- **api-keys**: A key manager with one-time display and revocation. Use it for managing named API credentials.
-- **webhooks**: HTTPS endpoint registration with pause and remove controls. Use it for managing outbound event destinations.
-- **domain-setup**: DNS record instructions with copy and verification states. Use it for connecting a custom hostname.
-- **billing-overview**: Current subscription, seat usage and linked invoices. Use it for reviewing workspace costs.
-- **project-list**: A sortable project directory with search and status. Use it for finding a project by client or title.
-- **task-detail**: Editable task title, owner and completion state. Use it for tracking a production assignment.
-- **activity-feed**: A dated timeline with a person filter. Use it for reviewing recent workspace changes.
-- **kanban-board**: A board with drag and drop and keyboard-accessible move menus. Use it for organizing tasks by production stage.
-- **inbox**: Message previews and a reading pane with read indicators. Use it for triaging incoming mail.
-- **comment-thread**: Attributed comments and a validated reply form. Use it for discussing a proof.
-- **support-chat**: A conversation with a reply composer and retry state. Use it for answering support requests.
-- **notification-center**: Read tracking and an unread filter. Use it for catching up on account updates.
-- **file-manager**: Local file selection with a searchable list and removal. Use it for assembling attachments for a project.
-- **week-calendar**: A navigable weekly agenda with dated events. Use it for planning production slots.
-- **booking-picker**: A calendar and time slots with a confirmation step. Use it for scheduling appointments.
-- **customer-profile**: Customer information, lifetime spend and order links. Use it for reviewing a client relationship.
-- **search-results**: Live search with category filters and linked results. Use it for searching across projects and documentation.
-- **product-page**: An illustrated product detail with edition and quantity choices. Use it for adding a print edition to a cart.
-- **product-grid**: An illustrated catalog with category and price filtering. Use it for browsing a collection of goods.
-- **cart-drawer**: A shopping drawer with adjustable quantities and live subtotal. Use it for reviewing a basket before checkout.
-- **order-summary**: An itemized order with shipping and final total. Use it for confirming the cost of a purchase.
-- **invoice**: A printable invoice with recipient and line items. Use it for issuing a sales invoice.
-- **checkout**: An invoice checkout with customer details and delivery options. Use it for placing orders on account.
-- **order-tracking**: A shipment milestone list with a tracking reference. Use it for following an order from receipt to delivery.
-- **seat-map**: A seat selection grid with an aisle and unavailable places. Use it for choosing workshop or theatre seats.
-- **review-list**: Customer ratings with a calculated average and score filter. Use it for reading product feedback.
+- **sign-in**: Centered sign-in card with passkey, SSO, email validation and remember state. Use it for signing in to an existing account.
+- **sign-in-split**: A sign-in form alongside a full-height illustrated route panel and metrics. Use it for a branded workspace entrance.
+- **sign-up**: Registration card with passkey, SSO, password strength meter and overview rail. Use it for creating an account with a name and email address.
+- **forgot-password**: Centered password recovery form with neutral confirmation and resend action. Use it for requesting a password reset link.
+- **verify-email**: Six-digit code verification with paste support, resend and email change. Use it for confirming an email address.
+- **two-factor-setup**: Example QR preview, copyable setup key, six-digit challenge and recovery codes. Use it for enrolling an authenticator app.
+- **workspace-switcher**: Searchable organization list with roles, plans, invites and workspace creation. Use it for switching between team accounts.
+- **onboarding-checklist**: Grouped setup guide with live progress, time estimates and inline actions. Use it for tracking the first tasks in a new workspace.
+- **onboarding-flow**: Three-step workspace setup with slug preview, region, templates and review. Use it for reviewing a new workspace before confirming.
+- **import-wizard**: CSV column mapping, inline error fixes, duplicate handling and record preview. Use it for importing structured contacts from a spreadsheet.
+- **settings-page**: Side navigation, profile photo, locale, notification matrix, miniature theme previews and unsaved save bar. Use it for editing personal and workspace settings.
+- **notification-preferences**: Channel routing matrix, email digest cadence and quiet hours schedule. Use it for choosing how and when updates reach you.
+- **roles-permissions**: Editable role capability matrix with grouped scopes and custom role creation. Use it for configuring workspace capabilities.
+- **team-members**: Seat meter, searchable member directory, multi-email invite dialog and pending actions. Use it for managing team access and invitations.
+- **security-sessions**: Signed-in device inventory, bulk sign-out and recent authentication log. Use it for reviewing active sessions and sign-in history.
+- **danger-zone**: Archive export, ownership transfer, traffic pause and name-confirmed workspace deletion. Use it for managing irreversible workspace operations.
+- **api-keys**: Scoped credential manager with environment filter, rotation, one-time secret reveal and revocation. Use it for managing named server API credentials.
+- **webhooks**: Signed HTTPS endpoints with event subscriptions, test sends and recent delivery logs. Use it for managing outbound event destinations.
+- **domain-setup**: Custom domain cards, copyable CNAME/TXT/CAA records, DNS verification and HSTS toggle. Use it for connecting a custom hostname.
+- **billing-overview**: Plan card, usage meters, payment method, spend chart, invoices and plan switcher dialog. Use it for reviewing workspace costs and plan tiers.
+- **project-list**: Filterable project directory with table and card views, progress bars and creation dialog. Use it for tracking active client engagements.
+- **task-detail**: Editable title and description, subtasks progress, attachments, activity feed and properties rail. Use it for tracking an issue or production assignment.
+- **activity-feed**: Date-grouped event timeline with category, search and teammate filters. Use it for reviewing recent workspace activity.
+- **kanban-board**: Four-column sprint board with pointer drag slots, keyboard moves, WIP limits, filters and inline creation. Use it for organizing tasks across workflow stages.
+- **inbox**: Three-pane mail client with folders, search, bulk actions, attachments, replies and j/k navigation. Use it for triaging incoming conversations.
+- **comment-thread**: Threaded comments with nested replies, reactions, resolve toggle and @mentions. Use it for discussing a design or document.
+- **support-chat**: Floating support chat window and launcher bubble with quick topics and retry state. Use it for answering customer support requests.
+- **notification-center**: Date-grouped alerts with unread filters and inline approval actions. Use it for catching up on workspace updates.
+- **file-manager**: List and grid drive with folders, breadcrumb, multi-select, upload and details rail. Use it for organizing project files and versions.
+- **week-calendar**: Hourly time grid with side-by-side overlaps, all-day row, now line, popovers and phone day view. Use it for planning weekly team schedules.
+- **booking-picker**: Host summary, duration and time zone selectors, calendar slots, confirm step and success state. Use it for scheduling meetings and consultations.
+- **customer-profile**: Account KPIs, stakeholder directory, itemized orders, internal notes and timeline. Use it for reviewing a B2B client relationship.
+- **search-results**: Faceted workspace search with category counts, author filters and highlighted matches. Use it for searching across docs, issues, threads and files.
+- **product-page**: Multi-view product gallery, finish and size options, stock, delivery strip and details accordion. Use it for showcasing a physical product with variants.
+- **product-grid**: Illustrated storefront with category and price facets, active chips, sorting and quick add. Use it for browsing a catalog of goods.
+- **cart-drawer**: Slide-over bag with free-shipping meter, quantity controls, promo code and live totals. Use it for reviewing a shopping bag before checkout.
+- **order-summary**: Itemized order confirmation with shipping details, discounts, tax and total paid. Use it for confirming purchase items and totals.
+- **invoice**: Print-ready document invoice with studio header, line items, retainer credit and payment instructions. Use it for issuing a printable client invoice.
+- **checkout**: Multi-section checkout with address, delivery speed, demo payment fields and sticky order summary. Use it for completing an online or net-terms order.
+- **order-tracking**: Drawn parcel route map, copyable tracking reference, delivery timeline and package contents. Use it for following a shipment from dispatch to delivery.
+- **seat-map**: Zoned venue chart with stage arc, accessible seats, arrow-key navigation and ticket summary. Use it for choosing event or theatre seats.
+- **review-list**: Rating breakdown bars, star and photo filters, sorting, customer photos and helpful votes. Use it for reading verified customer feedback.
 
 ## Marketing sections
 
