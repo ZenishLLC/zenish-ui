@@ -1,10 +1,10 @@
 "use client";
 
-import { CheckCircle2Icon, DownloadIcon, ShieldCheckIcon } from "lucide-react";
+import { DownloadIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
-import { Alert } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, CardFooter } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Field } from "@/components/ui/field";
@@ -12,10 +12,7 @@ import { OtpInput } from "@/components/ui/otp-input";
 import { QrCode } from "@/components/ui/qr-code";
 import { cn } from "@/lib/utils";
 
-export type TwoFactorSetupProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "description" | "action" | "success" | "onSubmit" | "setupKey"
-> & {
+export type TwoFactorSetupProps = Omit<ComponentProps<"section">, "onSubmit"> & {
   heading?: string;
   description?: string;
   action?: string;
@@ -33,9 +30,9 @@ export type TwoFactorSetupProps = Omit<
 
 export function TwoFactorSetup({
   heading = "Set up two-factor sign-in",
-  description = "Scan the code with your authenticator app, or copy the setup key into it. Then enter the six digits it shows.",
-  action = "Enable two-factor sign-in",
-  success = "Two-factor sign-in is now active.",
+  description = "After this, signing in takes your password and a code from your phone.",
+  action = "Turn on two-factor",
+  success = "Two-factor sign-in is on",
   onSubmit,
   setupKey,
   recoveryCodes = [],
@@ -46,134 +43,124 @@ export function TwoFactorSetup({
 }: TwoFactorSetupProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
-  const [savedCodes, setSavedCodes] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [complete, setComplete] = useState(false);
   const [notice, setNotice] = useState("");
   const secret = setupKey.replace(/\s+/g, "");
+  const name = encodeURIComponent(issuer);
+
+  function download() {
+    const url = URL.createObjectURL(new Blob([`${recoveryCodes.join("\n")}\n`], { type: "text/plain" }));
+    Object.assign(document.createElement("a"), { href: url, download: "recovery-codes.txt" }).click();
+    URL.revokeObjectURL(url);
+    setNotice("Downloaded recovery-codes.txt.");
+  }
+
+  async function submit(data: FormData) {
+    if (busy) return;
+    const issues: Record<string, string> = {};
+    if (!/^\d{6}$/.test(String(data.get("code") ?? ""))) issues.code = "Enter all six digits.";
+    // Without the codes, a lost phone means a lost account.
+    else if (recoveryCodes.length && !saved) issues.form = "Save your recovery codes first, then tick the box.";
+    setErrors(issues);
+    if (Object.keys(issues).length) return;
+    setBusy(true);
+    try {
+      await onSubmit(data);
+      setComplete(true);
+    } catch {
+      setErrors({ code: "That code did not match. Wait for the next one and try again." });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
-    <section
-      data-slot="two-factor-setup"
-      className={cn(
-        "flex min-h-dvh w-full items-center justify-center bg-tray/55 px-4 py-10 text-sm [overflow-wrap:anywhere] sm:px-6",
-        className,
-      )}
-      {...rest}
-    >
+    <section data-slot="two-factor-setup" className={cn("grid min-h-dvh w-full place-items-center px-4 py-10 text-sm [overflow-wrap:anywhere] sm:px-6", className)} {...rest}>
       <p role="status" className="sr-only">{notice}</p>
+      <div className="w-full max-w-2xl">
+        <h1 className="text-2xl font-medium tracking-tight text-balance">{heading}</h1>
+        <p className="mt-1 text-pretty text-muted-foreground">{description}</p>
 
-      <Card className="w-full max-w-3xl overflow-hidden">
-        <div className="border-b border-border bg-card px-6 py-5">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand/12 text-brand">
-              <ShieldCheckIcon className="size-4.5" aria-hidden />
-            </span>
-            <div>
-              <h1 className="text-lg font-medium tracking-tight">{heading}</h1>
-              <p className="text-xs text-muted-foreground">{issuer} · Authenticator app</p>
-            </div>
-          </div>
-          <p className="mt-3 max-w-2xl text-[13px]/5.5 text-muted-foreground">{description}</p>
-        </div>
-
-        <div className="grid gap-6 p-6 md:grid-cols-[15.5rem_minmax(0,1fr)]">
-          {/* Left: code and setup key */}
-          <div className="flex flex-col gap-3">
-            <QrCode className="w-full" shape="squares" label="Set up your authenticator app" value={`otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}`} />
-            <div className="rounded-xl border border-border bg-tray/70 p-3">
-              <span className="block text-[11px] font-medium text-muted-foreground">Manual setup key</span>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <code className="truncate font-mono text-xs font-medium">{setupKey}</code>
-                <CopyButton value={secret} aria-label="Copy setup key" />
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Verify code & Recovery codes */}
-          <div className="flex flex-col gap-5">
-            {complete ? (
-              <div className="flex flex-col gap-4" role="status">
-                <Alert tone="success" icon={<CheckCircle2Icon />} title={success}>
-                  {recoveryCodes.length ? "Store the recovery codes below in a password manager before you leave." : `${issuer} will ask for a code the next time you sign in.`}
-                </Alert>
-              </div>
-            ) : (
-              <form
-                method="post"
-                className="flex flex-col gap-4"
-                noValidate
-                onSubmit={async (event) => {
-                  event.preventDefault();
-                  if (busy) return;
-                  const data = new FormData(event.currentTarget);
-                  const issues: Record<string, string> = {};
-                  if (!/^\d{6}$/.test(String(data.get("code") ?? ""))) issues.code = "Enter all six digits.";
-                  setErrors(issues);
-                  if (Object.keys(issues).length) return;
-                  setBusy(true);
-                  try {
-                    await onSubmit(data);
-                    setComplete(true);
-                  } catch {
-                    setErrors({ form: "Code did not match. Wait for the next 30-second code and try again." });
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
-              >
-                <Field label="Authenticator code" error={errors.code}>
-                  <OtpInput name="code" required aria-label="Authenticator code" />
-                </Field>
-                {errors.form ? (
-                  <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                    {errors.form}
-                  </p>
-                ) : null}
-                <Button type="submit" loading={busy} size="lg" className="w-full sm:w-auto sm:self-start">
-                  {action}
-                </Button>
-              </form>
-            )}
-
-            {recoveryCodes.length ? <div className="rounded-2xl border border-border bg-tray/60 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+        <Card className="mt-6">
+          <form
+            method="post"
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              void submit(new FormData(event.currentTarget));
+            }}
+          >
+            <div className="grid items-center gap-x-10 gap-y-6 p-(--pad) sm:grid-cols-[13rem_minmax(0,1fr)]">
+              <QrCode
+                className="w-full max-w-52 rounded-xl p-3 shadow-none max-sm:mx-auto"
+                label="Set up your authenticator app"
+                value={`otpauth://totp/${name}:${encodeURIComponent(account)}?secret=${secret}&issuer=${name}`}
+              />
+              <div className="grid gap-6">
                 <div>
-                  <h2 className="text-[13px] font-medium">Recovery codes</h2>
-                  <p className="text-xs text-muted-foreground">Each code works once if you lose your authenticator device.</p>
+                  <h2 className="font-medium">Scan with your authenticator app</h2>
+                  <p className="mt-0.5 text-[13px] text-muted-foreground">No camera? Type this key instead.</p>
+                  <p className="mt-1.5 flex items-center gap-1.5">
+                    <code className="font-mono text-[13px]">{setupKey}</code>
+                    <CopyButton value={secret} aria-label="Copy setup key" />
+                  </p>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <CopyButton value={recoveryCodes.join("\n")} aria-label="Copy all recovery codes" />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="xs"
-                    onClick={() => {
-                      const url = URL.createObjectURL(new Blob([`${recoveryCodes.join("\n")}\n`], { type: "text/plain" }));
-                      Object.assign(document.createElement("a"), { href: url, download: "recovery-codes.txt" }).click();
-                      URL.revokeObjectURL(url);
-                      setNotice("Downloaded recovery-codes.txt.");
+                {complete ? (
+                  <div role="status">
+                    <Badge dot tone="success" className="text-sm">{success}</Badge>
+                    <p className="mt-0.5 text-[13px] text-muted-foreground">{issuer} will ask for a code the next time you sign in.</p>
+                  </div>
+                ) : (
+                  <Field label="Enter the six digits it shows" error={errors.code}>
+                    <OtpInput name="code" required aria-label="Authenticator code" />
+                  </Field>
+                )}
+              </div>
+            </div>
+
+            {recoveryCodes.length ? (
+              <div className="grid gap-x-10 gap-y-4 border-t border-border p-(--pad) sm:grid-cols-[13rem_minmax(0,1fr)]">
+                <div>
+                  <h2 className="font-medium">Recovery codes</h2>
+                  <p className="mt-0.5 text-[13px] text-pretty text-muted-foreground">Each one signs you in once if you lose your phone.</p>
+                  <div className="mt-3 flex gap-2">
+                    <Button variant="outline" size="sm" onClick={download}>
+                      <DownloadIcon /> Download
+                    </Button>
+                    <CopyButton variant="outline" size="sm" label="Copy" value={recoveryCodes.join("\n")} />
+                  </div>
+                </div>
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 self-center font-mono text-[13px] tabular-nums">
+                  {recoveryCodes.map((code) => (
+                    <li key={code}>{code}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {complete ? null : (
+              <CardFooter className="flex-wrap justify-between gap-x-4 gap-y-3 text-foreground">
+                {errors.form ? <p role="alert" className="w-full text-destructive">{errors.form}</p> : null}
+                {recoveryCodes.length ? (
+                  <Checkbox
+                    checked={saved}
+                    onCheckedChange={(next) => {
+                      setSaved(next);
+                      setErrors({});
                     }}
                   >
-                    <DownloadIcon /> Save .txt
-                  </Button>
-                </div>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-1.5">
-                {recoveryCodes.map((code) => (
-                  <code key={code} className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-center font-mono text-xs tabular-nums">
-                    {code}
-                  </code>
-                ))}
-              </div>
-              <div className="mt-3 border-t border-border pt-3">
-                <Checkbox checked={savedCodes} onCheckedChange={setSavedCodes}>
-                  I have saved these recovery codes in a safe place
-                </Checkbox>
-              </div>
-            </div> : null}
-          </div>
-        </div>
-      </Card>
+                    I have saved my recovery codes
+                  </Checkbox>
+                ) : null}
+                <Button type="submit" loading={busy} className="ms-auto">
+                  {action}
+                </Button>
+              </CardFooter>
+            )}
+          </form>
+        </Card>
+      </div>
     </section>
   );
 }
