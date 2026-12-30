@@ -52,7 +52,7 @@ export function Gallery({ categories }: { categories: readonly string[] }) {
           )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {category.items.map((item) => (
-              <GalleryCard key={item.name} item={item} />
+              <GalleryCard key={item.name} item={item} category={category.slug} />
             ))}
           </div>
         </section>

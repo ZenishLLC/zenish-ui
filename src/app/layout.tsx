@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { demoLinkScript } from "@/site/lib/demo-links";
 import { lookScript } from "@/site/lib/look";
 import { shareImage } from "@/site/lib/page-meta";
 import { siteUrl } from "@/site/lib/site";
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="font-sans text-sm antialiased">
-        <script dangerouslySetInnerHTML={{ __html: lookScript }} />
+        <script dangerouslySetInnerHTML={{ __html: `${lookScript};${demoLinkScript}` }} />
         {children}
       </body>
     </html>

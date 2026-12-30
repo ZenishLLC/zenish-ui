@@ -38,7 +38,7 @@ export function Demo({ name, eager = false }: { name: string; eager?: boolean })
       {View ? (
         <Suspense fallback={null}>
           {/* Popups render elsewhere on the page, but their clicks still reach this through React. */}
-          <div className="contents" onClick={stay}>
+          <div data-demo className="contents" onClick={stay}>
             <View />
           </div>
           <Ready />

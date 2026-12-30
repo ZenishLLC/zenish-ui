@@ -164,6 +164,8 @@ export function BarChart({
           pos: (catScale(labels[i]!) ?? 0) + band / 2,
           label: labels[i]!,
         }));
+        // A label may use the whole gap to the next one, at about 6.2px a character.
+        const labelRoom = Math.max(4, Math.floor(((catTicks.length > 1 ? catTicks[1]!.pos - catTicks[0]!.pos : innerW) - 6) / 6.2));
 
         const zeroPos = horizontal ? xScale!(0) : yScale!(0);
         const activeCenter = activeIndex != null ? (catScale(labels[activeIndex]!) ?? 0) + band / 2 : 0;
@@ -350,7 +352,7 @@ export function BarChart({
                 ) : (
                   <>
                     <ChartAxisY ticks={valueTicks} format={effectiveFormat} />
-                    <ChartAxisX ticks={catTicks} y={innerH} maxLabelChars={innerW < 280 ? 6 : 10} />
+                    <ChartAxisX ticks={catTicks} y={innerH} maxLabelChars={labelRoom} />
                   </>
                 )}
               </g>
