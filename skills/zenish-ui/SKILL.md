@@ -20,7 +20,7 @@ Files land in `components/ui`, `components/ai`, `components/charts` and `compone
 
 ## Rules
 
-1. Search this file before writing UI. If an item fits, install it instead of rebuilding it.
+1. Search the catalog before writing UI. If an item fits, install it instead of rebuilding it.
 2. Style through variants and props first. Use `className` for layout (width, margin, grid placement), not to repaint a component.
 3. Use theme tokens only: `bg-card`, `text-muted-foreground`, `border-border`. Never raw palette colors such as `bg-zinc-800`, and never a hex value.
 4. Surfaces have three levels: `bg-background` for the page, `bg-tray` for a recessed group, `bg-card` for a raised surface. Do not put a card inside a card; put it in a tray.

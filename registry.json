@@ -270,6 +270,33 @@
       ]
     },
     {
+      "name": "activity-rings",
+      "type": "registry:component",
+      "title": "Activity rings",
+      "description": "Concentric goal progress rings paired with a tabular target readout.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/activity-rings.tsx",
+          "type": "registry:component",
+          "target": "components/charts/activity-rings.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "agent-avatar",
       "type": "registry:component",
       "title": "Agent avatar",
@@ -580,6 +607,33 @@
       ]
     },
     {
+      "name": "area-chart",
+      "type": "registry:component",
+      "title": "Area chart",
+      "description": "Filled trend chart with gradient, solid, hatched, dotted and lined fills plus stacked and percent modes.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/area-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/area-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "attachment",
       "type": "registry:component",
       "title": "Attachment",
@@ -691,6 +745,84 @@
       ]
     },
     {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar chart",
+      "description": "Grouped, stacked, percent and horizontal bars with solid, hatched, duotone, gradient and block fills.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/bar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "bar-list",
+      "type": "registry:component",
+      "title": "Bar list",
+      "description": "Ranked horizontal rows with tinted fill tracks behind crisp labels and counts.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/bar-list.tsx",
+          "type": "registry:component",
+          "target": "components/charts/bar-list.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "beeswarm",
+      "type": "registry:component",
+      "title": "Beeswarm",
+      "description": "Collision-resolved swarm plot positioning every observation along a numeric scale.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/beeswarm.tsx",
+          "type": "registry:component",
+          "target": "components/charts/beeswarm.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "border-beam",
       "type": "registry:ui",
       "title": "Border beam",
@@ -758,6 +890,58 @@
       ]
     },
     {
+      "name": "brush-chart",
+      "type": "registry:component",
+      "title": "Brush chart",
+      "description": "Focus-and-context time series chart with a draggable overview zoom window.",
+      "dependencies": [
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/brush-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/brush-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "bump-chart",
+      "type": "registry:component",
+      "title": "Bump chart",
+      "description": "Smooth rank trajectory chart tracking leaderboard order across multiple periods.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/bump-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/bump-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -801,6 +985,49 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "calendar-heatmap",
+      "type": "registry:component",
+      "title": "Calendar heatmap",
+      "description": "Weekly contribution grid organized by month and weekday with five intensity levels.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/calendar-heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/charts/calendar-heatmap.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "type": "registry:component",
+      "title": "Candlestick chart",
+      "description": "Financial OHLC candle chart with bullish/bearish coloring and crosshair inspection.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/candlestick-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/candlestick-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -867,6 +1094,65 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "chart-frame",
+      "type": "registry:lib",
+      "title": "chart-frame",
+      "description": "Shared helper used by Zenish components.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-size",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chart-frame.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-scales",
+      "type": "registry:lib",
+      "title": "chart-scales",
+      "description": "Shared helper used by Zenish components.",
+      "dependencies": [
+        "d3-scale"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chart-scales.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-utils",
+      "type": "registry:lib",
+      "title": "chart-utils",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/lib/chart-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-world",
+      "type": "registry:lib",
+      "title": "chart-world",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/lib/chart-world.ts",
+          "type": "registry:lib"
+        }
       ]
     },
     {
@@ -940,6 +1226,32 @@
       ]
     },
     {
+      "name": "chord-diagram",
+      "type": "registry:component",
+      "title": "Chord diagram",
+      "description": "Circular flow matrix linking group arcs with proportional ribbons.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/chord-diagram.tsx",
+          "type": "registry:component",
+          "target": "components/charts/chord-diagram.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "code-block",
       "type": "registry:component",
       "title": "Code block",
@@ -962,6 +1274,27 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "cohort-chart",
+      "type": "registry:component",
+      "title": "Cohort chart",
+      "description": "Retention matrix triangle with soft tint shading and tabular percentage cells.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/cohort-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/cohort-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -1032,6 +1365,33 @@
       ]
     },
     {
+      "name": "composed-chart",
+      "type": "registry:component",
+      "title": "Composed chart",
+      "description": "Combines bars, areas and lines on one shared unit scale.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/composed-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/composed-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "computer-use",
       "type": "registry:component",
       "title": "Computer use",
@@ -1085,6 +1445,33 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "connected-scatter",
+      "type": "registry:component",
+      "title": "Connected scatter",
+      "description": "Ordered XY trajectory connecting sequential time points to show coupled evolution.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/connected-scatter.tsx",
+          "type": "registry:component",
+          "target": "components/charts/connected-scatter.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -1304,6 +1691,28 @@
       ]
     },
     {
+      "name": "dither-chart",
+      "type": "registry:component",
+      "title": "Dither chart",
+      "description": "Ordered Bayer-dithered column chart with tactile halftone pixel density.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/dither-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dither-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "dock",
       "type": "registry:ui",
       "title": "Dock",
@@ -1326,6 +1735,32 @@
       ]
     },
     {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut chart",
+      "description": "Padded, rounded donut or pie segments with a dynamic center readout and interactive legend.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/donut-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "dot-field",
       "type": "registry:ui",
       "title": "Dot field",
@@ -1344,6 +1779,82 @@
       ],
       "categories": [
         "motion"
+      ]
+    },
+    {
+      "name": "dot-globe",
+      "type": "registry:component",
+      "title": "Dot globe",
+      "description": "Canvas-rendered orthographic dotted world globe with drag rotation, hubs and geodesic arcs.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/chart-world"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/dot-globe.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dot-globe.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "dot-histogram",
+      "type": "registry:component",
+      "title": "Dot histogram",
+      "description": "Stacked unit dot plot highlighting distribution shape and peak buckets.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/dot-histogram.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dot-histogram.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "dot-map",
+      "type": "registry:component",
+      "title": "Dot map",
+      "description": "Schematic SVG world dot grid with glowing regional markers and hover inspection.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/chart-world",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/dot-map.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dot-map.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -1523,6 +2034,56 @@
       ]
     },
     {
+      "name": "funnel-chart",
+      "type": "registry:component",
+      "title": "Funnel chart",
+      "description": "Tapered stage-by-stage conversion chart with counts, totals and step drop-off.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/funnel-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/funnel-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:component",
+      "title": "Gauge",
+      "description": "Precision arc meter with scale ticks, target threshold notch and tabular readout.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/gauge.tsx",
+          "type": "registry:component",
+          "target": "components/charts/gauge.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "guardrail-funnel",
       "type": "registry:component",
       "title": "Guardrail funnel",
@@ -1562,6 +2123,31 @@
       ]
     },
     {
+      "name": "heatmap-chart",
+      "type": "registry:component",
+      "title": "Heatmap chart",
+      "description": "Matrix grid shaded across a sequential color ramp with interactive cell tooltips.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/heatmap-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/heatmap-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "hold-button",
       "type": "registry:ui",
       "title": "Hold button",
@@ -1578,6 +2164,31 @@
       ],
       "categories": [
         "actions"
+      ]
+    },
+    {
+      "name": "horizon-chart",
+      "type": "registry:component",
+      "title": "Horizon chart",
+      "description": "Multi-band folded area rows for compact comparison of positive and negative series.",
+      "dependencies": [
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/horizon-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/horizon-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -1731,6 +2342,32 @@
       ]
     },
     {
+      "name": "isometric-bar-chart",
+      "type": "registry:component",
+      "title": "Isometric bar chart",
+      "description": "Three-dimensional isometric prisms shaded with theme-token light, mid and deep faces.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/isometric-bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/isometric-bar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -1792,6 +2429,33 @@
       ],
       "categories": [
         "actions"
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line chart",
+      "description": "Multi-series trend chart supporting smooth, linear and step curves, dots, glow and dashed comparison lines.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/line-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -2101,6 +2765,31 @@
       ]
     },
     {
+      "name": "network-graph",
+      "type": "registry:component",
+      "title": "Network graph",
+      "description": "Deterministic node-link topology graph with ego-network hover and keyboard highlighting.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/network-graph.tsx",
+          "type": "registry:component",
+          "target": "components/charts/network-graph.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number field",
@@ -2143,6 +2832,32 @@
       ],
       "categories": [
         "motion"
+      ]
+    },
+    {
+      "name": "order-book",
+      "type": "registry:component",
+      "title": "Order book",
+      "description": "Cumulative bid and ask market depth chart with mid-price divider and spread readout.",
+      "dependencies": [
+        "d3-scale",
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/order-book.tsx",
+          "type": "registry:component",
+          "target": "components/charts/order-book.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -2439,6 +3154,82 @@
       ]
     },
     {
+      "name": "race-bar-chart",
+      "type": "registry:component",
+      "title": "Race bar chart",
+      "description": "Animated time-stepping horizontal bar chart with play/pause and timeline scrubber.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/race-bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/race-bar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:component",
+      "title": "Radar chart",
+      "description": "Polygon or circular multi-axis profile chart for comparing entities across shared dimensions.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/radar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/radar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "radial-chart",
+      "type": "registry:component",
+      "title": "Radial chart",
+      "description": "Concentric radial progress arcs with recessed tracks and interactive center readout.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/radial-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/radial-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
@@ -2457,6 +3248,33 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "range-area-chart",
+      "type": "registry:component",
+      "title": "Range area chart",
+      "description": "Forecast fan chart combining observed actuals, median line and confidence bands.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/range-area-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/range-area-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -2524,6 +3342,30 @@
       ]
     },
     {
+      "name": "realtime-chart",
+      "type": "registry:component",
+      "title": "Realtime chart",
+      "description": "Canvas-backed live streaming telemetry chart with pause/resume and reduced-motion support.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/realtime-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/realtime-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "reasoning-steps",
       "type": "registry:component",
       "title": "Reasoning steps",
@@ -2572,6 +3414,32 @@
       ]
     },
     {
+      "name": "ridgeline-chart",
+      "type": "registry:component",
+      "title": "Ridgeline chart",
+      "description": "Overlapping density curves stacked vertically to compare distributions across groups.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/ridgeline-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/ridgeline-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "run-controls",
       "type": "registry:component",
       "title": "Run controls",
@@ -2612,6 +3480,58 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:component",
+      "title": "Sankey chart",
+      "description": "Multi-stage flow diagram connecting proportional nodes with smooth ribbons.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/sankey-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/sankey-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:component",
+      "title": "Scatter chart",
+      "description": "XY plot with optional bubble sizing, series grouping and dual-axis crosshair inspection.",
+      "dependencies": [
+        "d3-scale",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/scatter-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/scatter-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -2834,6 +3754,57 @@
       ]
     },
     {
+      "name": "slope-chart",
+      "type": "registry:component",
+      "title": "Slope chart",
+      "description": "Two-period comparison connecting start and end values with anti-collision labels.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/slope-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/slope-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "small-multiples",
+      "type": "registry:component",
+      "title": "Small multiples",
+      "description": "Synchronized grid of mini area charts sharing one scale and linked hover crosshair.",
+      "dependencies": [
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/small-multiples.tsx",
+          "type": "registry:component",
+          "target": "components/charts/small-multiples.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "sortable-list",
       "type": "registry:ui",
       "title": "Sortable list",
@@ -2879,6 +3850,34 @@
       ]
     },
     {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "Compact inline area, line or bar trend chart for KPI rows and tables.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction",
+        "ZenishLLC/zenish-ui/use-chart-size",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/charts/sparkline.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -2894,6 +3893,32 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "split-bar",
+      "type": "registry:component",
+      "title": "Split bar",
+      "description": "Single proportional horizontal bar paired with a tabular breakdown list.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/split-bar.tsx",
+          "type": "registry:component",
+          "target": "components/charts/split-bar.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -3002,6 +4027,33 @@
       ]
     },
     {
+      "name": "streamgraph",
+      "type": "registry:component",
+      "title": "Streamgraph",
+      "description": "Symmetrically centered stacked area chart showing organic flow across categories.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/streamgraph.tsx",
+          "type": "registry:component",
+          "target": "components/charts/streamgraph.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "streaming-text",
       "type": "registry:component",
       "title": "Streaming text",
@@ -3038,6 +4090,32 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "sunburst",
+      "type": "registry:component",
+      "title": "Sunburst",
+      "description": "Concentric hierarchical ring chart with interactive path readout in the center.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/sunburst.tsx",
+          "type": "registry:component",
+          "target": "components/charts/sunburst.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -3503,6 +4581,31 @@
       ]
     },
     {
+      "name": "treemap",
+      "type": "registry:component",
+      "title": "Treemap",
+      "description": "Squarified proportional tiles with tinted surfaces, accent edges and tooltips.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/treemap.tsx",
+          "type": "registry:component",
+          "target": "components/charts/treemap.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "typewriter",
       "type": "registry:ui",
       "title": "Typewriter",
@@ -3524,6 +4627,26 @@
       ]
     },
     {
+      "name": "uptime-bars",
+      "type": "registry:component",
+      "title": "Uptime bars",
+      "description": "Daily availability status strip with incident tooltips and rolling uptime percentage.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/uptime-bars.tsx",
+          "type": "registry:component",
+          "target": "components/charts/uptime-bars.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "use-agent-value",
       "type": "registry:hook",
       "title": "use-agent-value",
@@ -3531,6 +4654,30 @@
       "files": [
         {
           "path": "registry/hooks/use-agent-value.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-chart-interaction",
+      "type": "registry:hook",
+      "title": "use-chart-interaction",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/hooks/use-chart-interaction.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-chart-size",
+      "type": "registry:hook",
+      "title": "use-chart-size",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/hooks/use-chart-size.ts",
           "type": "registry:hook"
         }
       ]
@@ -3638,6 +4785,79 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "volume-profile",
+      "type": "registry:component",
+      "title": "Volume profile",
+      "description": "Horizontal price-bucketed buy/sell volume histogram marking Point of Control and value area.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/volume-profile.tsx",
+          "type": "registry:component",
+          "target": "components/charts/volume-profile.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "waffle-chart",
+      "type": "registry:component",
+      "title": "Waffle chart",
+      "description": "Ten-by-ten unit grid that makes percentage shares immediately countable.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/waffle-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/waffle-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:component",
+      "title": "Waterfall chart",
+      "description": "Cumulative bridge chart distinguishing increases, decreases and anchored totals.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/waterfall-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/waterfall-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
