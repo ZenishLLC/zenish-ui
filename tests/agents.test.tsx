@@ -46,3 +46,23 @@ it("routes approval and rejection separately", async () => {
   await userEvent.click(screen.getByText("Approve"));
   expect(approve).toHaveBeenCalledOnce();
 });
+import { ModelPicker } from "@/components/ai/model-picker";
+it("changes the model with the keyboard", async () => {
+  const user = userEvent.setup(),
+    change = vi.fn();
+  render(
+    <ModelPicker
+      defaultValue="fast"
+      models={[
+        { name: "Fast", id: "fast", detail: "Quick" },
+        { name: "Large", id: "large", detail: "Deep" },
+      ]}
+      onValueChange={change}
+    />,
+  );
+  await user.tab();
+  await user.keyboard("{Enter}");
+  await screen.findByRole("option", { name: /Large/ });
+  await user.keyboard("{End}{Enter}");
+  expect(change).toHaveBeenCalledWith("large");
+});

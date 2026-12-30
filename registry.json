@@ -766,6 +766,64 @@
       ]
     },
     {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "Context meter",
+      "description": "Compact circular token counter.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/context-meter.tsx",
+          "type": "registry:component",
+          "target": "components/ai/context-meter.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "context-window",
+      "type": "registry:component",
+      "title": "Context window",
+      "description": "Stacked token allocation with a numeric legend.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/context-meter",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/context-window.tsx",
+          "type": "registry:component",
+          "target": "components/ai/context-window.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "cost-breakdown",
+      "type": "registry:component",
+      "title": "Cost breakdown",
+      "description": "Itemized spend with proportional bars and currency formatting.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/cost-breakdown.tsx",
+          "type": "registry:component",
+          "target": "components/ai/cost-breakdown.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "decision-inbox",
       "type": "registry:component",
       "title": "Decision inbox",
@@ -837,6 +895,52 @@
       ]
     },
     {
+      "name": "effort-slider",
+      "type": "registry:component",
+      "title": "Effort slider",
+      "description": "Stepped reasoning levels with tradeoffs.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/effort-slider.tsx",
+          "type": "registry:component",
+          "target": "components/ai/effort-slider.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "eval-results",
+      "type": "registry:component",
+      "title": "Eval results",
+      "description": "Pass counts with individual scores and thresholds.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/eval-results.tsx",
+          "type": "registry:component",
+          "target": "components/ai/eval-results.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -870,6 +974,25 @@
           "path": "registry/ai/flame-graph.tsx",
           "type": "registry:component",
           "target": "components/ai/flame-graph.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "guardrail-funnel",
+      "type": "registry:component",
+      "title": "Guardrail funnel",
+      "description": "Progressively narrowing stage counts with drop totals.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/guardrail-funnel.tsx",
+          "type": "registry:component",
+          "target": "components/ai/guardrail-funnel.tsx"
         }
       ],
       "categories": [
@@ -958,6 +1081,29 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "mcp-servers",
+      "type": "registry:component",
+      "title": "MCP servers",
+      "description": "Server connections with tool counts and status.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/mcp-servers.tsx",
+          "type": "registry:component",
+          "target": "components/ai/mcp-servers.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1074,6 +1220,53 @@
       ]
     },
     {
+      "name": "model-comparison",
+      "type": "registry:component",
+      "title": "Model comparison",
+      "description": "Model outputs with latency, cost and an explicit choice.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/model-comparison.tsx",
+          "type": "registry:component",
+          "target": "components/ai/model-comparison.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model picker",
+      "description": "A keyboard-accessible chooser with capabilities and cost hints.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/model-picker.tsx",
+          "type": "registry:component",
+          "target": "components/ai/model-picker.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:lib",
       "title": "motion",
@@ -1158,6 +1351,29 @@
       ]
     },
     {
+      "name": "provider-keys",
+      "type": "registry:component",
+      "title": "Provider keys",
+      "description": "Masked key references with a management callback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/provider-keys.tsx",
+          "type": "registry:component",
+          "target": "components/ai/provider-keys.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "question-card",
       "type": "registry:component",
       "title": "Question card",
@@ -1175,6 +1391,25 @@
           "path": "registry/ai/question-card.tsx",
           "type": "registry:component",
           "target": "components/ai/question-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "rate-limits",
+      "type": "registry:component",
+      "title": "Rate limits",
+      "description": "Usage bars and reset times for multiple quotas.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/rate-limits.tsx",
+          "type": "registry:component",
+          "target": "components/ai/rate-limits.tsx"
         }
       ],
       "categories": [
@@ -1478,6 +1713,25 @@
           "path": "registry/ai/thinking-indicator.tsx",
           "type": "registry:component",
           "target": "components/ai/thinking-indicator.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "token-budget",
+      "type": "registry:component",
+      "title": "Token budget",
+      "description": "Input and output totals against a run limit.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/token-budget.tsx",
+          "type": "registry:component",
+          "target": "components/ai/token-budget.tsx"
         }
       ],
       "categories": [
