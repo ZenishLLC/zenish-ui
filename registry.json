@@ -457,6 +457,9 @@
       "type": "registry:block",
       "title": "Agent console",
       "description": "A team of agents with live progress, a trace of each run and approvals to answer.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/activity-log",
         "ZenishLLC/zenish-ui/agent-avatar",
@@ -464,6 +467,7 @@
         "ZenishLLC/zenish-ui/agent-status",
         "ZenishLLC/zenish-ui/approval-card",
         "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/change-summary",
         "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/run-controls",
@@ -1130,6 +1134,7 @@
       "title": "Billing overview",
       "description": "Plan card, usage meters, payment method, spend chart, invoices and plan switcher dialog.",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -1185,6 +1190,7 @@
       "title": "Booking picker",
       "description": "Host summary, duration and time zone selectors, calendar slots, confirm step and success state.",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -5260,6 +5266,7 @@
       "title": "Product page",
       "description": "Multi-view product gallery, finish and size options, stock, delivery strip and details accordion.",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -6317,6 +6324,7 @@
       "title": "Settings page",
       "description": "Side navigation, profile photo, locale, notification matrix, miniature theme previews and unsaved save bar.",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -7947,19 +7955,19 @@
       "name": "two-factor-setup",
       "type": "registry:block",
       "title": "Two-factor setup",
-      "description": "Example QR preview, copyable setup key, six-digit challenge and recovery codes.",
+      "description": "Scannable code, copyable setup key, six-digit challenge and recovery codes.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/copy-button",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/otp-input",
+        "ZenishLLC/zenish-ui/qr-code",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [

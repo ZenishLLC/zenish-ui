@@ -223,15 +223,14 @@ export function RolesPermissions({
 
       {/* Mobile role switcher (<md) */}
       <div className="flex flex-col gap-3 md:hidden">
-        <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="tablist" aria-label="Choose role">
+        <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Choose role">
           {roleNames.map((role) => {
             const active = role === activeMobileRole;
             return (
               <button
                 key={role}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setMobileRole(role)}
                 className={cn(
                   "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium outline-none focus-visible:outline-2 focus-visible:outline-ring",

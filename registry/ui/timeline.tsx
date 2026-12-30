@@ -28,7 +28,7 @@ export function Timeline({ className, events, ...props }: ComponentProps<"ol"> &
           </span>
           <div className="min-w-0 flex-1 pt-0.5">
             <div className="flex items-baseline justify-between gap-x-3">
-              <p className="min-w-0 text-[13px] text-pretty">{event.title}</p>
+              <div className="min-w-0 text-[13px] text-pretty">{event.title}</div>
               {event.time ? <time className="shrink-0 text-xs text-muted-foreground tabular-nums">{event.time}</time> : null}
             </div>
             {event.content ? <div className="mt-2 text-[13px]">{event.content}</div> : null}

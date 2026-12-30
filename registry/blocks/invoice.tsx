@@ -134,26 +134,27 @@ export function Invoice({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Description</TableHead>
-                <TableHead numeric className="w-24">Qty</TableHead>
+                <TableHead className="max-sm:ps-0">Description</TableHead>
+                <TableHead numeric className="hidden w-24 sm:table-cell">Qty</TableHead>
                 <TableHead numeric className="hidden w-28 sm:table-cell">Rate</TableHead>
-                <TableHead numeric className="w-28">Amount</TableHead>
+                <TableHead numeric className="max-sm:pe-0 sm:w-28">Amount</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {items.map((line) => (
                 <TableRow key={line.id}>
-                  <TableCell className="whitespace-normal">
+                  <TableCell className="py-2.5 whitespace-normal max-sm:ps-0">
                     <span className="block font-medium">{line.name}</span>
                     {line.detail ? <span className="block text-xs text-muted-foreground">{line.detail}</span> : null}
+                    <span className="block text-xs text-muted-foreground tabular-nums sm:hidden">{line.quantity} {line.unit} at {usd(line.cents)}</span>
                   </TableCell>
-                  <TableCell numeric className="text-muted-foreground">
+                  <TableCell numeric className="hidden text-muted-foreground sm:table-cell">
                     {line.quantity} {line.unit ?? ""}
                   </TableCell>
                   <TableCell numeric className="hidden text-muted-foreground sm:table-cell">
                     {usd(line.cents)}
                   </TableCell>
-                  <TableCell numeric className="font-medium">
+                  <TableCell numeric className="align-top font-medium max-sm:pt-2.5 max-sm:pe-0 sm:align-middle">
                     {usd(line.cents * line.quantity)}
                   </TableCell>
                 </TableRow>

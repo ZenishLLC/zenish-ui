@@ -1,5 +1,7 @@
 "use client";
 
+import { Radio } from "@base-ui/react/radio";
+import { RadioGroup } from "@base-ui/react/radio-group";
 import { BellIcon, CheckIcon, GlobeIcon, PaletteIcon, RotateCcwIcon, UploadIcon, UserIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -404,16 +406,13 @@ export function SettingsPage({
               <CardDescription>Select how Linden Cloud renders on this device.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-5">
-              <div role="radiogroup" aria-label="Theme" className="grid gap-3 sm:grid-cols-3">
+              <RadioGroup aria-label="Theme" value={draft.theme} onValueChange={(mode) => update("theme", mode as typeof draft.theme)} className="grid gap-3 sm:grid-cols-3">
                 {(["System", "Light", "Dark"] as const).map((mode) => {
                   const selected = draft.theme === mode;
                   return (
-                    <button
+                    <Radio.Root
                       key={mode}
-                      type="button"
-                      role="radio"
-                      aria-checked={selected}
-                      onClick={() => update("theme", mode)}
+                      value={mode}
                       className={cn(
                         "flex flex-col gap-2.5 rounded-xl border p-2.5 text-start transition-[border-color,box-shadow] outline-none focus-visible:outline-2 focus-visible:outline-ring",
                         selected ? "border-brand bg-brand/5 shadow-[0_0_0_1px_var(--brand)]" : "border-border bg-card hover:border-foreground/22",
@@ -424,10 +423,10 @@ export function SettingsPage({
                         <span className="text-[13px] font-medium">{mode}</span>
                         {selected ? <CheckIcon className="size-3.5 text-brand" aria-hidden /> : null}
                       </div>
-                    </button>
+                    </Radio.Root>
                   );
                 })}
-              </div>
+              </RadioGroup>
 
               <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
                 <div>
@@ -445,7 +444,7 @@ export function SettingsPage({
         </div>
       </div>
 
-      {/* Unsaved changes bar — appears only when dirty */}
+      {/* Unsaved changes bar, only when something changed */}
       {dirty ? (
         <div
           role="region"

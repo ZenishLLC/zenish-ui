@@ -27,7 +27,7 @@ export type SignUpProps = Omit<
 const included = [
   "14-day Scale trial with 5 team seats included",
   "Passkeys, SAML SSO and hardware key support",
-  "Zero credit card required to start building",
+  "No credit card needed to start",
 ];
 
 export function SignUp({

@@ -3,13 +3,13 @@
 import { CheckCircle2Icon, DownloadIcon, ShieldCheckIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { Alert } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Field } from "@/components/ui/field";
 import { OtpInput } from "@/components/ui/otp-input";
+import { QrCode } from "@/components/ui/qr-code";
 import { cn } from "@/lib/utils";
 
 export type TwoFactorSetupProps = Omit<
@@ -21,7 +21,11 @@ export type TwoFactorSetupProps = Omit<
   action?: string;
   success?: string;
   onSubmit?: (data: FormData) => void | Promise<void>;
+  /** Secret from your server. The code and the typed key both use it. */
   setupKey?: string;
+  /** Names shown in the authenticator app. */
+  issuer?: string;
+  account?: string;
 };
 
 const recoveryCodes = [
@@ -35,55 +39,15 @@ const recoveryCodes = [
   "CIND-7683-FJ",
 ];
 
-// Deterministic 15x15 visual placeholder pattern (not a scannable live secret)
-const qrCells: [number, number][] = [
-  [8, 1], [9, 2], [8, 3], [9, 4], [8, 5], [9, 6],
-  [1, 8], [3, 8], [5, 8], [7, 8], [9, 8], [11, 8], [13, 8], [15, 8],
-  [2, 9], [6, 9], [8, 9], [10, 9], [14, 9],
-  [8, 10], [10, 10], [12, 10], [15, 10],
-  [7, 11], [9, 11], [11, 11], [13, 11], [14, 11],
-  [8, 12], [10, 12], [12, 12], [15, 12],
-  [7, 13], [9, 13], [11, 13], [13, 13],
-  [8, 14], [10, 14], [12, 14], [14, 14],
-  [7, 15], [9, 15], [13, 15], [15, 15],
-];
-
-function ExampleQrPlaceholder() {
-  return (
-    <div className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 shadow-2xs">
-      <svg
-        role="img"
-        aria-label="Example QR code placeholder"
-        viewBox="0 0 17 17"
-        className="size-36 text-foreground"
-        shapeRendering="crispEdges"
-      >
-        {/* Top-left finder */}
-        <rect x="1" y="1" width="5" height="5" fill="none" stroke="currentColor" strokeWidth="1" />
-        <rect x="2.5" y="2.5" width="2" height="2" fill="currentColor" />
-        {/* Top-right finder */}
-        <rect x="11" y="1" width="5" height="5" fill="none" stroke="currentColor" strokeWidth="1" />
-        <rect x="12.5" y="2.5" width="2" height="2" fill="currentColor" />
-        {/* Bottom-left finder */}
-        <rect x="1" y="11" width="5" height="5" fill="none" stroke="currentColor" strokeWidth="1" />
-        <rect x="2.5" y="12.5" width="2" height="2" fill="currentColor" />
-        {/* Deterministic sample modules */}
-        {qrCells.map(([x, y]) => (
-          <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="currentColor" />
-        ))}
-      </svg>
-      <Badge tone="outline" size="sm">Example QR preview</Badge>
-    </div>
-  );
-}
-
 export function TwoFactorSetup({
   heading = "Set up two-factor sign-in",
-  description = "Scan the example QR pattern or copy the setup key into your authenticator app, then confirm a six-digit code.",
+  description = "Scan the code with your authenticator app, or copy the setup key into it. Then enter the six digits it shows.",
   action = "Enable two-factor sign-in",
   success = "Two-factor sign-in is now active.",
   onSubmit,
   setupKey = "JBSW Y3DP EHPK 3PXP",
+  issuer = "Cinder Analytics",
+  account = "nadia@cinderanalytics.example",
   className,
   ...rest
 }: TwoFactorSetupProps) {
@@ -92,6 +56,7 @@ export function TwoFactorSetup({
   const [savedCodes, setSavedCodes] = useState(false);
   const [complete, setComplete] = useState(false);
   const [notice, setNotice] = useState("");
+  const secret = setupKey.replace(/\s+/g, "");
 
   return (
     <section
@@ -112,21 +77,21 @@ export function TwoFactorSetup({
             </span>
             <div>
               <h1 className="text-lg font-medium tracking-tight">{heading}</h1>
-              <p className="text-xs text-muted-foreground">Cinder Analytics · Authenticator app (TOTP)</p>
+              <p className="text-xs text-muted-foreground">{issuer} · Authenticator app</p>
             </div>
           </div>
           <p className="mt-3 max-w-2xl text-[13px]/5.5 text-muted-foreground">{description}</p>
         </div>
 
         <div className="grid gap-6 p-6 md:grid-cols-[15.5rem_minmax(0,1fr)]">
-          {/* Left: Example QR + copyable manual key */}
+          {/* Left: code and setup key */}
           <div className="flex flex-col gap-3">
-            <ExampleQrPlaceholder />
+            <QrCode className="w-full" shape="squares" label="Set up your authenticator app" value={`otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}`} />
             <div className="rounded-xl border border-border bg-tray/70 p-3">
               <span className="block text-[11px] font-medium text-muted-foreground">Manual setup key</span>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <code className="truncate font-mono text-xs font-medium">{setupKey}</code>
-                <CopyButton value={setupKey.replace(/\s+/g, "")} aria-label="Copy setup key" />
+                <CopyButton value={secret} aria-label="Copy setup key" />
               </div>
             </div>
           </div>

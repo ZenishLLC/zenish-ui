@@ -8,7 +8,7 @@ const sizes = { xs: "size-5 text-[9px]", sm: "size-6 text-[10px]", md: "size-8 t
 const presence = { online: "bg-success", away: "bg-chart-3", busy: "bg-destructive", offline: "bg-muted-foreground" };
 const tints = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5"];
 
-const hash = (text: string) => [...text].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 7);
+const hash = (text: string) => [...text].reduce((sum, char) => Math.imul(sum ^ char.charCodeAt(0), 16777619) >>> 0, 2166136261) >>> 13;
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/);
   return ((words[0]?.[0] ?? "") + (words.length > 1 ? (words.at(-1)?.[0] ?? "") : "")).toUpperCase();

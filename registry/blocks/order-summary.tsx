@@ -99,7 +99,7 @@ export function OrderSummary({
                       <PackageIcon className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium">{item.name}</p>
+                      <p className="font-medium text-pretty">{item.name}</p>
                       <p className="text-xs text-muted-foreground">
                         {item.variant ? `${item.variant} · ` : ""}Qty {item.quantity} × {usd(item.cents)}
                       </p>

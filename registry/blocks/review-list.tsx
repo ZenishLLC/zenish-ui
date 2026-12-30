@@ -41,7 +41,7 @@ export type ReviewListProps = Omit<
 
 const defaultReviews: ReviewEntry[] = [
   { id: "rv1", author: "Nadia Kowalski", score: 5, title: "Steady pour control even at a slow trickle", text: "The counterbalanced handle takes almost all wrist strain off a three-minute pour-over. Boils quickly on our induction range with zero rattle.", date: "May 8, 2027", variant: "0.9 L · Matte Graphite", verified: true, helpful: 18, photoKind: "pour" },
-  { id: "rv2", author: "Kenji Takahashi", score: 5, title: "Machined lid stays tight when tilting", text: "Had two kettles where the lid slipped near empty — this one seats flush with a soft silicone ring and steam vents away from your thumb.", date: "May 2, 2027", variant: "1.2 L · Brushed Steel", verified: true, helpful: 11, photoKind: "detail" },
+  { id: "rv2", author: "Kenji Takahashi", score: 5, title: "Machined lid stays tight when tilting", text: "Had two kettles where the lid slipped near empty. This one seats flush with a soft silicone ring and steam vents away from your thumb.", date: "May 2, 2027", variant: "1.2 L · Brushed Steel", verified: true, helpful: 11, photoKind: "detail" },
   { id: "rv3", author: "Clara Lindqvist", score: 4, title: "Lovely finish, gets warm near the base collar", text: "Matte graphite wipes clean easily and looks great left on the stove. The lower collar warms up after boiling, so stick to the wooden grip.", date: "Apr 24, 2027", variant: "0.9 L · Matte Graphite", verified: true, helpful: 9, photoKind: "counter" },
   { id: "rv4", author: "Marcus Grant", score: 5, title: "Built to outlast electric kettles", text: "Replaced a dead electric base with this stovetop model. Heavy 304 steel gauge, balanced spout geometry and zero plastic contacting water.", date: "Apr 15, 2027", variant: "1.2 L · Sandstone", verified: true, helpful: 7 },
   { id: "rv5", author: "Amina Diallo", score: 4, title: "Great for tea and pour-over alike", text: "The 1.2 L holds enough for two mugs plus pre-warming. Would love a clip-on analog thermometer option down the line.", date: "Apr 6, 2027", variant: "1.2 L · Brushed Steel", verified: true, helpful: 5 },
@@ -67,10 +67,10 @@ function ReviewPhotoStub({ kind }: { kind: NonNullable<ReviewEntry["photoKind"]>
         </>
       ) : (
         <>
-          <circle cx="60" cy="40" r="24" fill="var(--card)" />
-          <circle cx="60" cy="40" r="8" fill="var(--tray)" />
-          <circle cx="48" cy="30" r="2" fill="currentColor" />
-          <circle cx="72" cy="30" r="2" fill="currentColor" />
+          <path d="M26 66 L31 46 H89 L94 66" fill="var(--card)" />
+          <path d="M31 46 Q60 24 89 46 Z" fill="var(--card)" />
+          <rect x="53" y="22" width="14" height="11" rx="4" fill="var(--tray)" />
+          <path d="M40 42 Q48 36 56 34" opacity="0.4" />
         </>
       )}
     </svg>
@@ -147,8 +147,8 @@ export function ReviewList({
             const share = list.length ? (count / list.length) * 100 : 0;
             return (
               <div key={stars} className="grid grid-cols-[3.5rem_minmax(0,1fr)_2rem] items-center gap-3 text-xs">
-                <span className="text-muted-foreground tabular-nums">{stars} stars</span>
-                <Progress value={share} size="sm" tone={stars >= 4 ? "brand" : "ink"} aria-label={`${stars} star share`} />
+                <span className="text-muted-foreground tabular-nums">{stars} {stars === 1 ? "star" : "stars"}</span>
+                <Progress value={share} size="sm" aria-label={`${stars} star share`} />
                 <span className="text-end text-muted-foreground tabular-nums">{count}</span>
               </div>
             );

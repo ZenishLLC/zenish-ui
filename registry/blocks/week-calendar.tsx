@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, MapPinIcon, PlusIcon, Trash2Icon } from "lucide-react";
-import { type ComponentProps, useEffect, useMemo, useState } from "react";
+import { type ComponentProps, useEffect, useMemo, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
 import { Select } from "@/components/ui/select";
 import { useAgentValue } from "@/hooks/use-agent-value";
-import { addDays, isoDay } from "@/lib/date";
+import { addDays, isoDay, weekStart } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
 export type CalendarCategory = "Client" | "Studio" | "Site" | "Deadline";
@@ -38,6 +38,8 @@ export type WeekCalendarProps = Omit<
   value?: Date;
   defaultValue?: Date;
   onValueChange?: (next: Date) => void;
+  /** Fixes the current time, for previews and tests. Follows the clock when left out. */
+  now?: Date;
 };
 
 const START_HOUR = 8;
@@ -136,6 +138,7 @@ export function WeekCalendar({
   value,
   defaultValue = new Date(2027, 4, 10),
   onValueChange,
+  now,
   className,
   ...rest
 }: WeekCalendarProps) {
@@ -151,20 +154,26 @@ export function WeekCalendar({
   const [current, change] = useAgentValue(value, defaultValue, onValueChange);
   const [items, setItems] = useState<CalendarEvent[]>(initialEvents);
   const [category, setCategory] = useState<string>("all");
-  const [phoneDayIndex, setPhoneDayIndex] = useState(0);
-  const [nowMinutes, setNowMinutes] = useState<number | null>(null);
+  const [phoneDayIndex, setPhoneDayIndex] = useState<number>();
+  const [live, setLive] = useState<Date>();
+  const [zone, setZone] = useState("");
+  const added = useRef(0);
   const [draft, setDraft] = useState<{ date: string; start: string; end: string; title: string; category: CalendarCategory; location: string } | null>(null);
   const [notice, setNotice] = useState("");
 
+  // Read after mount, so the server and the first client render match.
   useEffect(() => {
-    // Set after mount so server and first client render match without reading the clock in render.
-    const now = new Date();
-    const mins = now.getHours() * 60 + now.getMinutes();
-    const clamped = mins >= START_HOUR * 60 && mins <= END_HOUR * 60 ? mins : 11 * 60 + 15;
-    setNowMinutes(clamped);
+    setZone(new Intl.DateTimeFormat("en-US", { timeZoneName: "shortOffset" }).formatToParts(new Date()).find((part) => part.type === "timeZoneName")?.value ?? "");
+    const tick = () => setLive(new Date());
+    tick();
+    const timer = setInterval(tick, 60_000);
+    return () => clearInterval(timer);
   }, []);
+  const clock = now ?? live;
+  const today = clock ? isoDay(clock) : undefined;
 
   const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(current, i)), [current]);
+  const phoneIndex = phoneDayIndex ?? Math.max(0, days.findIndex((day) => isoDay(day) === today));
   const filtered = useMemo(() => items.filter((e) => category === "all" || e.category === category), [items, category]);
 
   function openCreate(date: string, hour: number) {
@@ -181,7 +190,7 @@ export function WeekCalendar({
   function saveDraft() {
     if (!draft || !draft.title.trim()) return;
     const created: CalendarEvent = {
-      id: `ev-${items.length + 1}`,
+      id: `added-${++added.current}`,
       date: draft.date,
       start: draft.start,
       end: draft.end,
@@ -201,9 +210,10 @@ export function WeekCalendar({
   }
 
   const weekLabel = `${days[0]!.toLocaleDateString("en-US", { month: "short", day: "numeric" })} – ${days[6]!.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
-  const nowTop = nowMinutes !== null ? ((nowMinutes - START_HOUR * 60) / 60) * ROW_HEIGHT : null;
+  const hour = clock ? clock.getHours() + clock.getMinutes() / 60 : 0;
+  const nowTop = hour >= START_HOUR && hour <= END_HOUR ? (hour - START_HOUR) * ROW_HEIGHT : undefined;
 
-  const renderDayColumn = (day: Date, dayIdx: number, fullWidth?: boolean) => {
+  const renderDayColumn = (day: Date, fullWidth?: boolean) => {
     const dayIso = isoDay(day);
     const timed = layoutDayEvents(filtered.filter((e) => e.date === dayIso && !e.allDay));
     return (
@@ -224,7 +234,7 @@ export function WeekCalendar({
           />
         ))}
 
-        {nowTop !== null && dayIdx === 2 ? (
+        {nowTop !== undefined && dayIso === today ? (
           <div aria-hidden style={{ top: nowTop }} className="pointer-events-none absolute inset-x-0 z-20 flex items-center">
             <span className="-ms-1 size-2 rounded-full bg-brand" />
             <span className="h-[1.5px] flex-1 bg-brand" />
@@ -294,7 +304,7 @@ export function WeekCalendar({
     );
   };
 
-  const phoneDay = days[phoneDayIndex] ?? days[0]!;
+  const phoneDay = days[phoneIndex]!;
   const phoneDayIso = isoDay(phoneDay);
   const phoneAllDay = filtered.filter((e) => e.date === phoneDayIso && e.allDay);
 
@@ -317,7 +327,10 @@ export function WeekCalendar({
           <Button variant="outline" size="icon-sm" aria-label="Previous week" onClick={() => change(addDays(current, -7))}>
             <ChevronLeftIcon className="rtl:-scale-x-100" />
           </Button>
-          <Button variant="outline" size="sm" onClick={() => change(new Date(2027, 4, 10))}>
+          <Button variant="outline" size="sm" onClick={() => {
+              change(weekStart(clock ?? new Date(), current.getDay()));
+              setPhoneDayIndex(undefined);
+            }}>
             Today
           </Button>
           <Button variant="outline" size="icon-sm" aria-label="Next week" onClick={() => change(addDays(current, 7))}>
@@ -345,7 +358,7 @@ export function WeekCalendar({
               </button>
             ))}
           </div>
-          <Button size="sm" onClick={() => openCreate(isoDay(days[phoneDayIndex] ?? days[0]!), 10)}>
+          <Button size="sm" onClick={() => openCreate(isoDay(days[phoneIndex]!), 10)}>
             <PlusIcon /> New event
           </Button>
         </div>
@@ -357,7 +370,7 @@ export function WeekCalendar({
           {days.map((day, idx) => {
             const dayIso = isoDay(day);
             const hasEvents = filtered.some((e) => e.date === dayIso);
-            const active = idx === phoneDayIndex;
+            const active = idx === phoneIndex;
             return (
               <button
                 key={dayIso}
@@ -397,18 +410,18 @@ export function WeekCalendar({
               </div>
             ))}
           </div>
-          {renderDayColumn(phoneDay, phoneDayIndex, true)}
+          {renderDayColumn(phoneDay, true)}
         </div>
       </div>
 
       {/* Desktop 7-day grid (md+) */}
       <div className="hidden flex-1 flex-col md:flex">
         <div className="grid grid-cols-[4rem_repeat(7,minmax(0,1fr))] border-b border-border bg-card">
-          <div className="p-2 text-end text-[11px] text-muted-foreground">GMT-7</div>
-          {days.map((day, idx) => (
+          <div className="p-2 text-end text-[11px] text-muted-foreground">{zone}</div>
+          {days.map((day) => (
             <div key={isoDay(day)} className="border-s border-border px-2.5 py-2">
               <p className="text-xs text-muted-foreground">{day.toLocaleDateString("en-US", { weekday: "short" })}</p>
-              <p className={cn("mt-0.5 inline-flex size-7 items-center justify-center rounded-full text-sm font-medium tabular-nums", idx === 2 && "bg-brand text-brand-foreground")}>
+              <p className={cn("mt-0.5 inline-flex size-7 items-center justify-center rounded-full text-sm font-medium tabular-nums", isoDay(day) === today && "bg-brand text-brand-foreground")}>
                 {day.getDate()}
               </p>
             </div>
@@ -442,7 +455,7 @@ export function WeekCalendar({
               </div>
             ))}
           </div>
-          {days.map((day, idx) => renderDayColumn(day, idx))}
+          {days.map((day) => renderDayColumn(day))}
         </div>
       </div>
 
@@ -474,7 +487,7 @@ export function WeekCalendar({
                   <Field label="Start time">
                     <Select
                       value={draft.start}
-                      onValueChange={(start) => start && setDraft({ ...draft, start })}
+                      onValueChange={(start) => start && setDraft({ ...draft, start, end: draft.end > start ? draft.end : formatHour(Number(start.slice(0, 2)) + 1) })}
                       options={HOURS.map((h) => ({ value: formatHour(h), label: formatHour(h) }))}
                     />
                   </Field>
@@ -482,7 +495,7 @@ export function WeekCalendar({
                     <Select
                       value={draft.end}
                       onValueChange={(end) => end && setDraft({ ...draft, end })}
-                      options={HOURS.map((h) => ({ value: formatHour(h + 1), label: formatHour(h + 1) }))}
+                      options={HOURS.map((h) => formatHour(h + 1)).filter((end) => end > draft.start).map((end) => ({ value: end, label: end }))}
                     />
                   </Field>
                 </div>

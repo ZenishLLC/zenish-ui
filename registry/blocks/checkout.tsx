@@ -55,6 +55,7 @@ export function Checkout({
   const [paymentMode, setPaymentMode] = useState<"card" | "invoice">("card");
   const [promo, setPromo] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
+  const [promoError, setPromoError] = useState("");
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -77,7 +78,7 @@ export function Checkout({
           <p className="mt-0.5 text-xs text-muted-foreground">Marlow Kitchen · Encrypted demo checkout</p>
         </div>
         <Badge tone="outline">
-          <LockIcon className="size-3" aria-hidden /> Demo only — nothing is charged
+          <LockIcon className="size-3" aria-hidden /> Demo only, nothing is charged
         </Badge>
       </header>
 
@@ -195,7 +196,7 @@ export function Checkout({
                   <CreditCardIcon className="size-4 text-muted-foreground" aria-hidden />
                   4. Payment method
                 </CardTitle>
-                <CardDescription>Interactive preview fields only — do not enter a real card number.</CardDescription>
+                <CardDescription>Interactive preview fields only. Do not enter a real card number.</CardDescription>
                 <div data-slot="card-action">
                   <Badge tone="warning" size="sm">Demo fields</Badge>
                 </div>
@@ -214,7 +215,7 @@ export function Checkout({
 
                 {paymentMode === "card" ? (
                   <div className="grid gap-4 rounded-xl border border-border bg-tray/50 p-4">
-                    <Field label="Demo card number" description="Test placeholder only — never transmitted.">
+                    <Field label="Demo card number" description="Test value, never sent.">
                       <Input
                         name="demoCard"
                         autoComplete="off"
@@ -267,17 +268,23 @@ export function Checkout({
                   aria-label="Discount code"
                   placeholder="Code (MARLOW10)"
                   value={promo}
-                  onValueChange={setPromo}
+                  aria-invalid={!!promoError}
+                  onValueChange={(next) => { setPromo(next); setPromoError(""); }}
                 />
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={() => setPromoApplied(promo.trim().toUpperCase() === "MARLOW10")}
+                  onClick={() => {
+                    const valid = promo.trim().toUpperCase() === "MARLOW10";
+                    setPromoApplied(valid);
+                    setPromoError(valid ? "" : promo.trim() ? "That code is not active. Try MARLOW10." : "Enter a code first.");
+                  }}
                 >
                   <TagIcon /> Apply
                 </Button>
               </div>
+              {promoError ? <p role="alert" className="-mt-2 text-xs text-destructive">{promoError}</p> : null}
 
               <dl className="flex flex-col gap-2 text-[13px]">
                 <div className="flex justify-between text-muted-foreground">

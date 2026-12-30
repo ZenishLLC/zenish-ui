@@ -80,7 +80,7 @@ const initialFeed: TaskEntry[] = [
     kind: "comment",
     author: "Sam Osei",
     time: "Today, 10:05",
-    body: "Tested the staging build on iOS Safari and macOS Safari — single sign-on completes on the first hop now. Ready to sign off once the SAML fallback check passes.",
+    body: "Tested the staging build on iOS Safari and macOS Safari. Single sign-on completes on the first hop now. Ready to sign off once the SAML fallback check passes.",
   },
 ];
 
@@ -135,7 +135,7 @@ export function TaskDetail({
   function addSubtask() {
     const title = newSubtask.trim();
     if (!title) return;
-    const next = [...subtasks, { id: `st-${subtasks.length + 1}`, title, done: false }];
+    const next = [...subtasks, { id: `st-${Date.now()}`, title, done: false }];
     setSubtasks(next);
     change({ ...current, subtasks: next });
     setNewSubtask("");
@@ -145,7 +145,7 @@ export function TaskDetail({
   function postComment() {
     const body = comment.trim();
     if (!body) return;
-    setFeed((prev) => [...prev, { id: `c-${prev.length + 1}`, kind: "comment", author: "You", time: "Just now", body }]);
+    setFeed((prev) => [...prev, { id: `c-${Date.now()}`, kind: "comment", author: "You", time: "Just now", body }]);
     setComment("");
     setNotice("Comment posted.");
   }
@@ -195,7 +195,7 @@ export function TaskDetail({
               </Badge>
             </div>
             <InlineEdit
-              className="text-2xl font-medium tracking-tight"
+              className="text-2xl font-medium tracking-tight [&>span]:whitespace-normal"
               aria-label="Task title"
               value={current.title}
               onSave={(title) => {

@@ -137,7 +137,7 @@ export function VerifyEmail({
                 }
               }}
             >
-              <Field label="Email code" error={errors.code} description="Paste all six digits at once — leading zeros are preserved.">
+              <Field label="Email code" error={errors.code} description="Paste all six digits at once. Leading zeros are kept.">
                 <OtpInput name="code" required aria-label="Email code" />
               </Field>
 
@@ -152,7 +152,7 @@ export function VerifyEmail({
               </Button>
 
               <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
-                <span>{resent ? "New code sent — check spam if delayed." : "Did not receive a code?"}</span>
+                <span>{resent ? "New code sent. Check spam if it is slow." : "Did not receive a code?"}</span>
                 <Button
                   type="button"
                   variant="ghost"

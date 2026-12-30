@@ -287,3 +287,61 @@ it("navigates seat map with arrow keys and sums zone prices", async () => {
   await user.click(screen.getByRole("button", { name: "Confirm 3 seats" }));
   expect(onSelect).toHaveBeenCalledWith(["B4", "B5", "C3"]);
 });
+
+it("puts a card before its neighbor and keeps assignee filters in place", async () => {
+  const user = userEvent.setup(),
+    move = vi.fn();
+  render(<KanbanBoard onValueChange={move} />);
+  const names = () => [...screen.getByRole("group", { name: "Filter by assignee" }).querySelectorAll("button")].map((button) => button.textContent);
+  const before = names();
+  const order = () => (move.mock.lastCall![0] as { id: string; stage: string }[]).filter((task) => task.stage === "Backlog").map((task) => task.id);
+  const nudge = async (title: string, direction: string) => {
+    await user.click(screen.getByRole("button", { name: `Move ${title}` }));
+    await user.click(await screen.findByRole("menuitem", { name: direction }));
+  };
+  await nudge("Audit webhook retry backoff window", "Move down");
+  expect(order()).toEqual(["ald-142", "ald-141", "ald-143"]);
+  await nudge("Audit webhook retry backoff window", "Move down");
+  expect(order()).toEqual(["ald-142", "ald-143", "ald-141"]);
+  await nudge("Document seat proration rules", "Move up");
+  expect(order()).toEqual(["ald-143", "ald-142", "ald-141"]);
+  expect(names()).toEqual(before);
+});
+
+it("numbers new cards after the highest code on the board", async () => {
+  const user = userEvent.setup();
+  render(<KanbanBoard stages={["To do"]} defaultValue={[{ id: "a", code: "OPS-41", title: "Rotate keys", owner: "Mina Sato", stage: "To do" }]} />);
+  await user.click(screen.getByRole("button", { name: "Add task to To do" }));
+  await user.type(screen.getByLabelText("New task title for To do"), "Check backups");
+  await user.click(screen.getByRole("button", { name: "Save card" }));
+  expect(screen.getByText("OPS-42")).toBeVisible();
+});
+
+it("returns to the week of the given day when Today is pressed", async () => {
+  const user = userEvent.setup();
+  render(<WeekCalendar now={new Date(2027, 4, 12, 13, 20)} />);
+  await user.click(screen.getByRole("button", { name: "Next week" }));
+  expect(screen.getByText(/May 17 – May 23, 2027/)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Today" }));
+  expect(screen.getByText(/May 10 – May 16, 2027/)).toBeVisible();
+});
+
+it("moves between booking times with the arrow keys", async () => {
+  const user = userEvent.setup();
+  render(<BookingPicker />);
+  await user.click(screen.getByRole("radio", { name: "10:30" }));
+  await user.keyboard("{ArrowRight}");
+  expect(screen.getByRole("radio", { name: "11:00" })).toBeChecked();
+  expect(screen.getByRole("button", { name: "Continue with 11:00" })).toBeEnabled();
+});
+
+it("says why a discount code was refused", async () => {
+  const user = userEvent.setup();
+  render(<Checkout />);
+  await user.click(screen.getByRole("button", { name: "Apply" }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Enter a code first.");
+  await user.type(screen.getByLabelText("Discount code"), "marlow10");
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Apply" }));
+  expect(screen.getByText("Discount (10%)")).toBeVisible();
+});

@@ -133,7 +133,7 @@ export function DomainSetup({
             addDomain();
           }}
         >
-          <Field label="Add custom domain" error={hostError} className="min-w-56 flex-1 [&_label]:sr-only">
+          <Field label="Add custom domain" error={hostError} className="min-w-56 flex-1 [&>div:first-child]:sr-only">
             <Input
               aria-label="Add custom domain"
               placeholder="portal.company.example"
@@ -179,7 +179,7 @@ export function DomainSetup({
 
       {/* DNS records card */}
       <Card className="overflow-hidden">
-        <CardHeader>
+        <CardHeader className="max-sm:flex max-sm:flex-col max-sm:gap-2">
           <CardTitle className="font-mono text-sm">{currentDomain.hostname}</CardTitle>
           <CardDescription>
             Add these records at your DNS provider. Most providers propagate CNAME updates within 5 to 15 minutes.

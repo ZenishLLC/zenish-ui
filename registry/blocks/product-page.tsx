@@ -1,5 +1,7 @@
 "use client";
 
+import { Radio } from "@base-ui/react/radio";
+import { RadioGroup as RadioTiles } from "@base-ui/react/radio-group";
 import { CheckIcon, HeartIcon, RotateCcwIcon, ShieldCheckIcon, ShoppingBagIcon, TruckIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
@@ -36,61 +38,66 @@ const galleryViews = [
   { id: "base", label: "Induction base" },
 ] as const;
 
+/** Product colors are facts about the product, so they stay the same in dark mode. */
 const finishes = [
-  { id: "graphite", label: "Matte Graphite", swatch: "bg-primary" },
-  { id: "steel", label: "Brushed Steel", swatch: "bg-muted-foreground/45" },
-  { id: "sandstone", label: "Sandstone", swatch: "bg-chart-3/60" },
+  { id: "graphite", label: "Matte Graphite", color: "oklch(0.38 0.008 260)" },
+  { id: "steel", label: "Brushed Steel", color: "oklch(0.83 0.006 250)" },
+  { id: "sandstone", label: "Sandstone", color: "oklch(0.84 0.06 75)" },
 ];
 
-function KettleArtwork({ view }: { view: (typeof galleryViews)[number]["id"] }) {
+/** `bare` drops the captions and thickens lines for thumbnails. */
+function KettleArtwork({ view, color, bare }: { view: (typeof galleryViews)[number]["id"]; color: string; bare?: boolean }) {
+  const shade = `color-mix(in oklab, ${color} 84%, black)`;
+  const shine = `color-mix(in oklab, ${color} 82%, white)`;
+  const wood = "oklch(0.52 0.07 55)";
+  const caption = (y: number, text: string) =>
+    bare ? null : (
+      <text x="180" y={y} textAnchor="middle" fill="var(--muted-foreground)" stroke="none" fontSize="12">
+        {text}
+      </text>
+    );
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 360 280"
-      className="h-full w-full text-foreground"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg aria-hidden viewBox="40 50 280 220" className="size-full text-foreground" fill="none" stroke="currentColor" strokeWidth={bare ? 4 : 1.8} strokeLinecap="round" strokeLinejoin="round">
       {view === "profile" ? (
         <>
-          <ellipse cx="184" cy="222" rx="92" ry="12" fill="var(--foreground)" opacity="0.06" stroke="none" />
-          <path d="M118 214 L132 104 H232 L246 214 Q246 222 234 222 H130 Q118 222 118 214 Z" fill="var(--card)" />
-          <path d="M138 104 Q182 86 226 104" fill="var(--card)" />
-          <rect x="172" y="76" width="20" height="14" rx="5" fill="var(--tray)" />
-          {/* Counterbalanced walnut handle */}
-          <path d="M236 122 C282 122 288 188 242 194" strokeWidth="6" opacity="0.22" />
-          <path d="M236 122 C282 122 288 188 242 194" />
-          {/* Precision gooseneck spout */}
-          <path d="M122 194 C88 186 92 122 64 106 L54 104" strokeWidth="2.2" />
-          <line x1="138" y1="196" x2="226" y2="196" opacity="0.25" />
+          <ellipse cx="184" cy="222" rx="96" ry="11" fill="var(--foreground)" opacity="0.08" stroke="none" />
+          <path d="M236 124 C284 122 290 190 242 194" stroke={wood} strokeWidth="9" />
+          <path d="M124 198 C84 188 92 124 66 108 L56 105" strokeWidth={bare ? 14 : 11} />
+          <path d="M124 198 C84 188 92 124 66 108 L56 105" stroke={color} strokeWidth="7.5" />
+          <path d="M118 214 L132 104 H232 L246 214 Q246 222 234 222 H130 Q118 222 118 214 Z" fill={color} />
+          <path d="M212 106 H230 L244 213 Q244 220 234 220 H222 Z" fill={shade} stroke="none" />
+          <path d="M143 114 L133 206" stroke={shine} strokeWidth="5" />
+          <path d="M138 104 Q182 84 226 104 Z" fill={color} />
+          <rect x="171" y="74" width="22" height="17" rx="6" fill={wood} />
         </>
       ) : view === "spout" ? (
         <>
-          <path d="M240 230 V70 H190 C190 155 150 165 110 112 L92 98" strokeWidth="2.2" fill="none" />
-          <path d="M240 230 H170 C150 202 124 180 88 128 L76 112" strokeWidth="2.2" />
-          <circle cx="88" cy="105" r="24" stroke="var(--brand)" strokeDasharray="4 4" strokeWidth="1.4" />
-          <text x="88" y="68" textAnchor="middle" fill="var(--muted-foreground)" stroke="none" fontSize="12">8 mm precision bore</text>
+          <path d="M256 236 V72 H214 C204 150 158 158 112 104 L96 92 L78 108 C116 172 140 196 186 236 Z" fill={color} />
+          <path d="M256 236 V72 H236 V236 Z" fill={shade} stroke="none" />
+          <path d="M104 112 C142 162 170 172 202 150" stroke={shine} strokeWidth="5" />
+          <ellipse cx="87" cy="100" rx="13" ry="7" transform="rotate(-42 87 100)" fill={shade} />
+          <circle cx="87" cy="100" r="25" stroke="var(--brand)" strokeDasharray="5 5" />
+          {caption(262, "8 mm precision bore")}
         </>
       ) : view === "lid" ? (
         <>
-          <circle cx="180" cy="140" r="84" fill="var(--card)" />
-          <circle cx="180" cy="140" r="72" opacity="0.3" strokeDasharray="4 4" />
-          <circle cx="180" cy="140" r="22" fill="var(--tray)" />
-          {[148, 180, 212].map((x) => (
-            <circle key={x} cx={x} cy="92" r="4" fill="var(--foreground)" opacity="0.4" stroke="none" />
+          <circle cx="180" cy="148" r="84" fill={color} />
+          <circle cx="180" cy="148" r="70" fill={shine} stroke="none" />
+          <path d="M118 148 A62 62 0 0 1 180 86" stroke={color} strokeWidth="5" />
+          <circle cx="180" cy="148" r="22" fill={wood} />
+          {[156, 180, 204].map((x) => (
+            <circle key={x} cx={x} cy="206" r="4.5" fill="currentColor" stroke="none" />
           ))}
-          <text x="180" y="250" textAnchor="middle" fill="var(--muted-foreground)" stroke="none" fontSize="12">3 rear steam vents · silicone seal</text>
+          {caption(262, "Three rear steam vents")}
         </>
       ) : (
         <>
-          <circle cx="180" cy="136" r="88" fill="var(--card)" />
-          <circle cx="180" cy="136" r="70" opacity="0.35" />
-          <circle cx="180" cy="136" r="50" opacity="0.2" />
-          <line x1="92" y1="242" x2="268" y2="242" stroke="var(--brand)" strokeWidth="1.4" />
-          <text x="180" y="260" textAnchor="middle" fill="var(--muted-foreground)" stroke="none" fontSize="12">142 mm flat tri-ply induction base</text>
+          <circle cx="180" cy="148" r="86" fill={shade} />
+          <circle cx="180" cy="148" r="72" fill="oklch(0.78 0.005 250)" />
+          {[54, 38, 22].map((r) => (
+            <circle key={r} cx="180" cy="148" r={r} stroke="oklch(0.62 0.006 250)" strokeWidth={bare ? 3 : 1.4} />
+          ))}
+          {caption(262, "142 mm flat induction base")}
         </>
       )}
     </svg>
@@ -140,20 +147,19 @@ export function ProductPage({
         {/* Left: Interactive gallery */}
         <div className="flex flex-col gap-3">
           <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-border bg-tray/80 p-6">
-            <KettleArtwork view={activeView} />
+            <KettleArtwork view={activeView} color={finishObj.color} />
             <Badge tone="outline" className="absolute start-4 top-4">
               {galleryViews.find((v) => v.id === activeView)?.label}
             </Badge>
           </div>
-          <div className="grid grid-cols-4 gap-2" role="tablist" aria-label="Product gallery views">
+          <div className="grid grid-cols-4 gap-2" role="group" aria-label="Product views">
             {galleryViews.map((v) => {
               const selected = activeView === v.id;
               return (
                 <button
                   key={v.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
+                  aria-pressed={selected}
                   onClick={() => setActiveView(v.id)}
                   className={cn(
                     "flex flex-col items-center gap-1 rounded-xl border p-2 text-xs transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
@@ -161,7 +167,7 @@ export function ProductPage({
                   )}
                 >
                   <div className="h-12 w-full">
-                    <KettleArtwork view={v.id} />
+                    <KettleArtwork view={v.id} color={finishObj.color} bare />
                   </div>
                   <span className="truncate">{v.label.split(" ")[0]}</span>
                 </button>
@@ -190,27 +196,24 @@ export function ProductPage({
             <span className="text-xs font-medium text-muted-foreground">
               Finish · <span className="text-foreground">{finishObj.label}</span>
             </span>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Finish">
+            <RadioTiles aria-label="Finish" value={finish} onValueChange={(next) => { setFinish(next as string); setAdded(false); }} className="flex flex-wrap gap-2">
               {finishes.map((f) => {
                 const active = finish === f.id;
                 return (
-                  <button
+                  <Radio.Root
                     key={f.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => { setFinish(f.id); setAdded(false); }}
+                    value={f.id}
                     className={cn(
                       "inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
                       active ? "border-brand bg-brand/6 text-foreground shadow-[0_0_0_1px_var(--brand)]" : "border-border bg-card text-muted-foreground hover:text-foreground",
                     )}
                   >
-                    <span className={cn("size-3.5 rounded-full ring-1 ring-border", f.swatch)} aria-hidden />
+                    <span style={{ background: f.color }} className="size-3.5 rounded-full ring-1 ring-foreground/15 ring-inset" aria-hidden />
                     {f.label}
-                  </button>
+                  </Radio.Root>
                 );
               })}
-            </div>
+            </RadioTiles>
           </div>
 
           {/* Capacity */}
@@ -232,6 +235,7 @@ export function ProductPage({
           <div className="flex flex-wrap items-end gap-3">
             <Field label="Quantity" className="w-32">
               <NumberField
+                className="[&_[role=group]]:h-10"
                 value={quantity}
                 min={1}
                 max={20}

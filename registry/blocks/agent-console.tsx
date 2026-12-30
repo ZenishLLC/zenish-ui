@@ -1,5 +1,6 @@
 "use client";
 
+import { PlayIcon } from "lucide-react";
 import { useState } from "react";
 import { ActivityLog } from "@/components/ai/activity-log";
 import { AgentAvatar } from "@/components/ai/agent-avatar";
@@ -11,6 +12,7 @@ import { RunControls } from "@/components/ai/run-controls";
 import { TaskList } from "@/components/ai/task-list";
 import { TraceWaterfall } from "@/components/ai/trace-waterfall";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Stat } from "@/components/ui/stat";
 import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
@@ -123,6 +125,7 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
   const [name, setName] = useState(agents[0]?.name ?? "");
   const [pending, setPending] = useState(approvals);
   const [paused, setPaused] = useState<string[]>([]);
+  const [stopped, setStopped] = useState<string[]>([]);
   const agent = agents.find((entry) => entry.name === name) ?? agents[0];
   const decide = (id: string, approved: boolean) => {
     setPending((list) => list.filter((item) => item.id !== id));
@@ -130,12 +133,19 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
   };
   if (!agent) return <EmptyState title="No agents yet" description="Start one and its progress shows up here." />;
   const isPaused = paused.includes(agent.name);
-  const active = agent.state === "working";
+  const isStopped = stopped.includes(agent.name);
+  const active = agent.state === "working" && !isStopped;
+  const resting = isPaused || isStopped;
+  const resume = () => {
+    setPaused(paused.filter((entry) => entry !== agent.name));
+    setStopped(stopped.filter((entry) => entry !== agent.name));
+    onControl?.(agent.name, "resume");
+  };
   return (
     <div className="grid min-h-dvh lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_21rem]">
       <aside className="border-b border-border bg-sidebar p-3 lg:border-e lg:border-b-0">
         <h1 className="px-2.5 pt-1 pb-3 font-medium">{title}</h1>
-        <AgentRoster className="max-w-none" agents={agents.map((entry) => ({ name: entry.name, task: entry.task, state: paused.includes(entry.name) ? "idle" : entry.state }))} value={agent.name} onValueChange={setName} />
+        <AgentRoster className="max-w-none" agents={agents.map((entry) => ({ name: entry.name, task: entry.task, state: paused.includes(entry.name) || stopped.includes(entry.name) ? "idle" : entry.state }))} value={agent.name} onValueChange={setName} />
       </aside>
       <main className="flex min-w-0 flex-col gap-6 p-4 sm:p-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
@@ -144,7 +154,7 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
             <div className="min-w-0">
               <h2 className="text-lg/6 font-medium tracking-tight text-balance">{agent.goal}</h2>
               <p className="mt-0.5 flex items-center gap-2 text-[13px] text-muted-foreground">
-                {agent.name} <AgentStatus state={isPaused ? "idle" : agent.state} />
+                {agent.name} <AgentStatus state={resting ? "idle" : agent.state} />
               </p>
             </div>
           </div>
@@ -153,9 +163,13 @@ export function AgentConsole({ title = "Agents", agents = defaultAgents, approva
               paused={isPaused}
               elapsed={agent.elapsed}
               onPause={() => { setPaused([...paused, agent.name]); onControl?.(agent.name, "pause"); }}
-              onResume={() => { setPaused(paused.filter((entry) => entry !== agent.name)); onControl?.(agent.name, "resume"); }}
-              onStop={() => onControl?.(agent.name, "stop")}
+              onResume={resume}
+              onStop={() => { setStopped([...stopped, agent.name]); onControl?.(agent.name, "stop"); }}
             />
+          ) : isStopped ? (
+            <Button variant="outline" size="sm" onClick={resume}>
+              <PlayIcon /> Start again
+            </Button>
           ) : null}
         </header>
         <div className="grid grid-cols-3 gap-4 border-y border-border py-4">

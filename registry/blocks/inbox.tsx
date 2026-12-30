@@ -14,7 +14,7 @@ import {
   TagIcon,
   Trash2Icon,
 } from "lucide-react";
-import { type ComponentProps, type KeyboardEvent, useMemo, useState } from "react";
+import { type ComponentProps, type KeyboardEvent, useMemo, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -325,6 +325,7 @@ export function Inbox({
   const [mobileReading, setMobileReading] = useState(false);
   const [replyText, setReplyText] = useState("");
   const [replyAll, setReplyAll] = useState(false);
+  const replyBox = useRef<HTMLTextAreaElement>(null);
   const [notice, setNotice] = useState("");
   const [current, change] = useAgentValue(value, defaultValue ?? initialThreads[0]?.id ?? "", onValueChange);
 
@@ -378,7 +379,7 @@ export function Inbox({
               ...t,
               time: "Just now",
               snippet: body,
-              entries: [...t.entries, { id: `r-${t.entries.length + 1}`, author: "You", email: "ops@harborline.example", time: "Just now", body }],
+              entries: [...t.entries, { id: `r-${Date.now()}`, author: "You", email: "ops@harborline.example", time: "Just now", body }],
             }
           : t,
       ),
@@ -616,7 +617,7 @@ export function Inbox({
                     onClick={() => toggleStar(thread.id)}
                     className={cn(
                       "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                      thread.starred ? "text-warning" : "text-muted-foreground/50 hover:text-foreground",
+                      thread.starred ? "text-chart-3" : "text-muted-foreground/50 hover:text-foreground",
                     )}
                   >
                     <StarIcon className={cn("size-3.5", thread.starred && "fill-current")} />
@@ -654,7 +655,7 @@ export function Inbox({
                   aria-label={active.starred ? "Remove star" : "Star conversation"}
                   onClick={() => toggleStar(active.id)}
                 >
-                  <StarIcon className={cn(active.starred && "fill-current text-warning")} />
+                  <StarIcon className={cn(active.starred && "fill-current text-chart-3")} />
                 </Button>
                 <Button
                   variant="ghost"
@@ -729,7 +730,11 @@ export function Inbox({
                   type="button"
                   variant={!replyAll ? "secondary" : "ghost"}
                   size="xs"
-                  onClick={() => setReplyAll(false)}
+                  aria-pressed={!replyAll}
+                  onClick={() => {
+                    setReplyAll(false);
+                    replyBox.current?.focus();
+                  }}
                 >
                   <ReplyIcon /> Reply
                 </Button>
@@ -737,13 +742,18 @@ export function Inbox({
                   type="button"
                   variant={replyAll ? "secondary" : "ghost"}
                   size="xs"
-                  onClick={() => setReplyAll(true)}
+                  aria-pressed={replyAll}
+                  onClick={() => {
+                    setReplyAll(true);
+                    replyBox.current?.focus();
+                  }}
                 >
                   <ReplyAllIcon /> Reply all
                 </Button>
                 <span className="ms-auto truncate text-xs text-muted-foreground">To {active.email}</span>
               </div>
               <Textarea
+                ref={replyBox}
                 aria-label="Reply message"
                 rows={3}
                 placeholder={`Reply to ${active.sender}...`}

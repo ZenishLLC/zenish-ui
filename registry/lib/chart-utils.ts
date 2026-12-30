@@ -117,18 +117,10 @@ export function readIndexLabel(datum: ChartDatum | undefined, indexKey: string):
 /** Picks evenly spaced tick indices so axis labels stay readable without colliding. */
 export function thinTickIndices(count: number, maxTicks: number): number[] {
   if (count <= 0) return [];
-  if (count <= maxTicks) return Array.from({ length: count }, (_, i) => i);
-  const clamped = Math.max(2, maxTicks);
-  const stride = Math.ceil((count - 1) / (clamped - 1));
-  const picked: number[] = [];
-  for (let i = 0; i < count; i += stride) {
-    picked.push(i);
-  }
-  const last = picked[picked.length - 1] ?? 0;
-  if (count - 1 - last >= Math.max(1, Math.floor(stride * 0.6))) {
-    picked.push(count - 1);
-  }
-  return picked;
+  const stride = count <= maxTicks ? 1 : Math.ceil((count - 1) / (Math.max(2, maxTicks) - 1));
+  // Counted back from the end, so gaps stay even and the latest point keeps its label.
+  const first = (count - 1) % stride;
+  return Array.from({ length: Math.floor((count - 1) / stride) + 1 }, (_, i) => first + i * stride);
 }
 
 /** Estimates a clean Y-axis left margin from formatted ticks to prevent label clipping. */

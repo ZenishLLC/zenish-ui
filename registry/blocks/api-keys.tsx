@@ -112,7 +112,7 @@ export function ApiKeys({
     try {
       const created = onCreate
         ? await onCreate(label)
-        : { id: `k-${current.length + 1}`, secret: `ksl_demo_${draftEnv.toLowerCase()}_${label.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12)}` };
+        : { id: `k-${Date.now()}`, secret: `ksl_demo_${draftEnv.toLowerCase()}_${label.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12)}` };
       const expiryLabel = draftExpiry === "30d" ? "Jun 14, 2027" : draftExpiry === "90d" ? "Aug 12, 2027" : "Never";
       change([
         {

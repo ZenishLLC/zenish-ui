@@ -159,7 +159,7 @@ export function BarChart({
           ? getSmartLinearTicks(xScale!, Math.max(3, Math.floor(innerW / 72))).map((v) => ({ value: v, pos: xScale!(v) }))
           : getSmartLinearTicks(yScale!, 4).map((v) => ({ value: v, pos: yScale!(v) }));
 
-        const maxCatTicks = horizontal ? labels.length : Math.max(2, Math.floor(innerW / 54));
+        const maxCatTicks = horizontal ? labels.length : Math.max(2, Math.floor(innerW / Math.max(30, Math.min(10, Math.max(...labels.map((label) => label.length))) * 6 + 12)));
         const catTicks = thinTickIndices(labels.length, maxCatTicks).map((i) => ({
           pos: (catScale(labels[i]!) ?? 0) + band / 2,
           label: labels[i]!,

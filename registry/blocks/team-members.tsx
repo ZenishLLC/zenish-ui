@@ -219,16 +219,17 @@ export function TeamMembers({
               label={
                 <span className="flex items-center gap-2">
                   Seat usage
-                  <Badge tone="outline" size="sm">Growth plan</Badge>
+                  <Badge tone="outline" size="sm" className="max-sm:hidden">Growth plan</Badge>
                 </span>
               }
               value={share}
-              valueLabel={`${seatsUsed} of ${seatLimit} seats (${pendingInvites.length} pending)`}
+              valueLabel={`${seatsUsed} of ${seatLimit}`}
               tone={share >= 90 ? "warning" : "brand"}
             />
           </div>
           <div className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground tabular-nums">
             <span>{activeMembers.filter((m) => m.twoFactor).length}/{activeMembers.length} with 2FA</span>
+            <span>{pendingInvites.length} pending</span>
           </div>
         </CardContent>
       </Card>

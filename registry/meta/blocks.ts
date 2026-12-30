@@ -10,7 +10,7 @@ export const blocks: Category = {
     { name: "sign-up", title: "Sign up", description: "Registration card with passkey, SSO, password strength meter and overview rail.", use: "creating an account with a name and email address." },
     { name: "forgot-password", title: "Forgot password", description: "Centered password recovery form with neutral confirmation and resend action.", use: "requesting a password reset link." },
     { name: "verify-email", title: "Verify email", description: "Six-digit code verification with paste support, resend and email change.", use: "confirming an email address." },
-    { name: "two-factor-setup", title: "Two-factor setup", description: "Example QR preview, copyable setup key, six-digit challenge and recovery codes.", use: "enrolling an authenticator app." },
+    { name: "two-factor-setup", title: "Two-factor setup", description: "Scannable code, copyable setup key, six-digit challenge and recovery codes.", use: "enrolling an authenticator app." },
     { name: "workspace-switcher", title: "Workspace switcher", description: "Searchable organization list with roles, plans, invites and workspace creation.", use: "switching between team accounts." },
     { name: "onboarding-checklist", title: "Onboarding checklist", description: "Grouped setup guide with live progress, time estimates and inline actions.", use: "tracking the first tasks in a new workspace." },
     { name: "onboarding-flow", title: "Onboarding flow", description: "Three-step workspace setup with slug preview, region, templates and review.", use: "reviewing a new workspace before confirming." },

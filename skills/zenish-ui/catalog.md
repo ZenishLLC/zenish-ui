@@ -307,7 +307,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **sign-up**: Registration card with passkey, SSO, password strength meter and overview rail. Use it for creating an account with a name and email address.
 - **forgot-password**: Centered password recovery form with neutral confirmation and resend action. Use it for requesting a password reset link.
 - **verify-email**: Six-digit code verification with paste support, resend and email change. Use it for confirming an email address.
-- **two-factor-setup**: Example QR preview, copyable setup key, six-digit challenge and recovery codes. Use it for enrolling an authenticator app.
+- **two-factor-setup**: Scannable code, copyable setup key, six-digit challenge and recovery codes. Use it for enrolling an authenticator app.
 - **workspace-switcher**: Searchable organization list with roles, plans, invites and workspace creation. Use it for switching between team accounts.
 - **onboarding-checklist**: Grouped setup guide with live progress, time estimates and inline actions. Use it for tracking the first tasks in a new workspace.
 - **onboarding-flow**: Three-step workspace setup with slug preview, region, templates and review. Use it for reviewing a new workspace before confirming.

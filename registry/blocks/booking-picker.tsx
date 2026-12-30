@@ -1,5 +1,7 @@
 "use client";
 
+import { Radio } from "@base-ui/react/radio";
+import { RadioGroup } from "@base-ui/react/radio-group";
 import { ArrowLeftIcon, CalendarCheckIcon, ClockIcon, GlobeIcon, VideoIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -168,28 +170,25 @@ export function BookingPicker({
                     <h2 className="text-[13px] font-medium">{dateText}</h2>
                     <p className="text-xs text-muted-foreground">{zoneLabel}</p>
                   </div>
-                  <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Available times">
+                  <RadioGroup aria-label="Available times" value={time} onValueChange={(next) => setTime(next as string)} className="grid grid-cols-2 gap-2">
                     {slots.map((slot) => {
                       const active = time === slot;
                       return (
-                        <button
+                        <Radio.Root
                           key={slot}
-                          type="button"
-                          role="radio"
-                          aria-checked={active}
-                          onClick={() => setTime(slot)}
+                          value={slot}
                           className={cn(
-                            "h-9 rounded-lg border text-[13px] font-medium tabular-nums transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
+                            "grid h-9 cursor-default place-items-center rounded-lg border text-[13px] font-medium tabular-nums transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
                             active
                               ? "border-brand bg-brand/10 text-brand shadow-[0_0_0_1px_var(--brand)]"
                               : "border-border bg-card text-foreground hover:border-foreground/25",
                           )}
                         >
                           {slot}
-                        </button>
+                        </Radio.Root>
                       );
                     })}
-                  </div>
+                  </RadioGroup>
                   <Button
                     className="mt-auto w-full"
                     disabled={!time || Boolean(minDate && current < minDate)}

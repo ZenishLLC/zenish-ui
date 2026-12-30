@@ -43,7 +43,7 @@ const defaultNotices: NoticeItem[] = [
   { id: "n3", day: "Today", actor: "Devon Brooks", title: "Requested Editor access to Billing Ledger", body: "Needs read/write access to verify Q2 proration fixtures.", time: "2 hours ago", category: "approval", actionable: true },
   { id: "n4", day: "Today", actor: "Build Monitor", title: "Canary latency recovered on staging", body: "p95 response time returned to 118 ms after queue worker scale-up.", time: "4 hours ago", category: "system" },
   { id: "n5", day: "Yesterday", actor: "Claire Lin", title: "Commented on Mobile Empty States", body: "Uploaded the updated 360px layout measurements and keyboard focus order.", time: "Yesterday, 16:20", category: "mention" },
-  { id: "n6", day: "Yesterday", actor: "Sam Osei", title: "Mentioned you in Incident #24 postmortem", body: "Added action items for dead-letter alerts — please review section 3.", time: "Yesterday, 11:05", category: "mention" },
+  { id: "n6", day: "Yesterday", actor: "Sam Osei", title: "Mentioned you in Incident #24 postmortem", body: "Added action items for dead-letter alerts. Please review section 3.", time: "Yesterday, 11:05", category: "mention" },
   { id: "n7", day: "Earlier", actor: "Security Desk", title: "API key “Ledger nightly sync” expires in 14 days", body: "Rotate the credential before June 2 to avoid interruption.", time: "May 10", category: "system" },
 ];
 
@@ -180,7 +180,7 @@ export function NotificationCenter({
                     return (
                       <li key={item.id} className={cn("flex items-start gap-3 px-4 py-3.5 transition-colors", !isRead && "bg-brand/4")}>
                         <div className="relative mt-0.5 shrink-0">
-                          <Avatar name={item.actor} size="sm" />
+                          <Avatar name={item.actor} />
                           <span className="absolute -end-1 -bottom-1 grid size-4 place-items-center rounded-full border border-card bg-tray text-muted-foreground">
                             <CatIcon className="size-2.5" aria-hidden />
                           </span>

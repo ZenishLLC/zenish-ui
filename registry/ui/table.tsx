@@ -1,10 +1,23 @@
-import type { ComponentProps } from "react";
+"use client";
+
+import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Scrolls sideways inside its own frame, so the page never does. */
 export function Table({ className, ...props }: ComponentProps<"table">) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+  // Only a table that overflows becomes a tab stop, so arrow keys can reach its hidden columns.
+  useEffect(() => {
+    const node = frame.current;
+    if (!node) return;
+    const watch = new ResizeObserver(() => setScrolls(node.scrollWidth > node.clientWidth));
+    watch.observe(node);
+    if (node.firstElementChild) watch.observe(node.firstElementChild);
+    return () => watch.disconnect();
+  }, []);
   return (
-    <div data-slot="table" className="w-full overflow-x-auto">
+    <div ref={frame} data-slot="table" tabIndex={scrolls ? 0 : undefined} className="w-full overflow-x-auto outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
       <table className={cn("w-full border-collapse text-[13px]", className)} {...props} />
     </div>
   );

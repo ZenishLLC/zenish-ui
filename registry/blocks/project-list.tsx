@@ -157,7 +157,7 @@ export function ProjectList({
       title: draftTitle.trim(),
       client: draftClient.trim(),
       status: "Active",
-      href: `#proj-${rows.length + 1}`,
+      href: `#proj-${Date.now()}`,
       lead: draftLead,
       progress: 10,
       due: "Aug 1",

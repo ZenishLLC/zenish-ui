@@ -26,12 +26,13 @@ const defaultSteps: [string, string][] = [
   ["Out for delivery", "Expected May 15 · 13:00 – 17:00 Pacific"],
 ];
 
+/** Positions are percentages, so labels keep their size when the map narrows. */
 const routeNodes = [
-  { label: "Portland", code: "PDX", x: 58, y: 124, state: "done" as const },
-  { label: "Olympia", code: "OLY", x: 186, y: 92, state: "done" as const },
-  { label: "Tacoma", code: "TAC", x: 314, y: 74, state: "current" as const },
-  { label: "Seattle", code: "SEA", x: 442, y: 44, state: "upcoming" as const },
-];
+  { label: "Portland", x: 11, y: 74, state: "done" },
+  { label: "Olympia", x: 37, y: 54, state: "done" },
+  { label: "Tacoma", x: 63, y: 42, state: "current" },
+  { label: "Seattle", x: 89, y: 24, state: "upcoming" },
+] as const;
 
 export function OrderTracking({
   heading = "Order #MK-4821",
@@ -77,42 +78,22 @@ export function OrderTracking({
           </div>
         </CardHeader>
         <CardContent>
-          <svg
-            role="img"
-            aria-label="Schematic parcel route from Portland through Olympia and Tacoma to Seattle"
-            viewBox="0 0 500 165"
-            className="h-44 w-full rounded-2xl border border-border bg-tray/70"
-            fill="none"
-          >
-            {/* Subtle background grid */}
-            {[40, 82, 124].map((y) => (
-              <line key={y} x1="0" y1={y} x2="500" y2={y} stroke="var(--border)" strokeDasharray="3 4" />
-            ))}
-            {/* Completed leg */}
-            <path d="M58 124 Q122 106 186 92 T314 74" stroke="var(--brand)" strokeWidth="3" strokeLinecap="round" />
-            {/* Remaining leg */}
-            <path d="M314 74 Q378 62 442 44" stroke="var(--muted-foreground)" strokeOpacity="0.45" strokeWidth="2.5" strokeDasharray="6 6" strokeLinecap="round" />
-            {/* Stop markers */}
+          <div role="img" aria-label="Route from Portland through Olympia and Tacoma to Seattle. The parcel is in Tacoma." className="relative h-44 w-full overflow-hidden rounded-xl border border-border bg-tray/70">
+            <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full [&>*]:[vector-effect:non-scaling-stroke]" fill="none" strokeLinecap="round">
+              {[25, 50, 75].map((y) => (
+                <path key={y} d={`M0 ${y}H100`} stroke="var(--border)" strokeDasharray="3 5" />
+              ))}
+              <path d="M11 74 C20 68 28 57 37 54 S54 45 63 42" stroke="var(--brand)" strokeWidth="3" />
+              <path d="M63 42 C72 38 80 28 89 24" stroke="var(--muted-foreground)" strokeOpacity="0.5" strokeWidth="2.5" strokeDasharray="6 7" />
+            </svg>
             {routeNodes.map((node) => (
-              <g key={node.code}>
-                {node.state === "current" ? <circle cx={node.x} cy={node.y} r="14" fill="var(--brand)" opacity="0.16" /> : null}
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={node.state === "current" ? 6 : 4.5}
-                  fill={node.state === "upcoming" ? "var(--card)" : "var(--brand)"}
-                  stroke={node.state === "upcoming" ? "var(--muted-foreground)" : "var(--brand)"}
-                  strokeWidth="2"
-                />
-                <text x={node.x} y={node.y + 22} textAnchor="middle" fill="var(--foreground)" fontSize="11" fontWeight="500">
-                  {node.label}
-                </text>
-                <text x={node.x} y={node.y - 12} textAnchor="middle" fill="var(--muted-foreground)" fontSize="9.5" fontFamily="ui-monospace, monospace">
-                  {node.code}
-                </text>
-              </g>
+              <span key={node.label} aria-hidden style={{ left: `${node.x}%`, top: `${node.y}%` }} className="absolute grid -translate-1/2 place-items-center">
+                {node.state === "current" ? <span className="absolute size-7 rounded-full bg-brand/18 motion-safe:animate-pulse" /> : null}
+                <span className={cn("relative size-2.5 rounded-full", node.state === "current" && "size-3.5 ring-2 ring-card", node.state === "upcoming" ? "border-2 border-muted-foreground bg-card" : "bg-brand")} />
+                <span className={cn("absolute top-full mt-2 text-xs whitespace-nowrap", node.state === "current" ? "font-medium" : "text-muted-foreground")}>{node.label}</span>
+              </span>
             ))}
-          </svg>
+          </div>
         </CardContent>
       </Card>
 

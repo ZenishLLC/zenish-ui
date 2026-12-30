@@ -11,7 +11,7 @@ import {
   SearchIcon,
   XIcon,
 } from "lucide-react";
-import { type ComponentProps, type PointerEvent as ReactPointerEvent, useRef, useState } from "react";
+import { type ComponentProps, type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -65,29 +65,73 @@ const defaultTasks: KanbanTask[] = [
   { id: "ald-131", code: "ALD-131", title: "Ship team seat warnings at 90%", owner: "Devon Brooks", stage: "Done", labels: ["Web", "Billing"], due: "May 12", comments: 3, priority: "Medium" },
 ];
 
-const priorityMeta: Record<KanbanPriority, { tone: "destructive" | "warning" | "neutral" | "outline"; bar: string }> = {
-  Urgent: { tone: "destructive", bar: "bg-destructive" },
-  High: { tone: "warning", bar: "bg-chart-3" },
-  Medium: { tone: "neutral", bar: "bg-brand" },
-  Low: { tone: "outline", bar: "bg-muted-foreground/45" },
+const priorityDot: Record<KanbanPriority, string> = {
+  Urgent: "bg-destructive",
+  High: "bg-chart-3",
+  Medium: "bg-brand",
+  Low: "bg-muted-foreground/45",
 };
 
-function moveTaskTo(list: KanbanTask[], id: string, targetStage: string, targetIndex?: number): KanbanTask[] {
+/** Puts a card before another one, or last when `before` is null. Naming the neighbor keeps the result right while filters hide cards. */
+function moveTaskTo(list: KanbanTask[], id: string, stage: string, before: string | null = null): KanbanTask[] {
   const item = list.find((task) => task.id === id);
   if (!item) return list;
-  const without = list.filter((task) => task.id !== id);
-  const updated: KanbanTask = { ...item, stage: targetStage };
-  if (targetIndex === undefined) return [...without, updated];
-  let seen = 0;
-  const insertAt = without.findIndex((task) => {
-    if (task.stage !== targetStage) return false;
-    if (seen === targetIndex) return true;
-    seen += 1;
-    return false;
-  });
-  if (insertAt === -1) return [...without, updated];
-  return [...without.slice(0, insertAt), updated, ...without.slice(insertAt)];
+  const rest = list.filter((task) => task.id !== id);
+  const at = before ? rest.findIndex((task) => task.id === before) : -1;
+  const end = at === -1 ? rest.length : at;
+  return [...rest.slice(0, end), { ...item, stage }, ...rest.slice(end)];
 }
+
+/** What a card shows, shared by the card and the copy that follows the pointer. */
+function CardFace({ task, action }: { task: KanbanTask; action?: ReactNode }) {
+  const priority = task.priority ?? "Medium";
+  return (
+    <>
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <span data-grip className="-m-1.5 touch-none p-1.5">
+            <GripVerticalIcon className="size-3.5 opacity-45 group-hover/card:opacity-90" aria-hidden />
+          </span>
+          {task.code ? <span className="font-mono text-[11px]">{task.code}</span> : null}
+          <span className={cn("size-1.5 rounded-full", priorityDot[priority])} aria-hidden />
+          <span>{priority}</span>
+        </div>
+        {action}
+      </div>
+      <p className="text-[13px]/5 font-medium text-foreground">{task.title}</p>
+      {task.labels?.length ? (
+        <div className="flex flex-wrap gap-1">
+          {task.labels.map((label) => (
+            <Badge key={label} tone="neutral" size="sm">
+              {label}
+            </Badge>
+          ))}
+        </div>
+      ) : null}
+      <div className="mt-0.5 flex items-center justify-between gap-2 pt-1 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2.5 tabular-nums">
+          {task.due ? (
+            <span className={cn("inline-flex items-center gap-1", task.overdue && "font-medium text-destructive")}>
+              <CalendarIcon className="size-3" aria-hidden />
+              {task.due}
+            </span>
+          ) : null}
+          {task.comments ? (
+            <span className="inline-flex items-center gap-1">
+              <MessageSquareIcon className="size-3" aria-hidden />
+              {task.comments}
+              <span className="sr-only">comments</span>
+            </span>
+          ) : null}
+        </div>
+        <Avatar size="xs" name={task.owner} />
+      </div>
+    </>
+  );
+}
+
+type Press = { id: string; startX: number; startY: number; offsetX: number; offsetY: number; width: number; height: number };
+type DragState = Press & { x: number; y: number; stage: string; before: string | null };
 
 export function KanbanBoard({
   heading = "Alder release 4.2",
@@ -110,22 +154,12 @@ export function KanbanBoard({
   const [draftTitle, setDraftTitle] = useState("");
   const [draftOwner, setDraftOwner] = useState("");
   const [draftPriority, setDraftPriority] = useState<KanbanPriority>("Medium");
-  const [drag, setDrag] = useState<{
-    id: string;
-    x: number;
-    y: number;
-    offsetX: number;
-    offsetY: number;
-    width: number;
-    targetStage: string;
-    targetIndex: number;
-  } | null>(null);
-  const dragOrigin = useRef<{ id: string; startX: number; startY: number; offsetX: number; offsetY: number; width: number } | null>(null);
+  const [drag, setDrag] = useState<DragState | null>(null);
+  const press = useRef<Press | null>(null);
   const focusAfterMove = useRef<string | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
-  const nextId = useRef(150);
 
-  const people = Array.from(new Set(current.map((task) => task.owner)));
+  const people = Array.from(new Set(current.map((task) => task.owner))).sort();
   const normalized = query.trim().toLowerCase();
   const visible = current.filter((task) => {
     if (person !== "all" && task.owner !== person) return false;
@@ -134,14 +168,14 @@ export function KanbanBoard({
     return `${task.code ?? ""} ${task.title} ${task.owner} ${(task.labels ?? []).join(" ")}`.toLowerCase().includes(normalized);
   });
 
-  function commitMove(id: string, stage: string, index?: number) {
+  function commitMove(id: string, stage: string, before: string | null = null) {
     const task = current.find((entry) => entry.id === id);
     if (!task) return;
+    const peers = current.filter((entry) => entry.stage === stage);
+    const next = peers[peers.findIndex((entry) => entry.id === id) + 1]?.id ?? null;
     const sameStage = task.stage === stage;
-    const stageTasks = current.filter((entry) => entry.stage === stage);
-    const oldIdx = stageTasks.findIndex((entry) => entry.id === id);
-    if (sameStage && (index === undefined || index === oldIdx)) return;
-    change(moveTaskTo(current, id, stage, index));
+    if (sameStage && before === next) return;
+    change(moveTaskTo(current, id, stage, before));
     setNotice(sameStage ? `${task.title} reordered in ${stage}` : `${task.title} moved to ${stage}`);
   }
 
@@ -149,85 +183,78 @@ export function KanbanBoard({
     const task = current.find((entry) => entry.id === id);
     if (!task) return;
     const peers = current.filter((entry) => entry.stage === task.stage);
-    const pos = peers.findIndex((entry) => entry.id === id);
-    const nextPos = pos + direction;
-    if (nextPos < 0 || nextPos >= peers.length) return;
+    const at = peers.findIndex((entry) => entry.id === id);
+    if (!peers[at + direction]) return;
     focusAfterMove.current = id;
-    change(moveTaskTo(current, id, task.stage, nextPos));
+    change(moveTaskTo(current, id, task.stage, peers[direction < 0 ? at - 1 : at + 2]?.id ?? null));
     setNotice(`${task.title} moved ${direction < 0 ? "up" : "down"} in ${task.stage}`);
   }
 
-  function locateDrop(clientX: number, clientY: number, draggedId: string) {
-    const cols = boardRef.current?.querySelectorAll<HTMLElement>("[data-column]") ?? [];
-    for (const col of cols) {
-      const rect = col.getBoundingClientRect();
-      if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top - 40 && clientY <= rect.bottom + 40) {
-        const stageName = col.dataset.column!;
-        const cards = [...col.querySelectorAll<HTMLElement>("[data-card-id]")].filter((el) => el.dataset.cardId !== draggedId);
-        let idx = cards.length;
-        for (let i = 0; i < cards.length; i++) {
-          const box = cards[i]!.getBoundingClientRect();
-          if (clientY < box.top + box.height / 2) {
-            idx = i;
-            break;
-          }
-        }
-        return { targetStage: stageName, targetIndex: idx };
-      }
+  function locateDrop(x: number, y: number, id: string): Pick<DragState, "stage" | "before"> | undefined {
+    for (const column of boardRef.current?.querySelectorAll<HTMLElement>("[data-column]") ?? []) {
+      const box = column.getBoundingClientRect();
+      if (x < box.left || x > box.right || y < box.top - 40 || y > box.bottom + 40) continue;
+      const below = [...column.querySelectorAll<HTMLElement>("[data-card-id]")].find((card) => {
+        const rect = card.getBoundingClientRect();
+        return card.dataset.cardId !== id && y < rect.top + rect.height / 2;
+      });
+      return { stage: column.dataset.column ?? "", before: below?.dataset.cardId ?? null };
     }
-    return null;
   }
 
-  function startPointer(event: ReactPointerEvent<HTMLDivElement>, task: KanbanTask) {
-    if (event.button !== 0) return;
-    if ((event.target as HTMLElement).closest("button, a, input, [role=menuitem]")) return;
+  function startPointer(event: ReactPointerEvent<HTMLDivElement>, id: string) {
+    const target = event.target as HTMLElement;
+    if (event.button !== 0 || target.closest("button, a, input, [role=menuitem]")) return;
+    // A finger anywhere else on the card scrolls the page.
+    if (event.pointerType === "touch" && !target.closest("[data-grip]")) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    dragOrigin.current = {
-      id: task.id,
-      startX: event.clientX,
-      startY: event.clientY,
-      offsetX: event.clientX - rect.left,
-      offsetY: event.clientY - rect.top,
-      width: rect.width,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
+    press.current = { id, startX: event.clientX, startY: event.clientY, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top, width: rect.width, height: rect.height };
   }
 
   function movePointer(event: ReactPointerEvent<HTMLDivElement>) {
-    const origin = dragOrigin.current;
-    if (!origin) return;
+    const from = press.current;
+    if (!from) return;
     if (!drag) {
-      if (Math.hypot(event.clientX - origin.startX, event.clientY - origin.startY) < 6) return;
-      const task = current.find((entry) => entry.id === origin.id);
-      if (!task) return;
-      const drop = locateDrop(event.clientX, event.clientY, origin.id) ?? { targetStage: task.stage, targetIndex: 0 };
-      setDrag({ id: origin.id, x: event.clientX, y: event.clientY, offsetX: origin.offsetX, offsetY: origin.offsetY, width: origin.width, ...drop });
-      return;
+      if (Math.hypot(event.clientX - from.startX, event.clientY - from.startY) < 6) return;
+      // The board holds the pointer, because the card itself leaves its column.
+      event.currentTarget.setPointerCapture(event.pointerId);
     }
-    const drop = locateDrop(event.clientX, event.clientY, drag.id);
-    setDrag((prev) => (prev ? { ...prev, x: event.clientX, y: event.clientY, ...drop } : null));
+    const task = current.find((entry) => entry.id === from.id);
+    if (!task) return;
+    const drop = locateDrop(event.clientX, event.clientY, from.id) ?? (drag ? { stage: drag.stage, before: drag.before } : { stage: task.stage, before: null });
+    setDrag({ ...from, x: event.clientX, y: event.clientY, ...drop });
   }
 
-  function endPointer() {
-    if (drag) commitMove(drag.id, drag.targetStage, drag.targetIndex);
-    dragOrigin.current = null;
+  function endPointer(commit: boolean) {
+    if (commit && drag) commitMove(drag.id, drag.stage, drag.before);
+    press.current = null;
     setDrag(null);
   }
+
+  const dragging = drag !== null;
+  useEffect(() => {
+    if (!dragging) return;
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      press.current = null;
+      setDrag(null);
+    };
+    window.addEventListener("keydown", cancel);
+    return () => window.removeEventListener("keydown", cancel);
+  }, [dragging]);
 
   function addCard(stage: string) {
     const title = draftTitle.trim();
     if (!title) return;
-    const num = nextId.current++;
-    const owner = draftOwner || people[0] || "Hannah Cho";
+    const codes = current.flatMap((task) => /^(.+)-(\d+)$/.exec(task.code ?? "") ?? []);
+    const prefix = codes[1];
+    const number = Math.max(current.length, ...current.map((task) => Number(/\d+$/.exec(task.code ?? "")?.[0] ?? 0))) + 1;
     const created: KanbanTask = {
-      id: `ald-${num}`,
-      code: `ALD-${num}`,
+      id: `task-${number}`,
+      code: prefix ? `${prefix}-${number}` : undefined,
       title,
-      owner,
+      owner: draftOwner || people[0] || "Hannah Cho",
       stage,
-      labels: ["Web"],
-      due: "May 22",
-      comments: 0,
       priority: draftPriority,
     };
     change([...current, created]);
@@ -338,7 +365,7 @@ export function KanbanBoard({
           ) : null}
         </div>
 
-        <div className="mt-3 flex gap-1 overflow-x-auto [scrollbar-width:none] md:hidden" role="tablist" aria-label="Board columns">
+        <div className="mt-3 flex gap-1 overflow-x-auto [scrollbar-width:none] md:hidden" role="group" aria-label="Board columns">
           {stages.map((stage) => {
             const count = visible.filter((task) => task.stage === stage).length;
             const active = mobileStage === stage;
@@ -346,8 +373,7 @@ export function KanbanBoard({
               <button
                 key={stage}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setMobileStage(stage)}
                 className={cn(
                   "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
@@ -366,26 +392,26 @@ export function KanbanBoard({
         {notice}
       </p>
 
-      <div ref={boardRef} className="grid flex-1 gap-3 p-4 sm:p-5 md:grid-cols-2 lg:grid-cols-4">
+      <div
+        ref={boardRef}
+        onPointerMove={movePointer}
+        onPointerUp={() => endPointer(true)}
+        onPointerCancel={() => endPointer(false)}
+        className={cn("grid flex-1 gap-3 p-4 sm:p-5 md:grid-cols-2 lg:grid-cols-4", dragging && "cursor-grabbing")}
+      >
         {stages.map((stage) => {
           const allInStage = current.filter((task) => task.stage === stage);
           const tasks = visible.filter((task) => task.stage === stage);
           const limit = limits[stage];
           const overLimit = limit !== undefined && allInStage.length > limit;
           const atLimit = limit !== undefined && allInStage.length === limit;
-          const isDropColumn = drag?.targetStage === stage;
-          const visibleWithoutDragged = tasks.filter((task) => task.id !== drag?.id);
+          const isDropColumn = drag?.stage === stage;
+          const slot = isDropColumn ? <div style={{ height: drag?.height }} className="rounded-[13px] border-2 border-dashed border-brand/50 bg-brand/8" aria-hidden /> : null;
 
           return (
             <div
               key={stage}
               data-column={stage}
-              onDragOver={(event) => event.preventDefault()}
-              onDrop={(event) => {
-                event.preventDefault();
-                const id = event.dataTransfer.getData("text/plain");
-                if (id) commitMove(id, stage);
-              }}
               className={cn(
                 "flex min-h-72 min-w-0 flex-col rounded-2xl bg-tray p-2.5 ring-1 ring-border/70 ring-inset transition-colors",
                 isDropColumn && "bg-brand/6 ring-brand/40",
@@ -413,114 +439,70 @@ export function KanbanBoard({
               </div>
 
               <div className="flex flex-1 flex-col gap-2">
-                {visibleWithoutDragged.map((task, idx) => {
-                  const priority = task.priority ?? "Medium";
-                  const meta = priorityMeta[priority];
+                {tasks.map((task) => {
                   const stageIdx = allInStage.findIndex((entry) => entry.id === task.id);
                   return (
-                    <div key={task.id} className="flex flex-col gap-2">
-                      {isDropColumn && drag.targetIndex === idx ? (
-                        <div className="h-24 rounded-xl border-2 border-dashed border-brand/55 bg-brand/8" aria-hidden />
-                      ) : null}
+                    <div key={task.id} className={cn("flex flex-col gap-2", drag?.id === task.id && "hidden")}>
+                      {drag?.before === task.id ? slot : null}
                       <Card
                         data-card-id={task.id}
-                        draggable
-                        onDragStart={(event) => event.dataTransfer.setData("text/plain", task.id)}
-                        onPointerDown={(event) => startPointer(event, task)}
-                        onPointerMove={movePointer}
-                        onPointerUp={endPointer}
-                        onPointerCancel={endPointer}
-                        className="group/card relative cursor-grab gap-2.5 rounded-[13px] p-3 transition-[border-color,box-shadow] select-none hover:border-foreground/18 active:cursor-grabbing"
+                        onPointerDown={(event) => startPointer(event, task.id)}
+                        className="group/card relative cursor-grab gap-2.5 rounded-[13px] p-3 transition-[border-color,box-shadow] select-none hover:border-foreground/18"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                            <GripVerticalIcon className="size-3.5 opacity-45 group-hover/card:opacity-90" aria-hidden />
-                            {task.code ? <span className="font-mono text-[11px]">{task.code}</span> : null}
-                            <span className={cn("size-1.5 rounded-full", meta.bar)} aria-hidden />
-                            <span>{priority}</span>
-                          </div>
-                          <Menu>
-                            <MenuTrigger
-                              render={
-                                <Button
-                                  ref={(node) => {
-                                    if (node && focusAfterMove.current === task.id) {
-                                      focusAfterMove.current = null;
-                                      node.focus();
-                                    }
-                                  }}
-                                  variant="ghost"
-                                  size="xs"
-                                  aria-label={`Move ${task.title}`}
-                                  className="-me-1 -mt-1 text-muted-foreground"
-                                />
-                              }
-                            >
-                              Move
-                              <ChevronDownIcon />
-                            </MenuTrigger>
-                            <MenuContent align="end">
-                              {stages
-                                .filter((other) => other !== stage)
-                                .map((other) => (
-                                  <MenuItem
-                                    key={other}
-                                    onClick={() => {
-                                      focusAfterMove.current = task.id;
-                                      commitMove(task.id, other);
+                        <CardFace
+                          task={task}
+                          action={
+                            <Menu>
+                              <MenuTrigger
+                                render={
+                                  <Button
+                                    ref={(node) => {
+                                      if (node && focusAfterMove.current === task.id) {
+                                        focusAfterMove.current = null;
+                                        node.focus();
+                                      }
                                     }}
-                                  >
-                                    {other}
-                                  </MenuItem>
-                                ))}
-                              <MenuSeparator />
-                              <MenuItem disabled={stageIdx <= 0} onClick={() => nudgeInColumn(task.id, -1)}>
-                                <ArrowUpIcon /> Move up
-                              </MenuItem>
-                              <MenuItem disabled={stageIdx === allInStage.length - 1} onClick={() => nudgeInColumn(task.id, 1)}>
-                                <ArrowDownIcon /> Move down
-                              </MenuItem>
-                            </MenuContent>
-                          </Menu>
-                        </div>
-
-                        <p className="text-[13px]/5 font-medium text-foreground">{task.title}</p>
-
-                        {task.labels?.length ? (
-                          <div className="flex flex-wrap gap-1">
-                            {task.labels.map((label) => (
-                              <Badge key={label} tone="neutral" size="sm">
-                                {label}
-                              </Badge>
-                            ))}
-                          </div>
-                        ) : null}
-
-                        <div className="mt-0.5 flex items-center justify-between gap-2 pt-1 text-xs text-muted-foreground">
-                          <div className="flex items-center gap-2.5 tabular-nums">
-                            {task.due ? (
-                              <span className={cn("inline-flex items-center gap-1", task.overdue && "font-medium text-destructive")}>
-                                <CalendarIcon className="size-3" aria-hidden />
-                                {task.due}
-                              </span>
-                            ) : null}
-                            {task.comments !== undefined && task.comments > 0 ? (
-                              <span className="inline-flex items-center gap-1" aria-label={`${task.comments} comments`}>
-                                <MessageSquareIcon className="size-3" aria-hidden />
-                                {task.comments}
-                              </span>
-                            ) : null}
-                          </div>
-                          <Avatar size="xs" name={task.owner} />
-                        </div>
+                                    variant="ghost"
+                                    size="xs"
+                                    aria-label={`Move ${task.title}`}
+                                    className="-me-1 -mt-1 text-muted-foreground"
+                                  />
+                                }
+                              >
+                                Move
+                                <ChevronDownIcon />
+                              </MenuTrigger>
+                              <MenuContent align="end">
+                                {stages
+                                  .filter((other) => other !== stage)
+                                  .map((other) => (
+                                    <MenuItem
+                                      key={other}
+                                      onClick={() => {
+                                        focusAfterMove.current = task.id;
+                                        commitMove(task.id, other);
+                                      }}
+                                    >
+                                      {other}
+                                    </MenuItem>
+                                  ))}
+                                <MenuSeparator />
+                                <MenuItem disabled={stageIdx <= 0} onClick={() => nudgeInColumn(task.id, -1)}>
+                                  <ArrowUpIcon /> Move up
+                                </MenuItem>
+                                <MenuItem disabled={stageIdx === allInStage.length - 1} onClick={() => nudgeInColumn(task.id, 1)}>
+                                  <ArrowDownIcon /> Move down
+                                </MenuItem>
+                              </MenuContent>
+                            </Menu>
+                          }
+                        />
                       </Card>
                     </div>
                   );
                 })}
 
-                {isDropColumn && drag.targetIndex >= visibleWithoutDragged.length ? (
-                  <div className="h-24 rounded-xl border-2 border-dashed border-brand/55 bg-brand/8" aria-hidden />
-                ) : null}
+                {drag?.before === null ? slot : null}
 
                 {addingStage === stage ? (
                   <form
@@ -569,7 +551,7 @@ export function KanbanBoard({
                   </form>
                 ) : null}
 
-                {visibleWithoutDragged.length === 0 && addingStage !== stage ? (
+                {tasks.length === 0 && !isDropColumn && addingStage !== stage ? (
                   <EmptyState
                     className="my-auto py-8"
                     title={activeFilters ? "No matching tasks" : "No tasks here"}
@@ -597,14 +579,13 @@ export function KanbanBoard({
       </div>
 
       {drag && draggedTask ? (
-        <div
+        <Card
           aria-hidden
-          style={{ left: drag.x - drag.offsetX, top: drag.y - drag.offsetY, width: drag.width }}
-          className="pointer-events-none fixed z-50 rotate-[1.2deg] scale-[1.02] rounded-[13px] border border-brand/45 bg-card p-3 shadow-xl"
+          style={{ left: drag.x - drag.offsetX, top: drag.y - drag.offsetY, width: drag.width, height: drag.height }}
+          className="pointer-events-none fixed z-50 scale-[1.02] rotate-[1.2deg] gap-2.5 rounded-[13px] border-brand/45 p-3 shadow-xl"
         >
-          <p className="text-xs text-muted-foreground">{draggedTask.code ?? draggedTask.priority ?? "Task"}</p>
-          <p className="mt-1 text-[13px]/5 font-medium">{draggedTask.title}</p>
-        </div>
+          <CardFace task={draggedTask} />
+        </Card>
       ) : null}
     </section>
   );

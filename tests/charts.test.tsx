@@ -95,7 +95,9 @@ describe("chart-scales & chart-utils", () => {
     expect(formatChartValue(12500, "compact")).toBe("12.5K");
     expect(formatChartValue(42000, "currency")).toBe("$42K");
     expect(formatChartValue(33.333, "percent")).toBe("33.3%");
-    expect(thinTickIndices(12, 4)).toEqual([0, 4, 8, 11]);
+    expect(thinTickIndices(12, 4)).toEqual([3, 7, 11]);
+    expect(thinTickIndices(6, 5)).toEqual([1, 3, 5]);
+    expect(thinTickIndices(3, 5)).toEqual([0, 1, 2]);
     const y = buildLinearYScale([0, 100], 200);
     expect(y(0)).toBe(200);
     expect(y(100)).toBe(0);

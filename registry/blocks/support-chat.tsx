@@ -24,9 +24,9 @@ export type SupportChatProps = Omit<
 };
 
 const defaultMessages: [string, string][] = [
-  ["Rae · Marlow Support", "Hi there — welcome to Marlow Kitchen support. How can we help with your order today?"],
+  ["Rae · Marlow Support", "Hi there, welcome to Marlow Kitchen support. How can we help with your order today?"],
   ["You", "Hi! Can I update the delivery address for order #MK-4821 before it leaves the warehouse?"],
-  ["Rae · Marlow Support", "Let me check #MK-4821. Good news — your stovetop kettle is still in packing, so we can update the street address right away. What is the new destination?"],
+  ["Rae · Marlow Support", "Let me check #MK-4821. Good news, your stovetop kettle is still in packing, so we can update the street address right away. What is the new destination?"],
 ];
 
 const quickTopics = ["Change delivery address", "Track my parcel", "Request an exchange", "Wholesale inquiry"];

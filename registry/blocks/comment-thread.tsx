@@ -56,7 +56,7 @@ const seedComments: ThreadComment[] = [
     role: "Structural Eng",
     time: "Today, 09:34",
     replyTo: "c1",
-    text: "Checked the wind-load span for 220 mm spacing — the 40×120 cedar profile still holds with margin. We save 11 linear meters of timber per bay too.",
+    text: "Checked the wind-load span for 220 mm spacing. The 40×120 cedar profile still holds with margin. We save 11 linear meters of timber per bay too.",
     reactions: [{ emoji: "🎉", label: "Celebrate", count: 2 }],
   },
   {
@@ -73,7 +73,7 @@ const seedComments: ThreadComment[] = [
     author: "Nora Hayes",
     role: "Project Manager",
     time: "Today, 10:18",
-    text: "Great — once @Mina signs off on the detail sheet I will include the revised louver schedule in Thursday's permit addendum.",
+    text: "Great, once @Mina signs off on the detail sheet I will include the revised louver schedule in Thursday's permit addendum.",
     reactions: [],
   },
 ];
@@ -132,7 +132,7 @@ export function CommentThread({
     try {
       await onSend?.(text);
       const entry: ThreadComment = {
-        id: `c-${comments.length + 1}`,
+        id: `c-${Date.now()}`,
         author,
         role: "Reviewer",
         time: "Just now",
@@ -249,7 +249,7 @@ export function CommentThread({
               <Textarea
                 rows={3}
                 readOnly={busy}
-                placeholder="Write a reply — type @ to mention a teammate"
+                placeholder="Write a reply. Type @ to mention someone"
                 value={draft}
                 onChange={(event) => {
                   setDraft(event.target.value);

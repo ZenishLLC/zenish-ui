@@ -67,7 +67,7 @@ export function CustomerProfile({
 
   function addNote() {
     if (!draftNote.trim()) return;
-    setNotes((prev) => [{ id: `n-${prev.length + 1}`, author: "You", date: "Just now", text: draftNote.trim() }, ...prev]);
+    setNotes((prev) => [{ id: `n-${Date.now()}`, author: "You", date: "Just now", text: draftNote.trim() }, ...prev]);
     setDraftNote("");
     setNotice("Account note saved.");
   }
@@ -189,7 +189,7 @@ export function CustomerProfile({
                           <ReceiptIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                           <span className="min-w-0">
                             <span className="block truncate font-medium">{order.title}</span>
-                            <span className="block text-xs text-muted-foreground tabular-nums">{order.id} · {order.date}</span>
+                            <span className="block text-xs text-muted-foreground tabular-nums">{order.id}<span className="sm:hidden"> · {order.date}</span></span>
                           </span>
                         </a>
                       </TableCell>

@@ -1,11 +1,13 @@
 "use client";
 
+import { Radio } from "@base-ui/react/radio";
+import { RadioGroup } from "@base-ui/react/radio-group";
 import { CheckIcon, CreditCardIcon, DownloadIcon, ReceiptIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { BarChart } from "@/components/charts/bar-chart";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -152,17 +154,14 @@ export function BillingOverview({
                   { value: "yearly", label: "Yearly (save 20%)" },
                 ]}
               />
-              <div className="flex flex-col gap-2" role="radiogroup" aria-label="Plan tier">
+              <RadioGroup aria-label="Plan tier" value={pickedPlan} onValueChange={(next) => setPickedPlan(next as typeof pickedPlan)} className="flex flex-col gap-2">
                 {plans.map((tier) => {
                   const chosen = pickedPlan === tier.id;
                   const amount = interval === "yearly" ? tier.yearly : tier.monthly;
                   return (
-                    <button
+                    <Radio.Root
                       key={tier.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={chosen}
-                      onClick={() => setPickedPlan(tier.id)}
+                      value={tier.id}
                       className={cn(
                         "flex items-start justify-between gap-3 rounded-xl border p-3.5 text-start transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
                         chosen ? "border-brand bg-brand/5 shadow-[0_0_0_1px_var(--brand)]" : "border-border bg-card hover:border-foreground/20",
@@ -179,10 +178,10 @@ export function BillingOverview({
                         <span className="text-base font-medium">${amount}</span>
                         <span className="block text-[11px] text-muted-foreground">/ month</span>
                       </div>
-                    </button>
+                    </Radio.Root>
                   );
                 })}
-              </div>
+              </RadioGroup>
             </DialogBody>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
@@ -224,6 +223,7 @@ export function BillingOverview({
               );
             })}
           </CardContent>
+          <CardFooter>Meters reset with each statement. Extra usage is billed at the end of the month.</CardFooter>
         </Card>
 
         <Card variant="tray" className="justify-between">

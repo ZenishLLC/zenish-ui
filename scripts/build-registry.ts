@@ -62,7 +62,7 @@ const builtin = new Set(["react", "react-dom", "next"]);
 function scan(code: string, where: string) {
   const npm = new Set<string>();
   const local = new Set<string>();
-  for (const [, spec] of code.matchAll(/(?:from|import)\s*\(?\s*["']([^"']+)["']/g)) {
+  for (const [, spec] of code.matchAll(/(?:^(?:import|export)\b[^"';]*?\bfrom\s*|^import\s*|\bimport\(\s*)["']([^"']+)["']/gm)) {
     if (!spec) continue;
     const own = /^@\/(components\/(?:ui|ai|charts|blocks)|lib|hooks)\/(.+)$/.exec(spec);
     if (own?.[2]) {

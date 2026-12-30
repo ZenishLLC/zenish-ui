@@ -296,7 +296,7 @@ export function ProductGrid({
                     <div className="flex flex-1 flex-col gap-2 p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <a href={p.href} className="block truncate font-medium hover:underline">{p.name}</a>
+                          <a href={p.href} className="line-clamp-2 font-medium text-pretty hover:underline">{p.name}</a>
                           <p className="truncate text-xs text-muted-foreground">{p.material ?? p.category}</p>
                         </div>
                         <span className="shrink-0 font-medium tabular-nums">{usd(p.cents)}</span>
