@@ -251,6 +251,28 @@
       ]
     },
     {
+      "name": "activity-feed",
+      "type": "registry:block",
+      "title": "Activity feed",
+      "description": "A dated timeline with a person filter.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/timeline",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/activity-feed.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/activity-feed.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "activity-log",
       "type": "registry:component",
       "title": "Activity log",
@@ -622,6 +644,30 @@
       ]
     },
     {
+      "name": "announcement-bar",
+      "type": "registry:block",
+      "title": "Announcement bar",
+      "description": "A dismissible notice with a destination link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/announcement-bar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/announcement-bar.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "answer-card",
       "type": "registry:component",
       "title": "Answer card",
@@ -640,6 +686,35 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "API keys",
+      "description": "A key manager with one-time display and revocation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert-dialog",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/copy-button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/api-keys.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/api-keys.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -690,6 +765,27 @@
       ],
       "categories": [
         "charts"
+      ]
+    },
+    {
+      "name": "article-page",
+      "type": "registry:block",
+      "title": "Article page",
+      "description": "A long-form reading layout with an illustrated plate.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/article-page.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/article-page.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -903,6 +999,80 @@
       ],
       "categories": [
         "charts"
+      ]
+    },
+    {
+      "name": "billing-overview",
+      "type": "registry:block",
+      "title": "Billing overview",
+      "description": "Current subscription, seat usage and linked invoices.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/billing-overview.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/billing-overview.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "blog-index",
+      "type": "registry:block",
+      "title": "Blog index",
+      "description": "A filterable journal with summaries and section labels.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/blog-index.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/blog-index.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "booking-picker",
+      "type": "registry:block",
+      "title": "Booking picker",
+      "description": "A calendar and time slots with a confirmation step.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/calendar",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/booking-picker.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/booking-picker.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -1135,6 +1305,29 @@
       ]
     },
     {
+      "name": "careers-list",
+      "type": "registry:block",
+      "title": "Careers list",
+      "description": "Job openings with location and schedule details.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/careers-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/careers-list.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
@@ -1154,6 +1347,32 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "cart-drawer",
+      "type": "registry:block",
+      "title": "Cart drawer",
+      "description": "A shopping drawer with adjustable quantities and live subtotal.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/drawer",
+        "ZenishLLC/zenish-ui/number-field",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/cart-drawer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/cart-drawer.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -1177,6 +1396,27 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "A release timeline with version numbers and dates.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/timeline",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/changelog.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/changelog.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -1314,6 +1554,33 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "An invoice checkout with customer details and delivery options.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/checkout.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/checkout.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -1484,6 +1751,33 @@
       ]
     },
     {
+      "name": "comment-thread",
+      "type": "registry:block",
+      "title": "Comment thread",
+      "description": "Attributed comments and a validated reply form.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/comment-thread.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/comment-thread.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "comparison-answer",
       "type": "registry:component",
       "title": "Comparison answer",
@@ -1613,6 +1907,33 @@
       ]
     },
     {
+      "name": "contact-section",
+      "type": "registry:block",
+      "title": "Contact section",
+      "description": "A contact form with a project brief and inline validation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "context-meter",
       "type": "registry:component",
       "title": "Context meter",
@@ -1649,6 +1970,28 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:block",
+      "title": "Cookie consent",
+      "description": "Consent choices with optional analytics.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/cookie-consent.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/cookie-consent.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -1709,6 +2052,75 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "cta-section",
+      "type": "registry:block",
+      "title": "CTA section",
+      "description": "A compact call to action with supporting text.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/cta-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/cta-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "customer-profile",
+      "type": "registry:block",
+      "title": "Customer profile",
+      "description": "Customer information, lifetime spend and order links.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/customer-profile.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/customer-profile.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "danger-zone",
+      "type": "registry:block",
+      "title": "Danger zone",
+      "description": "A name-confirmed destructive action.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert-dialog",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/danger-zone.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/danger-zone.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -1921,6 +2333,29 @@
       ],
       "categories": [
         "navigation"
+      ]
+    },
+    {
+      "name": "domain-setup",
+      "type": "registry:block",
+      "title": "Domain setup",
+      "description": "DNS record instructions with copy and verification states.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/copy-button",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/domain-setup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/domain-setup.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -2206,6 +2641,94 @@
       ]
     },
     {
+      "name": "faq-section",
+      "type": "registry:block",
+      "title": "FAQ section",
+      "description": "An expandable list of customer questions.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/accordion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature bento",
+      "description": "An asymmetric group of feature previews.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/feature-bento.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-bento.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "description": "Six spotlight panels with compact illustrations.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spotlight-card",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/feature-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-grid.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:block",
+      "title": "Feature tabs",
+      "description": "Tabbed workflow examples with a sample record.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/feature-tabs.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-tabs.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -2224,6 +2747,33 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "file-manager",
+      "type": "registry:block",
+      "title": "File manager",
+      "description": "Local file selection with a searchable list and removal.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/file-upload",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/file-manager.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/file-manager.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -2317,6 +2867,32 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "forgot-password",
+      "type": "registry:block",
+      "title": "Forgot password",
+      "description": "An email form with a neutral confirmation message.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/forgot-password.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/forgot-password.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -2434,6 +3010,80 @@
       ]
     },
     {
+      "name": "hero-centered",
+      "type": "registry:block",
+      "title": "Centered hero",
+      "description": "A type-led opening with a secondary link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-centered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-centered.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-product",
+      "type": "registry:block",
+      "title": "Product hero",
+      "description": "An interactive production queue beneath a launch message.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-product.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-product.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-split",
+      "type": "registry:block",
+      "title": "Split hero",
+      "description": "An illustrated introduction with a single action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-split.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-split.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "hold-button",
       "type": "registry:ui",
       "title": "Hold button",
@@ -2497,6 +3147,26 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How it works",
+      "description": "A numbered sequence with concrete examples.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/how-it-works.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -2565,6 +3235,54 @@
       ]
     },
     {
+      "name": "import-wizard",
+      "type": "registry:block",
+      "title": "Import wizard",
+      "description": "CSV selection with duplicate handling and a final review.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/file-upload",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/stepper",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/import-wizard.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/import-wizard.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "inbox",
+      "type": "registry:block",
+      "title": "Inbox",
+      "description": "Message previews and a reading pane with read indicators.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/inbox.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/inbox.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "inline-citations",
       "type": "registry:component",
       "title": "Inline citations",
@@ -2628,6 +3346,53 @@
       ]
     },
     {
+      "name": "integrations-grid",
+      "type": "registry:block",
+      "title": "Integrations grid",
+      "description": "Searchable app connections with independent switches.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/integrations-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/integrations-grid.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "A printable invoice with recipient and line items.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/invoice.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/invoice.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "isometric-bar-chart",
       "type": "registry:component",
       "title": "Isometric bar chart",
@@ -2673,6 +3438,34 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "Kanban board",
+      "description": "A board with drag and drop and keyboard-accessible move menus.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/kanban-board.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/kanban-board.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -2830,6 +3623,28 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Logo cloud",
+      "description": "A responsive strip of typographic wordmarks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/logo-cloud.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/logo-cloud.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -3143,6 +3958,103 @@
       ]
     },
     {
+      "name": "newsletter-signup",
+      "type": "registry:block",
+      "title": "Newsletter signup",
+      "description": "An email subscription form with a confirmation state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/newsletter-signup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/newsletter-signup.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "not-found",
+      "type": "registry:block",
+      "title": "Page not found",
+      "description": "An illustrated missing-page message with a return path.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/not-found.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/not-found.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "Notification center",
+      "description": "Read tracking and an unread filter.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/notification-center.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/notification-center.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "notification-preferences",
+      "type": "registry:block",
+      "title": "Notification preferences",
+      "description": "Individual email preferences with a delivery schedule.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/notification-preferences.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/notification-preferences.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number field",
@@ -3188,6 +4100,55 @@
       ]
     },
     {
+      "name": "onboarding-checklist",
+      "type": "registry:block",
+      "title": "Onboarding checklist",
+      "description": "A setup checklist with live completion progress.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/onboarding-checklist.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/onboarding-checklist.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "onboarding-flow",
+      "type": "registry:block",
+      "title": "Onboarding flow",
+      "description": "A three-step workspace setup with a review screen.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/stepper",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/onboarding-flow.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/onboarding-flow.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "order-book",
       "type": "registry:component",
       "title": "Order book",
@@ -3211,6 +4172,55 @@
       ],
       "categories": [
         "charts"
+      ]
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:block",
+      "title": "Order summary",
+      "description": "An itemized order with shipping and final total.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/order-summary.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/order-summary.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "order-tracking",
+      "type": "registry:block",
+      "title": "Order tracking",
+      "description": "A shipment milestone list with a tracking reference.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/copy-button",
+        "ZenishLLC/zenish-ui/stepper",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/order-tracking.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/order-tracking.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -3348,6 +4358,25 @@
       ]
     },
     {
+      "name": "plan-comparison",
+      "type": "registry:block",
+      "title": "Plan comparison",
+      "description": "A compact feature matrix with labeled rows and columns.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/plan-comparison.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/plan-comparison.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -3367,6 +4396,104 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "pricing-calculator",
+      "type": "registry:block",
+      "title": "Pricing calculator",
+      "description": "A seat estimate with annual and monthly billing.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/number-field",
+        "ZenishLLC/zenish-ui/number-ticker",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/pricing-calculator.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/pricing-calculator.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:block",
+      "title": "Pricing table",
+      "description": "Plans with switchable monthly and annual totals.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/pricing-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/pricing-table.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "product-grid",
+      "type": "registry:block",
+      "title": "Product grid",
+      "description": "An illustrated catalog with category and price filtering.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/product-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/product-grid.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "product-page",
+      "type": "registry:block",
+      "title": "Product page",
+      "description": "An illustrated product detail with edition and quantity choices.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/number-field",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/product-page.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/product-page.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -3410,6 +4537,27 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "project-list",
+      "type": "registry:block",
+      "title": "Project list",
+      "description": "A sortable project directory with search and status.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/data-table",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/project-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/project-list.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -3809,6 +4957,29 @@
       ]
     },
     {
+      "name": "review-list",
+      "type": "registry:block",
+      "title": "Review list",
+      "description": "Customer ratings with a calculated average and score filter.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/rating",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/review-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/review-list.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "ridgeline-chart",
       "type": "registry:component",
       "title": "Ridgeline chart",
@@ -3832,6 +5003,29 @@
       ],
       "categories": [
         "charts"
+      ]
+    },
+    {
+      "name": "roles-permissions",
+      "type": "registry:block",
+      "title": "Roles and permissions",
+      "description": "A role selector and editable permission list.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/roles-permissions.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/roles-permissions.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -3996,6 +5190,80 @@
       ]
     },
     {
+      "name": "search-results",
+      "type": "registry:block",
+      "title": "Search results",
+      "description": "Live search with category filters and linked results.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/search-results.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/search-results.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "seat-map",
+      "type": "registry:block",
+      "title": "Seat map",
+      "description": "A seat selection grid with an aisle and unavailable places.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/seat-map.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/seat-map.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "security-sessions",
+      "type": "registry:block",
+      "title": "Security sessions",
+      "description": "A device list with individual session revocation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert-dialog",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/security-sessions.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/security-sessions.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented control",
@@ -4061,6 +5329,34 @@
       ]
     },
     {
+      "name": "settings-page",
+      "type": "registry:block",
+      "title": "Settings page",
+      "description": "Tabbed profile, notification and theme preferences.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings-page.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/settings-page.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
@@ -4086,6 +5382,80 @@
       ]
     },
     {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "An email and password form with a recovery link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/password-field",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sign-in.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/sign-in.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "sign-in-split",
+      "type": "registry:block",
+      "title": "Split sign-in",
+      "description": "A sign-in form alongside a full-height illustrated panel.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/sign-in",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sign-in-split.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/sign-in-split.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "sign-up",
+      "type": "registry:block",
+      "title": "Sign up",
+      "description": "A registration form with a password strength meter.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/password-field",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/sign-up.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/sign-up.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:ui",
       "title": "Signature pad",
@@ -4105,6 +5475,52 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site footer",
+      "description": "Grouped site links and a company signature.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/site-footer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-footer.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "Site header",
+      "description": "A compact navigation bar with a mobile menu.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/site-header.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-header.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -4401,6 +5817,26 @@
       ]
     },
     {
+      "name": "stats-band",
+      "type": "registry:block",
+      "title": "Stats band",
+      "description": "A ruled strip of publication figures.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/stats-band.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/stats-band.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "status-page",
       "type": "registry:block",
       "title": "Status page",
@@ -4566,6 +6002,32 @@
       ]
     },
     {
+      "name": "support-chat",
+      "type": "registry:block",
+      "title": "Support chat",
+      "description": "A conversation with a reply composer and retry state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/support-chat.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/support-chat.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "swipe-deck",
       "type": "registry:ui",
       "title": "Swipe deck",
@@ -4692,6 +6154,32 @@
       ]
     },
     {
+      "name": "task-detail",
+      "type": "registry:block",
+      "title": "Task detail",
+      "description": "Editable task title, owner and completion state.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/inline-edit",
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/task-detail.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/task-detail.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "task-list",
       "type": "registry:component",
       "title": "Task list",
@@ -4710,6 +6198,96 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "team-members",
+      "type": "registry:block",
+      "title": "Team members",
+      "description": "Member roles and pending invitations with duplicate checks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/team-members.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team-members.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "team-section",
+      "type": "registry:block",
+      "title": "Team section",
+      "description": "An editorial team introduction and roster.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/team-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "testimonial-spotlight",
+      "type": "registry:block",
+      "title": "Testimonial spotlight",
+      "description": "A large pull quote paired with a print illustration.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/testimonial-spotlight.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/testimonial-spotlight.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "testimonial-wall",
+      "type": "registry:block",
+      "title": "Testimonial wall",
+      "description": "A responsive collection of attributed quotes.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/testimonial-wall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/testimonial-wall.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -5095,6 +6673,33 @@
       ]
     },
     {
+      "name": "two-factor-setup",
+      "type": "registry:block",
+      "title": "Two-factor setup",
+      "description": "A copyable setup key and a six-digit challenge.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/copy-button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/otp-input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/two-factor-setup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/two-factor-setup.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "typewriter",
       "type": "registry:ui",
       "title": "Typewriter",
@@ -5211,6 +6816,32 @@
           "path": "registry/lib/utils.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "verify-email",
+      "type": "registry:block",
+      "title": "Verify email",
+      "description": "A six-digit verification form with paste support.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/otp-input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/verify-email.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/verify-email.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     },
     {
@@ -5350,6 +6981,32 @@
       ]
     },
     {
+      "name": "waitlist",
+      "type": "registry:block",
+      "title": "Waitlist",
+      "description": "An illustrated early access form with a confirmation message.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/waitlist.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/waitlist.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "waterfall-chart",
       "type": "registry:component",
       "title": "Waterfall chart",
@@ -5421,6 +7078,59 @@
       ]
     },
     {
+      "name": "webhooks",
+      "type": "registry:block",
+      "title": "Webhooks",
+      "description": "HTTPS endpoint registration with pause and remove controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/webhooks.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/webhooks.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
+      "name": "week-calendar",
+      "type": "registry:block",
+      "title": "Week calendar",
+      "description": "A navigable weekly agenda with dated events.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/date",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/week-calendar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/week-calendar.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
+      ]
+    },
+    {
       "name": "wheel-picker",
       "type": "registry:ui",
       "title": "Wheel picker",
@@ -5436,6 +7146,33 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "workspace-switcher",
+      "type": "registry:block",
+      "title": "Workspace switcher",
+      "description": "A searchable list with an active workspace indicator.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/workspace-switcher.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-switcher.tsx"
+        }
+      ],
+      "categories": [
+        "blocks"
       ]
     }
   ]
