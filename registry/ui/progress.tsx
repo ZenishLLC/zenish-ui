@@ -10,7 +10,7 @@ export type ProgressProps = Omit<ComponentProps<typeof ProgressPrimitive.Root>, 
   /** `null` shows an indeterminate bar. */
   value: number | null;
   label?: ReactNode;
-  /** Replaces the percentage, for example "3 of 12 files". */
+  /** Replaces the percentage, for example "3 of 12 files". `null` leaves it out. */
   valueLabel?: ReactNode;
   tone?: keyof typeof tones;
   size?: "sm" | "md";
@@ -22,10 +22,10 @@ export function Progress({ className, value, label, valueLabel, tone = "ink", si
       {label || valueLabel ? (
         <div className="flex items-baseline justify-between gap-4 text-[13px]">
           <ProgressPrimitive.Label className="font-medium">{label}</ProgressPrimitive.Label>
-          {valueLabel ? (
-            <span className="text-muted-foreground tabular-nums">{valueLabel}</span>
-          ) : (
+          {valueLabel === undefined ? (
             <ProgressPrimitive.Value className="text-muted-foreground tabular-nums" />
+          ) : valueLabel === null ? null : (
+            <span className="text-muted-foreground tabular-nums">{valueLabel}</span>
           )}
         </div>
       ) : null}

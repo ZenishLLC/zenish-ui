@@ -29,8 +29,8 @@ export function AccordionItem({ className, title, icon, children, ...props }: Ac
       <AccordionPrimitive.Header>
         <AccordionPrimitive.Trigger
           className={cn(
-            "group/trigger flex w-full cursor-default items-center gap-2.5 py-3 text-start text-sm font-medium outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-disabled:opacity-50",
-            cards ? "rounded-xl px-3.5" : "rounded-md px-0.5",
+            "group/trigger flex w-full cursor-default items-center gap-2.5 py-3 text-start text-sm font-medium outline-none focus-visible:outline-2 focus-visible:outline-ring data-disabled:opacity-50",
+            cards ? "rounded-xl px-3.5 focus-visible:-outline-offset-2" : "rounded-sm focus-visible:outline-offset-2",
           )}
         >
           {icon ? <span className="flex text-muted-foreground [&_svg]:size-4">{icon}</span> : null}
@@ -39,7 +39,7 @@ export function AccordionItem({ className, title, icon, children, ...props }: Ac
         </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
       <AccordionPrimitive.Panel className="h-(--accordion-panel-height) overflow-hidden text-sm text-muted-foreground transition-[height,opacity] duration-250 ease-out data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
-        <div className={cn("pb-3.5 text-pretty", cards ? "px-3.5" : "px-0.5")}>{children}</div>
+        <div className={cn("pb-3.5 text-pretty", cards && "px-3.5")}>{children}</div>
       </AccordionPrimitive.Panel>
     </AccordionPrimitive.Item>
   );

@@ -234,23 +234,25 @@ it("recalculates the subtotal and promo discount when cart lines change", async 
   const user = userEvent.setup();
   render(<CartDrawer />);
   await user.click(screen.getByText(/View cart/));
-  expect(await screen.findByRole("status")).toHaveTextContent("$185.00");
+  expect(await screen.findByRole("status")).toHaveTextContent("$194.00");
   await user.click(screen.getAllByLabelText("Increase")[0]!);
   expect(screen.getByRole("status")).toHaveTextContent("$303.00");
   await user.click(screen.getByRole("button", { name: "Remove Covered butter dish" }));
   expect(screen.getByRole("status")).toHaveTextContent("$274.00");
 });
 
-it("combines category and price facets, updates filter chips, and recovers from empty state", async () => {
+it("combines category and price filters, and recovers from an empty result", async () => {
   const user = userEvent.setup();
   render(<ProductGrid />);
-  await user.click(screen.getByRole("button", { name: /Metal/ }));
+  await user.click(screen.getByRole("button", { name: "Metal" }));
   expect(screen.getByText("Gooseneck stovetop kettle")).toBeVisible();
-  await user.click(screen.getByRole("checkbox", { name: "Under $40" }));
-  expect(screen.getByText("No pieces match these filters")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Reset filters" }));
-  expect(screen.getByText("Stoneware espresso cup set")).toBeVisible();
-  await user.click(screen.getAllByRole("button", { name: "Quick add" })[0]!);
+  expect(screen.queryByText("Ribbed glass carafe")).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Filter" }));
+  await user.click(await screen.findByRole("radio", { name: "Under $40" }));
+  expect(screen.getByText("Nothing matches")).toBeInTheDocument();
+  await user.keyboard("{Escape}");
+  await user.click(screen.getByRole("button", { name: "Show everything" }));
+  await user.click(screen.getByRole("button", { name: "Add Stoneware espresso cup set to bag" }));
   expect(screen.getByText("Bag (1)")).toBeVisible();
 });
 
@@ -268,8 +270,8 @@ it("includes express shipping once in the checkout total", async () => {
   const save = vi.fn(),
     user = userEvent.setup();
   render(<Checkout onSubmit={save} />);
-  await user.type(screen.getByLabelText("Billing email"), "lea@example.com");
-  await user.type(screen.getByLabelText("Delivery address"), "3 Quillstone St, Salem, OR 97301");
+  await user.type(screen.getByLabelText("Email"), "lea@example.com");
+  await user.type(screen.getByLabelText("Address"), "3 Quillstone St, Salem, OR 97301");
   await user.click(screen.getByText("Express"));
   await user.click(screen.getByText("Place order"));
   expect(save).toHaveBeenCalledWith(expect.any(FormData), 26000);
@@ -283,8 +285,8 @@ it("navigates seat map with arrow keys and sums zone prices", async () => {
   const b4 = screen.getByRole("button", { name: /Seat B4/ });
   b4.focus();
   await user.keyboard("{ArrowDown}");
-  const c4 = screen.getByRole("button", { name: /Seat C4/ });
-  expect(c4).toHaveFocus();
+  // Row C has one more seat on each side, so the seat behind B4 is C5.
+  expect(screen.getByRole("button", { name: /Seat C5/ })).toHaveFocus();
   await user.click(screen.getByRole("button", { name: /Seat C3/ }));
   expect(screen.getByRole("button", { name: "Confirm 3 seats" })).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Confirm 3 seats" }));

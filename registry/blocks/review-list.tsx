@@ -1,17 +1,14 @@
 "use client";
 
-import { CameraIcon, CheckCircle2Icon, ThumbsUpIcon } from "lucide-react";
-import { type ComponentProps, useMemo, useState } from "react";
-import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { ThumbsUpIcon } from "lucide-react";
+import { type ComponentProps, type ReactNode, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Progress } from "@/components/ui/progress";
 import { Rating } from "@/components/ui/rating";
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { ProductArt } from "@/lib/product-art";
 import { cn } from "@/lib/utils";
 
 export type ReviewEntry = {
@@ -20,231 +17,134 @@ export type ReviewEntry = {
   score: number;
   title: string;
   text: string;
+  /** Written out, such as "May 8, 2027". */
   date: string;
-  variant: string;
-  verified: boolean;
-  helpful: number;
-  photoKind?: "pour" | "counter" | "detail";
+  /** What they bought. */
+  variant?: string;
+  /** How many people found it helpful. */
+  helpful?: number;
+  /** `<img>` elements or your own picture component. */
+  photos?: ReactNode[];
 };
 
-export type ReviewListProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "reviews" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type ReviewListProps = Omit<ComponentProps<"section">, "defaultValue"> & {
   heading?: string;
-  /** Supports rich ReviewEntry records or legacy [author, score, text] tuples. */
-  reviews?: (ReviewEntry | [string, number, string])[];
+  /** Newest first. */
+  reviews?: ReviewEntry[];
+  /** Stars to show, from "1" to "5", or "all". */
   value?: string;
   defaultValue?: string;
   onValueChange?: (next: string) => void;
+  onHelpful?: (id: string, helpful: boolean) => void;
 };
 
-const defaultReviews: ReviewEntry[] = [
-  { id: "rv1", author: "Nadia Kowalski", score: 5, title: "Steady pour control even at a slow trickle", text: "The counterbalanced handle takes almost all wrist strain off a three-minute pour-over. Boils quickly on our induction range with zero rattle.", date: "May 8, 2027", variant: "0.9 L · Matte Graphite", verified: true, helpful: 18, photoKind: "pour" },
-  { id: "rv2", author: "Kenji Takahashi", score: 5, title: "Machined lid stays tight when tilting", text: "Had two kettles where the lid slipped near empty. This one seats flush with a soft silicone ring and steam vents away from your thumb.", date: "May 2, 2027", variant: "1.2 L · Brushed Steel", verified: true, helpful: 11, photoKind: "detail" },
-  { id: "rv3", author: "Clara Lindqvist", score: 4, title: "Lovely finish, gets warm near the base collar", text: "Matte graphite wipes clean easily and looks great left on the stove. The lower collar warms up after boiling, so stick to the wooden grip.", date: "Apr 24, 2027", variant: "0.9 L · Matte Graphite", verified: true, helpful: 9, photoKind: "counter" },
-  { id: "rv4", author: "Marcus Grant", score: 5, title: "Built to outlast electric kettles", text: "Replaced a dead electric base with this stovetop model. Heavy 304 steel gauge, balanced spout geometry and zero plastic contacting water.", date: "Apr 15, 2027", variant: "1.2 L · Sandstone", verified: true, helpful: 7 },
-  { id: "rv5", author: "Amina Diallo", score: 4, title: "Great for tea and pour-over alike", text: "The 1.2 L holds enough for two mugs plus pre-warming. Would love a clip-on analog thermometer option down the line.", date: "Apr 6, 2027", variant: "1.2 L · Brushed Steel", verified: true, helpful: 5 },
-  { id: "rv6", author: "Owen Gallagher", score: 3, title: "Pour rate is slower than expected for French press", text: "Super precise for V60 and Chemex, though filling a large carafe takes patience because of the narrow gooseneck bore.", date: "Mar 29, 2027", variant: "0.9 L · Matte Graphite", verified: true, helpful: 6 },
+const kettleReviews: ReviewEntry[] = [
+  { id: "nadia", author: "Nadia Kowalski", score: 5, title: "Slow and steady, exactly what I wanted", text: "I make one cup at a time and the pour never runs away from me. It boils quickly on our induction stove and does not rattle.", date: "May 8, 2027", variant: "Graphite, 0.9 liters", helpful: 18, photos: [<ProductArt key="a" name="kettle" viewBox="40 130 220 220" />, <ProductArt key="b" name="cups" viewBox="80 200 220 220" />] },
+  { id: "kenji", author: "Kenji Takahashi", score: 5, title: "The lid finally stays on", text: "Two older kettles dropped their lids into my cup. This one sits tight to the last drop, and the steam comes out away from your hand.", date: "May 2, 2027", variant: "Steel, 1.2 liters", helpful: 11 },
+  { id: "clara", author: "Clara Lindqvist", score: 4, title: "Lovely, but mind the base", text: "It looks great on the stove and wipes clean in seconds. The metal near the base stays hot for a while, so keep to the wooden handle.", date: "April 24, 2027", variant: "Moss, 0.9 liters", helpful: 9, photos: [<ProductArt key="a" name="kettle" color="oklch(0.46 0.045 145)" viewBox="90 140 240 240" />] },
+  { id: "owen", author: "Owen Gallagher", score: 3, title: "Too slow for a big pot", text: "Perfect for one or two cups. Filling a large French press takes patience, because the neck is so narrow.", date: "March 29, 2027", variant: "Graphite, 0.9 liters", helpful: 6 },
+  { id: "amina", author: "Amina Diallo", score: 5, title: "Just as good for tea", text: "The larger one fills two mugs with some left to warm the pot.", date: "March 6, 2027", variant: "Steel, 1.2 liters", helpful: 5 },
 ];
 
-function ReviewPhotoStub({ kind }: { kind: NonNullable<ReviewEntry["photoKind"]> }) {
-  return (
-    <svg aria-hidden viewBox="0 0 120 80" className="h-20 w-28 rounded-xl border border-border bg-tray text-foreground" fill="none" stroke="currentColor" strokeWidth="1.4">
-      {kind === "pour" ? (
-        <>
-          <path d="M22 52 L28 24 H54 L58 52 Z" fill="var(--card)" />
-          <path d="M56 44 C70 40 72 28 82 26" />
-          <path d="M84 30 Q86 48 84 64" stroke="var(--brand)" strokeWidth="2" strokeDasharray="3 2" />
-          <rect x="70" y="54" width="28" height="16" rx="4" fill="var(--card)" />
-        </>
-      ) : kind === "counter" ? (
-        <>
-          <line x1="10" y1="62" x2="110" y2="62" opacity="0.35" />
-          <path d="M36 62 L40 30 H70 L74 62 Z" fill="var(--card)" />
-          <circle cx="55" cy="24" r="3" fill="var(--card)" />
-          <rect x="82" y="42" width="18" height="20" rx="3" fill="var(--card)" />
-        </>
-      ) : (
-        <>
-          <path d="M26 66 L31 46 H89 L94 66" fill="var(--card)" />
-          <path d="M31 46 Q60 24 89 46 Z" fill="var(--card)" />
-          <rect x="53" y="22" width="14" height="11" rx="4" fill="var(--tray)" />
-          <path d="M40 42 Q48 36 56 34" opacity="0.4" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-export function ReviewList({
-  heading = "Customer reviews",
-  reviews: provided = defaultReviews,
-  value,
-  defaultValue = "All",
-  onValueChange,
-  className,
-  ...rest
-}: ReviewListProps) {
-  const list = useMemo<ReviewEntry[]>(
-    () =>
-      provided.map((entry, idx) =>
-        Array.isArray(entry)
-          ? { id: `r-${idx}`, author: entry[0], score: entry[1], title: `${entry[1]} out of 5`, text: entry[2], date: "Recent", variant: "Standard", verified: false, helpful: 0 }
-          : entry,
-      ),
-    [provided],
-  );
-
-  const [starFilter, setStarFilter] = useAgentValue(value, defaultValue, onValueChange);
+export function ReviewList({ heading = "Reviews", reviews = kettleReviews, value, defaultValue = "all", onValueChange, onHelpful, className, ...props }: ReviewListProps) {
+  const [stars, setStars] = useAgentValue(value, defaultValue, onValueChange);
   const [photosOnly, setPhotosOnly] = useState(false);
   const [sort, setSort] = useState("helpful");
   const [voted, setVoted] = useState<string[]>([]);
+  const average = reviews.reduce((sum, review) => sum + review.score, 0) / (reviews.length || 1);
 
-  const average = list.reduce((sum, r) => sum + r.score, 0) / (list.length || 1);
-  const recommendPct = Math.round((list.filter((r) => r.score >= 4).length / (list.length || 1)) * 100);
-
-  const visible = useMemo(() => {
-    const filtered = list.filter((r) => {
-      if (photosOnly && !r.photoKind) return false;
-      if (starFilter === "All") return true;
-      if (starFilter === "1–3 stars") return r.score <= 3;
-      return r.score === parseInt(starFilter);
-    });
-    if (sort === "highest") return [...filtered].sort((a, b) => b.score - a.score);
-    if (sort === "lowest") return [...filtered].sort((a, b) => a.score - b.score);
-    if (sort === "newest") return filtered;
-    return [...filtered].sort((a, b) => b.helpful - a.helpful);
-  }, [list, starFilter, photosOnly, sort]);
+  const matching = reviews.filter((review) => (stars === "all" || review.score === Number(stars)) && (!photosOnly || review.photos?.length));
+  const shown = sort === "newest" ? matching : matching.toSorted((a, b) => (sort === "lowest" ? a.score - b.score : (b.helpful ?? 0) - (a.helpful ?? 0)));
 
   return (
-    <section
-      data-slot="review-list"
-      className={cn("mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-8", className)}
-      {...rest}
-    >
-      <header>
+    <section data-slot="review-list" className={cn("mx-auto grid w-full max-w-5xl gap-x-16 gap-y-10 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-10 lg:grid-cols-[15rem_minmax(0,1fr)]", className)} {...props}>
+      <aside className="self-start lg:sticky lg:top-10">
         <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
-        <p className="mt-1 text-muted-foreground">No. 4 Gooseneck Stovetop Kettle · What buyers say</p>
-      </header>
+        <p className="mt-6 flex items-end gap-3">
+          <span className="text-6xl/[0.85] font-medium tracking-[-0.05em] tabular-nums">{average.toFixed(1)}</span>
+          <span className="text-[13px] text-muted-foreground">
+            <Rating readOnly value={average} size="sm" />
+            <span className="mt-1 block tabular-nums">{reviews.length} reviews</span>
+          </span>
+        </p>
+        <div role="group" aria-label="Show reviews by stars" className="mt-6 grid">
+          {[5, 4, 3, 2, 1].map((score) => {
+            const count = reviews.filter((review) => review.score === score).length;
+            const on = stars === String(score);
+            return (
+              <button
+                key={score}
+                type="button"
+                aria-pressed={on}
+                aria-label={`${score} ${score === 1 ? "star" : "stars"}, ${count} ${count === 1 ? "review" : "reviews"}`}
+                disabled={!count}
+                onClick={() => setStars(on ? "all" : String(score))}
+                className="-mx-2 grid cursor-default grid-cols-[0.75rem_minmax(0,1fr)_1.25rem] items-center gap-3 rounded-lg px-2 py-1.5 text-[13px] tabular-nums transition-colors outline-none not-disabled:hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:text-muted-foreground aria-pressed:bg-foreground/6"
+              >
+                <span>{score}</span>
+                <span className="h-1 overflow-hidden rounded-full bg-foreground/9">
+                  <span className="block h-full rounded-full bg-foreground" style={{ width: `${(count / (reviews.length || 1)) * 100}%` }} />
+                </span>
+                <span className="text-end text-muted-foreground">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </aside>
 
-      {/* Rating breakdown summary */}
-      <Card className="grid gap-6 p-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center">
-        <div className="flex flex-col items-start gap-1.5 sm:border-e sm:border-border sm:pe-6">
-          <div className="flex items-baseline gap-2">
-            <span className="text-4xl font-medium tracking-tight tabular-nums">{average.toFixed(1)}</span>
-            <span className="text-xs text-muted-foreground">out of 5</span>
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground pb-3">
+          <Checkbox checked={photosOnly} onCheckedChange={setPhotosOnly}>
+            With photos
+          </Checkbox>
+          <div className="w-36">
+            <Select aria-label="Sort reviews" value={sort} onValueChange={(next) => setSort(next ?? "helpful")} options={[{ value: "helpful", label: "Most helpful" }, { value: "newest", label: "Newest" }, { value: "lowest", label: "Lowest rated" }]} />
           </div>
-          <Rating readOnly value={average} />
-          <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-            {list.length} {list.length === 1 ? "review" : "reviews"}, {list.filter((review) => review.verified).length} from verified buyers · {recommendPct}% recommend
-          </p>
         </div>
-
-        <div className="flex flex-col gap-2">
-          {[5, 4, 3, 2, 1].map((stars) => {
-            const count = list.filter((r) => r.score === stars).length;
-            const share = list.length ? (count / list.length) * 100 : 0;
-            return (
-              <div key={stars} className="grid grid-cols-[3.5rem_minmax(0,1fr)_2rem] items-center gap-3 text-xs">
-                <span className="text-muted-foreground tabular-nums">{stars} {stars === 1 ? "star" : "stars"}</span>
-                <Progress value={share} size="sm" aria-label={`${stars} star share`} />
-                <span className="text-end text-muted-foreground tabular-nums">{count}</span>
-              </div>
-            );
-          })}
-        </div>
-      </Card>
-
-      {/* Filter & sort bar */}
-      <div className="flex flex-wrap items-center gap-3">
-        <SegmentedControl
-          size="sm"
-          aria-label="Filter by rating"
-          value={starFilter}
-          onValueChange={setStarFilter}
-          options={["All", "5 stars", "4 stars", "1–3 stars"].map((label) => ({ label, value: label }))}
-        />
-        <Checkbox checked={photosOnly} onCheckedChange={setPhotosOnly}>
-          <span className="inline-flex items-center gap-1.5"><CameraIcon className="size-3.5" aria-hidden /> With photos</span>
-        </Checkbox>
-        <div className="ms-auto w-36">
-          <Select
-            size="sm"
-            aria-label="Sort reviews"
-            value={sort}
-            onValueChange={(v) => v && setSort(v)}
-            options={[
-              { value: "helpful", label: "Most helpful" },
-              { value: "newest", label: "Most recent" },
-              { value: "highest", label: "Highest rated" },
-              { value: "lowest", label: "Lowest rated" },
-            ]}
-          />
-        </div>
-      </div>
-
-      {/* Reviews */}
-      {visible.length ? (
-        <div className="flex flex-col gap-3">
-          {visible.map((rev) => {
-            const isVoted = voted.includes(rev.id);
-            const count = rev.helpful + (isVoted ? 1 : 0);
-            return (
-              <Card key={rev.id} className="p-5">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <Avatar name={rev.author} size="sm" />
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium">{rev.author}</span>
-                        {rev.verified ? (
-                          <span className="inline-flex items-center gap-1 text-xs text-success">
-                            <CheckCircle2Icon className="size-3.5" aria-hidden /> Verified buyer
-                          </span>
-                        ) : null}
-                      </div>
-                      <p className="text-xs text-muted-foreground">{rev.variant} · {rev.date}</p>
+        {shown.length ? (
+          <ul>
+            {shown.map((review) => {
+              const mine = voted.includes(review.id);
+              return (
+                <li key={review.id} className="border-b border-border py-7">
+                  <div className="flex items-center justify-between gap-4">
+                    <Rating readOnly value={review.score} size="sm" />
+                    <p className="text-[13px] text-muted-foreground">{review.date}</p>
+                  </div>
+                  <h2 className="mt-3 text-base font-medium text-pretty">{review.title}</h2>
+                  <p className="mt-1.5 max-w-xl text-sm/6 text-pretty">{review.text}</p>
+                  {review.photos?.length ? (
+                    <div className="mt-4 flex gap-2">
+                      {review.photos.map((photo, i) => (
+                        <div key={i} role="img" aria-label={`Photo by ${review.author}`} className="size-24 overflow-hidden rounded-xl bg-tray [&>*]:size-full [&>*]:object-cover">{photo}</div>
+                      ))}
                     </div>
+                  ) : null}
+                  <div className="mt-4 flex items-center justify-between gap-4 text-[13px]">
+                    <p>
+                      {review.author} {review.variant ? <span className="ms-2 text-muted-foreground max-sm:ms-0 max-sm:block">{review.variant}</span> : null}
+                    </p>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      aria-pressed={mine}
+                      className={cn("-me-2.5 tabular-nums", !mine && "text-muted-foreground")}
+                      onClick={() => {
+                        setVoted(mine ? voted.filter((id) => id !== review.id) : [...voted, review.id]);
+                        onHelpful?.(review.id, !mine);
+                      }}
+                    >
+                      <ThumbsUpIcon className={cn(mine && "fill-current")} /> Helpful {(review.helpful ?? 0) + Number(mine)}
+                    </Button>
                   </div>
-                  <Rating readOnly value={rev.score} size="sm" />
-                </div>
-
-                <h2 className="mt-3.5 text-[15px] font-medium">{rev.title}</h2>
-                <p className="mt-1.5 text-[13px]/6 text-foreground/85">{rev.text}</p>
-
-                {rev.photoKind ? (
-                  <div className="mt-3.5 flex items-center gap-2">
-                    <ReviewPhotoStub kind={rev.photoKind} />
-                    <Badge tone="outline" size="sm">Customer photo</Badge>
-                  </div>
-                ) : null}
-
-                <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
-                  <button
-                    type="button"
-                    aria-pressed={isVoted}
-                    onClick={() =>
-                      setVoted((prev) => (isVoted ? prev.filter((id) => id !== rev.id) : [...prev, rev.id]))
-                    }
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                      isVoted ? "border-brand/40 bg-brand/10 text-brand" : "border-border bg-card text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    <ThumbsUpIcon className="size-3.5" aria-hidden />
-                    Helpful ({count})
-                  </button>
-                </div>
-              </Card>
-            );
-          })}
-        </div>
-      ) : (
-        <Card>
-          <EmptyState className="py-12" title="No reviews match this filter" description="Choose another star rating or turn off the photo filter." />
-        </Card>
-      )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <EmptyState className="py-20" title="No reviews here" description="Choose other stars, or include reviews without photos." />
+        )}
+      </div>
     </section>
   );
 }

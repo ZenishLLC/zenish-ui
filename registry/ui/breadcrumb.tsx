@@ -23,7 +23,7 @@ export function Breadcrumb({ className, items, max = 4, renderLink, ...props }: 
   const anchor = (href: string) => renderLink?.(href) ?? <a href={href} />;
   return (
     <nav data-slot="breadcrumb" aria-label="Breadcrumb" className={cn("min-w-0 text-[13px]", className)} {...props}>
-      <ol className="flex min-w-0 items-center">
+      <ol className="-ms-1 flex min-w-0 items-center">
         {shown.map((crumb, i) => {
           const last = i === shown.length - 1;
           return (

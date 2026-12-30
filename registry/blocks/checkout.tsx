@@ -1,325 +1,250 @@
 "use client";
 
-import { CheckCircle2Icon, CreditCardIcon, LockIcon, TagIcon, TruckIcon } from "lucide-react";
-import { type ComponentProps, useState } from "react";
-import { Alert } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
+import { type ComponentProps, type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup } from "@/components/ui/radio-group";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Textarea } from "@/components/ui/textarea";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { ProductArt } from "@/lib/product-art";
 import { cn } from "@/lib/utils";
 
 const usd = (cents: number) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
-export type CheckoutItem = { id: string; name: string; variant?: string; cents: number; quantity: number };
+export type CheckoutItem = {
+  id: string;
+  name: string;
+  variant?: string;
+  cents: number;
+  quantity: number;
+  /** An `<img>` or your own picture component. */
+  image?: ReactNode;
+};
+export type CheckoutDelivery = { name: string; cents: number; when: string };
 
-export type CheckoutProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "items" | "delivery" | "onSubmit" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type CheckoutProps = Omit<ComponentProps<"section">, "onSubmit" | "defaultValue"> & {
   heading?: string;
   items?: CheckoutItem[];
-  delivery?: [string, number][];
+  delivery?: CheckoutDelivery[];
+  /** The card form from your payment provider. The sample fields have no names, so they are never sent. */
+  payment?: ReactNode;
+  /** Discounts by code, as a share of the subtotal. Check them again on the server. */
+  codes?: Record<string, number>;
+  /** Small print under the button. */
+  note?: string;
   onSubmit?: (data: FormData, totalCents: number) => void | Promise<void>;
+  /** Shown once the order went through. */
+  done?: ReactNode;
+  /** The chosen delivery. */
   value?: string;
   defaultValue?: string;
   onValueChange?: (next: string) => void;
 };
 
-const defaultItems: CheckoutItem[] = [
-  { id: "kettle", name: "Gooseneck stovetop kettle", variant: "0.9 L · Matte Graphite", cents: 11800, quantity: 1 },
-  { id: "board", name: "End-grain white oak board", variant: "40 cm · Oiled oak", cents: 7400, quantity: 1 },
-  { id: "apron", name: "Washed flax work apron", variant: "240 gsm · Slate", cents: 5400, quantity: 1 },
+const inBag: CheckoutItem[] = [
+  { id: "kettle", name: "Gooseneck stovetop kettle", variant: "Graphite, 0.9 liters", cents: 11800, quantity: 1, image: <ProductArt name="kettle" /> },
+  { id: "board", name: "End-grain oak board", variant: "40 cm", cents: 7400, quantity: 1, image: <ProductArt name="board" /> },
+  { id: "apron", name: "Washed linen apron", variant: "One size", cents: 5400, quantity: 1, image: <ProductArt name="apron" /> },
 ];
+
+const SampleCard = () => (
+  <div className="grid grid-cols-2 gap-4">
+    <Field label="Card number" className="col-span-2">
+      <Input inputSize="lg" inputMode="numeric" autoComplete="off" placeholder="1234 1234 1234 1234" />
+    </Field>
+    <Field label="Expires">
+      <Input inputSize="lg" inputMode="numeric" autoComplete="off" placeholder="MM / YY" />
+    </Field>
+    <Field label="Security code">
+      <Input inputSize="lg" inputMode="numeric" autoComplete="off" placeholder="123" />
+    </Field>
+  </div>
+);
+
+function Part({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section>
+      <h2 className="mb-4 text-base font-medium">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 export function Checkout({
   heading = "Checkout",
-  items = defaultItems,
+  items = inBag,
   delivery = [
-    ["Ground", 600],
-    ["Express", 1400],
+    { name: "Ground", cents: 600, when: "Arrives May 17 to 19" },
+    { name: "Express", cents: 1400, when: "Arrives May 14" },
   ],
+  payment = <SampleCard />,
+  codes = { MARLOW10: 0.1 },
+  note = "This is a sample checkout. Nothing is charged.",
   onSubmit,
+  done,
   value,
-  defaultValue = delivery[0]?.[0] ?? "",
+  defaultValue = delivery[0]?.name ?? "",
   onValueChange,
   className,
-  ...rest
+  ...props
 }: CheckoutProps) {
-  const [current, change] = useAgentValue(value, defaultValue, onValueChange);
-  const [paymentMode, setPaymentMode] = useState<"card" | "invoice">("card");
-  const [promo, setPromo] = useState("");
-  const [promoApplied, setPromoApplied] = useState(false);
-  const [promoError, setPromoError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
+  const [chosen, setChosen] = useAgentValue(value, defaultValue, onValueChange);
+  const [code, setCode] = useState("");
+  const [discountRate, setDiscountRate] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [state, setState] = useState<"open" | "sending" | "done">("open");
 
-  const method = delivery.find(([label]) => label === current);
   const subtotal = items.reduce((sum, item) => sum + item.cents * item.quantity, 0);
-  const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
-  const shipping = method?.[1] ?? 0;
+  const discount = Math.round(subtotal * discountRate);
+  const shipping = delivery.find((entry) => entry.name === chosen)?.cents ?? 0;
   const total = subtotal - discount + shipping;
 
-  return (
-    <section
-      data-slot="checkout"
-      className={cn("mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-8", className)}
-      {...rest}
-    >
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
-          <p className="mt-0.5 text-xs text-muted-foreground">Marlow Kitchen · Encrypted demo checkout</p>
-        </div>
-        <Badge tone="outline">
-          <LockIcon className="size-3" aria-hidden /> Demo only, nothing is charged
-        </Badge>
-      </header>
+  function applyCode() {
+    const rate = codes[code.trim().toUpperCase()];
+    setDiscountRate(rate ?? 0);
+    setErrors((current) => ({ ...current, code: rate ? "" : code.trim() ? "That code does not work." : "Enter a code first." }));
+  }
 
-      {done ? (
-        <Card className="p-6" role="status">
-          <Alert tone="success" icon={<CheckCircle2Icon />} title="Order #MK-4892 confirmed">
-            Total {usd(total)} via {current} delivery. A confirmation summary has been generated locally.
-          </Alert>
-          <div className="mt-4">
-            <Button variant="outline" size="sm" onClick={() => setDone(false)}>
-              Start another order
+  async function submit(form: HTMLFormElement) {
+    const data = new FormData(form);
+    const text = (name: string) => String(data.get(name) ?? "").trim();
+    const found: Record<string, string> = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text("email"))) found.email = "Enter a full email address.";
+    if (!text("address")) found.address = "Enter the street and number.";
+    setErrors(found);
+    const first = Object.keys(found)[0];
+    if (first) return (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+    setState("sending");
+    try {
+      await onSubmit?.(data, total);
+      setState("done");
+    } catch {
+      setErrors({ order: "The order did not go through, and you were not charged. Try again." });
+      setState("open");
+    }
+  }
+
+  if (state === "done")
+    return (
+      <section data-slot="checkout" role="status" className={cn("grid min-h-120 w-full place-items-center px-4 text-center text-sm", className)} {...props}>
+        {done ?? (
+          <div>
+            <h1 className="text-3xl font-medium tracking-tight">Your order is in</h1>
+            <p className="mt-2 text-base text-muted-foreground tabular-nums">{usd(total)}, sent by {chosen.toLowerCase()} delivery</p>
+          </div>
+        )}
+      </section>
+    );
+
+  return (
+    <section data-slot="checkout" className={cn("mx-auto w-full max-w-5xl px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-10", className)} {...props}>
+      <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
+      <form
+        method="post"
+        noValidate
+        className="mt-8 grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_23rem]"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (state === "open") void submit(event.currentTarget);
+        }}
+      >
+        <div className="grid gap-10">
+          <Part title="Contact">
+            <Field label="Email" error={errors.email}>
+              <Input inputSize="lg" name="email" type="email" autoComplete="email" placeholder="lea@example.com" required />
+            </Field>
+          </Part>
+          <Part title="Deliver to">
+            <div className="grid grid-cols-6 gap-4">
+              <Field label="Full name" className="col-span-6">
+                <Input inputSize="lg" name="name" autoComplete="name" />
+              </Field>
+              <Field label="Address" error={errors.address} className="col-span-6">
+                <Input inputSize="lg" name="address" autoComplete="street-address" placeholder="Street and number" required />
+              </Field>
+              <Field label="City" className="col-span-6 sm:col-span-3">
+                <Input inputSize="lg" name="city" autoComplete="address-level2" />
+              </Field>
+              <Field label="State" className="col-span-3 sm:col-span-1">
+                <Input inputSize="lg" name="state" autoComplete="address-level1" placeholder="OR" />
+              </Field>
+              <Field label="ZIP code" className="col-span-3 sm:col-span-2">
+                <Input inputSize="lg" name="postal" inputMode="numeric" autoComplete="postal-code" />
+              </Field>
+            </div>
+          </Part>
+          <Part title="Delivery">
+            <RadioGroup
+              name="delivery"
+              aria-label="Delivery"
+              variant="cards"
+              value={chosen}
+              onValueChange={setChosen}
+              options={delivery.map((entry) => ({ value: entry.name, label: entry.name, description: entry.when, trailing: usd(entry.cents) }))}
+            />
+          </Part>
+          <Part title="Pay by card">{payment}</Part>
+        </div>
+
+        <aside aria-label="Your order" className="rounded-3xl bg-tray p-5 sm:p-6 lg:sticky lg:top-6">
+          <ul className="grid gap-4">
+            {items.map((item) => (
+              <li key={item.id} className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-3.5">
+                <div className="aspect-4/5 overflow-hidden rounded-lg [&>*]:size-full [&>*]:object-cover">{item.image}</div>
+                <div>
+                  <p className="font-medium text-pretty">{item.name}</p>
+                  <p className="text-[13px] text-muted-foreground">
+                    {item.variant}
+                    {item.quantity > 1 ? `, ${item.quantity} of them` : ""}
+                  </p>
+                </div>
+                <p className="tabular-nums">{usd(item.cents * item.quantity)}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex gap-2">
+            <Input
+              aria-label="Discount code"
+              placeholder="Discount code"
+              value={code}
+              aria-invalid={!!errors.code}
+              onValueChange={(next) => {
+                setCode(next);
+                setErrors((current) => ({ ...current, code: "" }));
+              }}
+            />
+            <Button variant="outline" onClick={applyCode}>
+              Apply
             </Button>
           </div>
-        </Card>
-      ) : (
-        <form
-          method="post"
-          className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_23rem]"
-          noValidate
-          onSubmit={async (event) => {
-            event.preventDefault();
-            if (busy) return;
-            const data = new FormData(event.currentTarget);
-            const issues: Record<string, string> = {};
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get("email") ?? "").trim()))
-              issues.email = "Enter a complete email address.";
-            if (!String(data.get("address") ?? "").trim())
-              issues.address = "Enter a full delivery address.";
-            setErrors(issues);
-            if (Object.keys(issues).length) return;
-            setBusy(true);
-            try {
-              await onSubmit?.(data, total);
-              setDone(true);
-            } catch {
-              setErrors({ order: "Order could not be completed. Review your details and try again." });
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          {/* Left sections */}
-          <div className="flex flex-col gap-5">
-            {/* 1. Contact */}
-            <Card>
-              <CardHeader>
-                <CardTitle>1. Contact information</CardTitle>
-                <CardDescription>Receipts and carrier tracking updates go here.</CardDescription>
-              </CardHeader>
-              <CardContent className="grid gap-4 sm:grid-cols-2">
-                <Field label="Billing email" error={errors.email}>
-                  <Input name="email" type="email" autoComplete="email" placeholder="lea@example.com" required />
-                </Field>
-                <Field label="Full name">
-                  <Input name="name" type="text" autoComplete="name" placeholder="Lea Ford" />
-                </Field>
-              </CardContent>
-            </Card>
-
-            {/* 2. Delivery address */}
-            <Card>
-              <CardHeader>
-                <CardTitle>2. Delivery address</CardTitle>
-                <CardDescription>Include street, city, state or province and postal code.</CardDescription>
-              </CardHeader>
-              <CardContent className="grid gap-4">
-                <Field label="Delivery address" error={errors.address}>
-                  <Textarea
-                    rows={2}
-                    autoComplete="street-address"
-                    name="address"
-                    placeholder="3 Quillstone St, Salem, OR 97301"
-                    required
-                  />
-                </Field>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="City">
-                    <Input name="city" autoComplete="address-level2" placeholder="Salem" />
-                  </Field>
-                  <Field label="Postal code">
-                    <Input name="postal" autoComplete="postal-code" placeholder="97301" />
-                  </Field>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* 3. Delivery speed */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <TruckIcon className="size-4 text-muted-foreground" aria-hidden />
-                  3. Delivery speed
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <RadioGroup
-                  name="delivery"
-                  aria-label="Delivery method"
-                  variant="cards"
-                  value={current}
-                  onValueChange={change}
-                  options={delivery.map(([label, price]) => ({
-                    label,
-                    value: label,
-                    description: label === "Express" ? "Arrives in 1–2 business days · Priority handling" : "Arrives in 4–6 business days · Carbon-neutral parcel",
-                    trailing: usd(price),
-                  }))}
-                />
-              </CardContent>
-            </Card>
-
-            {/* 4. Demo payment */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <CreditCardIcon className="size-4 text-muted-foreground" aria-hidden />
-                  4. Payment method
-                </CardTitle>
-                <CardDescription>Interactive preview fields only. Do not enter a real card number.</CardDescription>
-                <div data-slot="card-action">
-                  <Badge tone="warning" size="sm">Demo fields</Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4">
-                <SegmentedControl
-                  size="sm"
-                  aria-label="Payment type"
-                  value={paymentMode}
-                  onValueChange={(next) => setPaymentMode(next as "card" | "invoice")}
-                  options={[
-                    { value: "card", label: "Demo card" },
-                    { value: "invoice", label: "Net 30 invoice" },
-                  ]}
-                />
-
-                {paymentMode === "card" ? (
-                  <div className="grid gap-4 rounded-xl border border-border bg-tray/50 p-4">
-                    <Field label="Demo card number" description="Test value, never sent.">
-                      <Input
-                        autoComplete="off"
-                        inputMode="numeric"
-                        defaultValue="4242 •••• •••• 4242"
-                      />
-                    </Field>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Field label="Demo expiry">
-                        <Input autoComplete="off" defaultValue="09 / 29" />
-                      </Field>
-                      <Field label="Demo security code">
-                        <Input autoComplete="off" defaultValue="123" />
-                      </Field>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="rounded-xl border border-border bg-tray/50 p-4 text-xs text-muted-foreground">
-                    An itemized Net 30 invoice will be issued to your billing email once the shipment leaves Portland.
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Right sticky order summary */}
-          <Card className="lg:sticky lg:top-6">
-            <CardHeader>
-              <CardTitle>Order summary</CardTitle>
-              <CardDescription>{items.reduce((n, i) => n + i.quantity, 0)} items</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
-              <ul className="divide-y divide-border border-y border-border">
-                {items.map((item) => (
-                  <li key={item.id} className="flex items-start justify-between gap-3 py-3">
-                    <div className="min-w-0">
-                      <p className="font-medium">
-                        {item.name} <span className="text-muted-foreground">× {item.quantity}</span>
-                      </p>
-                      {item.variant ? <p className="text-xs text-muted-foreground">{item.variant}</p> : null}
-                    </div>
-                    <span className="shrink-0 tabular-nums">{usd(item.cents * item.quantity)}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex gap-2">
-                <Input
-                  inputSize="sm"
-                  aria-label="Discount code"
-                  placeholder="Code (MARLOW10)"
-                  value={promo}
-                  aria-invalid={!!promoError}
-                  onValueChange={(next) => { setPromo(next); setPromoError(""); }}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    const valid = promo.trim().toUpperCase() === "MARLOW10";
-                    setPromoApplied(valid);
-                    setPromoError(valid ? "" : promo.trim() ? "That code is not active. Try MARLOW10." : "Enter a code first.");
-                  }}
-                >
-                  <TagIcon /> Apply
-                </Button>
+          {errors.code ? <p role="alert" className="mt-1.5 text-[13px] text-destructive">{errors.code}</p> : null}
+          <dl className="mt-5 grid gap-2 border-t border-border pt-4 text-muted-foreground">
+            <div className="flex justify-between">
+              <dt>Subtotal</dt>
+              <dd className="tabular-nums">{usd(subtotal)}</dd>
+            </div>
+            {discount ? (
+              <div className="flex justify-between">
+                <dt>Discount ({discountRate * 100}%)</dt>
+                <dd className="tabular-nums">−{usd(discount)}</dd>
               </div>
-              {promoError ? <p role="alert" className="-mt-2 text-xs text-destructive">{promoError}</p> : null}
-
-              <dl className="flex flex-col gap-2 text-[13px]">
-                <div className="flex justify-between text-muted-foreground">
-                  <dt>Subtotal</dt>
-                  <dd className="tabular-nums">{usd(subtotal)}</dd>
-                </div>
-                {discount > 0 ? (
-                  <div className="flex justify-between text-success">
-                    <dt>Discount (10%)</dt>
-                    <dd className="tabular-nums">−{usd(discount)}</dd>
-                  </div>
-                ) : null}
-                <div className="flex justify-between text-muted-foreground">
-                  <dt>Shipping ({current})</dt>
-                  <dd className="tabular-nums">{usd(shipping)}</dd>
-                </div>
-                <div className="mt-1 flex justify-between border-t border-border pt-3 text-base font-medium">
-                  <dt>Total</dt>
-                  <dd className="tabular-nums">{usd(total)}</dd>
-                </div>
-              </dl>
-
-              {errors.order ? (
-                <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                  {errors.order}
-                </p>
-              ) : null}
-
-              <Button className="w-full" size="lg" type="submit" loading={busy} disabled={!items.length || !method}>
-                Place order
-              </Button>
-            </CardContent>
-          </Card>
-        </form>
-      )}
+            ) : null}
+            <div className="flex justify-between">
+              <dt>Shipping</dt>
+              <dd className="tabular-nums">{usd(shipping)}</dd>
+            </div>
+            <div className="mt-2 flex items-baseline justify-between border-t border-border pt-4 text-base font-medium text-foreground">
+              <dt>Total</dt>
+              <dd className="text-xl tracking-tight tabular-nums">{usd(total)}</dd>
+            </div>
+          </dl>
+          {errors.order ? <p role="alert" className="mt-4 text-[13px] text-destructive">{errors.order}</p> : null}
+          <Button type="submit" size="lg" className="mt-5 w-full" loading={state === "sending"} disabled={!items.length}>
+            Place order
+          </Button>
+          {note ? <p className="mt-3 text-center text-[13px] text-muted-foreground">{note}</p> : null}
+        </aside>
+      </form>
     </section>
   );
 }

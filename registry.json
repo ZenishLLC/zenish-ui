@@ -1590,13 +1590,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/drawer",
         "ZenishLLC/zenish-ui/empty-state",
-        "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/number-field",
+        "ZenishLLC/zenish-ui/product-art",
         "ZenishLLC/zenish-ui/progress",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -1799,19 +1797,12 @@
       "type": "registry:block",
       "title": "Checkout",
       "description": "Multi-section checkout with address, delivery speed, demo payment fields and sticky order summary.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/product-art",
         "ZenishLLC/zenish-ui/radio-group",
-        "ZenishLLC/zenish-ui/segmented-control",
-        "ZenishLLC/zenish-ui/textarea",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -3918,11 +3909,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/copy-button",
-        "ZenishLLC/zenish-ui/table",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -4878,13 +4865,9 @@
       "type": "registry:block",
       "title": "Order summary",
       "description": "Itemized order confirmation with shipping details, discounts, tax and total paid.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/product-art",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -4903,14 +4886,8 @@
       "type": "registry:block",
       "title": "Order tracking",
       "description": "Drawn parcel route map, copyable tracking reference, delivery timeline and package contents.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/copy-button",
-        "ZenishLLC/zenish-ui/stepper",
         "ZenishLLC/zenish-ui/switch",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5218,6 +5195,21 @@
       ]
     },
     {
+      "name": "product-art",
+      "type": "registry:lib",
+      "title": "product-art",
+      "description": "Shared helper used by Zenish components.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/product-art.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "product-grid",
       "type": "registry:block",
       "title": "Product grid",
@@ -5226,15 +5218,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/rating",
+        "ZenishLLC/zenish-ui/popover",
+        "ZenishLLC/zenish-ui/product-art",
+        "ZenishLLC/zenish-ui/radio-group",
         "ZenishLLC/zenish-ui/select",
-        "ZenishLLC/zenish-ui/switch",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5260,13 +5251,10 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/accordion",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/breadcrumb",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/number-field",
-        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/product-art",
         "ZenishLLC/zenish-ui/rating",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -5892,14 +5880,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
-        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/empty-state",
-        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/product-art",
         "ZenishLLC/zenish-ui/rating",
-        "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -6198,10 +6183,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
