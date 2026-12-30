@@ -17,7 +17,7 @@ export function RateLimits({ limits, className, ...props }: RateLimitsProps) {
           </div>
           <div className="my-2 h-1.5 overflow-hidden rounded-full bg-foreground/10">
             <div
-              className={cn("h-full rounded-full", l.used >= l.max * 0.9 ? "bg-warning" : "bg-brand")}
+              className={cn("h-full rounded-full", l.used >= l.max * 0.9 ? "bg-chart-3" : "bg-brand")}
               style={{ width: (100 * l.used) / Math.max(1, l.max) + "%" }}
             />
           </div>

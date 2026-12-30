@@ -41,7 +41,7 @@ export function EmailDraft({
       >
         {(["to", "subject"] as const).map((key) => (
           <label key={key} className="flex items-center gap-3 border-b py-1 text-[13px] text-muted-foreground">
-            <span>{key === "to" ? "To" : "Subject"}</span>
+            <span className="w-14 shrink-0">{key === "to" ? "To" : "Subject"}</span>
             <Input
               required
               type={key === "to" ? "email" : "text"}

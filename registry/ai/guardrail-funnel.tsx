@@ -13,16 +13,22 @@ export function GuardrailFunnel({ stages, className, ...props }: GuardrailFunnel
       {...props}
     >
       {stages.map((s, i) => (
-        <div key={s.label} className="relative flex min-h-11 items-center justify-between gap-2 px-3">
-          <span
-            aria-hidden
-            className="absolute inset-y-0 start-0 rounded-md bg-brand/10"
-            style={{ width: (s.count / max) * 100 + "%" }}
-          />
-          <span className="relative">{s.label}</span>
-          <span className="relative font-medium">
-            {i > 0 && <span className="me-3 text-xs font-normal">−{stages[i - 1]!.count - s.count}</span>}
-            {s.count.toLocaleString("en-US")}
+        <div key={s.label} className="flex min-h-11 items-center gap-4">
+          <span className="relative flex h-10 min-w-0 flex-1 items-center">
+            <span
+              aria-hidden
+              className="absolute inset-y-0 start-0 rounded-lg bg-brand/12"
+              style={{ width: (s.count / max) * 100 + "%" }}
+            />
+            <span className="relative truncate px-3">{s.label}</span>
+          </span>
+          <span className="w-12 shrink-0 text-end">
+            <span className="block font-medium">{s.count.toLocaleString("en-US")}</span>
+            {i > 0 && (
+              <span className="block text-xs text-muted-foreground">
+                −{(stages[i - 1]!.count - s.count).toLocaleString("en-US")}
+              </span>
+            )}
           </span>
         </div>
       ))}
