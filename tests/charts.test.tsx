@@ -1,27 +1,48 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { ActivityRings } from "@/components/charts/activity-rings";
 import { AreaChart } from "@/components/charts/area-chart";
 import { BarChart } from "@/components/charts/bar-chart";
 import { BarList } from "@/components/charts/bar-list";
 import { Beeswarm } from "@/components/charts/beeswarm";
+import { BrushChart } from "@/components/charts/brush-chart";
+import { BumpChart } from "@/components/charts/bump-chart";
 import { CalendarHeatmap } from "@/components/charts/calendar-heatmap";
+import { CandlestickChart } from "@/components/charts/candlestick-chart";
 import { ChordDiagram } from "@/components/charts/chord-diagram";
+import { CohortChart } from "@/components/charts/cohort-chart";
 import { ComposedChart } from "@/components/charts/composed-chart";
+import { ConnectedScatter } from "@/components/charts/connected-scatter";
+import { DitherChart } from "@/components/charts/dither-chart";
 import { DonutChart } from "@/components/charts/donut-chart";
+import { DotGlobe } from "@/components/charts/dot-globe";
 import { DotHistogram } from "@/components/charts/dot-histogram";
+import { DotMap } from "@/components/charts/dot-map";
 import { FunnelChart } from "@/components/charts/funnel-chart";
 import { Gauge } from "@/components/charts/gauge";
 import { HeatmapChart } from "@/components/charts/heatmap-chart";
+import { HorizonChart } from "@/components/charts/horizon-chart";
+import { IsometricBarChart } from "@/components/charts/isometric-bar-chart";
 import { LineChart } from "@/components/charts/line-chart";
+import { NetworkGraph } from "@/components/charts/network-graph";
+import { OrderBook } from "@/components/charts/order-book";
+import { RaceBarChart } from "@/components/charts/race-bar-chart";
 import { RadarChart } from "@/components/charts/radar-chart";
 import { RadialChart } from "@/components/charts/radial-chart";
+import { RangeAreaChart } from "@/components/charts/range-area-chart";
+import { RealtimeChart } from "@/components/charts/realtime-chart";
 import { RidgelineChart } from "@/components/charts/ridgeline-chart";
 import { SankeyChart } from "@/components/charts/sankey-chart";
 import { ScatterChart } from "@/components/charts/scatter-chart";
+import { SlopeChart } from "@/components/charts/slope-chart";
+import { SmallMultiples } from "@/components/charts/small-multiples";
 import { Sparkline } from "@/components/charts/sparkline";
 import { SplitBar } from "@/components/charts/split-bar";
+import { Streamgraph } from "@/components/charts/streamgraph";
 import { Sunburst } from "@/components/charts/sunburst";
 import { Treemap } from "@/components/charts/treemap";
+import { UptimeBars } from "@/components/charts/uptime-bars";
+import { VolumeProfile } from "@/components/charts/volume-profile";
 import { WaffleChart } from "@/components/charts/waffle-chart";
 import { WaterfallChart } from "@/components/charts/waterfall-chart";
 import {
@@ -232,6 +253,39 @@ describe("keyboard inspection, tooltips and edge data", () => {
     );
 
     expect(screen.getByRole("meter", { name: "Load" })).toHaveAttribute("aria-valuenow", "64");
+    expect(container.innerHTML).not.toContain("NaN");
+  });
+
+  it("renders rank, time, finance and distinctive charts cleanly with keyboard and edge cases", () => {
+    const { container } = render(
+      <div>
+        <SlopeChart label="Slope" startLabel="Before" endLabel="After" data={[{ id: "a", label: "Alpha", start: 10, end: 25 }]} />
+        <BumpChart label="Bump" index="q" series={[{ key: "a", label: "A" }]} data={[{ q: "Q1", a: 1 }, { q: "Q2", a: 1 }]} />
+        <RaceBarChart label="Race" entities={[{ key: "a", label: "A" }]} frames={[{ period: "2025", values: { a: 10 } }, { period: "2026", values: { a: 20 } }]} />
+        <Streamgraph label="Stream" index="m" series={[{ key: "a", label: "A" }]} data={[{ m: "Jan", a: 10 }, { m: "Feb", a: 15 }]} />
+        <HorizonChart label="Horizon" data={[{ id: "a", label: "A", values: [-5, 0, 12] }]} />
+        <ConnectedScatter label="Traj" xLabel="X" yLabel="Y" data={[{ period: "P1", x: 1, y: 2 }, { period: "P2", x: 3, y: 4 }]} />
+        <SmallMultiples label="Multi" data={[{ id: "a", label: "A", values: [4, 8, 6] }]} />
+        <CohortChart label="Cohort" data={[{ cohort: "W1", size: 100, retention: [100, 60] }]} />
+        <BrushChart label="Brush" index="d" series={[{ key: "v", label: "V" }]} data={[{ d: "1", v: 10 }, { d: "2", v: 20 }, { d: "3", v: 15 }]} />
+        <RealtimeChart label="Live" initialData={[10, 12, 11]} defaultPaused />
+        <UptimeBars label="Uptime" data={[{ date: "D1", status: "operational", uptime: 100 }]} />
+        <ActivityRings label="Rings" data={[{ key: "a", label: "Ship", value: 12, goal: 10 }]} />
+        <RangeAreaChart label="Fan" data={[{ period: "M1", actual: 10, median: 10, low: 8, high: 12 }, { period: "M2", median: 14, low: 10, high: 18 }]} />
+        <CandlestickChart label="OHLC" data={[{ period: "09:30", open: 10, high: 12, low: 9, close: 11 }]} />
+        <OrderBook label="Book" bids={[{ price: 99, size: 10 }]} asks={[{ price: 101, size: 12 }]} />
+        <VolumeProfile label="Vol" data={[{ price: 100, buy: 50, sell: 30 }]} />
+        <IsometricBarChart label="Iso" data={[{ id: "a", label: "Q1", value: 40 }]} />
+        <DitherChart label="Dither" data={[{ label: "Mon", value: 50 }]} />
+        <DotGlobe label="Globe" markers={[{ id: "nyc", label: "NYC", lon: -74, lat: 40.7 }]} autoRotate={false} />
+        <NetworkGraph label="Net" nodes={[{ id: "a", label: "A" }, { id: "b", label: "B" }]} edges={[{ source: "a", target: "b" }]} />
+        <DotMap label="Map" markers={[{ id: "fra", label: "Frankfurt", lon: 8.6, lat: 50.1, value: 400 }]} />
+      </div>,
+    );
+
+    const mapSvg = screen.getByRole("img", { name: "Map" });
+    fireEvent.focus(mapSvg);
+    expect(container.innerHTML).toContain("Frankfurt");
     expect(container.innerHTML).not.toContain("NaN");
   });
 });

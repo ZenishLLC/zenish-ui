@@ -550,6 +550,18 @@
       ]
     },
     {
+      "name": "chart-world",
+      "type": "registry:lib",
+      "title": "chart-world",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/lib/chart-world.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -695,6 +707,28 @@
       ]
     },
     {
+      "name": "dither-chart",
+      "type": "registry:component",
+      "title": "Dither chart",
+      "description": "Ordered Bayer-dithered column chart with tactile halftone pixel density.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/dither-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dither-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "donut-chart",
       "type": "registry:component",
       "title": "Donut chart",
@@ -721,6 +755,30 @@
       ]
     },
     {
+      "name": "dot-globe",
+      "type": "registry:component",
+      "title": "Dot globe",
+      "description": "Canvas-rendered orthographic dotted world globe with drag rotation, hubs and geodesic arcs.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/chart-world"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/dot-globe.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dot-globe.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "dot-histogram",
       "type": "registry:component",
       "title": "Dot histogram",
@@ -740,6 +798,32 @@
           "path": "registry/charts/dot-histogram.tsx",
           "type": "registry:component",
           "target": "components/charts/dot-histogram.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "dot-map",
+      "type": "registry:component",
+      "title": "Dot map",
+      "description": "Schematic SVG world dot grid with glowing regional markers and hover inspection.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/chart-world",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/dot-map.tsx",
+          "type": "registry:component",
+          "target": "components/charts/dot-map.tsx"
         }
       ],
       "categories": [
@@ -890,6 +974,32 @@
       ]
     },
     {
+      "name": "isometric-bar-chart",
+      "type": "registry:component",
+      "title": "Isometric bar chart",
+      "description": "Three-dimensional isometric prisms shaded with theme-token light, mid and deep faces.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/isometric-bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/isometric-bar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:component",
       "title": "Line chart",
@@ -951,6 +1061,31 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "network-graph",
+      "type": "registry:component",
+      "title": "Network graph",
+      "description": "Deterministic node-link topology graph with ego-network hover and keyboard highlighting.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/network-graph.tsx",
+          "type": "registry:component",
+          "target": "components/charts/network-graph.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
