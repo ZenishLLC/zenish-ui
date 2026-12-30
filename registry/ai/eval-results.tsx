@@ -1,16 +1,17 @@
 "use client";
 import { type ComponentProps } from "react";
-import { CircleCheckIcon, CircleXIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type EvalResultsProps = Omit<ComponentProps<"div">, keyof EvalResultsData> & EvalResultsData;
 type EvalResultsData = { cases: { label: string; score: number; threshold: number }[] };
 export function EvalResults({ cases, className, ...props }: EvalResultsProps) {
   return (
-    <div
+    <Card
       data-slot="eval-results"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card p-4 text-sm shadow-sm wrap-anywhere tabular-nums",
+        "w-full max-w-md min-w-0 p-(--pad) text-sm tabular-nums wrap-anywhere",
         className,
       )}
       {...props}
@@ -19,17 +20,15 @@ export function EvalResults({ cases, className, ...props }: EvalResultsProps) {
         {cases.filter((c) => c.score >= c.threshold).length} of {cases.length} checks passed
       </h3>
       {cases.map((c) => (
-        <div key={c.label} className="flex items-center gap-2 border-t py-2.5 text-[13px]">
-          {c.score >= c.threshold ? (
-            <CircleCheckIcon aria-label="Passed" className="size-4 text-success" />
-          ) : (
-            <CircleXIcon aria-label="Failed" className="size-4 text-destructive" />
-          )}
-          {c.label}
+        <div key={c.label} className="flex items-center gap-2 border-t py-3.5 last:pb-0 text-[13px]">
+          <Badge className="shrink whitespace-normal text-[13px]" dot tone={c.score >= c.threshold ? "success" : "destructive"}>
+            <span className="sr-only">{c.score >= c.threshold ? "Passed" : "Failed"}</span>
+            {c.label}
+          </Badge>
           <span className="ms-auto font-medium">{c.score}%</span>
-          <span className="text-xs text-muted-foreground">≥ {c.threshold}%</span>
+          <span className="min-w-16 text-end text-xs text-muted-foreground">≥ {c.threshold}%</span>
         </div>
       ))}
-    </div>
+    </Card>
   );
 }
