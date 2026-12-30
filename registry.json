@@ -273,6 +273,50 @@
       ]
     },
     {
+      "name": "agent-graph",
+      "type": "registry:component",
+      "title": "Agent graph",
+      "description": "Connected workers on a normalized canvas with accessible relationships.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-graph.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-graph.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:component",
+      "title": "Agent handoff",
+      "description": "A transfer between two workers with a payload summary.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-handoff.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-handoff.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "agent-progress",
       "type": "registry:component",
       "title": "Agent progress",
@@ -332,6 +376,50 @@
           "path": "registry/ai/agent-status.tsx",
           "type": "registry:component",
           "target": "components/ai/agent-status.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-swimlanes",
+      "type": "registry:component",
+      "title": "Agent swimlanes",
+      "description": "Timed work grouped by agent.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-swimlanes.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-swimlanes.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "type": "registry:component",
+      "title": "Agent tree",
+      "description": "Nested disclosures with live worker states.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-tree.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-tree.tsx"
         }
       ],
       "categories": [
@@ -451,6 +539,30 @@
       ]
     },
     {
+      "name": "branch-explorer",
+      "type": "registry:component",
+      "title": "Branch explorer",
+      "description": "Selectable branches with divergence counts and latest changes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/branch-explorer.tsx",
+          "type": "registry:component",
+          "target": "components/ai/branch-explorer.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -561,6 +673,30 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "checkpoints",
+      "type": "registry:component",
+      "title": "Checkpoints",
+      "description": "Named snapshots with a restore callback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/checkpoints.tsx",
+          "type": "registry:component",
+          "target": "components/ai/checkpoints.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -722,6 +858,25 @@
       ]
     },
     {
+      "name": "flame-graph",
+      "type": "registry:component",
+      "title": "Flame graph",
+      "description": "Nested spans stacked by depth.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/flame-graph.tsx",
+          "type": "registry:component",
+          "target": "components/ai/flame-graph.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "handoff-request",
       "type": "registry:component",
       "title": "Handoff request",
@@ -825,6 +980,30 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "merge-queue",
+      "type": "registry:component",
+      "title": "Merge queue",
+      "description": "Ordered changes with check gates and a merge action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/merge-queue.tsx",
+          "type": "registry:component",
+          "target": "components/ai/merge-queue.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1075,6 +1254,49 @@
       ]
     },
     {
+      "name": "run-timeline",
+      "type": "registry:component",
+      "title": "Run timeline",
+      "description": "Ordered milestones with duration and active marker.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/run-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/ai/run-timeline.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "scheduled-runs",
+      "type": "registry:component",
+      "title": "Scheduled runs",
+      "description": "Recurring tasks with independent enable switches.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/scheduled-runs.tsx",
+          "type": "registry:component",
+          "target": "components/ai/scheduled-runs.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
@@ -1305,6 +1527,27 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace waterfall",
+      "description": "Selectable spans aligned on a time axis.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/tooltip",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/trace-waterfall.tsx",
+          "type": "registry:component",
+          "target": "components/ai/trace-waterfall.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
