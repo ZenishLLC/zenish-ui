@@ -2,12 +2,28 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AreaChart } from "@/components/charts/area-chart";
 import { BarChart } from "@/components/charts/bar-chart";
+import { BarList } from "@/components/charts/bar-list";
+import { Beeswarm } from "@/components/charts/beeswarm";
+import { CalendarHeatmap } from "@/components/charts/calendar-heatmap";
+import { ChordDiagram } from "@/components/charts/chord-diagram";
 import { ComposedChart } from "@/components/charts/composed-chart";
 import { DonutChart } from "@/components/charts/donut-chart";
+import { DotHistogram } from "@/components/charts/dot-histogram";
+import { FunnelChart } from "@/components/charts/funnel-chart";
+import { Gauge } from "@/components/charts/gauge";
+import { HeatmapChart } from "@/components/charts/heatmap-chart";
 import { LineChart } from "@/components/charts/line-chart";
 import { RadarChart } from "@/components/charts/radar-chart";
 import { RadialChart } from "@/components/charts/radial-chart";
+import { RidgelineChart } from "@/components/charts/ridgeline-chart";
+import { SankeyChart } from "@/components/charts/sankey-chart";
 import { ScatterChart } from "@/components/charts/scatter-chart";
+import { Sparkline } from "@/components/charts/sparkline";
+import { SplitBar } from "@/components/charts/split-bar";
+import { Sunburst } from "@/components/charts/sunburst";
+import { Treemap } from "@/components/charts/treemap";
+import { WaffleChart } from "@/components/charts/waffle-chart";
+import { WaterfallChart } from "@/components/charts/waterfall-chart";
 import {
   buildLinearYScale,
   computeNumericDomain,
@@ -185,6 +201,37 @@ describe("keyboard inspection, tooltips and edge data", () => {
     fireEvent.focus(donutSvg);
     fireEvent.keyDown(donutSvg, { key: "ArrowRight" });
     expect(container.innerHTML).toContain("Web");
+    expect(container.innerHTML).not.toContain("NaN");
+  });
+
+  it("renders part-to-whole and distribution charts cleanly with edge inputs", () => {
+    const { container } = render(
+      <div>
+        <Sparkline data={[10, 20, 15]} label="Trend" />
+        <Sparkline data={[]} label="Empty spark" />
+        <Gauge value={64} target={80} label="Load" />
+        <SankeyChart
+          label="Flow"
+          nodes={[{ id: "a", label: "A" }, { id: "b", label: "B" }]}
+          links={[{ source: "a", target: "b", value: 100 }]}
+        />
+        <Treemap label="Tree" data={[{ id: "x", label: "One", value: 50 }]} />
+        <Sunburst label="Sun" data={[{ id: "r", label: "Root", value: 100 }]} />
+        <FunnelChart label="Funnel" data={[{ id: "s1", label: "Visit", value: 100 }, { id: "s2", label: "Paid", value: 25 }]} />
+        <WaffleChart label="Waffle" data={[{ key: "a", label: "Done", value: 70 }, { key: "b", label: "Left", value: 30 }]} />
+        <WaterfallChart label="Bridge" data={[{ id: "s", label: "Start", value: 100 }, { id: "d", label: "Drop", value: -40 }, { id: "e", label: "End", value: 0, total: true }]} />
+        <ChordDiagram label="Chord" groups={[{ id: "a", label: "A" }, { id: "b", label: "B" }]} matrix={[[0, 10], [5, 0]]} />
+        <SplitBar label="Split" data={[{ key: "a", label: "A", value: 60 }, { key: "b", label: "B", value: 40 }]} />
+        <BarList label="Ranked" data={[{ key: "a", label: "Alpha", value: 80 }]} />
+        <HeatmapChart label="Heat" data={[{ row: "R1", col: "C1", value: 0 }]} />
+        <CalendarHeatmap label="Cal" data={[{ date: "2026-01-05", value: 4 }]} />
+        <DotHistogram label="Dots" data={[{ label: "10", count: 3 }]} />
+        <Beeswarm label="Swarm" data={[{ id: "1", label: "P1", value: 42 }]} />
+        <RidgelineChart label="Ridge" xLabels={["0", "1", "2"]} data={[{ id: "r", label: "R", values: [0, 5, 0] }]} />
+      </div>,
+    );
+
+    expect(screen.getByRole("meter", { name: "Load" })).toHaveAttribute("aria-valuenow", "64");
     expect(container.innerHTML).not.toContain("NaN");
   });
 });
