@@ -211,6 +211,33 @@
       }
     },
     {
+      "name": "area-chart",
+      "type": "registry:component",
+      "title": "Area chart",
+      "description": "Filled trend chart with gradient, solid, hatched, dotted and lined fills plus stacked and percent modes.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/area-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/area-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -229,6 +256,32 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar chart",
+      "description": "Grouped, stacked, percent and horizontal bars with solid, hatched, duotone, gradient and block fills.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/bar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -276,6 +329,53 @@
       ]
     },
     {
+      "name": "chart-frame",
+      "type": "registry:lib",
+      "title": "chart-frame",
+      "description": "Shared helper used by Zenish components.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-size",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chart-frame.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-scales",
+      "type": "registry:lib",
+      "title": "chart-scales",
+      "description": "Shared helper used by Zenish components.",
+      "dependencies": [
+        "d3-scale"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chart-scales.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-utils",
+      "type": "registry:lib",
+      "title": "chart-utils",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/lib/chart-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -294,6 +394,33 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "composed-chart",
+      "type": "registry:component",
+      "title": "Composed chart",
+      "description": "Combines bars, areas and lines on one shared unit scale.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/composed-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/composed-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -317,6 +444,32 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut chart",
+      "description": "Padded, rounded donut or pie segments with a dynamic center readout and interactive legend.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/donut-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -363,6 +516,33 @@
       ]
     },
     {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line chart",
+      "description": "Multi-series trend chart supporting smooth, linear and step curves, dots, glow and dashed comparison lines.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/line-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -397,6 +577,84 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:component",
+      "title": "Radar chart",
+      "description": "Polygon or circular multi-axis profile chart for comparing entities across shared dimensions.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/radar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/radar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "radial-chart",
+      "type": "registry:component",
+      "title": "Radial chart",
+      "description": "Concentric radial progress arcs with recessed tracks and interactive center readout.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/radial-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/radial-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "scatter-chart",
+      "type": "registry:component",
+      "title": "Scatter chart",
+      "description": "XY plot with optional bubble sizing, series grouping and dual-axis crosshair inspection.",
+      "dependencies": [
+        "d3-scale",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/scatter-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/scatter-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -504,6 +762,30 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "use-chart-interaction",
+      "type": "registry:hook",
+      "title": "use-chart-interaction",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/hooks/use-chart-interaction.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-chart-size",
+      "type": "registry:hook",
+      "title": "use-chart-size",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/hooks/use-chart-size.ts",
+          "type": "registry:hook"
+        }
       ]
     },
     {
