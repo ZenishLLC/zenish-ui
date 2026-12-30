@@ -2940,6 +2940,7 @@
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/utils"
@@ -5516,9 +5517,12 @@
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/password-field",
+        "ZenishLLC/zenish-ui/separator",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5537,7 +5541,11 @@
       "type": "registry:block",
       "title": "Split sign-in",
       "description": "A sign-in form alongside a full-height illustrated panel.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/sign-in",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5563,9 +5571,11 @@
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/password-field",
+        "ZenishLLC/zenish-ui/separator",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -6825,7 +6835,10 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/copy-button",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/otp-input",
@@ -6971,8 +6984,11 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/otp-input",
         "ZenishLLC/zenish-ui/utils"
       ],
