@@ -15,8 +15,8 @@ export default function PromptLibraryDemo() {
   ) : (
     <PromptLibrary
       prompts={[
-        { title: "Weekly digest", text: "Summarize the last seven days of changes." },
-        { title: "Review a patch", text: "Find risks and suggest a regression test." },
+        { title: "Weekly digest", text: "Summarize this week’s changes." },
+        { title: "Review a patch", text: "Flag risks and suggest a test." },
         { title: "Draft release notes", text: "Explain what changed for customers." },
       ]}
       onUse={set}

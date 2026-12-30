@@ -1,8 +1,9 @@
 "use client";
 import { type ComponentProps, useState } from "react";
-import { SearchIcon, BookOpenIcon, ArrowUpRightIcon } from "lucide-react";
+import { SearchIcon, ArrowUpRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, InputGroup } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type PromptLibraryProps = Omit<ComponentProps<"div">, keyof PromptLibraryData> & PromptLibraryData;
@@ -11,12 +12,12 @@ export function PromptLibrary({ prompts, onUse, className, ...props }: PromptLib
   const [query, set] = useState("");
   const filtered = prompts.filter((p) => (p.title + " " + p.text).toLowerCase().includes(query.toLowerCase()));
   return (
-    <div
+    <Card
       data-slot="prompt-library"
-      className={cn("grid w-full max-w-sm grid-cols-1 gap-2 text-sm", className)}
+      className={cn("w-full max-w-md divide-y text-sm wrap-anywhere", className)}
       {...props}
     >
-      <InputGroup leading={<SearchIcon />}>
+      <InputGroup className="h-13 rounded-none rounded-t-2xl border-0 px-(--pad) shadow-none has-[input:focus-visible]:ring-inset" leading={<SearchIcon />}>
         <Input
           type="search"
           aria-label="Search prompts"
@@ -28,19 +29,18 @@ export function PromptLibrary({ prompts, onUse, className, ...props }: PromptLib
       {filtered.map((p) => (
         <Button
           key={p.title}
-          className="h-auto w-full gap-3 py-2 text-start"
+          className="h-auto w-full gap-3 rounded-none px-(--pad) py-3.5 text-start whitespace-normal last:rounded-b-2xl focus-visible:-outline-offset-2"
           variant="ghost"
           onClick={() => onUse(p.text)}
         >
-          <BookOpenIcon />
-          <span className="min-w-0 grow truncate">
+          <span className="min-w-0 grow">
             {p.title}
-            <span className="block truncate text-xs font-normal text-muted-foreground">{p.text}</span>
+            <span className="mt-0.5 block text-[13px] font-normal text-muted-foreground">{p.text}</span>
           </span>
-          <ArrowUpRightIcon />
+          <ArrowUpRightIcon aria-hidden className="text-muted-foreground rtl:-scale-x-100" />
         </Button>
       ))}
-      {!filtered.length && <p role="status">No matching prompts</p>}
-    </div>
+      {!filtered.length && <p className="p-(--pad) text-muted-foreground" role="status">No matching prompts</p>}
+    </Card>
   );
 }
