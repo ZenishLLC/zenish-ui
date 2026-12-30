@@ -1367,7 +1367,7 @@
       "name": "contact-section",
       "type": "registry:block",
       "title": "Contact section",
-      "description": "Talk to a printer with inline validation and a confirmation.",
+      "description": "A contact form with a project brief and inline validation.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2058,7 +2058,7 @@
       "name": "forgot-password",
       "type": "registry:block",
       "title": "Forgot password",
-      "description": "Reset your password with inline validation and a confirmation.",
+      "description": "An email form with a neutral confirmation message.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2122,7 +2122,7 @@
     {
       "name": "hero-centered",
       "type": "registry:block",
-      "title": "Hero centered",
+      "title": "Centered hero",
       "description": "A type-led opening with a secondary link.",
       "dependencies": [
         "lucide-react"
@@ -2145,7 +2145,7 @@
     {
       "name": "hero-product",
       "type": "registry:block",
-      "title": "Hero product",
+      "title": "Product hero",
       "description": "An interactive production queue beneath a launch message.",
       "dependencies": [
         "lucide-react"
@@ -2173,7 +2173,7 @@
     {
       "name": "hero-split",
       "type": "registry:block",
-      "title": "Hero split",
+      "title": "Split hero",
       "description": "An illustrated introduction with a single action.",
       "dependencies": [
         "lucide-react"
@@ -2901,7 +2901,7 @@
       "name": "newsletter-signup",
       "type": "registry:block",
       "title": "Newsletter signup",
-      "description": "The Friday proof with inline validation and a confirmation.",
+      "description": "An email subscription form with a confirmation state.",
       "dependencies": [
         "lucide-react"
       ],
@@ -2926,7 +2926,7 @@
     {
       "name": "not-found",
       "type": "registry:block",
-      "title": "Not found",
+      "title": "Page not found",
       "description": "An illustrated missing-page message with a return path.",
       "dependencies": [
         "lucide-react"
@@ -3727,7 +3727,7 @@
     {
       "name": "roles-permissions",
       "type": "registry:block",
-      "title": "Roles permissions",
+      "title": "Roles and permissions",
       "description": "A role selector and editable permission list.",
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
@@ -4052,7 +4052,7 @@
       "name": "sign-in",
       "type": "registry:block",
       "title": "Sign in",
-      "description": "Sign in to Fold with inline validation and a confirmation.",
+      "description": "An email and password form with a recovery link.",
       "dependencies": [
         "lucide-react"
       ],
@@ -4078,7 +4078,7 @@
     {
       "name": "sign-in-split",
       "type": "registry:block",
-      "title": "Sign in split",
+      "title": "Split sign-in",
       "description": "A sign-in form alongside a full-height illustrated panel.",
       "registryDependencies": [
         "ZenishLLC/zenish-ui/sign-in",
@@ -4099,7 +4099,7 @@
       "name": "sign-up",
       "type": "registry:block",
       "title": "Sign up",
-      "description": "Create your account with inline validation and a confirmation.",
+      "description": "A registration form with a password strength meter.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5065,8 +5065,8 @@
     {
       "name": "two-factor-setup",
       "type": "registry:block",
-      "title": "Two factor setup",
-      "description": "Set up two-factor sign-in with inline validation and a confirmation.",
+      "title": "Two-factor setup",
+      "description": "A copyable setup key and a six-digit challenge.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5142,7 +5142,7 @@
       "name": "verify-email",
       "type": "registry:block",
       "title": "Verify email",
-      "description": "Verify your email with inline validation and a confirmation.",
+      "description": "A six-digit verification form with paste support.",
       "dependencies": [
         "lucide-react"
       ],
@@ -5257,7 +5257,7 @@
       "name": "waitlist",
       "type": "registry:block",
       "title": "Waitlist",
-      "description": "Reserve early access with inline validation and a confirmation.",
+      "description": "An illustrated early access form with a confirmation message.",
       "dependencies": [
         "lucide-react"
       ],

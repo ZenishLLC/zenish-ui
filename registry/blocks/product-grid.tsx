@@ -34,9 +34,9 @@ export function ProductGrid({
   const [current, change] = useAgentValue(value, defaultValue, onValueChange);
   const [budget, setBudget] = useState(false);
   const categories = ["All", ...new Set(products.map((p) => p.category))];
-  const visible = products.filter(
-    (p) => (current === "All" || p.category === current) && (!budget || p.cents < 2000),
-  );
+  const visible = products
+    .map((p, index) => ({ ...p, cover: index + 1 }))
+    .filter((p) => (current === "All" || p.category === current) && (!budget || p.cents < 2000));
   return (
     <section
       data-slot="product-grid"
@@ -86,7 +86,7 @@ export function ProductGrid({
                       cy="75"
                       rx={42 - i * 2}
                       ry="54"
-                      transform={`rotate(${(products.indexOf(p) + 1) * i * 3} 60 75)`}
+                      transform={`rotate(${p.cover * i * 3} 60 75)`}
                     />
                   ))}
                 </svg>

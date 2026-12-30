@@ -89,9 +89,11 @@ export function SignIn({
           </Button>
         </form>
       )}
-      <a href={resetHref} className="mt-5 inline-block text-brand hover:underline">
-        Forgot your password?
-      </a>
+      {!complete && (
+        <a href={resetHref} className="mt-5 inline-block text-brand hover:underline">
+          Forgot your password?
+        </a>
+      )}
     </section>
   );
 }

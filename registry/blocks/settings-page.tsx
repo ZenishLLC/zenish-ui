@@ -65,7 +65,13 @@ export function SettingsPage({
           >
             <Avatar size="lg" name={current.name} />
             <Field label="Display name">
-              <Input name="name" autoComplete="name" defaultValue={current.name} onChange={() => setNote("")} />
+              <Input
+                name="name"
+                autoComplete="name"
+                key={current.name}
+                defaultValue={current.name}
+                onChange={() => setNote("")}
+              />
             </Field>
             <Button className="justify-self-start" type="submit">
               Save changes
@@ -100,7 +106,7 @@ export function SettingsPage({
             className={cn(
               "mt-4 rounded-xl border bg-background p-5 text-foreground",
               current.theme === "Dark" && "dark",
-              current.theme === "Light" && "bg-card",
+              current.theme === "Light" && "bg-card dark:bg-primary dark:text-primary-foreground",
             )}
           >
             Theme preview · {current.theme}

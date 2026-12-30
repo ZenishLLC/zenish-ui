@@ -7,7 +7,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon } from "lucide-react";
-import { type ComponentProps, useState } from "react";
+import { type ComponentProps, useRef, useState } from "react";
 
 export type KanbanBoardProps = Omit<
   ComponentProps<"section">,
@@ -35,6 +35,7 @@ export function KanbanBoard({
 }: KanbanBoardProps) {
   const [current, change] = useAgentValue(value, defaultValue, onValueChange);
   const [notice, setNotice] = useState("");
+  const focusAfterMove = useRef<string | null>(null);
   function move(id: string, stage: string) {
     const task = current.find((t) => t.id === id);
     if (!task || task.stage === stage) return;
@@ -83,7 +84,21 @@ export function KanbanBoard({
                   <div className="flex items-center justify-between">
                     <Avatar size="sm" name={t.owner} />
                     <Menu>
-                      <MenuTrigger render={<Button variant="outline" size="sm" aria-label={"Move " + t.title} />}>
+                      <MenuTrigger
+                        render={
+                          <Button
+                            ref={(node) => {
+                              if (node && focusAfterMove.current === t.id) {
+                                focusAfterMove.current = null;
+                                node.focus();
+                              }
+                            }}
+                            variant="outline"
+                            size="sm"
+                            aria-label={"Move " + t.title}
+                          />
+                        }
+                      >
                         Move
                         <ChevronDownIcon />
                       </MenuTrigger>
@@ -91,7 +106,13 @@ export function KanbanBoard({
                         {stages
                           .filter((s) => s !== stage)
                           .map((s) => (
-                            <MenuItem key={s} onClick={() => move(t.id, s)}>
+                            <MenuItem
+                              key={s}
+                              onClick={() => {
+                                focusAfterMove.current = t.id;
+                                move(t.id, s);
+                              }}
+                            >
                               {s}
                             </MenuItem>
                           ))}

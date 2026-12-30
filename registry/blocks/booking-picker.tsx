@@ -26,7 +26,7 @@ export function BookingPicker({
   slots = ["09:00", "10:30", "13:00", "15:30"],
   onBook,
   value,
-  defaultValue = firstDay,
+  defaultValue = minDate ?? firstDay,
   onValueChange,
   className,
   ...rest
@@ -75,7 +75,7 @@ export function BookingPicker({
             <p>No appointments available.</p>
           )}
           <Button
-            disabled={!slots.includes(time) || status === "Booked"}
+            disabled={Boolean(minDate && current < minDate) || !slots.includes(time) || status === "Booked"}
             loading={busy}
             onClick={async () => {
               setBusy(true);

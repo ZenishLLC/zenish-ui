@@ -80,7 +80,7 @@ export function PricingCalculator({
           <output className="text-4xl font-medium">
             <NumberTicker
               value={rate * seats}
-              format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+              format={{ style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 }}
             />
           </output>
           <Button
