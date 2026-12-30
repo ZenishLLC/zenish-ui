@@ -4,6 +4,7 @@ import { ExternalLinkIcon, MonitorIcon, SmartphoneIcon, TabletIcon } from "lucid
 import { useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { asset } from "../lib/site";
 import { Demo } from "./demo";
 
 const widths = { desktop: "100%", tablet: "768px", phone: "375px" };
@@ -25,13 +26,13 @@ export function PreviewFrame({ name, title, page }: { name: string; title: strin
             { value: "phone", label: <SmartphoneIcon />, "aria-label": "Phone" },
           ]}
         />
-        <ButtonLink size="sm" variant="ghost" href={`/preview/${name}`} target="_blank" rel="noreferrer">
+        <ButtonLink size="sm" variant="ghost" href={asset(`/preview/${name}/`)} target="_blank" rel="noreferrer">
           Full page <ExternalLinkIcon className="size-3.5" />
         </ButtonLink>
       </div>
       <div className="overflow-hidden rounded-[14px] bg-tray">
         {framed ? (
-          <iframe key={name} src={`/preview/${name}`} title={`${title} preview`} className="mx-auto block border-0 bg-background transition-[max-width] duration-400 ease-out" style={{ width: "100%", maxWidth: widths[size], height: page ? 760 : 440 }} />
+          <iframe key={name} src={asset(`/preview/${name}/`)} title={`${title} preview`} className="mx-auto block border-0 bg-background transition-[max-width] duration-400 ease-out" style={{ width: "100%", maxWidth: widths[size], height: page ? 760 : 440 }} />
         ) : (
           <div className="relative isolate grid min-h-110 grid-cols-[minmax(0,1fr)] place-items-center p-6">
             <Demo name={name} eager />

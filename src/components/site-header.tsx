@@ -1,80 +1,63 @@
 "use client";
 
-import { SearchIcon } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import type { ReactNode } from "react";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { CommandPalette } from "@/components/ui/command-palette";
-import { Kbd } from "@/components/ui/kbd";
+import { usePathname } from "next/navigation";
+import { ButtonLink } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { cn } from "@/lib/utils";
-import { catalog, repo } from "../lib/catalog";
+import { areaOf, menu } from "../lib/menu";
+import { repoUrl } from "../lib/site";
 import { Logo } from "./logo";
+import { mainLinks } from "./site-links";
+import { SiteMenu } from "./site-menu";
+import { SiteSearch } from "./site-search";
 
-const links = [
-  { href: "/components", label: "Components" },
-  { href: "/docs", label: "Docs" },
-];
-
-export function SiteSearch({ className }: { className?: string }) {
-  const router = useRouter();
-  return (
-    <CommandPalette
-      placeholder="Search components, charts and blocks"
-      trigger={
-        <Button variant="outline" className={cn("text-muted-foreground sm:w-52 sm:justify-start", className)}>
-          <SearchIcon />
-          <span className="max-sm:sr-only">Search</span>
-          <Kbd keys={["⌘", "K"]} className="ms-auto max-sm:hidden" />
-        </Button>
-      }
-      groups={catalog.map((category) => ({
-        label: category.title,
-        items: category.items.map((item) => ({
-          id: item.name,
-          label: item.title,
-          hint: item.description,
-          keywords: [item.name, item.use, ...(item.keywords ?? [])],
-          onSelect: () => router.push(`/components/${item.name}`),
-        })),
-      }))}
-    />
-  );
+/** An item's page lives under /components, but it belongs to its own area in the menu. */
+function areaHref(path: string) {
+  const [first, name] = path.split("/").filter(Boolean);
+  const category = first === "components" && name ? menu.find((entry) => entry.items.some((item) => item.name === name)) : undefined;
+  return category ? `/${areaOf(category.slug).slug}/` : `/${first ?? ""}/`;
 }
 
-export function SiteHeader({ leading, className }: { leading?: ReactNode; className?: string }) {
-  const path = usePathname();
+export function SiteHeader() {
+  const current = areaHref(usePathname());
   return (
-    <header className={cn("sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-lg", className)}>
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-1 px-4 sm:px-6">
-        {leading}
-        <Link href="/" className="me-3 flex items-center gap-2 rounded-md font-medium outline-none focus-visible:outline-2 focus-visible:outline-ring">
-          <Logo className="size-6" />
-          <span className="max-[400px]:sr-only">Zenish UI</span>
+    <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-lg">
+      <a href="#content" className="absolute start-4 top-2 z-10 rounded-lg bg-primary px-3 py-2 text-primary-foreground not-focus:sr-only">
+        Skip to content
+      </a>
+      <div className="mx-auto flex h-14 max-w-7xl items-center px-4 sm:px-6">
+        <SiteMenu />
+        <Link href="/" className="me-5 flex items-center gap-2 rounded-md font-medium outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <Logo className="size-6" /> Zenish UI
         </Link>
-        <nav aria-label="Main" className="flex">
-          {links.map((link) => (
+        <nav aria-label="Main" className="flex max-lg:hidden">
+          {mainLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              aria-current={path.startsWith(link.href) ? "page" : undefined}
+              aria-current={current === link.href ? "page" : undefined}
               className="rounded-lg px-2.5 py-1.5 text-[13px] text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:font-medium aria-[current=page]:text-foreground"
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
           <SiteSearch />
-          <ThemeToggle className="max-md:hidden" />
-          <ButtonLink variant="ghost" size="icon" aria-label="Zenish UI on GitHub" href={`https://github.com/${repo}`}>
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>
-              <path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.500 7.500 0 0 1 4 0c1.500-1 2.200-.8 2.200-.8.4 1.100.2 1.900.1 2.100.5.6.8 1.300.8 2.200 0 3.100-1.900 3.700-3.700 3.900.3.300.6.800.6 1.500v2.200c0 .2.1.5.6.4A8 8 0 0 0 8 .2z" />
-            </svg>
+          <ThemeToggle className="max-lg:hidden" />
+          <ButtonLink variant="ghost" size="icon" aria-label="Zenish UI on GitHub" href={repoUrl}>
+            <GitHubMark />
           </ButtonLink>
         </div>
       </div>
     </header>
+  );
+}
+
+export function GitHubMark() {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+      <path d="M8 .2a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.500 7.500 0 0 1 4 0c1.500-1 2.200-.8 2.200-.8.4 1.100.2 1.900.1 2.100.5.6.8 1.300.8 2.200 0 3.100-1.900 3.700-3.700 3.900.3.300.6.800.6 1.500v2.200c0 .2.1.5.6.4A8 8 0 0 0 8 .2z" />
+    </svg>
   );
 }

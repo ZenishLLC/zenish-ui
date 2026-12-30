@@ -4,11 +4,19 @@
   "private": true,
   "description": "An open source React component library built for coding agents.",
   "license": "MIT",
+  "homepage": "https://zenishllc.github.io/zenish-ui/",
+  "bugs": "https://github.com/ZenishLLC/zenish-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZenishLLC/zenish-ui"
+  },
   "type": "module",
+  "packageManager": "pnpm@12.21.0",
   "scripts": {
     "dev": "pnpm registry && next dev",
     "build": "pnpm registry && next build",
-    "start": "next start",
+    "check:site": "node scripts/check-site.ts",
+    "cover": "node scripts/shoot-cover.ts",
     "registry": "node scripts/build-registry.ts",
     "registry:check": "node scripts/build-registry.ts --check",
     "typecheck": "tsc --noEmit && tsc --noEmit --incremental false --noUncheckedIndexedAccess false",
@@ -19,7 +27,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "@tanstack/react-table": "^9.3.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "d3-scale": "^4.0.3",
@@ -49,16 +56,14 @@
     "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^31.3.0",
     "jsqr": "^1.4.0",
+    "oxc-parser": "^0.165.1",
     "oxlint": "^1.100.0",
     "postcss": "^8.5.35",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
-  },
-  "packageManager": "pnpm@12.21.0",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ZenishLLC/zenish-ui"
   }
 }

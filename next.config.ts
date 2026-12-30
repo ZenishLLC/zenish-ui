@@ -4,6 +4,9 @@ const config: NextConfig = {
   output: "export",
   reactStrictMode: true,
   images: { unoptimized: true },
+  // GitHub Pages serves the site from /zenish-ui, and needs a folder per page.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  trailingSlash: true,
 };
 
 export default config;

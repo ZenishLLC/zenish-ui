@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { asset } from "../lib/site";
 
 /** A scaled, inert view of a full page. The frame loads only when it is close to view. */
 export function PageThumb({ name, title }: { name: string; title: string }) {
@@ -24,7 +25,7 @@ export function PageThumb({ name, title }: { name: string; title: string }) {
   }, []);
   return (
     <div ref={box} className="absolute inset-3 bottom-0 overflow-hidden rounded-t-xl border border-b-0 border-border bg-background shadow-sm" inert>
-      {scale ? <iframe src={`/preview/${name}`} title={`${title} preview`} tabIndex={-1} className="h-[900px] w-[1180px] origin-top-left border-0" style={{ transform: `scale(${scale})` }} /> : null}
+      {scale ? <iframe src={asset(`/preview/${name}/`)} title={`${title} preview`} tabIndex={-1} className="h-[900px] w-[1180px] origin-top-left border-0" style={{ transform: `scale(${scale})` }} /> : null}
     </div>
   );
 }
