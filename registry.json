@@ -1441,6 +1441,74 @@
       ]
     },
     {
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature bento",
+      "description": "An asymmetric group of feature previews.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/feature-bento.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-bento.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature grid",
+      "description": "Six spotlight panels with compact illustrations.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spotlight-card",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/feature-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-grid.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:block",
+      "title": "Feature tabs",
+      "description": "Tabbed workflow examples with a sample record.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/feature-tabs.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/feature-tabs.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -1570,6 +1638,80 @@
       ]
     },
     {
+      "name": "hero-centered",
+      "type": "registry:block",
+      "title": "Hero centered",
+      "description": "A type-led opening with a secondary link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-centered.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-centered.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-product",
+      "type": "registry:block",
+      "title": "Hero product",
+      "description": "An interactive production queue beneath a launch message.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-product.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-product.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "hero-split",
+      "type": "registry:block",
+      "title": "Hero split",
+      "description": "An illustrated introduction with a single action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/hero-split.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/hero-split.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "hold-button",
       "type": "registry:ui",
       "title": "Hold button",
@@ -1608,6 +1750,26 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "how-it-works",
+      "type": "registry:block",
+      "title": "How it works",
+      "description": "A numbered sequence with concrete examples.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/how-it-works.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/how-it-works.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -1821,6 +1983,28 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Logo cloud",
+      "description": "A responsive strip of typographic wordmarks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/logo-cloud.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/logo-cloud.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
