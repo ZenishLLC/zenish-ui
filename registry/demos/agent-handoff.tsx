@@ -5,7 +5,7 @@ export default function AgentHandoffDemo() {
     <AgentHandoff
       from="Scout"
       to="Editor"
-      summary="12 verified sources and a draft outline are ready for the release note."
+      summary="Scout checked 12 sources. Editor has the outline and will draft the release notes."
     />
   );
 }
