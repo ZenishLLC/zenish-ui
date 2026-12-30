@@ -1,15 +1,14 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/geist-mono";
 @import "../../registry/styles/zenish.css";
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 }
 
 html {
-  font-feature-settings: "cv11", "ss03";
   -webkit-font-smoothing: antialiased;
 }
 

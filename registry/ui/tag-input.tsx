@@ -53,7 +53,7 @@ export function TagInput({ value, defaultValue = [], onValueChange, placeholder 
         className={cn(...fieldSurface, "flex min-h-8 cursor-text flex-wrap items-center gap-1 rounded-lg p-[3px] has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/20", error && "border-destructive", disabled && "pointer-events-none opacity-50")}
       >
         {tags.map((tag) => (
-          <span key={tag} className="flex h-6 max-w-full items-center gap-0.5 rounded-[7px] bg-foreground/7 ps-2 pe-0.5 text-[13px] transition-[opacity,scale] duration-200 ease-out starting:scale-80 starting:opacity-0">
+          <span key={tag} className="flex h-6 max-w-full items-center gap-0.5 rounded-[6px] bg-foreground/7 ps-2 pe-0.5 text-[13px] transition-[opacity,scale] duration-200 ease-out starting:scale-80 starting:opacity-0">
             <span className="truncate">{tag}</span>
             <button
               type="button"

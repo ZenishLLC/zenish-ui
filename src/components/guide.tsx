@@ -32,7 +32,7 @@ function DocsDemo({ name }: { name: string }) {
   const item = findItem(name)!;
   return (
     <figure className="my-2 overflow-hidden rounded-2xl border border-border bg-card p-1 shadow-xs">
-      <div className={isPage(item) ? "relative h-80 overflow-hidden rounded-[14px] bg-tray" : "relative isolate grid min-h-64 grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[14px] bg-tray p-6 text-sm"}>
+      <div className={isPage(item) ? "relative h-80 overflow-hidden rounded-[calc(var(--radius-2xl)-5px)] bg-tray" : "relative isolate grid min-h-64 grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[calc(var(--radius-2xl)-5px)] bg-tray p-6 text-sm"}>
         {isPage(item) ? <PageThumb name={name} title={item.title} /> : <Demo name={name} />}
       </div>
       <figcaption className="px-3 py-2 text-[13px]">

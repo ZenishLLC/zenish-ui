@@ -55,7 +55,7 @@ export function Reactions({ value, defaultValue = [], onValueChange, choices = c
             exit={{ scale: 0.6, opacity: 0 }}
             transition={reduce ? instant : motionPresets.bounce}
             onClick={() => toggle(item)}
-            className={cn(chip, item.mine ? "border-brand/35 bg-brand/10 text-brand" : "border-border bg-card hover:bg-accent")}
+            className={cn(chip, item.mine ? "border-foreground/30 bg-foreground/6 text-foreground" : "border-border bg-card hover:bg-accent")}
           >
             <span aria-hidden>{item.emoji}</span>
             <span className="relative grid h-4 overflow-hidden" aria-hidden>

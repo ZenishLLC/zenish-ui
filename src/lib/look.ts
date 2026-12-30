@@ -1,15 +1,15 @@
 import { presets, presetVars } from "../../registry/meta/themes";
 
 export const corners = [
-  { value: "sharp", label: "Sharp", radius: "0.375rem" },
-  { value: "default", label: "Default", radius: "0.75rem" },
-  { value: "round", label: "Round", radius: "1.125rem" },
+  { value: "sharp", label: "Sharp", radius: "0.25rem" },
+  { value: "default", label: "Default", radius: "0.625rem" },
+  { value: "round", label: "Round", radius: "1rem" },
 ] as const;
 export type Look = { accent: string; corner: (typeof corners)[number]["value"] };
-export const plain: Look = { accent: "blue", corner: "default" };
+export const plain: Look = { accent: "ink", corner: "default" };
 
-const choiceKey = "zenish-look-choice";
-const cssKey = "zenish-look";
+const choiceKey = "zenish-look-choice-2";
+const cssKey = "zenish-look-2";
 
 export function lookCss({ accent, corner }: Look) {
   const preset = presets.find((entry) => entry.name === accent);

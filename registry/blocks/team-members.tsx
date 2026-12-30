@@ -1,18 +1,17 @@
 "use client";
 
-import { ChevronDownIcon, MailIcon, MoreHorizontalIcon, SearchIcon, ShieldCheckIcon, Trash2Icon, UserPlusIcon } from "lucide-react";
+import { ChevronDownIcon, MoreHorizontalIcon, SearchIcon, Trash2Icon, UserPlusIcon } from "lucide-react";
 import { type ComponentProps, useMemo, useState } from "react";
 import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Field } from "@/components/ui/field";
 import { Input, InputGroup } from "@/components/ui/input";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@/components/ui/menu";
-import { Progress } from "@/components/ui/progress";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -54,8 +53,8 @@ const defaultMembers: TeamMember[] = [
   { name: "Marcus Grant", email: "marcus@cinderanalytics.example", role: "Editor", team: "Analytics", lastActive: "Yesterday", twoFactor: true },
   { name: "Amina Diallo", email: "amina@cinderanalytics.example", role: "Viewer", team: "Finance", lastActive: "2 days ago", twoFactor: true },
   { name: "Owen Gallagher", email: "owen@cinderanalytics.example", role: "Viewer", team: "Support", lastActive: "5 days ago", twoFactor: false },
-  { email: "rachel.kim@cinderanalytics.example", role: "Editor", pending: true, invitedBy: "Kenji Takahashi", sentAt: "Sent 1 day ago" },
-  { email: "lucas.mora@cinderanalytics.example", role: "Viewer", pending: true, invitedBy: "Nadia Alverez", sentAt: "Sent 3 days ago" },
+  { email: "rachel.kim@cinderanalytics.example", role: "Editor", pending: true, invitedBy: "Kenji Takahashi", sentAt: "Yesterday" },
+  { email: "lucas.mora@cinderanalytics.example", role: "Viewer", pending: true, invitedBy: "Nadia Alverez", sentAt: "3 days ago" },
 ];
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -146,7 +145,6 @@ export function TeamMembers({
     setRemoving(null);
   }
 
-  const share = seatLimit ? Math.min(100, (seatsUsed / seatLimit) * 100) : 0;
 
   return (
     <section
@@ -161,7 +159,7 @@ export function TeamMembers({
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
-          <p className="mt-1 text-muted-foreground">{workspace} · Manage access, roles and pending invitations.</p>
+          <p className="mt-1 text-muted-foreground">{seatsUsed} of {seatLimit} seats used in {workspace}</p>
         </div>
         <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
           <DialogTrigger render={<Button />}>
@@ -178,10 +176,10 @@ export function TeamMembers({
             >
               <DialogHeader>
                 <DialogTitle>Invite team members</DialogTitle>
-                <DialogDescription>Separate multiple email addresses with commas or new lines.</DialogDescription>
+                <DialogDescription>Separate addresses with commas or new lines.</DialogDescription>
               </DialogHeader>
               <DialogBody>
-                <Field label="Email addresses" error={inviteError} description={`${Math.max(0, seatLimit - seatsUsed)} seats remaining on Growth plan.`}>
+                <Field label="Email addresses" error={inviteError} description={`${Math.max(0, seatLimit - seatsUsed)} seats left.`}>
                   <Textarea
                     rows={3}
                     placeholder={"sam@example.com, alex@example.com"}
@@ -211,29 +209,6 @@ export function TeamMembers({
           </DialogContent>
         </Dialog>
       </header>
-
-      {/* Seat usage summary */}
-      <Card>
-        <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0 flex-1">
-            <Progress
-              label={
-                <span className="flex items-center gap-2">
-                  Seat usage
-                  <Badge tone="outline" size="sm" className="max-sm:hidden">Growth plan</Badge>
-                </span>
-              }
-              value={share}
-              valueLabel={`${seatsUsed} of ${seatLimit}`}
-              tone={share >= 90 ? "warning" : "brand"}
-            />
-          </div>
-          <div className="flex shrink-0 items-center gap-3 text-xs text-muted-foreground tabular-nums">
-            <span>{activeMembers.filter((m) => m.twoFactor).length}/{activeMembers.length} with 2FA</span>
-            <span>{pendingInvites.length} pending</span>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-2.5">
@@ -269,42 +244,41 @@ export function TeamMembers({
       {/* Member list */}
       <Card className="overflow-hidden">
         {shown.length ? (
+          <>
+          <div aria-hidden className="hidden grid-cols-[minmax(0,1fr)_7rem_7rem_7rem_9rem] gap-x-4 border-b border-border px-5 py-2.5 text-xs font-medium text-muted-foreground md:grid">
+            <span>Name</span>
+            <span>Team</span>
+            <span>{view === "pending" ? "" : "Two-factor"}</span>
+            <span>{view === "pending" ? "Sent" : "Last active"}</span>
+            <span className="pe-9 text-end">{view === "pending" ? "" : "Role"}</span>
+          </div>
           <ul className="divide-y divide-border">
             {shown.map((member) => (
-              <li key={member.email} className="flex flex-wrap items-center gap-3 px-4 py-3.5 sm:px-5">
-                <Avatar name={member.name ?? member.email} size="md" />
-                <div className="min-w-44 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">{member.name ?? member.email}</span>
-                    {member.team ? <Badge size="sm">{member.team}</Badge> : null}
-                    {member.twoFactor ? (
-                      <span className="inline-flex items-center gap-1 text-xs text-success" title="Two-factor enabled">
-                        <ShieldCheckIcon className="size-3.5" aria-hidden />
-                        <span className="sr-only">Two-factor enabled</span>
-                      </span>
-                    ) : null}
+              <li key={member.email} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-3 md:grid-cols-[minmax(0,1fr)_7rem_7rem_7rem_9rem]">
+                <div className="flex min-w-0 items-center gap-3">
+                  <Avatar name={member.name ?? member.email} size="md" />
+                  <div className="min-w-0">
+                    <p className="truncate font-medium">{member.name ?? member.email}</p>
+                    <p className="truncate text-[13px] text-muted-foreground">
+                      {member.pending ? `Invited by ${member.invitedBy ?? "an admin"}` : member.email}
+                    </p>
                   </div>
-                  <p className="truncate text-xs text-muted-foreground">
-                    {member.pending ? `${member.sentAt ?? "Pending"} · Invited by ${member.invitedBy ?? "Admin"}` : member.email}
-                  </p>
                 </div>
-
-                {!member.pending ? (
-                  <span className="hidden w-24 text-end text-xs text-muted-foreground tabular-nums md:inline">
-                    {member.lastActive ?? "Recently"}
-                  </span>
-                ) : null}
+                <span className="truncate text-[13px] text-muted-foreground max-md:hidden">{member.team}</span>
+                <span className="text-[13px] max-md:hidden">
+                  {member.pending ? null : member.twoFactor ? <span className="text-muted-foreground">On</span> : <Badge tone="warning" dot>Off</Badge>}
+                </span>
+                <span className="text-[13px] text-muted-foreground tabular-nums max-md:hidden">{member.pending ? member.sentAt : (member.lastActive ?? "Recently")}</span>
 
                 {member.pending ? (
-                  <div className="flex items-center gap-1.5">
-                    <Badge tone="warning" dot>{member.role}</Badge>
+                  <div className="flex items-center justify-end gap-1">
                     <Button
                       variant="outline"
                       size="sm"
                       aria-label={`Resend invite to ${member.email}`}
                       onClick={() => setNotice(`Resent invitation to ${member.email}.`)}
                     >
-                      <MailIcon /> Resend
+                      Resend
                     </Button>
                     <Button
                       variant="ghost"
@@ -316,12 +290,12 @@ export function TeamMembers({
                     </Button>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center justify-end gap-1">
                     <Menu>
                       <MenuTrigger
                         render={
                           <Button
-                            variant="outline"
+                            variant="ghost"
                             size="sm"
                             disabled={member.role === "Owner"}
                             aria-label={`${member.role} role for ${member.name ?? member.email}`}
@@ -370,6 +344,7 @@ export function TeamMembers({
               </li>
             ))}
           </ul>
+          </>
         ) : (
           <EmptyState
             className="py-12"
@@ -384,7 +359,7 @@ export function TeamMembers({
         open={!!removing}
         onOpenChange={(open) => !open && setRemoving(null)}
         title={`Remove ${removing?.name ?? removing?.email}?`}
-        description="They will lose access to Cinder Analytics immediately. Past activity logs remain preserved."
+        description={`They lose access to ${workspace} right away. Their past work stays.`}
         confirmLabel="Remove member"
         tone="destructive"
         onConfirm={() => {

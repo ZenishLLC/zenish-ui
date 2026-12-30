@@ -10,7 +10,7 @@ import { corners, plain, readLook, saveLook, type Look } from "../lib/look";
 import { installCommand } from "../lib/site";
 import { Command } from "./command";
 
-const accents = [{ name: "blue", title: "Blue", light: { chart: "oklch(0.58 0.195 260)" } }, ...presets];
+const accents = [{ name: "ink", title: "Ink", light: { chart: "var(--primary)" } }, ...presets];
 
 /** Restyles this site, previews included. `commands` shows how to do the same in a project. */
 export function LookPicker({ commands = false, className }: { commands?: boolean; className?: string }) {
@@ -36,7 +36,7 @@ export function LookPicker({ commands = false, className }: { commands?: boolean
       </div>
       {commands ? (
         <>
-          <Command value={installCommand(look.accent === "blue" ? "theme" : `theme-${look.accent}`)} />
+          <Command value={installCommand(look.accent === "ink" ? "theme" : `theme-${look.accent}`)} />
           {look.corner === "default" ? null : <Command value={`:root { --radius: ${radius}; }`} />}
         </>
       ) : null}

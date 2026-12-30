@@ -406,7 +406,7 @@ export function KanbanBoard({
           const overLimit = limit !== undefined && allInStage.length > limit;
           const atLimit = limit !== undefined && allInStage.length === limit;
           const isDropColumn = drag?.stage === stage;
-          const slot = isDropColumn ? <div style={{ height: drag?.height }} className="rounded-[13px] border-2 border-dashed border-brand/50 bg-brand/8" aria-hidden /> : null;
+          const slot = isDropColumn ? <div style={{ height: drag?.height }} className="rounded-[calc(var(--radius-2xl)-5px)] border-2 border-dashed border-brand/50 bg-brand/8" aria-hidden /> : null;
 
           return (
             <div
@@ -447,7 +447,7 @@ export function KanbanBoard({
                       <Card
                         data-card-id={task.id}
                         onPointerDown={(event) => startPointer(event, task.id)}
-                        className="group/card relative cursor-grab gap-2.5 rounded-[13px] p-3 transition-[border-color,box-shadow] select-none hover:border-foreground/18"
+                        className="group/card relative cursor-grab gap-2.5 rounded-[calc(var(--radius-2xl)-5px)] p-3 transition-[border-color,box-shadow] select-none hover:border-foreground/18"
                       >
                         <CardFace
                           task={task}
@@ -507,7 +507,7 @@ export function KanbanBoard({
                 {addingStage === stage ? (
                   <form
                     method="post"
-                    className="flex flex-col gap-2 rounded-[13px] border border-brand/40 bg-card p-3 shadow-xs"
+                    className="flex flex-col gap-2 rounded-[calc(var(--radius-2xl)-5px)] border border-brand/40 bg-card p-3 shadow-xs"
                     onSubmit={(event) => {
                       event.preventDefault();
                       addCard(stage);
@@ -583,7 +583,7 @@ export function KanbanBoard({
         <Card
           aria-hidden
           style={{ left: drag.x - drag.offsetX, top: drag.y - drag.offsetY, width: drag.width, height: drag.height }}
-          className="pointer-events-none fixed z-50 scale-[1.02] rotate-[1.2deg] gap-2.5 rounded-[13px] border-brand/45 p-3 shadow-xl"
+          className="pointer-events-none fixed z-50 scale-[1.02] rotate-[1.2deg] gap-2.5 rounded-[calc(var(--radius-2xl)-5px)] border-brand/45 p-3 shadow-xl"
         >
           <CardFace task={draggedTask} />
         </Card>

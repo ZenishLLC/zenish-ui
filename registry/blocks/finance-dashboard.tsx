@@ -107,7 +107,7 @@ export function FinanceDashboard({ accounts = defaultAccounts, cashFlow = defaul
         </CardHeader>
         <ul className="flex flex-1 flex-col gap-1">
           {accounts.map((account) => (
-            <li key={account.id} className="flex flex-1 items-center justify-between gap-3 rounded-[14px] border border-border bg-card px-3.5 py-3 shadow-xs">
+            <li key={account.id} className="flex flex-1 items-center justify-between gap-3 rounded-[calc(var(--radius-2xl)-4px)] border border-border bg-card px-3.5 py-3 shadow-xs">
               <span className="min-w-0">
                 <span className="block truncate font-medium">{account.name}</span>
                 <span className="block truncate text-[13px] text-muted-foreground">{account.detail}</span>

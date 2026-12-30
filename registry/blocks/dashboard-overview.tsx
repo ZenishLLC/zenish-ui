@@ -12,7 +12,7 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarInset, SidebarItem, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { Stat } from "@/components/ui/stat";
+import { Stat, StatGroup } from "@/components/ui/stat";
 
 export type OverviewStat = { label: string; value: string; change: number; lowerIsBetter?: boolean; trend: number[] };
 export type OverviewOrder = { id: string; customer: string; item: string; status: "Paid" | "Packed" | "Refunded"; total: number };
@@ -49,6 +49,8 @@ const defaultProducts: BarListItem[] = [
   { key: "linen", label: "Linen apron", value: 5180 },
   { key: "jar", label: "Pantry jars, set of 4", value: 4360 },
   { key: "knife", label: "Paring knife", value: 2910 },
+  { key: "mug", label: "Stoneware mug", value: 2240 },
+  { key: "towel", label: "Tea towel, pair", value: 1680 },
 ];
 const defaultOrders: OverviewOrder[] = [
   { id: "4821", customer: "Ada Okafor", item: "Stovetop kettle", status: "Paid", total: 84 },
@@ -60,7 +62,7 @@ const defaultOrders: OverviewOrder[] = [
 const tones = { Paid: "success", Packed: "brand", Refunded: "neutral" } as const;
 const money = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD" });
 const columns: Column<OverviewOrder>[] = [
-  { id: "customer", header: "Customer", sort: (row) => row.customer, cell: (row) => <span className="flex items-center gap-2.5 font-medium"><Avatar name={row.customer} size="sm" /> {row.customer}</span> },
+  { id: "customer", header: "Customer", sort: (row) => row.customer, cell: (row) => <span className="font-medium">{row.customer}</span> },
   { id: "item", header: "Item", sort: (row) => row.item, cell: (row) => <span className="text-muted-foreground">{row.item}</span> },
   { id: "status", header: "Status", sort: (row) => row.status, cell: (row) => <Badge tone={tones[row.status]} dot>{row.status}</Badge> },
   { id: "total", header: "Total", numeric: true, sort: (row) => row.total, cell: (row) => money(row.total) },
@@ -103,13 +105,11 @@ export function DashboardOverview({ workspace = "Marlow Kitchen", stats = defaul
           </Button>
         </header>
         <div className="mx-auto grid w-full max-w-6xl gap-4 p-4 sm:p-5 lg:grid-cols-3">
-          <div className="grid grid-cols-2 gap-4 lg:col-span-3 lg:grid-cols-4">
+          <StatGroup className="lg:col-span-3">
             {stats.map((stat) => (
-              <Card key={stat.label} className="p-4">
-                <Stat label={stat.label} value={stat.value} change={stat.change} lowerIsBetter={stat.lowerIsBetter} chart={<Sparkline data={stat.trend} variant="line" height={32} label={`${stat.label} trend`} />} />
-              </Card>
+              <Stat key={stat.label} label={stat.label} value={stat.value} change={stat.change} lowerIsBetter={stat.lowerIsBetter} chart={<Sparkline data={stat.trend} variant="line" height={32} label={`${stat.label} trend`} />} />
             ))}
-          </div>
+          </StatGroup>
           <Card className="min-w-0 lg:col-span-2">
             <CardHeader>
               <CardTitle>Revenue</CardTitle>

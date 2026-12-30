@@ -19,7 +19,7 @@ export function ListItem({ className, media, title, description, trailing, rende
     props: {
       "data-slot": "list-item",
       className: cn(
-        "flex w-full items-center gap-3 px-4 py-3 text-start text-sm",
+        "flex w-full items-center gap-3.5 px-[var(--pad,1.25rem)] py-3.5 text-start text-sm",
         render && "cursor-default transition-colors outline-none hover:bg-foreground/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
         className,
       ),
@@ -40,5 +40,5 @@ export function ListItem({ className, media, title, description, trailing, rende
 
 /** Rows on one surface with hairlines between them. */
 export function List({ className, ...props }: ComponentProps<"div">) {
-  return <div data-slot="list" className={cn("w-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm [&>*:not(:first-child)]:border-t [&>*]:border-border", className)} {...props} />;
+  return <div data-slot="list" className={cn("w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs [&>*:not(:first-child)]:border-t [&>*]:border-border", className)} {...props} />;
 }

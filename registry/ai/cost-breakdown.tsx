@@ -24,7 +24,7 @@ export function CostBreakdown({ items, currency = "USD", className, ...props }: 
           <span>{i.label}</span>
           <span className="h-1.5 rounded-full bg-tray">
             <span
-              className="block h-full rounded-full bg-brand"
+              className="block h-full rounded-full bg-control"
               style={{ width: (sum ? (100 * i.amount) / sum : 0) + "%" }}
             />
           </span>

@@ -16,10 +16,10 @@ export function Checkbox({ className, children, description, ...props }: Checkbo
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer relative grid size-4 shrink-0 place-items-center rounded-[5px] border border-foreground/22 bg-card text-brand-foreground shadow-xs",
+        "peer relative grid size-4 shrink-0 place-items-center rounded-[4.5px] border border-foreground/22 bg-card text-control-foreground shadow-xs",
         "transition-[background-color,border-color,scale] duration-150 ease-out hover:border-foreground/38 active:scale-92",
         "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        "data-checked:border-transparent data-checked:bg-brand data-indeterminate:border-transparent data-indeterminate:bg-brand",
+        "data-checked:border-transparent data-checked:bg-control data-indeterminate:border-transparent data-indeterminate:bg-control",
         "data-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50",
         "after:absolute after:-inset-2",
         className,

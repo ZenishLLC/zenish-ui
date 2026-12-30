@@ -43,9 +43,9 @@ export function Poll({ question, options, value, defaultValue = null, onVote, cl
                 setInner(next);
                 onVote?.(next);
               }}
-              className={cn("relative flex h-10 cursor-default items-center overflow-hidden rounded-xl border px-3.5 text-start text-sm transition-[border-color,scale] duration-200 ease-out outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring not-disabled:active:scale-[0.985]", on ? "border-brand/45" : "border-border bg-card hover:not-disabled:border-foreground/22")}
+              className={cn("relative flex h-10 cursor-default items-center overflow-hidden rounded-xl border px-3.5 text-start text-sm transition-[border-color,scale] duration-200 ease-out outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring not-disabled:active:scale-[0.985]", on ? "border-foreground/45" : "border-border bg-card hover:not-disabled:border-foreground/22")}
             >
-              <span aria-hidden className={cn("absolute inset-0 origin-left transition-transform duration-700 ease-out rtl:origin-right", on ? "bg-brand/13" : "bg-foreground/6")} style={{ transform: `scaleX(${shown ? share : 0})` }} />
+              <span aria-hidden className={cn("absolute inset-0 origin-left transition-transform duration-700 ease-out rtl:origin-right", on ? "bg-foreground/8" : "bg-foreground/6")} style={{ transform: `scaleX(${shown ? share : 0})` }} />
               <span className={cn("relative flex min-w-0 flex-1 items-center gap-2", shown && counts[i] === top && "font-medium")}>
                 <span className="truncate">{option.label}</span>
                 {on ? <CheckIcon aria-hidden className="size-4 shrink-0 text-brand" /> : null}

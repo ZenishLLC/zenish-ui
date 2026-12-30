@@ -160,7 +160,7 @@ export function DomainSetup({
                 aria-pressed={active}
                 onClick={() => { setActiveHost(entry.hostname); setVerifyError(false); }}
                 className={cn(
-                  "flex flex-col gap-1.5 rounded-[14px] border p-3.5 text-start transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
+                  "flex flex-col gap-1.5 rounded-[calc(var(--radius-2xl)-4px)] border p-3.5 text-start transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
                   active ? "border-brand bg-card shadow-xs" : "border-border bg-card/70 hover:bg-card",
                 )}
               >

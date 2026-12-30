@@ -93,7 +93,7 @@ export function TreeView({ nodes, defaultExpanded = [], value, defaultValue = nu
               choose(node);
             }}
             onKeyDown={(event) => onKeyDown(event, row)}
-            className="relative flex h-7 cursor-default items-center gap-1.5 rounded-md pe-2 transition-[background-color,opacity,translate] duration-150 ease-out outline-none select-none hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-selected:bg-brand/10 aria-selected:text-brand starting:-translate-y-1 starting:opacity-0"
+            className="relative flex h-7 cursor-default items-center gap-1.5 rounded-md pe-2 transition-[background-color,opacity,translate] duration-150 ease-out outline-none select-none hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-selected:bg-foreground/7 aria-selected:text-foreground starting:-translate-y-1 starting:opacity-0"
             style={{ paddingInlineStart: depth * 16 + 4 }}
           >
             {Array.from({ length: depth }, (_, i) => (

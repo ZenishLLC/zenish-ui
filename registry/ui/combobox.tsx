@@ -83,7 +83,7 @@ export function MultiCombobox({ options, value, defaultValue, onValueChange, pla
             {(chosen: ComboboxOption[]) => (
               <>
                 {chosen.map((option) => (
-                  <ComboboxPrimitive.Chip key={option.value} className="flex h-6 max-w-full cursor-default items-center gap-1 rounded-[7px] bg-foreground/7 ps-2 pe-0.5 text-[13px] outline-none focus-within:bg-brand/12 data-highlighted:bg-brand/12">
+                  <ComboboxPrimitive.Chip key={option.value} className="flex h-6 max-w-full cursor-default items-center gap-1 rounded-[6px] bg-foreground/7 ps-2 pe-0.5 text-[13px] outline-none focus-within:bg-foreground/9 data-highlighted:bg-foreground/9">
                     <span className="truncate">{option.label}</span>
                     <ComboboxPrimitive.ChipRemove aria-label={`Remove ${option.label}`} className={cn(control, "size-5")}>
                       <XIcon className="size-3!" />

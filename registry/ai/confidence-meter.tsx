@@ -15,7 +15,7 @@ export function ConfidenceMeter({ score, reason, className, ...props }: Confiden
         {Array.from({ length: 40 }, (_, i) => (
           <span
             key={i}
-            className={cn("h-5 flex-1 rounded-xs", i < Math.round(percent * 0.4) ? "bg-brand" : "bg-foreground/10")}
+            className={cn("h-5 flex-1 rounded-xs", i < Math.round(percent * 0.4) ? "bg-control" : "bg-foreground/10")}
           />
         ))}
       </div>

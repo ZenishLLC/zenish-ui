@@ -4,7 +4,7 @@ import { Progress as ProgressPrimitive } from "@base-ui/react/progress";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const tones = { ink: "bg-foreground", brand: "bg-brand", success: "bg-success", warning: "bg-chart-3", destructive: "bg-destructive" };
+const tones = { ink: "bg-control", brand: "bg-brand", success: "bg-success", warning: "bg-chart-3", destructive: "bg-destructive" };
 
 export type ProgressProps = Omit<ComponentProps<typeof ProgressPrimitive.Root>, "children"> & {
   /** `null` shows an indeterminate bar. */
@@ -16,7 +16,7 @@ export type ProgressProps = Omit<ComponentProps<typeof ProgressPrimitive.Root>, 
   size?: "sm" | "md";
 };
 
-export function Progress({ className, value, label, valueLabel, tone = "brand", size = "md", ...props }: ProgressProps) {
+export function Progress({ className, value, label, valueLabel, tone = "ink", size = "md", ...props }: ProgressProps) {
   return (
     <ProgressPrimitive.Root data-slot="progress" value={value} className={cn("flex w-full flex-col gap-2", className)} {...props}>
       {label || valueLabel ? (
@@ -29,7 +29,7 @@ export function Progress({ className, value, label, valueLabel, tone = "brand", 
           )}
         </div>
       ) : null}
-      <ProgressPrimitive.Track className={cn("overflow-hidden rounded-full bg-foreground/9", size === "sm" ? "h-1" : "h-1.5")}>
+      <ProgressPrimitive.Track className={cn("overflow-hidden rounded-full bg-foreground/9", size === "sm" ? "h-[3px]" : "h-1")}>
         <ProgressPrimitive.Indicator
           className={cn(
             "h-full rounded-full transition-[width] duration-500 ease-out",

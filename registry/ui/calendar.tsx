@@ -136,7 +136,7 @@ export function Calendar({ className, mode = "single", value, defaultValue, onVa
                         key={isoDay(date)}
                         className={cn(
                           "h-9 w-9 p-0",
-                          (between || (end && !sameDay(from, end) && (isStart || isEnd))) && "bg-[linear-gradient(var(--fill),var(--fill))] bg-[length:100%_32px] bg-center bg-no-repeat [--fill:color-mix(in_oklab,var(--brand)_11%,transparent)]",
+                          (between || (end && !sameDay(from, end) && (isStart || isEnd))) && "bg-[linear-gradient(var(--fill),var(--fill))] bg-[length:100%_32px] bg-center bg-no-repeat [--fill:color-mix(in_oklab,var(--foreground)_6%,transparent)]",
                           isStart && "rounded-s-lg",
                           isEnd && "rounded-e-lg",
                         )}
@@ -155,8 +155,8 @@ export function Calendar({ className, mode = "single", value, defaultValue, onVa
                           className={cn(
                             "relative mx-auto grid size-8 cursor-default place-items-center rounded-lg tabular-nums transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring active:scale-94 disabled:pointer-events-none disabled:text-muted-foreground/60 disabled:line-through",
                             outside && "text-muted-foreground",
-                            sameDay(date, today) && "font-semibold text-brand after:absolute after:bottom-1 after:size-1 after:rounded-full after:bg-current",
-                            picked && "bg-brand text-brand-foreground hover:bg-brand",
+                            sameDay(date, today) && "font-semibold after:absolute after:bottom-1 after:size-1 after:rounded-full after:bg-current",
+                            picked && "bg-control text-control-foreground hover:bg-control",
                           )}
                         >
                           {date.getDate()}

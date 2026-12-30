@@ -27,8 +27,8 @@ export function Slider<V extends Value = number>({ className, label, formatValue
         </div>
       ) : null}
       <SliderPrimitive.Control className="group/slider flex h-5 w-full touch-none items-center select-none">
-        <SliderPrimitive.Track className="h-1.5 w-full rounded-full bg-foreground/10 transition-[height] duration-200 ease-out group-hover/slider:h-2">
-          <SliderPrimitive.Indicator className="rounded-full bg-brand" />
+        <SliderPrimitive.Track className="h-1 w-full rounded-full bg-foreground/12 transition-[height] duration-200 ease-out group-hover/slider:h-1.5">
+          <SliderPrimitive.Indicator className="rounded-full bg-control" />
           {Array.from({ length: thumbs }, (_, index) => (
             <SliderPrimitive.Thumb
               key={index}

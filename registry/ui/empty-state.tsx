@@ -14,12 +14,8 @@ export function EmptyState({ className, icon, title, description, action, ...pro
   return (
     <div data-slot="empty-state" className={cn("flex w-full flex-col items-center px-6 py-10 text-center", className)} {...props}>
       {icon ? (
-        <div className="relative mb-5 h-14 w-20" aria-hidden>
-          <span className="absolute start-1 top-2 size-10 -rotate-10 rounded-xl border border-border bg-card shadow-xs" />
-          <span className="absolute end-1 top-2 size-10 rotate-10 rounded-xl border border-border bg-card shadow-xs" />
-          <span className="absolute start-1/2 top-0 grid size-12 -translate-x-1/2 place-items-center rounded-2xl border border-border bg-card text-muted-foreground shadow-md rtl:translate-x-1/2 [&_svg]:size-5">
-            {icon}
-          </span>
+        <div className="mb-3.5 text-muted-foreground/70 [&_svg]:size-6 [&_svg]:stroke-[1.5]" aria-hidden>
+          {icon}
         </div>
       ) : null}
       <p className="text-sm font-medium text-balance">{title}</p>

@@ -38,7 +38,7 @@ export function Avatar({ className, name, src, size = "md", shape = "circle", st
       <AvatarPrimitive.Fallback
         aria-hidden
         className={cn(
-          "grid size-full place-items-center bg-[color-mix(in_oklab,var(--tint)_20%,var(--card))] text-[color-mix(in_oklab,var(--tint)_38%,var(--foreground))]",
+          "grid size-full place-items-center bg-[color-mix(in_oklab,var(--tint)_13%,var(--card))] text-[color-mix(in_oklab,var(--tint)_30%,var(--foreground))]",
           round,
         )}
       >

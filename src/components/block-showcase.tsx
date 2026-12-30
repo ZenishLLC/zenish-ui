@@ -37,10 +37,10 @@ export function BlockShowcase({ items }: { items: Shown[] }) {
       </TabsList>
       {items.map((item) => (
         <TabsPanel key={item.name} value={item.name} keepMounted className="rounded-3xl border border-border bg-card p-1.5 shadow-lg data-hidden:hidden">
-          <div className="h-[620px] overflow-hidden rounded-[18px] bg-tray sm:h-[720px]">
+          <div className="h-[620px] overflow-hidden rounded-[calc(var(--radius-3xl)-7px)] bg-tray sm:h-[720px]">
             {near && seen.includes(item.name) ? <iframe src={asset(`/preview/${item.name}/`)} title={`${item.title}, live`} className="size-full border-0" /> : null}
           </div>
-          <Link href={itemHref(item.name)} className="group/more mt-1 flex items-center justify-between gap-4 rounded-[18px] px-3.5 py-2.5 text-[13px] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+          <Link href={itemHref(item.name)} className="group/more mt-1 flex items-center justify-between gap-4 rounded-[calc(var(--radius-3xl)-7px)] px-3.5 py-2.5 text-[13px] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
             <span className="min-w-0">
               <span className="font-medium">{item.title}</span> <span className="text-muted-foreground max-sm:hidden">{item.description}</span>
             </span>

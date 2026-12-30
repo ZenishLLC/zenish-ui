@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useChartSize } from "@/hooks/use-chart-size";
 import {
+  estimateYAxisWidth,
   formatAxisTick,
   getSeriesColor,
   mixColor,
@@ -42,7 +43,7 @@ export function ChartFrame({
   empty = false,
   emptyMessage = "No data to display.",
   legend,
-  legendPosition = "bottom",
+  legendPosition = "top",
   className,
   children,
   ...props
@@ -53,7 +54,7 @@ export function ChartFrame({
     <figure
       data-slot="chart"
       aria-label={label}
-      className={cn("relative flex w-full min-w-0 flex-col gap-2.5", className)}
+      className={cn("relative flex w-full min-w-0 flex-col gap-3", className)}
       {...props}
     >
       {summary ? <figcaption className="sr-only">{summary}</figcaption> : null}
@@ -134,7 +135,7 @@ export function ChartLegend({ series, hoveredSeries, onHoverSeries, className }:
               dimmed && "opacity-40",
             )}
           >
-            <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden />
+            <span className="size-2 shrink-0 rounded-[2.5px]" style={{ backgroundColor: color }} aria-hidden />
             <span className="text-muted-foreground">{item.label}</span>
           </button>
         );
@@ -171,22 +172,22 @@ export function ChartTooltip({ open, x, y = 10, containerWidth, title, entries, 
     <div
       data-slot="chart-tooltip"
       role="presentation"
-      className="pointer-events-none absolute z-20 min-w-36 max-w-52 rounded-xl border border-border bg-popover/95 px-2.5 py-2 text-xs text-popover-foreground shadow-md backdrop-blur-xs transition-[left,top,opacity] duration-100 ease-out"
+      className="pointer-events-none absolute z-20 min-w-36 max-w-52 rounded-lg border border-border bg-popover px-3 py-2.5 text-xs text-popover-foreground shadow-lg transition-[left,top,opacity] duration-100 ease-out"
       style={{
         top: Math.max(6, y),
         left: clampedX,
         transform: placeLeft ? "translateX(calc(-100% - 10px))" : "translateX(10px)",
       }}
     >
-      <div className="mb-1.5 border-b border-border pb-1 font-medium text-foreground">{title}</div>
+      <div className="mb-1.5 text-muted-foreground">{title}</div>
       <div className="flex flex-col gap-1">
         {entries.map((entry) => (
           <div
             key={entry.key}
             className={cn("flex items-center justify-between gap-3 tabular-nums", entry.dimmed && "opacity-45")}
           >
-            <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
-              <span className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: entry.color }} aria-hidden />
+            <span className="flex min-w-0 items-center gap-1.5 text-foreground/80">
+              <span className="size-2 shrink-0 rounded-[2.5px]" style={{ backgroundColor: entry.color }} aria-hidden />
               <span className="truncate">{entry.label}</span>
             </span>
             <span className="font-medium text-foreground">{entry.value}</span>
@@ -243,16 +244,18 @@ export type ChartAxisYProps = {
   x?: number;
 };
 
-export function ChartAxisY({ ticks, format = "number", x = -8 }: ChartAxisYProps) {
+/** Labels start at the chart's left edge, in line with the heading above it. */
+export function ChartAxisY({ ticks, format = "number", x }: ChartAxisYProps) {
+  const start = x ?? -estimateYAxisWidth(ticks.map((tick) => tick.value), format);
   return (
     <g data-slot="chart-axis-y" aria-hidden="true">
       {ticks.map((tick, i) => (
         <text
           key={i}
-          x={x}
+          x={start}
           y={tick.pos}
           dy="0.32em"
-          textAnchor="end"
+          textAnchor="start"
           fontSize={11}
           fill="var(--muted-foreground)"
           style={{ fontVariantNumeric: "tabular-nums" }}
@@ -305,10 +308,10 @@ export function ChartCrosshair({ x, height, points = [] }: ChartCrosshairProps) 
           key={i}
           cx={x}
           cy={pt.y}
-          r={4}
+          r={3.75}
           fill={pt.color}
           stroke="var(--card)"
-          strokeWidth={2}
+          strokeWidth={1.75}
           opacity={pt.dimmed ? 0.35 : 1}
         />
       ))}
@@ -337,8 +340,8 @@ export function ChartPatternDefs({ idPrefix, series, vertical = true }: ChartPat
               x2={vertical ? "0" : "1"}
               y2={vertical ? "1" : "0"}
             >
-              <stop offset="0%" stopColor={color} stopOpacity={0.34} />
-              <stop offset="92%" stopColor={color} stopOpacity={0.02} />
+              <stop offset="0%" stopColor={color} stopOpacity={0.16} />
+              <stop offset="100%" stopColor={color} stopOpacity={0.05} />
             </linearGradient>
 
             <linearGradient

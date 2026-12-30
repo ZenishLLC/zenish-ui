@@ -6,7 +6,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const toggle =
-  "inline-flex h-8 min-w-8 cursor-default items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring active:scale-96 data-disabled:pointer-events-none data-disabled:opacity-45 data-pressed:bg-brand/11 data-pressed:text-brand [&_svg]:size-4";
+  "inline-flex h-8 min-w-8 cursor-default items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring active:scale-96 data-disabled:pointer-events-none data-disabled:opacity-45 data-pressed:bg-foreground/9 data-pressed:text-foreground [&_svg]:size-4";
 
 /** One on or off button, such as Bold. */
 export function Toggle({ className, ...props }: ComponentProps<typeof TogglePrimitive>) {

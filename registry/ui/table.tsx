@@ -30,7 +30,7 @@ export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
 export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
   return (
     <tbody
-      className={cn("[&_tr]:border-b [&_tr]:border-border/70 [&_tr]:transition-colors [&_tr:hover]:bg-foreground/[0.025] [&_tr:last-child]:border-0 [&_tr[data-selected]]:bg-brand/6", className)}
+      className={cn("[&_tr]:border-b [&_tr]:border-border/70 [&_tr]:transition-colors [&_tr:hover]:bg-foreground/[0.025] [&_tr:last-child]:border-0 [&_tr[data-selected]]:bg-foreground/[0.04]", className)}
       {...props}
     />
   );
@@ -42,13 +42,13 @@ export function TableRow({ selected, ...props }: ComponentProps<"tr"> & { select
 
 export function TableHead({ className, numeric, ...props }: ComponentProps<"th"> & { numeric?: boolean }) {
   return (
-    <th scope="col" className={cn("h-9 px-3 text-xs font-medium whitespace-nowrap text-muted-foreground first:ps-4 last:pe-4", numeric ? "text-end" : "text-start", className)} {...props} />
+    <th scope="col" className={cn("h-9 px-3 text-xs font-medium whitespace-nowrap text-muted-foreground first:ps-[var(--pad,1rem)] last:pe-[var(--pad,1rem)]", numeric ? "text-end" : "text-start", className)} {...props} />
   );
 }
 
 /** `numeric` aligns digits so columns can be compared by eye. */
 export function TableCell({ className, numeric, ...props }: ComponentProps<"td"> & { numeric?: boolean }) {
-  return <td className={cn("h-11 px-3 whitespace-nowrap first:ps-4 last:pe-4", numeric && "text-end tabular-nums", className)} {...props} />;
+  return <td className={cn("h-11 px-3 whitespace-nowrap first:ps-[var(--pad,1rem)] last:pe-[var(--pad,1rem)]", numeric && "text-end tabular-nums", className)} {...props} />;
 }
 
 export function TableCaption({ className, ...props }: ComponentProps<"caption">) {

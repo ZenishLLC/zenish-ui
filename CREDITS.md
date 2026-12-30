@@ -18,7 +18,7 @@ Zenish UI is original work under the [MIT license](LICENSE). It builds on these 
 
 ## On the site
 
-The site uses the [Inter](https://rsms.me/inter/) and [Geist Mono](https://vercel.com/font) typefaces, both under the SIL Open Font License 1.1.
+The site uses the [Hanken Grotesk](https://hanken.co/products/hk-grotesk) and [Geist Mono](https://vercel.com/font) typefaces, both under the SIL Open Font License 1.1.
 
 ## In the examples
 

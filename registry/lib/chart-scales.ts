@@ -94,11 +94,16 @@ export function buildPointScale(labels: readonly string[], size: number, padding
     .padding(padding);
 }
 
-/** Returns clean ticks capped to avoid crowding on narrow viewports. */
+/** Returns a few clean ticks. Both ends of the scale get one whenever a round step allows it. */
 export function getSmartLinearTicks(scale: ScaleLinear<number, number>, maxTicks = 5): number[] {
+  const [low = 0, high = 0] = scale.domain();
+  const near = (a = NaN, b = NaN) => Math.abs(a - b) < Math.abs(high - low) * 1e-6;
+  for (let count = Math.max(2, maxTicks); count > 0; count--) {
+    const ticks = scale.ticks(count);
+    if (ticks.length > 1 && ticks.length <= maxTicks + 1 && near(ticks[0], low) && near(ticks.at(-1), high)) return ticks;
+  }
   const ticks = scale.ticks(Math.max(2, maxTicks));
-  if (ticks.length <= maxTicks + 1) return ticks;
-  const step = Math.ceil(ticks.length / maxTicks);
+  const step = Math.ceil(ticks.length / (maxTicks + 1));
   return ticks.filter((_, i) => i % step === 0);
 }
 

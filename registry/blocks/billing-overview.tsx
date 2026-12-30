@@ -231,7 +231,7 @@ export function BillingOverview({
             <CardTitle>Payment method</CardTitle>
           </CardHeader>
           <div className="flex flex-1 flex-col gap-2">
-            <div className="flex items-center gap-3 rounded-[14px] border border-border bg-card p-3.5 shadow-xs">
+            <div className="flex items-center gap-3 rounded-[calc(var(--radius-2xl)-4px)] border border-border bg-card p-3.5 shadow-xs">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tray text-foreground">
                 <CreditCardIcon className="size-5" aria-hidden />
               </span>
@@ -243,7 +243,7 @@ export function BillingOverview({
                 Edit
               </Button>
             </div>
-            <div className="grid grid-cols-2 gap-2 rounded-[14px] border border-border bg-card p-3.5 shadow-xs">
+            <div className="grid grid-cols-2 gap-2 rounded-[calc(var(--radius-2xl)-4px)] border border-border bg-card p-3.5 shadow-xs">
               <Stat label="Next estimate" value="$178.00" />
               <Stat label="Last 6 months" value="$1,064" />
             </div>

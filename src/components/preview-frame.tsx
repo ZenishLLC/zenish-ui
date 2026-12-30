@@ -30,7 +30,7 @@ export function PreviewFrame({ name, title, page }: { name: string; title: strin
           Full page <ExternalLinkIcon className="size-3.5" />
         </ButtonLink>
       </div>
-      <div className="overflow-hidden rounded-[14px] bg-tray">
+      <div className="overflow-hidden rounded-[calc(var(--radius-2xl)-5px)] bg-tray">
         {framed ? (
           <iframe key={name} src={asset(`/preview/${name}/`)} title={`${title} preview`} className="mx-auto block border-0 bg-background transition-[max-width] duration-400 ease-out" style={{ width: "100%", maxWidth: widths[size], height: page ? 760 : 440 }} />
         ) : (

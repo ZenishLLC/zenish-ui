@@ -27,7 +27,7 @@ export function EffortSlider({
           <GaugeIcon className="size-4" />
           Reasoning effort
         </span>
-        <span className="text-brand">{levels[index]?.label}</span>
+        <span className="text-foreground">{levels[index]?.label}</span>
       </div>
       <Slider.Root
         min={0}
@@ -38,7 +38,7 @@ export function EffortSlider({
       >
         <Slider.Control className="flex h-10 touch-none items-center">
           <Slider.Track className="relative h-1.5 w-full rounded-full bg-foreground/10">
-            <Slider.Indicator className="h-full rounded-full bg-brand" />
+            <Slider.Indicator className="h-full rounded-full bg-control" />
             <Slider.Thumb
               aria-label="Reasoning effort"
               getAriaValueText={(_, v) => levels[v]?.label ?? ""}

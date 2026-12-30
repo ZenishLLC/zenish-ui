@@ -35,7 +35,7 @@ export function RangeHistogram({ counts, min, max, step = 1, value, defaultValue
     <div data-slot="range-histogram" className={cn("w-full", className)}>
       <div aria-hidden className="flex h-20 items-end gap-0.5 px-2">
         {counts.map((count, i) => (
-          <span key={i} className={cn("flex-1 rounded-t-[3px] transition-colors duration-200", inside(i) ? "bg-brand" : "bg-foreground/14")} style={{ height: `${Math.max(3, (count / top) * 100)}%` }} />
+          <span key={i} className={cn("flex-1 rounded-t-[3px] transition-colors duration-200", inside(i) ? "bg-control" : "bg-foreground/14")} style={{ height: `${Math.max(3, (count / top) * 100)}%` }} />
         ))}
       </div>
       <Slider<readonly number[]>

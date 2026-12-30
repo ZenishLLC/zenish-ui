@@ -20,7 +20,7 @@ export function AgentProgress({ stages, completed, elapsed, className, ...props 
             key={s}
             className={cn(
               "h-1.5 flex-1 rounded-full",
-              i < completed ? "bg-primary" : i === completed ? "animate-breathe bg-brand" : "bg-foreground/10",
+              i < completed ? "bg-primary" : i === completed ? "animate-breathe bg-control" : "bg-foreground/10",
             )}
           />
         ))}

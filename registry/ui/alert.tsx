@@ -3,14 +3,14 @@ import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon } from "l
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const alert = cva("flex w-full items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm", {
+const alert = cva("flex w-full items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm shadow-xs", {
   variants: {
     tone: {
       neutral: "border-border bg-card [--mark:var(--muted-foreground)]",
-      info: "border-brand/20 bg-[color-mix(in_oklab,var(--mark)_6%,var(--card))] [--mark:var(--brand)]",
-      success: "border-success/22 bg-[color-mix(in_oklab,var(--mark)_6%,var(--card))] [--mark:var(--success)]",
-      warning: "border-warning/25 bg-[color-mix(in_oklab,var(--mark)_6%,var(--card))] [--mark:var(--warning)]",
-      destructive: "border-destructive/22 bg-[color-mix(in_oklab,var(--mark)_6%,var(--card))] [--mark:var(--destructive)]",
+      info: "border-border bg-card [--mark:var(--brand)]",
+      success: "border-border bg-card [--mark:var(--success)]",
+      warning: "border-border bg-card [--mark:var(--warning)]",
+      destructive: "border-destructive/25 bg-[color-mix(in_oklab,var(--mark)_4%,var(--card))] [--mark:var(--destructive)]",
     },
   },
   defaultVariants: { tone: "neutral" },
@@ -35,7 +35,7 @@ export function Alert({ className, tone, title, icon, action, children, ...props
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2">
         <div className="min-w-48 flex-1">
           <p className="font-medium">{title}</p>
-          {children ? <div className="text-[13px] text-pretty text-foreground/75">{children}</div> : null}
+          {children ? <div className="text-[13px] text-pretty text-muted-foreground">{children}</div> : null}
         </div>
         {action}
       </div>

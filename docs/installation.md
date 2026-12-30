@@ -57,7 +57,7 @@ Add the class `dark` to the `<html>` element and every item switches. The [theme
 
 ## Fonts
 
-Items use whatever font your app sets. The examples on this site use Inter for text and Geist Mono for code.
+Items use whatever font your app sets. The examples on this site use Hanken Grotesk for text and Geist Mono for code.
 
 ## If something goes wrong
 

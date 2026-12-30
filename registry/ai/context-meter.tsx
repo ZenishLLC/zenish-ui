@@ -20,7 +20,7 @@ export function ContextMeter({ used, limit, className, ...props }: ContextMeterP
           r="15"
           pathLength={100}
           strokeDasharray={Math.min(percent, 100) + " 100"}
-          className={percent >= 90 ? "stroke-warning" : "stroke-brand"}
+          className={percent >= 90 ? "stroke-warning" : "stroke-control"}
         />
       </svg>
       <div>

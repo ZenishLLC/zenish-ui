@@ -19,15 +19,15 @@ export function Stepper({ className, steps, current, orientation = "horizontal",
         return (
           <li key={i} aria-current={state === "active" ? "step" : undefined} className={cn("relative flex", vertical ? "gap-3 pb-6 last:pb-0" : "flex-1 flex-col items-center gap-2 text-center")}>
             {last ? null : (
-              <span aria-hidden className={cn("absolute overflow-hidden rounded-full bg-foreground/12", vertical ? "start-[11px] top-7 bottom-1 w-0.5" : "start-[calc(50%+18px)] end-[calc(-50%+18px)] top-[11px] h-0.5")}>
-                <span className={cn("absolute inset-0 origin-top-left bg-brand transition-transform duration-500 ease-out rtl:origin-top-right", state === "done" ? "scale-100" : vertical ? "scale-y-0" : "scale-x-0")} />
+              <span aria-hidden className={cn("absolute overflow-hidden rounded-full bg-foreground/12", vertical ? "start-[11.5px] top-7 bottom-1 w-px" : "start-[calc(50%+20px)] end-[calc(-50%+20px)] top-[11.5px] h-px")}>
+                <span className={cn("absolute inset-0 origin-top-left bg-control transition-transform duration-500 ease-out rtl:origin-top-right", state === "done" ? "scale-100" : vertical ? "scale-y-0" : "scale-x-0")} />
               </span>
             )}
             <span
               className={cn(
                 "grid size-6 shrink-0 place-items-center rounded-full text-xs font-medium tabular-nums transition-[background-color,color,box-shadow] duration-300 ease-out",
-                state === "done" && "bg-brand text-brand-foreground",
-                state === "active" && "bg-card text-brand shadow-[inset_0_0_0_1.5px_var(--brand),0_0_0_4px_color-mix(in_oklab,var(--brand)_14%,transparent)]",
+                state === "done" && "bg-control text-control-foreground",
+                state === "active" && "bg-card text-foreground shadow-[inset_0_0_0_1.5px_var(--control)]",
                 state === "next" && "bg-foreground/8 text-muted-foreground",
               )}
             >

@@ -45,9 +45,9 @@ export function QuestionCard({
           <label key={c} className="flex items-center gap-2">
             <Radio.Root
               value={c}
-              className="grid size-4 place-items-center rounded-full border border-foreground/30 data-checked:border-brand"
+              className="grid size-4 place-items-center rounded-full border border-foreground/30 data-checked:border-control"
             >
-              <Radio.Indicator className="size-2.5 rounded-full bg-brand" />
+              <Radio.Indicator className="size-2.5 rounded-full bg-control" />
             </Radio.Root>
             {c}
           </label>
