@@ -72,12 +72,12 @@ export function DataTable<Row>({ rows, columns, getId, getLabel = getId, searchT
     setPage(1);
   };
   return (
-    <div data-slot="data-table" className={cn("flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm", className)}>
+    <div data-slot="data-table" className={cn("flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs [--pad:1.25rem]", className)}>
       {searchText || toolbar || (picked.length > 0 && bulkActions) ? (
-        <div className="flex min-h-13 flex-wrap items-center gap-2 border-b border-border px-3 py-2">
+        <div className="flex min-h-13 flex-wrap items-center gap-2 border-b border-border px-(--pad) py-2.5">
           {picked.length > 0 && bulkActions ? (
             <>
-              <span className="ps-1 text-[13px] font-medium tabular-nums">{picked.length} selected</span>
+              <span className="text-[13px] font-medium tabular-nums">{picked.length} selected</span>
               {bulkActions(picked, () => select([]))}
             </>
           ) : searchText ? (
@@ -162,8 +162,8 @@ export function DataTable<Row>({ rows, columns, getId, getLabel = getId, searchT
       </Table>
       {!loading && shown.length === 0 ? (empty ?? <EmptyState icon={<SearchIcon />} title={query ? `Nothing matches “${query}”` : "Nothing here yet"} description={query ? "Try fewer or different words." : undefined} />) : null}
       {!loading && ordered.length > pageSize ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-3 py-2">
-          <span className="ps-1 text-xs text-muted-foreground tabular-nums" role="status">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-(--pad) py-2.5">
+          <span className="text-xs text-muted-foreground tabular-nums" role="status">
             {(at - 1) * pageSize + 1} to {Math.min(at * pageSize, ordered.length)} of {ordered.length.toLocaleString("en-US")}
           </span>
           <Pagination count={pages} page={at} onPageChange={setPage} />

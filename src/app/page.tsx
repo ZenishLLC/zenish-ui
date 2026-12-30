@@ -21,23 +21,23 @@ export const metadata = { alternates: { canonical: `${siteUrl}/` }, openGraph: {
 
 /** Column by column, so tall and short pieces interlock. */
 const wall = [
-  ["prompt-input", "area-chart", "date-picker", "timeline"],
-  ["tool-call", "calendar", "slider", "trace-waterfall"],
-  ["donut-chart", "approval-card", "number-ticker", "file-upload"],
+  ["prompt-input", "area-chart", "image-compare", "approval-card"],
+  ["tool-call", "calendar", "weather-card", "link-card"],
+  ["donut-chart", "agent-roster", "ticket", "number-ticker"],
 ];
 const heights: Record<string, string> = {
   "prompt-input": "h-56",
   "area-chart": "h-84",
-  "date-picker": "h-52",
-  timeline: "h-84",
+  "image-compare": "h-72",
+  "approval-card": "h-64",
   "tool-call": "h-60",
   calendar: "h-92",
-  slider: "h-56",
-  "trace-waterfall": "h-68",
-  "donut-chart": "h-92",
-  "approval-card": "h-56",
+  "weather-card": "h-68",
+  "link-card": "h-56",
+  "donut-chart": "h-80",
+  "agent-roster": "h-64",
+  ticket: "h-84",
   "number-ticker": "h-48",
-  "file-upload": "h-80",
 };
 const screens = [
   { name: "dashboard-overview", tab: "Dashboard" },
@@ -46,7 +46,7 @@ const screens = [
   { name: "kanban-board", tab: "Board" },
   { name: "week-calendar", tab: "Calendar" },
   { name: "inbox", tab: "Inbox" },
-  { name: "product-page", tab: "Store" },
+  { name: "product-grid", tab: "Store" },
 ].map((screen) => ({ ...screen, title: findItem(screen.name)!.title, description: findItem(screen.name)!.description }));
 const chartWall = ["sankey-chart", "candlestick-chart", "radar-chart", "calendar-heatmap", "dot-globe", "ridgeline-chart"];
 
@@ -78,7 +78,7 @@ function Intro({ title, children, className }: { title: string; children: ReactN
 
 function Piece({ name, className }: { name: string; className: string }) {
   return (
-    <div className="min-w-0 rounded-2xl bg-tray p-1 ring-1 ring-border/60 ring-inset">
+    <div className="min-w-0 rounded-2xl bg-tray p-1">
       <div className={cn("relative isolate grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden p-3", className)}>
         <Demo name={name} />
       </div>

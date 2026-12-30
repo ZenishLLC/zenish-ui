@@ -48,7 +48,7 @@ export function TableHead({ className, numeric, ...props }: ComponentProps<"th">
 
 /** `numeric` aligns digits so columns can be compared by eye. */
 export function TableCell({ className, numeric, ...props }: ComponentProps<"td"> & { numeric?: boolean }) {
-  return <td className={cn("h-11 px-3 whitespace-nowrap first:ps-[var(--pad,1rem)] last:pe-[var(--pad,1rem)]", numeric && "text-end tabular-nums", className)} {...props} />;
+  return <td className={cn("h-11 px-3 py-2 whitespace-nowrap first:ps-[var(--pad,1rem)] last:pe-[var(--pad,1rem)]", numeric && "text-end tabular-nums", className)} {...props} />;
 }
 
 export function TableCaption({ className, ...props }: ComponentProps<"caption">) {

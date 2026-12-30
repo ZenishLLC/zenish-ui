@@ -12,11 +12,11 @@ export function PageThumb({ name, title }: { name: string; title: string }) {
     if (!node) return;
     const near = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
-      setScale(node.clientWidth / 1180);
+      setScale(node.clientWidth / 1280);
       near.disconnect();
     }, { rootMargin: "200px" });
     near.observe(node);
-    const resize = new ResizeObserver(() => setScale((was) => (was ? node.clientWidth / 1180 : 0)));
+    const resize = new ResizeObserver(() => setScale((was) => (was ? node.clientWidth / 1280 : 0)));
     resize.observe(node);
     return () => {
       near.disconnect();
@@ -24,8 +24,8 @@ export function PageThumb({ name, title }: { name: string; title: string }) {
     };
   }, []);
   return (
-    <div ref={box} className="absolute inset-3 bottom-0 overflow-hidden rounded-t-xl border border-b-0 border-border bg-background shadow-sm" inert>
-      {scale ? <iframe src={asset(`/preview/${name}/`)} title={`${title} preview`} tabIndex={-1} className="h-[900px] w-[1180px] origin-top-left border-0" style={{ transform: `scale(${scale})` }} /> : null}
+    <div ref={box} className="absolute inset-0" inert>
+      {scale ? <iframe src={asset(`/preview/${name}/`)} title={`${title} preview`} tabIndex={-1} className="h-[880px] w-[1280px] origin-top-left border-0" style={{ transform: `scale(${scale})` }} /> : null}
     </div>
   );
 }

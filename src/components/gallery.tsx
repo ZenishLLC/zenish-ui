@@ -41,16 +41,16 @@ export function Gallery({ categories }: { categories: readonly string[] }) {
       </div>
       {shown.length === 0 ? <EmptyState className="py-24" icon={<SearchIcon />} title={`Nothing matches “${query}”`} description="Try a simpler word, such as table, chat or date." /> : null}
       {shown.map((category) => (
-        <section key={category.slug} id={category.slug} className={cn("scroll-mt-32", categories.length > 1 ? "pt-12" : "pt-6")}>
+        <section key={category.slug} id={category.slug} className={cn("scroll-mt-32", categories.length > 1 ? "pt-14" : "pt-8")}>
           {categories.length > 1 ? (
             <>
               <h2 className="text-xl font-medium tracking-tight">{category.title}</h2>
-              <p className="mt-0.5 mb-5 text-muted-foreground">{category.description}</p>
+              <p className="mt-0.5 mb-6 text-muted-foreground">{category.description}</p>
             </>
           ) : (
             <h2 className="sr-only">{category.title}</h2>
           )}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={cn("grid gap-x-4 gap-y-9 sm:grid-cols-2", !category.items.every((item) => item.page) && "lg:grid-cols-3")}>
             {category.items.map((item) => (
               <GalleryCard key={item.name} item={item} category={category.slug} />
             ))}

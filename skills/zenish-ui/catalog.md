@@ -302,78 +302,78 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 
 ## App screens
 
-- **sign-in**: Centered sign-in card with passkey, SSO, email validation and remember state. Use it for signing in to an existing account.
-- **sign-in-split**: A sign-in form alongside a full-height illustrated route panel and metrics. Use it for a branded workspace entrance.
-- **sign-up**: Registration card with passkey, SSO, password strength meter and overview rail. Use it for creating an account with a name and email address.
-- **forgot-password**: Centered password recovery form with neutral confirmation and resend action. Use it for requesting a password reset link.
-- **verify-email**: Six-digit code verification with paste support, resend and email change. Use it for confirming an email address.
-- **two-factor-setup**: Scannable code, copyable setup key, six-digit challenge and recovery codes. Use it for enrolling an authenticator app.
-- **workspace-switcher**: Searchable organization list with roles, plans, invites and workspace creation. Use it for switching between team accounts.
-- **onboarding-checklist**: Grouped setup guide with live progress, time estimates and inline actions. Use it for tracking the first tasks in a new workspace.
-- **onboarding-flow**: Three-step workspace setup with slug preview, region, templates and review. Use it for reviewing a new workspace before confirming.
-- **import-wizard**: CSV column mapping, inline error fixes, duplicate handling and record preview. Use it for importing structured contacts from a spreadsheet.
-- **settings-page**: Side navigation, profile photo, locale, notification matrix, miniature theme previews and unsaved save bar. Use it for editing personal and workspace settings.
-- **notification-preferences**: Channel routing matrix, email digest cadence and quiet hours schedule. Use it for choosing how and when updates reach you.
-- **roles-permissions**: Editable role capability matrix with grouped scopes and custom role creation. Use it for configuring workspace capabilities.
-- **team-members**: Seat meter, searchable member directory, multi-email invite dialog and pending actions. Use it for managing team access and invitations.
-- **security-sessions**: Signed-in device inventory, bulk sign-out and recent authentication log. Use it for reviewing active sessions and sign-in history.
-- **danger-zone**: Archive export, ownership transfer, traffic pause and name-confirmed workspace deletion. Use it for managing irreversible workspace operations.
-- **api-keys**: Scoped credential manager with environment filter, rotation, one-time secret reveal and revocation. Use it for managing named server API credentials.
-- **webhooks**: Signed HTTPS endpoints with event subscriptions, test sends and recent delivery logs. Use it for managing outbound event destinations.
-- **domain-setup**: Custom domain cards, copyable CNAME/TXT/CAA records, DNS verification and HSTS toggle. Use it for connecting a custom hostname.
-- **billing-overview**: Plan card, usage meters, payment method, spend chart, invoices and plan switcher dialog. Use it for reviewing workspace costs and plan tiers.
-- **project-list**: Filterable project directory with table and card views, progress bars and creation dialog. Use it for tracking active client engagements.
-- **task-detail**: Editable title and description, subtasks progress, attachments, activity feed and properties rail. Use it for tracking an issue or production assignment.
-- **activity-feed**: Date-grouped event timeline with category, search and teammate filters. Use it for reviewing recent workspace activity.
-- **kanban-board**: Four-column sprint board with pointer drag slots, keyboard moves, WIP limits, filters and inline creation. Use it for organizing tasks across workflow stages.
-- **inbox**: Three-pane mail client with folders, search, bulk actions, attachments, replies and j/k navigation. Use it for triaging incoming conversations.
-- **comment-thread**: Threaded comments with nested replies, reactions, resolve toggle and @mentions. Use it for discussing a design or document.
-- **support-chat**: Floating support chat window and launcher bubble with quick topics and retry state. Use it for answering customer support requests.
-- **notification-center**: Date-grouped alerts with unread filters and inline approval actions. Use it for catching up on workspace updates.
-- **file-manager**: List and grid drive with folders, breadcrumb, multi-select, upload and details rail. Use it for organizing project files and versions.
-- **week-calendar**: Hourly time grid with side-by-side overlaps, all-day row, now line, popovers and phone day view. Use it for planning weekly team schedules.
-- **booking-picker**: Host summary, duration and time zone selectors, calendar slots, confirm step and success state. Use it for scheduling meetings and consultations.
-- **customer-profile**: Account KPIs, stakeholder directory, itemized orders, internal notes and timeline. Use it for reviewing a B2B client relationship.
-- **search-results**: Faceted workspace search with category counts, author filters and highlighted matches. Use it for searching across docs, issues, threads and files.
-- **product-page**: Multi-view product gallery, finish and size options, stock, delivery strip and details accordion. Use it for showcasing a physical product with variants.
-- **product-grid**: Illustrated storefront with category and price facets, active chips, sorting and quick add. Use it for browsing a catalog of goods.
-- **cart-drawer**: Slide-over bag with free-shipping meter, quantity controls, promo code and live totals. Use it for reviewing a shopping bag before checkout.
-- **order-summary**: Itemized order confirmation with shipping details, discounts, tax and total paid. Use it for confirming purchase items and totals.
-- **invoice**: Print-ready document invoice with studio header, line items, retainer credit and payment instructions. Use it for issuing a printable client invoice.
-- **checkout**: Multi-section checkout with address, delivery speed, demo payment fields and sticky order summary. Use it for completing an online or net-terms order.
-- **order-tracking**: Drawn parcel route map, copyable tracking reference, delivery timeline and package contents. Use it for following a shipment from dispatch to delivery.
-- **seat-map**: Zoned venue chart with stage arc, accessible seats, arrow-key navigation and ticket summary. Use it for choosing event or theatre seats.
-- **review-list**: Rating breakdown bars, star and photo filters, sorting, customer photos and helpful votes. Use it for reading verified customer feedback.
+- **sign-in**: A quiet sign-in form in one column, with passkey and single sign-on. Use it for signing in to an existing account.
+- **sign-in-split**: Sign-in beside a panel for a customer's words and a few figures. Use it for a sign-in page that also introduces the product.
+- **sign-up**: What people get on one side, a short form on the other. Use it for creating an account with a name and email address.
+- **forgot-password**: One field, and an answer that never reveals who has an account. Use it for asking for a password reset link.
+- **verify-email**: Six digits with paste support, plus resend and change address. Use it for confirming an email address.
+- **two-factor-setup**: Scan, enter the code and save recovery codes on one card. Use it for adding an authenticator app.
+- **workspace-switcher**: A searchable list with role and size, plus open invitations. Use it for moving between team accounts.
+- **onboarding-checklist**: First tasks with time estimates, and progress that stays in view. Use it for guiding people through a new account.
+- **onboarding-flow**: Three short steps with a review before anything is created. Use it for setting up a new workspace.
+- **import-wizard**: Match columns, fix the rows that need help, then import. Use it for bringing in contacts from a spreadsheet.
+- **settings-page**: Profile, language, notifications and appearance, with a save bar that appears on change. Use it for editing personal settings.
+- **notification-preferences**: What to hear about, where, and when to stay quiet. Use it for choosing how and when updates arrive.
+- **roles-permissions**: A grid of roles and what each one may do. Use it for deciding who can do what.
+- **team-members**: A searchable list with roles, invitations and open seats. Use it for managing who is on a team.
+- **security-sessions**: Every signed-in device with a way to sign it out, and recent activity. Use it for checking where an account is in use.
+- **danger-zone**: Download, hand over, pause and delete. Deleting asks for the name. Use it for actions that change or end a workspace.
+- **api-keys**: Create, rotate and revoke keys. A secret is shown once. Use it for letting servers sign in.
+- **webhooks**: Addresses to call, with delivery rate, recent calls and test sends. Use it for sending events to other systems.
+- **domain-setup**: Domains with the records to copy and a check that they work. Use it for connecting a custom web address.
+- **billing-overview**: Plan, usage, spending and invoices on one page. Use it for seeing what an account costs.
+- **project-list**: Projects with lead, status, progress and budget, as a table or cards. Use it for keeping track of client work.
+- **task-detail**: One task with steps, files, comments and its key facts beside it. Use it for working on a single task.
+- **activity-feed**: Who did what, grouped by day, with filters. Use it for catching up on a team's work.
+- **kanban-board**: Drag cards between columns, or move them from a menu with the keyboard. Use it for moving tasks through stages.
+- **inbox**: Folders, a list and a reading pane that scroll on their own, with J and K keys. Use it for reading and answering messages.
+- **comment-thread**: Replies, reactions, mentions and a way to resolve the thread. Use it for discussing a design or document.
+- **support-chat**: Common answers beside a chat window that can be put away. Use it for helping customers on a website.
+- **notification-center**: Updates grouped by day. Requests can be approved in place. Use it for catching up and approving.
+- **file-manager**: Folders and files as a list or pictures, with a preview and upload. Use it for keeping a project's files together.
+- **week-calendar**: A week by the hour with overlaps side by side. One day at a time on phones. Use it for planning a team's week.
+- **booking-picker**: Pick a day and time in your own time zone, then leave your details. Use it for booking calls and visits.
+- **customer-profile**: Key figures, orders, notes and people for one customer. Use it for knowing a customer before you call.
+- **search-results**: One list with matches marked, and filters by kind and age. Use it for searching across guides, questions and files.
+- **product-page**: Pictures that follow the chosen finish, sizes, delivery facts and details. Use it for selling one product.
+- **product-grid**: Large pictures with categories, price filter, sorting and one-tap add. Use it for browsing a shop.
+- **cart-drawer**: A side panel with pictures, quantities and how far to free shipping. Use it for checking a bag before paying.
+- **order-summary**: A thank you with what was bought, what was paid and what comes next. Use it for the page after a purchase.
+- **invoice**: A sheet that prints cleanly, led by the amount and the due date. Use it for billing a client.
+- **checkout**: Contact, address, delivery and payment beside the order. Use it for taking an order.
+- **order-tracking**: When it arrives, where it is now and a drawn map of the route. Use it for following a parcel.
+- **seat-map**: Seats grouped by price, with arrow-key movement and a running total. Use it for choosing seats for a show.
+- **review-list**: The average, a breakdown to filter by, and reviews with photos. Use it for reading what buyers think.
 
 ## Marketing sections
 
-- **hero-split**: An illustrated introduction with a single action. Use it for launching a creative service.
-- **hero-centered**: A type-led opening with a secondary link. Use it for introducing a product with a tour.
-- **hero-product**: An interactive production queue beneath a launch message. Use it for showing a workflow before sign-up.
+- **hero-split**: A headline and action beside a drawn scene of the product at work. Use it for launching a service.
+- **hero-centered**: A centered headline and sign-up form above a real piece of the product. Use it for introducing a product with one clear idea.
+- **hero-product**: A headline over a large, live view of the product. Use it for showing the product before sign-up.
 - **logo-cloud**: A responsive strip of typographic wordmarks. Use it for crediting partners and sponsors.
-- **feature-grid**: Six spotlight panels with compact illustrations. Use it for explaining product capabilities.
-- **feature-bento**: An asymmetric group of feature previews. Use it for giving one capability more space.
-- **feature-tabs**: Tabbed workflow examples with a sample record. Use it for walking through related tools.
-- **how-it-works**: A numbered sequence with concrete examples. Use it for outlining a short process.
-- **pricing-table**: Plans with switchable monthly and annual totals. Use it for selecting a subscription tier.
-- **pricing-calculator**: A seat estimate with annual and monthly billing. Use it for quoting a per-editor subscription.
-- **plan-comparison**: A compact feature matrix with labeled rows and columns. Use it for comparing three subscription levels.
+- **feature-grid**: Six features, each with a small drawing. Use it for explaining what a product does.
+- **feature-bento**: One large feature beside smaller ones, each showing the real thing. Use it for giving one feature more room.
+- **feature-tabs**: Steps that play by themselves until someone picks one. Use it for walking through a short process.
+- **how-it-works**: Three numbered steps, each with what you have at the end of it. Use it for explaining a short process.
+- **pricing-table**: Three plans with monthly and yearly prices. Use it for choosing a plan.
+- **pricing-calculator**: A large total that follows the number of seats. Use it for pricing by the person.
+- **plan-comparison**: Plans side by side, one line per feature. Use it for comparing plans in detail.
 - **faq-section**: An expandable list of customer questions. Use it for answering purchase and delivery questions.
 - **stats-band**: A ruled strip of publication figures. Use it for reporting a season’s output.
 - **testimonial-wall**: A responsive collection of attributed quotes. Use it for sharing customer stories.
 - **testimonial-spotlight**: A large pull quote paired with a print illustration. Use it for highlighting one customer’s experience.
-- **cta-section**: A compact call to action with supporting text. Use it for closing a product or campaign page.
+- **cta-section**: One dark panel with a last invitation. Use it for ending a page.
 - **site-header**: A compact navigation bar with a mobile menu. Use it for linking primary pages and a sign-in route.
-- **site-footer**: Grouped site links and a company signature. Use it for closing a site with product and policy links.
+- **site-footer**: Grouped links under the name and a short line. Use it for the end of every page.
 - **announcement-bar**: A dismissible notice with a destination link. Use it for announcing events and releases.
 - **cookie-consent**: Consent choices with optional analytics. Use it for collecting a visitor’s cookie preference.
 - **not-found**: An illustrated missing-page message with a return path. Use it for recovering from outdated links.
-- **newsletter-signup**: An email subscription form with a confirmation state. Use it for collecting newsletter subscriptions.
-- **contact-section**: A contact form with a project brief and inline validation. Use it for collecting project inquiries.
-- **waitlist**: An illustrated early access form with a confirmation message. Use it for collecting addresses before launch.
-- **blog-index**: A filterable journal with summaries and section labels. Use it for browsing a publication by topic.
-- **article-page**: A long-form reading layout with an illustrated plate. Use it for publishing a workshop guide.
-- **changelog**: A release timeline with version numbers and dates. Use it for publishing product updates.
-- **team-section**: An editorial team introduction and roster. Use it for introducing a small studio.
-- **careers-list**: Job openings with location and schedule details. Use it for recruiting for a team.
-- **integrations-grid**: Searchable app connections with independent switches. Use it for connecting tools to a workspace.
+- **newsletter-signup**: One line that asks for an email address. Use it for growing a mailing list.
+- **contact-section**: A short form beside other ways to get in touch. Use it for hearing from new customers.
+- **waitlist**: An early access form beside a drawing. Use it for collecting addresses before launch.
+- **blog-index**: Articles by topic with a one-line summary. Use it for browsing a journal.
+- **article-page**: A comfortable reading layout with room for a picture. Use it for publishing a guide.
+- **changelog**: Releases by date, with room for a picture and smaller changes. Use it for sharing what is new.
+- **team-section**: Names in large type with what each person looks after. Use it for introducing a small team.
+- **careers-list**: Open roles with place, hours and pay in columns. Use it for hiring.
+- **integrations-grid**: Apps to connect, with search and a switch for each. Use it for connecting other tools.
