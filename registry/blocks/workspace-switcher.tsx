@@ -1,9 +1,8 @@
 "use client";
 
-import { CheckIcon, PlusIcon, SearchIcon, UsersIcon } from "lucide-react";
-import { type ComponentProps, useMemo, useState } from "react";
+import { CheckIcon, PlusIcon, SearchIcon } from "lucide-react";
+import { type ComponentProps, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -13,103 +12,115 @@ import { Input, InputGroup } from "@/components/ui/input";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
 
-export type WorkspaceOption = {
-  name: string;
-  plan: string;
-  members: number;
-  role: string;
-  region: string;
-};
+export type WorkspaceOption = { name: string; plan: string; members: number; role: string };
+export type WorkspaceInvite = { name: string; invitedBy: string; role: string; members: number };
 
-export type WorkspaceSwitcherProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "workspaces" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type WorkspaceSwitcherProps = Omit<ComponentProps<"section">, "value" | "defaultValue"> & {
   heading?: string;
   accountEmail?: string;
   workspaces?: (string | WorkspaceOption)[];
+  invites?: WorkspaceInvite[];
   value?: string;
   defaultValue?: string;
   onValueChange?: (next: string) => void;
+  /** Creates the workspace. Leave out to hide the button. */
+  onCreate?: (name: string) => void | Promise<void>;
+  /** Answers an invitation. Leave out to show invitations without buttons. */
+  onInvite?: (invite: WorkspaceInvite, accepted: boolean) => void | Promise<void>;
 };
 
 const defaultWorkspaces: WorkspaceOption[] = [
-  { name: "Northwind Core", plan: "Enterprise", members: 38, role: "Owner", region: "us-west" },
-  { name: "Alder Systems", plan: "Scale", members: 14, role: "Admin", region: "us-west" },
-  { name: "Harborline Ops", plan: "Scale", members: 22, role: "Member", region: "eu-central" },
-  { name: "Solstice Studio", plan: "Starter", members: 6, role: "Admin", region: "us-west" },
-  { name: "Kestrel Sandbox", plan: "Free", members: 3, role: "Owner", region: "us-east" },
+  { name: "Northwind", plan: "Enterprise", members: 38, role: "Owner" },
+  { name: "Alder Systems", plan: "Scale", members: 14, role: "Admin" },
+  { name: "Harborline", plan: "Scale", members: 22, role: "Member" },
+  { name: "Solstice Studio", plan: "Starter", members: 6, role: "Admin" },
+  { name: "Kestrel Test", plan: "Free", members: 3, role: "Owner" },
 ];
-
-const initialInvites = [
-  { name: "Redwood Supply", invitedBy: "Elena Vasquez", role: "Editor", members: 11 },
-];
+const defaultInvites: WorkspaceInvite[] = [{ name: "Redwood Supply", invitedBy: "Elena Vasquez", role: "Editor", members: 11 }];
+const columns = "sm:grid-cols-[minmax(0,1fr)_6rem_4rem_1.25rem]";
 
 export function WorkspaceSwitcher({
   heading = "Choose a workspace",
   accountEmail = "maya@northwind.example",
-  workspaces: provided = defaultWorkspaces,
+  workspaces = defaultWorkspaces,
+  invites: invited = defaultInvites,
   value,
   defaultValue,
   onValueChange,
+  onCreate,
+  onInvite,
   className,
   ...rest
 }: WorkspaceSwitcherProps) {
-  const initialList = useMemo<WorkspaceOption[]>(
-    () =>
-      provided.map((w) =>
-        typeof w === "string" ? { name: w, plan: "Scale", members: 8, role: "Member", region: "us-west" } : w,
-      ),
-    [provided],
-  );
-
-  const [list, setList] = useState<WorkspaceOption[]>(initialList);
-  const [invites, setInvites] = useState(initialInvites);
-  const [current, change] = useAgentValue(value, defaultValue ?? initialList[0]?.name ?? "", onValueChange);
+  const [list, setList] = useState<WorkspaceOption[]>(() => workspaces.map((item) => (typeof item === "string" ? { name: item, plan: "Scale", members: 1, role: "Member" } : item)));
+  const [invites, setInvites] = useState(invited);
+  const [current, change] = useAgentValue(value, defaultValue ?? list[0]?.name ?? "", onValueChange);
   const [query, setQuery] = useState("");
-  const [createOpen, setCreateOpen] = useState(false);
+  const [creating, setCreating] = useState(false);
   const [newName, setNewName] = useState("");
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const matches = list.filter((item) => `${item.name} ${item.plan} ${item.role}`.toLowerCase().includes(query.trim().toLowerCase()));
 
-  const matches = list.filter((w) => `${w.name} ${w.plan} ${w.role}`.toLowerCase().includes(query.trim().toLowerCase()));
-
-  function acceptInvite(inv: (typeof initialInvites)[number]) {
-    setList((prev) => [...prev, { name: inv.name, plan: "Scale", members: inv.members + 1, role: inv.role, region: "us-west" }]);
-    setInvites((prev) => prev.filter((item) => item.name !== inv.name));
-    change(inv.name);
-    setNotice(`Joined ${inv.name}.`);
+  async function create() {
+    const name = newName.trim();
+    if (!name || busy) return;
+    setBusy("create");
+    setError("");
+    try {
+      await onCreate?.(name);
+      setList((prev) => [{ name, plan: "Free", members: 1, role: "Owner" }, ...prev]);
+      change(name);
+      setNewName("");
+      setCreating(false);
+      setNotice(`Created ${name}.`);
+    } catch {
+      setError("The workspace was not created. Try again in a minute.");
+    } finally {
+      setBusy("");
+    }
   }
 
-  function createWorkspace() {
-    const clean = newName.trim();
-    if (!clean) return;
-    setList((prev) => [{ name: clean, plan: "Starter", members: 1, role: "Owner", region: "us-west" }, ...prev]);
-    change(clean);
-    setNewName("");
-    setCreateOpen(false);
-    setNotice(`Created workspace ${clean}.`);
+  async function answer(invite: WorkspaceInvite, accepted: boolean) {
+    if (busy) return;
+    setBusy(`${invite.name}-${accepted}`);
+    setError("");
+    try {
+      await onInvite?.(invite, accepted);
+      setInvites((prev) => prev.filter((item) => item.name !== invite.name));
+      if (accepted) {
+        setList((prev) => [...prev, { name: invite.name, plan: "Scale", members: invite.members + 1, role: invite.role }]);
+        change(invite.name);
+      }
+      setNotice(accepted ? `Joined ${invite.name}.` : `Declined the invitation to ${invite.name}.`);
+    } catch {
+      setError(`Your answer to ${invite.name} was not saved. Try again.`);
+    } finally {
+      setBusy("");
+    }
   }
 
   return (
-    <section
-      data-slot="workspace-switcher"
-      className={cn(
-        "flex min-h-dvh w-full items-center justify-center bg-tray/55 px-4 py-10 text-sm [overflow-wrap:anywhere] sm:px-6",
-        className,
-      )}
-      {...rest}
-    >
+    <section data-slot="workspace-switcher" className={cn("grid min-h-dvh w-full place-items-center px-4 py-10 text-sm [overflow-wrap:anywhere] sm:px-6", className)} {...rest}>
       <p role="status" className="sr-only">{notice}</p>
+      <div className="w-full max-w-xl">
+        <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
+        <p className="mt-1 text-muted-foreground">You are signed in as {accountEmail}</p>
 
-      <div className="flex w-full max-w-xl flex-col gap-4">
-        <Card className="overflow-hidden">
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
-            <div>
-              <h1 className="text-lg font-medium tracking-tight">{heading}</h1>
-              <p className="mt-0.5 text-xs text-muted-foreground">Signed in as {accountEmail}</p>
-            </div>
-            <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-              <DialogTrigger render={<Button size="sm" variant="outline" />}>
+        <div className="mt-6 flex gap-2.5">
+          <InputGroup leading={<SearchIcon />} className="min-w-0 flex-1">
+            <Input type="search" aria-label="Find a workspace" placeholder="Find a workspace" value={query} onValueChange={setQuery} />
+          </InputGroup>
+          {onCreate ? (
+            <Dialog
+              open={creating}
+              onOpenChange={(open) => {
+                setCreating(open);
+                setError("");
+              }}
+            >
+              <DialogTrigger render={<Button variant="outline" />}>
                 <PlusIcon /> New workspace
               </DialogTrigger>
               <DialogContent className="max-w-sm">
@@ -117,124 +128,101 @@ export function WorkspaceSwitcher({
                   method="post"
                   onSubmit={(event) => {
                     event.preventDefault();
-                    createWorkspace();
+                    void create();
                   }}
                 >
                   <DialogHeader>
                     <DialogTitle>New workspace</DialogTitle>
-                    <DialogDescription>Create a separate billing and permissions boundary.</DialogDescription>
+                    <DialogDescription>It gets its own members, files and bill.</DialogDescription>
                   </DialogHeader>
                   <DialogBody>
-                    <Field label="Workspace name">
+                    <Field label="Workspace name" error={error}>
                       <Input autoFocus required placeholder="Birchwood Labs" value={newName} onValueChange={setNewName} />
                     </Field>
                   </DialogBody>
                   <DialogFooter>
-                    <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>Cancel</Button>
-                    <Button type="submit" disabled={!newName.trim()}>Create</Button>
+                    <Button variant="outline" onClick={() => setCreating(false)}>Cancel</Button>
+                    <Button type="submit" loading={busy === "create"} disabled={!newName.trim()}>Create workspace</Button>
                   </DialogFooter>
                 </form>
               </DialogContent>
             </Dialog>
-          </header>
+          ) : null}
+        </div>
 
-          <div className="border-b border-border bg-tray/40 px-5 py-3">
-            <InputGroup leading={<SearchIcon />}>
-              <Input
-                type="search"
-                aria-label="Find workspace"
-                placeholder="Search workspaces by name or role"
-                value={query}
-                onValueChange={setQuery}
-              />
-            </InputGroup>
-          </div>
-
+        <Card className="mt-4 overflow-hidden">
           {matches.length ? (
-            <ul className="divide-y divide-border">
-              {matches.map((w) => {
-                const active = w.name === current;
-                return (
-                  <li key={w.name}>
-                    <button
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        change(w.name);
-                        setNotice(`Switched to ${w.name}.`);
-                      }}
-                      className={cn(
-                        "flex w-full items-center gap-3.5 px-5 py-3.5 text-start transition-colors outline-none focus-visible:bg-accent",
-                        active ? "bg-brand/6" : "hover:bg-accent/60",
-                      )}
-                    >
-                      <Avatar name={w.name} size="md" shape="square" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="truncate font-medium">{w.name}</span>
-                          <Badge tone="outline" size="sm">{w.plan}</Badge>
-                        </div>
-                        <p className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-                          <span className="inline-flex items-center gap-1 tabular-nums">
-                            <UsersIcon className="size-3" aria-hidden /> {w.members}
+            <>
+              <div aria-hidden className={cn("hidden gap-x-4 border-b border-border px-(--pad) py-2.5 text-xs font-medium text-muted-foreground sm:grid", columns)}>
+                <span>Workspace</span>
+                <span>Your role</span>
+                <span className="text-end">People</span>
+              </div>
+              <ul className="divide-y divide-border">
+                {matches.map((item) => {
+                  const active = item.name === current;
+                  return (
+                    <li key={item.name}>
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          change(item.name);
+                          setNotice(`Switched to ${item.name}.`);
+                        }}
+                        className={cn(
+                          "grid w-full cursor-default grid-cols-[minmax(0,1fr)_auto_1.25rem] items-center gap-x-4 px-(--pad) py-3 text-start transition-colors outline-none hover:bg-foreground/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                          columns,
+                        )}
+                      >
+                        <span className="flex min-w-0 items-center gap-3">
+                          <Avatar name={item.name} shape="square" aria-hidden />
+                          <span className="min-w-0">
+                            <span className="block truncate font-medium">{item.name}</span>
+                            <span className="block text-[13px] text-muted-foreground">{item.plan}</span>
                           </span>
-                          <span>·</span>
-                          <span>{w.role}</span>
-                          <span>·</span>
-                          <span className="font-mono">{w.region}</span>
-                        </p>
-                      </div>
-                      {active ? (
-                        <Badge tone="brand">
-                          <CheckIcon className="size-3" aria-hidden /> Active
-                        </Badge>
-                      ) : (
-                        <span className="text-xs font-medium text-muted-foreground">Open</span>
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                        </span>
+                        <span className="text-[13px] text-muted-foreground">{item.role}</span>
+                        <span className="text-end text-[13px] text-muted-foreground tabular-nums max-sm:hidden">{item.members}<span className="sr-only"> people</span></span>
+                        <CheckIcon className={cn("size-4 justify-self-end", !active && "invisible")} />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
           ) : (
-            <EmptyState className="py-12" icon={<SearchIcon />} title="No matching workspaces" description="Try a shorter search term." />
+            <EmptyState title="No workspace by that name" description="Check the spelling, or ask a teammate to invite you." />
           )}
         </Card>
 
-        {/* Pending workspace invitations */}
         {invites.length ? (
-          <Card className="overflow-hidden">
-            <div className="border-b border-border bg-tray/60 px-5 py-2 text-xs font-medium text-muted-foreground">
-              Pending invitations
-            </div>
-            <ul className="divide-y divide-border">
-              {invites.map((inv) => (
-                <li key={inv.name} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <Avatar name={inv.name} size="sm" shape="square" />
-                    <div className="min-w-0">
-                      <p className="truncate font-medium">{inv.name}</p>
-                      <p className="text-xs text-muted-foreground">Invited by {inv.invitedBy} as {inv.role}</p>
+          <section className="mt-8" aria-label="Invitations">
+            <h2 className="mb-2.5 font-medium">Invitations</h2>
+            <Card>
+              <ul className="divide-y divide-border">
+                {invites.map((invite) => (
+                  <li key={invite.name} className="flex flex-wrap items-center justify-between gap-3 px-(--pad) py-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <Avatar name={invite.name} shape="square" />
+                      <div className="min-w-0">
+                        <p className="truncate font-medium">{invite.name}</p>
+                        <p className="text-[13px] text-muted-foreground">{invite.invitedBy} invited you as {invite.role.toLowerCase()}</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Button size="xs" onClick={() => acceptInvite(inv)}>Accept</Button>
-                    <Button
-                      size="xs"
-                      variant="ghost"
-                      onClick={() => {
-                        setInvites((prev) => prev.filter((i) => i.name !== inv.name));
-                        setNotice(`Declined invite to ${inv.name}.`);
-                      }}
-                    >
-                      Decline
-                    </Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Card>
+                    {onInvite ? (
+                      <div className="flex gap-1.5 max-sm:flex-row-reverse max-sm:ps-11">
+                        <Button variant="ghost" size="sm" loading={busy === `${invite.name}-false`} aria-label={`Decline ${invite.name}`} onClick={() => void answer(invite, false)}>Decline</Button>
+                        <Button variant="outline" size="sm" loading={busy === `${invite.name}-true`} aria-label={`Join ${invite.name}`} onClick={() => void answer(invite, true)}>Join</Button>
+                      </div>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </section>
         ) : null}
+        {error && !creating ? <p role="alert" className="mt-3 text-[13px] text-destructive">{error}</p> : null}
       </div>
     </section>
   );

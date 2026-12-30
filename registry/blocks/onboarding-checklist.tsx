@@ -1,11 +1,8 @@
 "use client";
 
-import { ArrowRightIcon, CheckCircle2Icon, ClockIcon, GlobeIcon, KeyIcon, ShieldCheckIcon, UsersIcon, WebhookIcon } from "lucide-react";
-import { type ComponentProps, useMemo, useState } from "react";
-import { Alert } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
+import { type ComponentProps, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { useAgentValue } from "@/hooks/use-agent-value";
@@ -13,157 +10,143 @@ import { cn } from "@/lib/utils";
 
 export type ChecklistStep = {
   title: string;
-  description: string;
-  group: "Foundations" | "Go live";
-  duration: string;
-  cta: string;
-  icon: typeof KeyIcon;
+  description?: string;
+  group?: string;
+  /** Rough time it takes. */
+  minutes?: number;
+  /** Button text. */
+  cta?: string;
 };
 
-export type OnboardingChecklistProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "tasks" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type OnboardingChecklistProps = Omit<ComponentProps<"section">, "value" | "defaultValue"> & {
   heading?: string;
-  workspace?: string;
-  tasks?: string[];
+  description?: string;
+  tasks?: (string | ChecklistStep)[];
+  /** Titles of the finished steps. */
   value?: string[];
   defaultValue?: string[];
   onValueChange?: (next: string[]) => void;
+  /** Opens a step. It is ticked off when this resolves. Leave out to hide the buttons. */
+  onStart?: (title: string) => void | Promise<void>;
 };
 
 const defaultSteps: ChecklistStep[] = [
-  { title: "Verify your organization domain", description: "Confirm DNS ownership so team sign-ins and outbound receipts use your domain.", group: "Foundations", duration: "2 min", cta: "Verify DNS", icon: GlobeIcon },
-  { title: "Create a server API key", description: "Generate a scoped test key and authenticate your first request.", group: "Foundations", duration: "1 min", cta: "Generate key", icon: KeyIcon },
-  { title: "Invite your core team", description: "Add engineers and finance reviewers with role-based permissions.", group: "Foundations", duration: "2 min", cta: "Invite team", icon: UsersIcon },
-  { title: "Register a webhook endpoint", description: "Receive signed invoice.paid and dispute.opened events over HTTPS.", group: "Go live", duration: "3 min", cta: "Add endpoint", icon: WebhookIcon },
-  { title: "Enable two-factor enforcement", description: "Require passkeys or TOTP authenticators before accessing live keys.", group: "Go live", duration: "1 min", cta: "Enable 2FA", icon: ShieldCheckIcon },
+  { title: "Add your company details", description: "They appear on every invoice you send.", group: "The basics", minutes: 2, cta: "Add details" },
+  { title: "Connect your bank", description: "So payments have somewhere to go.", group: "The basics", minutes: 3, cta: "Connect bank" },
+  { title: "Invite your team", description: "Bring in whoever sends or approves invoices.", group: "The basics", minutes: 2, cta: "Invite people" },
+  { title: "Send a test invoice", description: "It goes to your own inbox, so you see what customers see.", group: "Before you go live", minutes: 1, cta: "Send a test" },
+  { title: "Turn on two-factor sign-in", description: "Everyone who can move money will need it.", group: "Before you go live", minutes: 3, cta: "Turn on" },
 ];
 
 export function OnboardingChecklist({
-  heading = "Get started with Vesper Cloud",
-  workspace = "Vesper Cloud",
-  tasks,
+  heading = "Get ready to send your first invoice",
+  description = "Do these in any order. You can leave and come back.",
+  tasks = defaultSteps,
   value,
   defaultValue = [defaultSteps[0]!.title, defaultSteps[1]!.title],
   onValueChange,
+  onStart,
   className,
   ...rest
 }: OnboardingChecklistProps) {
-  const steps: ChecklistStep[] = useMemo(() => {
-    if (!tasks) return defaultSteps;
-    return tasks.map((title) => ({
-      title,
-      description: "Complete this step to finish configuring your workspace.",
-      group: "Foundations",
-      duration: "2 min",
-      cta: "Complete",
-      icon: CheckCircle2Icon,
-    }));
-  }, [tasks]);
-
   const [current, change] = useAgentValue(value, defaultValue, onValueChange);
   const [hideDone, setHideDone] = useState(false);
+  const [busy, setBusy] = useState("");
+  const [failed, setFailed] = useState("");
   const [notice, setNotice] = useState("");
+  const steps: ChecklistStep[] = tasks.map((task) => (typeof task === "string" ? { title: task } : task));
+  const isDone = (step: ChecklistStep) => current.includes(step.title);
+  const left = steps.filter((step) => !isDone(step));
+  const minutes = left.reduce((sum, step) => sum + (step.minutes ?? 0), 0);
+  const groups = [...new Set(steps.map((step) => step.group))];
 
-  const doneCount = steps.filter((s) => current.includes(s.title)).length;
-  const pct = steps.length ? Math.round((doneCount / steps.length) * 100) : 100;
-  const remainingMins = steps.filter((s) => !current.includes(s.title)).reduce((sum, s) => sum + parseInt(s.duration), 0);
-
-  function toggleTask(title: string, done: boolean) {
-    const next = done ? Array.from(new Set([...current, title])) : current.filter((item) => item !== title);
-    change(next);
-    setNotice(done ? `Completed ${title}.` : `Reopened ${title}.`);
+  function mark(title: string, done: boolean) {
+    change(done ? [...new Set([...current, title])] : current.filter((item) => item !== title));
+    setNotice(done ? `${title} is done.` : `${title} is open again.`);
   }
 
-  const groups = Array.from(new Set(steps.map((s) => s.group)));
+  async function start(title: string) {
+    if (busy) return;
+    setBusy(title);
+    setFailed("");
+    try {
+      await onStart?.(title);
+      mark(title, true);
+    } catch {
+      setFailed(title);
+    } finally {
+      setBusy("");
+    }
+  }
 
   return (
     <section
       data-slot="onboarding-checklist"
-      className={cn("mx-auto flex w-full max-w-3xl flex-col gap-5 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-8", className)}
+      className={cn("mx-auto grid w-full max-w-5xl gap-x-14 gap-y-8 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-10 lg:grid-cols-[17rem_minmax(0,1fr)]", className)}
       {...rest}
     >
       <p role="status" className="sr-only">{notice}</p>
+      <header className="self-start lg:sticky lg:top-10">
+        <h1 className="text-2xl/8 font-medium tracking-tight text-balance">{left.length ? heading : "You are all set"}</h1>
+        <p className="mt-2 text-pretty text-muted-foreground">{left.length ? description : "Every step is done. You can open this list again at any time."}</p>
+        <Progress
+          className="mt-6"
+          label={`${steps.length - left.length} of ${steps.length} done`}
+          valueLabel={minutes ? `About ${minutes} min left` : " "}
+          value={steps.length ? Math.round((1 - left.length / steps.length) * 100) : 100}
+        />
+        <div className="mt-5">
+          <Checkbox checked={hideDone} onCheckedChange={setHideDone}>Hide finished steps</Checkbox>
+        </div>
+      </header>
 
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-center gap-2">
-            <CardTitle className="text-xl tracking-tight">{heading}</CardTitle>
-            <Badge tone={pct === 100 ? "success" : "brand"}>{pct}% complete</Badge>
-          </div>
-          <CardDescription>
-            {workspace} · Complete these steps to prepare your workspace for live production traffic.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          <Progress
-            label="Setup progress"
-            value={pct}
-            valueLabel={`${doneCount} of ${steps.length} complete`}
-            tone={pct === 100 ? "success" : "brand"}
-          />
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
-              <ClockIcon className="size-3.5" aria-hidden />
-              {remainingMins > 0 ? `About ${remainingMins} min remaining` : "All setup steps complete"}
-            </span>
-            <Checkbox checked={hideDone} onCheckedChange={setHideDone}>
-              Hide completed
-            </Checkbox>
-          </div>
-        </CardContent>
-      </Card>
-
-      {pct === 100 ? (
-        <Alert tone="success" icon={<CheckCircle2Icon />} title="Your workspace is ready for production">
-          All security, domain and developer checks have been completed.
-        </Alert>
-      ) : null}
-
-      {groups.map((group) => {
-        const list = steps.filter((s) => s.group === group && (!hideDone || !current.includes(s.title)));
-        if (!list.length) return null;
-        return (
-          <Card key={group} className="overflow-hidden">
-            <div className="border-b border-border bg-tray/60 px-4 py-2.5 text-xs font-medium text-muted-foreground">
-              {group}
-            </div>
-            <ul className="divide-y divide-border">
-              {list.map((step) => {
-                const done = current.includes(step.title);
-                const Icon = step.icon;
-                return (
-                  <li key={step.title} className={cn("flex flex-wrap items-center gap-3.5 px-4 py-4 sm:px-5", done && "bg-tray/35")}>
-                    <Checkbox
-                      aria-label={`Mark ${step.title} complete`}
-                      checked={done}
-                      onCheckedChange={(checked) => toggleTask(step.title, !!checked)}
-                    />
-                    <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", done ? "bg-success/12 text-success" : "bg-tray text-muted-foreground")}>
-                      <Icon className="size-4" aria-hidden />
-                    </span>
-                    <div className="min-w-48 flex-1">
-                      <p className={cn("font-medium", done && "text-muted-foreground line-through")}>{step.title}</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">{step.description}</p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-muted-foreground tabular-nums">{step.duration}</span>
-                      {done ? (
-                        <Badge tone="success" size="sm" dot>Done</Badge>
-                      ) : (
-                        <Button size="xs" variant="outline" onClick={() => toggleTask(step.title, true)}>
-                          {step.cta} <ArrowRightIcon className="rtl:-scale-x-100" />
-                        </Button>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </Card>
-        );
-      })}
+      <div className="flex min-w-0 flex-col gap-8">
+        {groups.map((group) => {
+          const list = steps.filter((step) => step.group === group && !(hideDone && isDone(step)));
+          if (!list.length) return null;
+          return (
+            <section key={group ?? "all"} aria-label={group}>
+              {group ? <h2 className="mb-2.5 font-medium">{group}</h2> : null}
+              <Card>
+                <ul className="divide-y divide-border">
+                  {list.map((step) => {
+                    const done = isDone(step);
+                    return (
+                      <li key={step.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3.5 gap-y-3 px-(--pad) py-4 sm:grid-cols-[auto_minmax(0,1fr)_auto_7.5rem] sm:items-center">
+                        <span className="flex h-5 items-center self-start">
+                          <Checkbox aria-label={`${step.title}, done`} checked={done} onCheckedChange={(next) => mark(step.title, next)} />
+                        </span>
+                        <div>
+                          <p className={cn("font-medium transition-colors", done && "text-muted-foreground")}>{step.title}</p>
+                          {step.description && !done ? <p className="mt-0.5 text-[13px] text-pretty text-muted-foreground">{step.description}</p> : null}
+                          {failed === step.title ? <p role="alert" className="mt-1 text-[13px] text-destructive">That did not finish. Try again.</p> : null}
+                        </div>
+                        {done ? null : (
+                          <>
+                            <span className="text-[13px] text-muted-foreground tabular-nums max-sm:hidden">{step.minutes ? `${step.minutes} min` : null}</span>
+                            {onStart ? (
+                              <Button
+                                size="sm"
+                                variant={step === left[0] ? "primary" : "outline"}
+                                loading={busy === step.title}
+                                disabled={busy !== ""}
+                                className="max-sm:col-start-2 max-sm:justify-self-start"
+                                onClick={() => void start(step.title)}
+                              >
+                                {step.cta ?? "Start"}
+                              </Button>
+                            ) : null}
+                          </>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Card>
+            </section>
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -384,12 +384,11 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/segmented-control",
-        "ZenishLLC/zenish-ui/timeline",
+        "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -852,7 +851,6 @@
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/select",
-        "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -1178,10 +1176,6 @@
       "type": "registry:block",
       "title": "Billing overview",
       "description": "Plan card, usage meters, payment method, spend chart, invoices and plan switcher dialog.",
-      "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/bar-chart",
@@ -1189,8 +1183,8 @@
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/dialog",
         "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/radio-group",
         "ZenishLLC/zenish-ui/segmented-control",
-        "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/table",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -2028,17 +2022,12 @@
       "type": "registry:block",
       "title": "Comment thread",
       "description": "Threaded comments with nested replies, reactions, resolve toggle and @mentions.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/mention-input",
         "ZenishLLC/zenish-ui/reactions",
-        "ZenishLLC/zenish-ui/textarea",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -2437,11 +2426,7 @@
       "type": "registry:block",
       "title": "Danger zone",
       "description": "Archive export, ownership transfer, traffic pause and name-confirmed workspace deletion.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/alert-dialog",
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
@@ -2705,7 +2690,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
@@ -2713,7 +2697,6 @@
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/switch",
-        "ZenishLLC/zenish-ui/table",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3333,9 +3316,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/utils"
@@ -3789,14 +3771,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/radio-group",
         "ZenishLLC/zenish-ui/select",
-        "ZenishLLC/zenish-ui/stepper",
         "ZenishLLC/zenish-ui/table",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -4684,6 +4663,7 @@
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/empty-state",
+        "ZenishLLC/zenish-ui/menu",
         "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -4704,11 +4684,7 @@
       "type": "registry:block",
       "title": "Notification preferences",
       "description": "Channel routing matrix, email digest cadence and quiet hours schedule.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
@@ -4803,12 +4779,7 @@
       "type": "registry:block",
       "title": "Onboarding checklist",
       "description": "Grouped setup guide with live progress, time estimates and inline actions.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
@@ -4832,13 +4803,8 @@
       "type": "registry:block",
       "title": "Onboarding flow",
       "description": "Three-step workspace setup with slug preview, region, templates and review.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
@@ -4846,7 +4812,6 @@
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/radio-group",
         "ZenishLLC/zenish-ui/select",
-        "ZenishLLC/zenish-ui/stepper",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5388,7 +5353,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
@@ -5401,7 +5365,6 @@
         "ZenishLLC/zenish-ui/progress",
         "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/select",
-        "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5990,11 +5953,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/dialog",
+        "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/select",
@@ -6267,9 +6230,6 @@
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/empty-state",
-        "ZenishLLC/zenish-ui/stat",
-        "ZenishLLC/zenish-ui/table",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -6355,12 +6315,10 @@
       "title": "Settings page",
       "description": "Side navigation, profile photo, locale, notification matrix, miniature theme previews and unsaved save bar.",
       "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
@@ -6462,9 +6420,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
@@ -6488,11 +6445,7 @@
       "type": "registry:block",
       "title": "Split sign-in",
       "description": "A sign-in form alongside a full-height illustrated route panel and metrics.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/sign-in",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -6516,7 +6469,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
@@ -7185,7 +7138,6 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/textarea",
@@ -7356,19 +7308,14 @@
       "type": "registry:block",
       "title": "Task detail",
       "description": "Editable title and description, subtasks progress, attachments, activity feed and properties rail.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/breadcrumb",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/inline-edit",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/progress",
         "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/textarea",
@@ -7991,7 +7938,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
@@ -8159,14 +8105,9 @@
       "type": "registry:block",
       "title": "Verify email",
       "description": "Six-digit code verification with paste support, resend and email change.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
-        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/otp-input",
@@ -8459,7 +8400,6 @@
         "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/switch",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -8559,7 +8499,6 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/dialog",

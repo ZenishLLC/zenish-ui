@@ -18,6 +18,11 @@ export default function WebhooksDemo() {
         made += 1;
         return { id: `test-${made}`, event: "ping.test", status: 200, duration: "112 ms", time: "Just now" };
       }}
+      onRetry={async () => {
+        await wait();
+        made += 1;
+        return { id: `retry-${made}`, event: "dispute.opened", status: 200, duration: "184 ms", time: "Just now" };
+      }}
       onRemove={async () => void (await wait())}
     />
   );

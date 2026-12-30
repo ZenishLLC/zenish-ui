@@ -1,39 +1,50 @@
 "use client";
 
-import { MessageCircleIcon, MinusIcon, RotateCcwIcon, SendIcon } from "lucide-react";
-import { type ComponentProps, useState } from "react";
+import { ArrowUpIcon, MessageCircleIcon, MinusIcon } from "lucide-react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
 
-export type SupportChatProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "author" | "onSend" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type SupportChatProps = Omit<ComponentProps<"section">, "value" | "defaultValue"> & {
   heading?: string;
+  description?: string;
+  /** Answers beside the chat. */
+  answers?: { question: string; answer: string }[];
+  /** One-tap messages under the last reply. */
+  topics?: string[];
   agent?: string;
+  /** How soon people hear back. */
+  availability?: string;
   author?: string;
   onSend?: (text: string) => void | Promise<void>;
+  /** Messages as [sender, text]. */
   value?: [string, string][];
   defaultValue?: [string, string][];
   onValueChange?: (next: [string, string][]) => void;
 };
 
 const defaultMessages: [string, string][] = [
-  ["Rae · Marlow Support", "Hi there, welcome to Marlow Kitchen support. How can we help with your order today?"],
-  ["You", "Hi! Can I update the delivery address for order #MK-4821 before it leaves the warehouse?"],
-  ["Rae · Marlow Support", "Let me check #MK-4821. Good news, your stovetop kettle is still in packing, so we can update the street address right away. What is the new destination?"],
+  ["Rae Chen", "Hi, this is Rae from Marlow Kitchen. What can I do for you?"],
+  ["You", "Can I still change the address on order 4821?"],
+  ["Rae Chen", "Yes, your kettle is still being packed. Where should it go?"],
+];
+const defaultAnswers = [
+  { question: "When will my order ship?", answer: "The same day if you order before 2 PM on a weekday." },
+  { question: "Can I send something back?", answer: "Yes, for 30 days. The label is already in the box." },
+  { question: "Do you sell spare parts?", answer: "Handles, lids and seals for everything we have ever made." },
 ];
 
-const quickTopics = ["Change delivery address", "Track my parcel", "Request an exchange", "Wholesale inquiry"];
-
 export function SupportChat({
-  heading = "Marlow Support",
+  heading = "How can we help?",
+  description = "Most answers are below. For anything else, write to us.",
+  answers = defaultAnswers,
+  topics = ["Change my address", "Track my order"],
   agent = "Rae Chen",
+  availability = "Replies in about 2 minutes",
   author = "You",
   onSend,
   value,
@@ -42,175 +53,130 @@ export function SupportChat({
   className,
   ...rest
 }: SupportChatProps) {
-  const [current, change] = useAgentValue(value, defaultValue, onValueChange);
+  const [messages, change] = useAgentValue(value, defaultValue, onValueChange);
   const [open, setOpen] = useState(true);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
-  const [failedText, setFailedText] = useState("");
-  const [error, setError] = useState("");
+  const [failed, setFailed] = useState("");
+  const log = useRef<HTMLDivElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
 
-  async function sendText(raw: string) {
-    if (busy) return;
+  useEffect(() => {
+    if (open && log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [messages.length, open]);
+
+  function toggle(next: boolean) {
+    setOpen(next);
+    // The button that was pressed goes away, so move focus to what replaces it.
+    requestAnimationFrame(() => (next ? field.current : launcher.current)?.focus());
+  }
+
+  async function send(raw: string) {
     const text = raw.trim();
-    if (!text) {
-      setError("Write a message before sending.");
-      return;
-    }
+    if (!text || busy) return;
     setBusy(true);
-    setError("");
-    setFailedText("");
+    setFailed("");
     try {
       await onSend?.(text);
-      change([...current, [author, text]]);
-      setDraft("");
+      change([...messages, [author, text]]);
+      if (text === draft.trim()) setDraft("");
     } catch {
-      setFailedText(text);
-      setError("Message did not go through. Check your connection and retry.");
+      setFailed(text);
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section
-      data-slot="support-chat"
-      className={cn(
-        "relative flex min-h-dvh w-full flex-col justify-between bg-tray/60 p-4 text-sm [overflow-wrap:anywhere] sm:p-8",
-        className,
-      )}
-      {...rest}
-    >
-      {/* Subtle host page context so the floating launcher & window feel grounded */}
-      <div className="mx-auto w-full max-w-4xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-5 shadow-xs">
-          <div>
-            <p className="text-base font-medium">Marlow Kitchen · Help Center</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">Order #MK-4821 · Stovetop kettle · Packing in Portland</p>
-          </div>
-          <Badge tone="success" dot="pulse">Support online</Badge>
-        </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {[
-            ["Shipping windows", "Orders placed before 14:00 Pacific ship the same business day."],
-            ["30-day returns", "Unused cookware can be returned with a prepaid label."],
-            ["Care & repairs", "Replacement handles and seals are stocked for every model."],
-          ].map(([title, copy]) => (
-            <div key={title} className="rounded-2xl border border-border bg-card/80 p-4">
-              <p className="text-[13px] font-medium">{title}</p>
-              <p className="mt-1 text-xs/5 text-muted-foreground">{copy}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Floating chat window + launcher bubble */}
-      <div className="ms-auto mt-6 flex w-full max-w-sm flex-col items-end gap-3">
-        {open ? (
-          <Card role="dialog" aria-label={heading} className="flex w-full flex-col overflow-hidden rounded-3xl shadow-lg">
-            {/* Chat header */}
-            <header className="flex items-center justify-between gap-3 border-b border-border bg-card px-4 py-3.5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <Avatar name={agent} size="sm" />
-                <div className="min-w-0">
-                  <p className="truncate text-[13px] font-medium">{heading}</p>
-                  <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <span className="size-1.5 rounded-full bg-success" aria-hidden />
-                    {agent} · Replies in ~2 min
-                  </p>
-                </div>
+    <section data-slot="support-chat" className={cn("grid min-h-dvh w-full place-items-center px-4 py-10 text-sm [overflow-wrap:anywhere] sm:px-6", className)} {...rest}>
+      <div className="grid w-full max-w-5xl items-center gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div>
+          <h1 className="text-3xl font-medium tracking-tight text-balance">{heading}</h1>
+          <p className="mt-2 text-pretty text-muted-foreground">{description}</p>
+          <dl className="mt-8 divide-y divide-border border-y border-border">
+            {answers.map((item) => (
+              <div key={item.question} className="py-4">
+                <dt className="font-medium">{item.question}</dt>
+                <dd className="mt-0.5 text-pretty text-muted-foreground">{item.answer}</dd>
               </div>
-              <Button variant="ghost" size="icon-sm" aria-label="Minimize support chat" onClick={() => setOpen(false)}>
+            ))}
+          </dl>
+        </div>
+
+        {open ? (
+          <Card role="region" aria-label={`Chat with ${agent}`} className="h-[34rem] max-h-[calc(100dvh-5rem)] overflow-hidden shadow-lg">
+            <header className="flex items-center gap-3 border-b border-border px-(--pad) py-3">
+              <Avatar name={agent} status="online" />
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate font-medium">{agent}</h2>
+                <p className="truncate text-[13px] text-muted-foreground">{availability}</p>
+              </div>
+              <Button variant="ghost" size="icon" className="-me-2 text-muted-foreground" aria-label="Close chat" onClick={() => toggle(false)}>
                 <MinusIcon />
               </Button>
             </header>
 
-            {/* Message log */}
-            <div role="log" aria-label="Support conversation" className="flex max-h-96 flex-col gap-3 overflow-y-auto bg-background/60 p-4">
-              {current.map(([sender, text], idx) => {
+            <div ref={log} role="log" aria-label="Messages" tabIndex={0} className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto px-(--pad) py-5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+              {messages.map(([sender, text], i) => {
                 const mine = sender === author;
                 return (
-                  <div key={idx} className={cn("flex flex-col gap-1", mine ? "items-end" : "items-start")}>
-                    <span className="px-1 text-[11px] text-muted-foreground">{sender}</span>
-                    <div
-                      className={cn(
-                        "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px]/5.5 whitespace-pre-wrap",
-                        mine
-                          ? "rounded-be-sm bg-primary text-primary-foreground"
-                          : "rounded-bs-sm border border-border bg-card text-foreground shadow-2xs",
-                      )}
-                    >
-                      {text}
-                    </div>
-                  </div>
+                  <p key={i} className={cn("w-fit max-w-[85%] rounded-2xl px-3.5 py-2 text-pretty whitespace-pre-wrap", mine ? "ms-auto bg-primary text-primary-foreground" : "bg-foreground/[0.055]", i > 0 && messages[i - 1]![0] !== sender && "mt-2.5")}>
+                    <span className="sr-only">{sender}: </span>
+                    {text}
+                  </p>
                 );
               })}
-
-              {/* Quick topic chips */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {quickTopics.slice(0, 2).map((topic) => (
-                  <button
-                    key={topic}
-                    type="button"
-                    onClick={() => void sendText(topic)}
-                    className="rounded-full border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
-                  >
-                    {topic}
-                  </button>
-                ))}
-              </div>
+              {topics.length ? (
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                  {topics.map((topic) => (
+                    <Button key={topic} variant="outline" size="sm" shape="pill" disabled={busy} onClick={() => void send(topic)}>{topic}</Button>
+                  ))}
+                </div>
+              ) : null}
             </div>
 
-            {/* Composer */}
             <form
               method="post"
-              className="flex flex-col gap-2 border-t border-border bg-card p-3"
+              className="border-t border-border p-3"
               onSubmit={(event) => {
                 event.preventDefault();
-                void sendText(draft);
+                void send(draft);
               }}
             >
-              {error ? (
-                <div role="alert" className="flex items-center justify-between gap-2 rounded-lg bg-destructive/10 px-2.5 py-1.5 text-xs text-destructive">
-                  <span>{error}</span>
-                  {failedText ? (
-                    <Button type="button" variant="ghost" size="xs" onClick={() => void sendText(failedText)}>
-                      <RotateCcwIcon /> Retry
-                    </Button>
-                  ) : null}
-                </div>
+              {failed ? (
+                <p role="alert" className="flex items-center justify-between gap-3 px-2 pb-2 text-[13px] text-destructive">
+                  Your message was not sent.
+                  <Button variant="ghost" size="xs" onClick={() => void send(failed)}>Try again</Button>
+                </p>
               ) : null}
               <div className="flex items-end gap-2">
                 <Textarea
-                  aria-label="Message support"
+                  ref={field}
+                  aria-label="Your message"
                   rows={1}
                   maxRows={4}
                   readOnly={busy}
-                  placeholder="Write a reply..."
+                  placeholder="Write a message"
                   value={draft}
-                  onChange={(event) => {
-                    setDraft(event.target.value);
-                    setError("");
+                  onChange={(event) => setDraft(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+                    event.preventDefault();
+                    void send(draft);
                   }}
                 />
-                <Button type="submit" size="icon" aria-label="Send message" loading={busy}>
-                  <SendIcon />
+                <Button type="submit" size="icon" className="size-9" aria-label="Send" loading={busy} disabled={!draft.trim()}>
+                  <ArrowUpIcon />
                 </Button>
               </div>
             </form>
           </Card>
-        ) : null}
-
-        {/* Launcher bubble */}
-        <Button
-          shape="pill"
-          size="lg"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="shadow-md"
-        >
-          <MessageCircleIcon />
-          {open ? "Hide chat" : "Chat with support"}
-        </Button>
+        ) : (
+          <Button ref={launcher} size="lg" className="justify-self-start lg:justify-self-end" onClick={() => toggle(true)}>
+            <MessageCircleIcon /> Chat with us
+          </Button>
+        )}
       </div>
     </section>
   );
