@@ -27,11 +27,11 @@ export function MessageActions({ text, actions = [], children, className, ...pro
     }
   }
   return (
-    <div data-slot="message-actions" className={cn("inline-flex items-center gap-0.5", className)} {...props}>
+    <div data-slot="message-actions" className={cn("-ms-1.5 inline-flex items-center gap-0.5 text-muted-foreground", className)} {...props}>
       {[{ label: status, icon: status === "Copied" ? <CheckIcon /> : <CopyIcon />, run: copy }, ...actions].map(
         (a, i) => (
           <Tooltip key={i === 0 ? "copy" : a.label} content={a.label}>
-            <Button size="icon" variant="ghost" aria-label={a.label} onClick={a.run}>
+            <Button size="icon-sm" variant="ghost" aria-label={a.label} onClick={a.run}>
               {a.icon}
             </Button>
           </Tooltip>

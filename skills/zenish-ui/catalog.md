@@ -36,6 +36,12 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **file-upload**: A drop area with type and size checks, progress, retry and remove. Use it for attaching documents and images.
 - **rating**: Stars to give a score, or to show an average with partial stars. Use it for reviews and satisfaction scores.
 - **inline-edit**: Text that becomes a field where it stands. Use it for renaming titles and editing single values in place. Not for several fields at once; use a form in a dialog.
+- **color-picker**: A color area, hue bar, hex field, screen picker and swatches. Use it for choosing a brand, label or theme color.
+- **phone-input**: A phone field with a searchable country list that formats as people type. Use it for phone numbers in sign-up and checkout.
+- **emoji-picker**: A searchable emoji grid with arrow keys and names. Use it for reactions, status and page icons.
+- **signature-pad**: A pad that turns drawing into smooth vector paths, with undo. Use it for signing agreements and deliveries.
+- **wheel-picker**: A drum of options that snaps into place. Use it for times, dates and sizes on phones. Not for long lists on desktop; use select.
+- **filter-chips**: Toggles that join into one shape when neighbors are on. Use it for quick filters above a list. Not for one choice from a set; use segmented-control.
 
 ## Navigation
 
@@ -47,6 +53,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **stepper**: Numbered steps with done, active and upcoming states. Use it for checkout, setup and other flows with a fixed order.
 - **dock**: Icons that swell under the pointer. Use it for a small set of tools or apps in a playful interface. Not for primary navigation with more than about 8 items; use sidebar.
 - **tree-view**: Nested items with guides and the full tree keyboard pattern. Use it for files, folders and other deep hierarchies.
+- **table-of-contents**: Section links with a marker that follows the reader. Use it for docs and long articles.
 
 ## Overlays
 
@@ -67,6 +74,8 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **progress**: A labeled bar with known or unknown progress. Use it for uploads, imports and quotas.
 - **skeleton**: Shimmering placeholders for boxes and text. Use it for holding the layout while content loads.
 - **empty-state**: An illustration, a reason and one next step. Use it for lists and pages with nothing in them yet.
+- **live-island**: A dark pill for one ongoing activity that opens in place. Use it for a call, timer or upload that continues while people work.
+- **countdown**: Days to seconds with rolling digits. Use it for launches, sales and deadlines.
 
 ## Data display
 
@@ -85,6 +94,12 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **carousel**: Slides on native scroll snapping, with dots and arrows. Use it for photos, quotes and cards that do not all need to be seen.
 - **sortable-list**: Rows reordered by drag or arrow keys, with spoken updates. Use it for priorities, playlists and field order.
 - **image-compare**: Two images under a draggable divider. Use it for before and after views.
+- **resizable**: Two panels with a divider for pointer and keyboard. Use it for editors, inspectors and mail layouts.
+- **expandable-card**: A card that grows into a dialog and shrinks back to its place. Use it for a gallery of items with short details.
+- **lightbox**: A picture grid that opens full screen. Use it for photo galleries and product pictures.
+- **json-viewer**: A folding tree of JSON with copy. Use it for API responses, logs and settings.
+- **swipe-deck**: Cards thrown left or right, with buttons and undo. Use it for quick yes or no sorting.
+- **audio-player**: Playback with seeking, speed and skip. Use it for podcasts, music and recordings. Not for short clips in a chat; use voice-note.
 
 ## AI and agents
 

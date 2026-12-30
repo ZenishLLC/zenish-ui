@@ -18,3 +18,7 @@ Object.assign(window, {
 });
 Element.prototype.scrollIntoView ??= () => {};
 Element.prototype.getAnimations ??= () => [];
+
+// jsdom blobs cannot back object URLs here. The browser checks cover real playback.
+URL.createObjectURL = () => "blob:test";
+URL.revokeObjectURL = () => {};

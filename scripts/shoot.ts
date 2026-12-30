@@ -57,7 +57,7 @@ const browser = await chromium.launch();
 const failures: string[] = [];
 const images: { name: string; scheme: string; file: string }[] = [];
 const queue = [...jobs];
-const workers = Math.max(2, Math.min(8, Math.floor(availableParallelism() / 2 / parts)));
+const workers = Math.max(2, Math.min(6, Math.floor(availableParallelism() / 3)));
 
 /** One load covers both themes: shoot light, flip the class, shoot dark. */
 async function worker() {

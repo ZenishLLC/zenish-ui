@@ -13,5 +13,6 @@ export const navigation: Category = {
     { name: "stepper", title: "Stepper", description: "Numbered steps with done, active and upcoming states.", use: "checkout, setup and other flows with a fixed order.", keywords: ["wizard", "steps", "progress tracker"] },
     { name: "dock", title: "Dock", description: "Icons that swell under the pointer.", use: "a small set of tools or apps in a playful interface.", avoid: "primary navigation with more than about 8 items; use sidebar.", keywords: ["macos", "magnify"] },
     { name: "tree-view", title: "Tree view", description: "Nested items with guides and the full tree keyboard pattern.", use: "files, folders and other deep hierarchies.", keywords: ["file tree", "explorer"] },
+    { name: "table-of-contents", title: "Table of contents", description: "Section links with a marker that follows the reader.", use: "docs and long articles.", keywords: ["toc", "scrollspy"] },
   ],
 };

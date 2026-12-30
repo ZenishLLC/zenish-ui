@@ -15,10 +15,16 @@ done
 
 failed=0
 declare -A jobs
-start() { local name=$1; shift; "$@" > "$log/$name" 2>&1 & jobs[$name]=$!; }
+start() { local name=$1; shift; { SECONDS=0; "$@" > "$log/$name" 2>&1; local code=$?; echo "$SECONDS" > "$log/$name.time"; exit $code; } & jobs[$name]=$!; }
+# Splits a long list of items into parts that run side by side.
+shoot() {
+  local name=$1 parts=1; shift
+  [ $# -gt 10 ] && parts=2
+  for i in $(seq $parts); do start "$name$i" node scripts/shoot.ts "$@" --shard "$i/$parts"; done
+}
 finish() {
   for name in "${!jobs[@]}"; do
-    if wait "${jobs[$name]}"; then echo "ok    $name $(tail -n 1 "$log/$name" | cut -c1-120)"
+    if wait "${jobs[$name]}"; then echo "ok    $name ($(cat "$log/$name.time")s) $(tail -n 1 "$log/$name" | cut -c1-120)"
     else failed=1; echo "FAIL  $name"; grep -vE '^\s*$' "$log/$name" | tail -n 40; fi
   done
   jobs=()
@@ -33,8 +39,8 @@ finish
 [ $failed = 0 ] || exit 1
 
 if [ ${#closed[@]} -gt 0 ]; then
-  start shots node scripts/shoot.ts "${closed[@]}"
-  start phone node scripts/shoot.ts "${closed[@]}" --width 360
+  shoot shots "${closed[@]}"
+  shoot phone "${closed[@]}" --width 360
   [ ${#open[@]} -gt 0 ] && start opened node scripts/shoot.ts "${open[@]}" --open
 elif [ ${#pages[@]} -eq 0 ]; then
   for i in 1 2; do start "shots$i" node scripts/shoot.ts --shard "$i/2"; done

@@ -32,7 +32,7 @@ export type BarListProps = Omit<ComponentProps<"figure">, "children"> & {
 export function BarList({
   data,
   format = "compact",
-  height = 212,
+  height,
   label = "Bar list",
   sort = "desc",
   color,
@@ -70,7 +70,7 @@ export function BarList({
       label={label}
       summary={summary}
       announcement={announcement}
-      height={height}
+      height={height ?? (ordered.length ? ordered.length * 38 - 6 : 184)}
       loading={loading}
       empty={ordered.length === 0}
       emptyMessage={emptyMessage}

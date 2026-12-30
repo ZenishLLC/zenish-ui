@@ -22,7 +22,7 @@ export function ModelPicker({
   ...props
 }: ModelPickerProps) {
   return (
-    <div data-slot="model-picker" className={cn("w-full max-w-64", className)} {...props}>
+    <div data-slot="model-picker" className={cn("w-36", className)} {...props}>
       <Select
         aria-label="Model"
         placeholder="Choose a model"

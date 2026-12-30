@@ -20,5 +20,11 @@ export const data: Category = {
     { name: "carousel", title: "Carousel", description: "Slides on native scroll snapping, with dots and arrows.", use: "photos, quotes and cards that do not all need to be seen.", keywords: ["slider", "gallery"] },
     { name: "sortable-list", title: "Sortable list", description: "Rows reordered by drag or arrow keys, with spoken updates.", use: "priorities, playlists and field order.", keywords: ["drag and drop", "reorder"] },
     { name: "image-compare", title: "Image compare", description: "Two images under a draggable divider.", use: "before and after views.", keywords: ["before after", "slider"] },
+    { name: "resizable", title: "Resizable", description: "Two panels with a divider for pointer and keyboard.", use: "editors, inspectors and mail layouts.", keywords: ["split view", "panels", "splitter"] },
+    { name: "expandable-card", title: "Expandable card", description: "A card that grows into a dialog and shrinks back to its place.", use: "a gallery of items with short details.", keywords: ["shared layout", "morph", "app store card"] },
+    { name: "lightbox", title: "Lightbox", description: "A picture grid that opens full screen.", use: "photo galleries and product pictures.", keywords: ["gallery", "images", "zoom"] },
+    { name: "json-viewer", title: "JSON viewer", description: "A folding tree of JSON with copy.", use: "API responses, logs and settings.", keywords: ["code", "tree", "debug"] },
+    { name: "swipe-deck", title: "Swipe deck", description: "Cards thrown left or right, with buttons and undo.", use: "quick yes or no sorting.", keywords: ["tinder", "cards", "triage"] },
+    { name: "audio-player", title: "Audio player", description: "Playback with seeking, speed and skip.", use: "podcasts, music and recordings.", avoid: "short clips in a chat; use voice-note.", keywords: ["podcast", "music"] },
   ],
 };

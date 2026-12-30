@@ -11,5 +11,7 @@ export const feedback: Category = {
     { name: "progress", title: "Progress", description: "A labeled bar with known or unknown progress.", use: "uploads, imports and quotas.", keywords: ["loading bar", "meter"] },
     { name: "skeleton", title: "Skeleton", description: "Shimmering placeholders for boxes and text.", use: "holding the layout while content loads.", keywords: ["placeholder", "loading"] },
     { name: "empty-state", title: "Empty state", description: "An illustration, a reason and one next step.", use: "lists and pages with nothing in them yet.", keywords: ["blank slate", "no results"] },
+    { name: "live-island", title: "Live island", description: "A dark pill for one ongoing activity that opens in place.", use: "a call, timer or upload that continues while people work.", keywords: ["dynamic island", "activity"] },
+    { name: "countdown", title: "Countdown", description: "Days to seconds with rolling digits.", use: "launches, sales and deadlines.", keywords: ["timer", "clock"] },
   ],
 };

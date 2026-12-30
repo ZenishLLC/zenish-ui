@@ -25,5 +25,11 @@ export const forms: Category = {
     { name: "file-upload", title: "File upload", description: "A drop area with type and size checks, progress, retry and remove.", use: "attaching documents and images.", keywords: ["dropzone", "upload", "drag and drop"] },
     { name: "rating", title: "Rating", description: "Stars to give a score, or to show an average with partial stars.", use: "reviews and satisfaction scores.", keywords: ["stars", "review", "score"] },
     { name: "inline-edit", title: "Inline edit", description: "Text that becomes a field where it stands.", use: "renaming titles and editing single values in place.", avoid: "several fields at once; use a form in a dialog.", keywords: ["editable", "rename"] },
+    { name: "color-picker", title: "Color picker", description: "A color area, hue bar, hex field, screen picker and swatches.", use: "choosing a brand, label or theme color.", keywords: ["swatch", "hex", "eyedropper"] },
+    { name: "phone-input", title: "Phone input", description: "A phone field with a searchable country list that formats as people type.", use: "phone numbers in sign-up and checkout.", keywords: ["country code", "tel"] },
+    { name: "emoji-picker", title: "Emoji picker", description: "A searchable emoji grid with arrow keys and names.", use: "reactions, status and page icons.", keywords: ["emoji", "icon picker"] },
+    { name: "signature-pad", title: "Signature pad", description: "A pad that turns drawing into smooth vector paths, with undo.", use: "signing agreements and deliveries.", keywords: ["sign", "draw"] },
+    { name: "wheel-picker", title: "Wheel picker", description: "A drum of options that snaps into place.", use: "times, dates and sizes on phones.", avoid: "long lists on desktop; use select.", keywords: ["ios picker", "drum", "scroll picker"] },
+    { name: "filter-chips", title: "Filter chips", description: "Toggles that join into one shape when neighbors are on.", use: "quick filters above a list.", avoid: "one choice from a set; use segmented-control.", keywords: ["tags", "multi-select", "filters"] },
   ],
 };
