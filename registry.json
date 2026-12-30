@@ -233,6 +233,247 @@
       ]
     },
     {
+      "name": "activity-log",
+      "type": "registry:component",
+      "title": "Activity log",
+      "description": "Chronological events with actor, timestamp and outcome.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/activity-log.tsx",
+          "type": "registry:component",
+          "target": "components/ai/activity-log.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-avatar",
+      "type": "registry:component",
+      "title": "Agent avatar",
+      "description": "Deterministic radial marks with working and sleeping states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-avatar.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-avatar.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-card",
+      "type": "registry:component",
+      "title": "Agent card",
+      "description": "Agent identity, current task and run metrics.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-graph",
+      "type": "registry:component",
+      "title": "Agent graph",
+      "description": "Connected workers on a normalized canvas with accessible relationships.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-graph.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-graph.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:component",
+      "title": "Agent handoff",
+      "description": "A transfer between two workers with a payload summary.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-handoff.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-handoff.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-progress",
+      "type": "registry:component",
+      "title": "Agent progress",
+      "description": "Segmented progress with a current task and elapsed time.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-progress.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-progress.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-roster",
+      "type": "registry:component",
+      "title": "Agent roster",
+      "description": "Selectable workers with live status and assignment.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-roster.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-roster.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:component",
+      "title": "Agent status",
+      "description": "Compact state labels with colored indicators.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-status.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-status.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-swimlanes",
+      "type": "registry:component",
+      "title": "Agent swimlanes",
+      "description": "Timed work grouped by agent.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-swimlanes.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-swimlanes.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "type": "registry:component",
+      "title": "Agent tree",
+      "description": "Nested disclosures with live worker states.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-tree.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-tree.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "ai-edit",
+      "type": "registry:component",
+      "title": "AI edit",
+      "description": "Selection-based rewrite previews with accept and reject controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/ai-edit.tsx",
+          "type": "registry:component",
+          "target": "components/ai/ai-edit.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -277,6 +518,73 @@
       ]
     },
     {
+      "name": "answer-card",
+      "type": "registry:component",
+      "title": "Answer card",
+      "description": "A concise answer with citations and sources.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/inline-citations",
+        "ZenishLLC/zenish-ui/source-cards",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/answer-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/answer-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:component",
+      "title": "Approval card",
+      "description": "A proposed action with explicit approve and reject callbacks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/approval-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/approval-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:component",
+      "title": "Attachment",
+      "description": "Shows a file with metadata, a download link and a remove action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/attachment.tsx",
+          "type": "registry:component",
+          "target": "components/ai/attachment.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "auto-height",
       "type": "registry:ui",
       "title": "Auto height",
@@ -296,6 +604,30 @@
       ],
       "categories": [
         "motion"
+      ]
+    },
+    {
+      "name": "autonomy-dial",
+      "type": "registry:component",
+      "title": "Autonomy dial",
+      "description": "Discrete levels with a plain-language policy.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/autonomy-dial.tsx",
+          "type": "registry:component",
+          "target": "components/ai/autonomy-dial.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -359,6 +691,30 @@
       ],
       "categories": [
         "motion"
+      ]
+    },
+    {
+      "name": "branch-explorer",
+      "type": "registry:component",
+      "title": "Branch explorer",
+      "description": "Selectable branches with divergence counts and latest changes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/branch-explorer.tsx",
+          "type": "registry:component",
+          "target": "components/ai/branch-explorer.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -473,6 +829,54 @@
       ]
     },
     {
+      "name": "change-summary",
+      "type": "registry:component",
+      "title": "Change summary",
+      "description": "Totals additions and deletions across files.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/change-summary.tsx",
+          "type": "registry:component",
+          "target": "components/ai/change-summary.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "chat-history",
+      "type": "registry:component",
+      "title": "Chat history",
+      "description": "Searchable threads grouped by recency with a current marker.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/chat-history.tsx",
+          "type": "registry:component",
+          "target": "components/ai/chat-history.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -491,6 +895,55 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "checkpoints",
+      "type": "registry:component",
+      "title": "Checkpoints",
+      "description": "Named snapshots with a restore callback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/checkpoints.tsx",
+          "type": "registry:component",
+          "target": "components/ai/checkpoints.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code block",
+      "description": "Tabbed snippets with lazy highlighting, line numbers and copy.",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/message-actions",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/ai/code-block.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -542,6 +995,47 @@
       ]
     },
     {
+      "name": "comparison-answer",
+      "type": "registry:component",
+      "title": "Comparison answer",
+      "description": "A side-by-side feature table with a recommendation.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/comparison-answer.tsx",
+          "type": "registry:component",
+          "target": "components/ai/comparison-answer.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "computer-use",
+      "type": "registry:component",
+      "title": "Computer use",
+      "description": "A live viewport with a normalized pointer and action caption.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/computer-use.tsx",
+          "type": "registry:component",
+          "target": "components/ai/computer-use.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "confetti",
       "type": "registry:ui",
       "title": "Confetti",
@@ -554,6 +1048,64 @@
       ],
       "categories": [
         "motion"
+      ]
+    },
+    {
+      "name": "confidence-meter",
+      "type": "registry:component",
+      "title": "Confidence meter",
+      "description": "A segmented estimate with supporting evidence.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/confidence-meter.tsx",
+          "type": "registry:component",
+          "target": "components/ai/confidence-meter.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:component",
+      "title": "Context meter",
+      "description": "Compact circular token counter.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/context-meter.tsx",
+          "type": "registry:component",
+          "target": "components/ai/context-meter.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "context-window",
+      "type": "registry:component",
+      "title": "Context window",
+      "description": "Stacked token allocation with a numeric legend.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/context-meter",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/context-window.tsx",
+          "type": "registry:component",
+          "target": "components/ai/context-window.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -576,6 +1128,25 @@
       ],
       "categories": [
         "actions"
+      ]
+    },
+    {
+      "name": "cost-breakdown",
+      "type": "registry:component",
+      "title": "Cost breakdown",
+      "description": "Itemized spend with proportional bars and currency formatting.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/cost-breakdown.tsx",
+          "type": "registry:component",
+          "target": "components/ai/cost-breakdown.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -644,6 +1215,30 @@
       ]
     },
     {
+      "name": "decision-inbox",
+      "type": "registry:component",
+      "title": "Decision inbox",
+      "description": "Pending requests with requester and age.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/decision-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/ai/decision-inbox.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -664,6 +1259,30 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:component",
+      "title": "Diff view",
+      "description": "Aligned before and after lines with a unified view toggle.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/diff-view.tsx",
+          "type": "registry:component",
+          "target": "components/ai/diff-view.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -733,6 +1352,55 @@
       ]
     },
     {
+      "name": "effort-slider",
+      "type": "registry:component",
+      "title": "Effort slider",
+      "description": "Stepped reasoning levels with tradeoffs.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/effort-slider.tsx",
+          "type": "registry:component",
+          "target": "components/ai/effort-slider.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "email-draft",
+      "type": "registry:component",
+      "title": "Email draft",
+      "description": "Editable recipient, subject and body with an explicit send action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/email-draft.tsx",
+          "type": "registry:component",
+          "target": "components/ai/email-draft.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty state",
@@ -748,6 +1416,28 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "eval-results",
+      "type": "registry:component",
+      "title": "Eval results",
+      "description": "Pass counts with individual scores and thresholds.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/eval-results.tsx",
+          "type": "registry:component",
+          "target": "components/ai/eval-results.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -793,6 +1483,64 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "flame-graph",
+      "type": "registry:component",
+      "title": "Flame graph",
+      "description": "Nested spans stacked by depth.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/trace-waterfall"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/flame-graph.tsx",
+          "type": "registry:component",
+          "target": "components/ai/flame-graph.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "guardrail-funnel",
+      "type": "registry:component",
+      "title": "Guardrail funnel",
+      "description": "Progressively narrowing stage counts with drop totals.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/guardrail-funnel.tsx",
+          "type": "registry:component",
+          "target": "components/ai/guardrail-funnel.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "handoff-request",
+      "type": "registry:component",
+      "title": "Handoff request",
+      "description": "An agent asks for a person to take over.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/approval-card",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/handoff-request.tsx",
+          "type": "registry:component",
+          "target": "components/ai/handoff-request.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -880,6 +1628,48 @@
       ]
     },
     {
+      "name": "image-generation",
+      "type": "registry:component",
+      "title": "Image generation",
+      "description": "Stable image frame with progress and download.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/image-generation.tsx",
+          "type": "registry:component",
+          "target": "components/ai/image-generation.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "inline-citations",
+      "type": "registry:component",
+      "title": "Inline citations",
+      "description": "Numbered links with source previews on focus.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/tooltip",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/inline-citations.tsx",
+          "type": "registry:component",
+          "target": "components/ai/inline-citations.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "inline-edit",
       "type": "registry:ui",
       "title": "Inline edit",
@@ -938,6 +1728,29 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "knowledge-sources",
+      "type": "registry:component",
+      "title": "Knowledge sources",
+      "description": "Selectable documents with indexing state.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/knowledge-sources.tsx",
+          "type": "registry:component",
+          "target": "components/ai/knowledge-sources.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1024,6 +1837,55 @@
       ]
     },
     {
+      "name": "mcp-servers",
+      "type": "registry:component",
+      "title": "MCP servers",
+      "description": "Server connections with tool counts and status.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/mcp-servers.tsx",
+          "type": "registry:component",
+          "target": "components/ai/mcp-servers.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "memory-panel",
+      "type": "registry:component",
+      "title": "Memory panel",
+      "description": "Saved preferences with individual removal.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/memory-panel.tsx",
+          "type": "registry:component",
+          "target": "components/ai/memory-panel.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -1043,6 +1905,144 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "merge-queue",
+      "type": "registry:component",
+      "title": "Merge queue",
+      "description": "Ordered changes with check gates and a merge action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/merge-queue.tsx",
+          "type": "registry:component",
+          "target": "components/ai/merge-queue.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "Pairs an author and optional avatar with a chat turn.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/streaming-text",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/message.tsx",
+          "type": "registry:component",
+          "target": "components/ai/message.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:component",
+      "title": "Message actions",
+      "description": "Copy feedback and named actions with keyboard tooltips.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/tooltip",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/message-actions.tsx",
+          "type": "registry:component",
+          "target": "components/ai/message-actions.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:component",
+      "title": "Message scroller",
+      "description": "Follows growing messages until the reader scrolls away.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/message-scroller.tsx",
+          "type": "registry:component",
+          "target": "components/ai/message-scroller.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "model-comparison",
+      "type": "registry:component",
+      "title": "Model comparison",
+      "description": "Model outputs with latency, cost and an explicit choice.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/model-comparison.tsx",
+          "type": "registry:component",
+          "target": "components/ai/model-comparison.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model picker",
+      "description": "A keyboard-accessible chooser with capabilities and cost hints.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/model-picker.tsx",
+          "type": "registry:component",
+          "target": "components/ai/model-picker.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1194,6 +2194,50 @@
       ]
     },
     {
+      "name": "permission-request",
+      "type": "registry:component",
+      "title": "Permission request",
+      "description": "Scoped access with one-time and session choices.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/approval-card",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/permission-request.tsx",
+          "type": "registry:component",
+          "target": "components/ai/permission-request.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "plan-card",
+      "type": "registry:component",
+      "title": "Plan card",
+      "description": "A numbered proposal with a revision path.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/plan-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/plan-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -1213,6 +2257,28 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "product-results",
+      "type": "registry:component",
+      "title": "Product results",
+      "description": "Product links with thumbnails, prices and distinctions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/product-results.tsx",
+          "type": "registry:component",
+          "target": "components/ai/product-results.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1237,6 +2303,124 @@
       ]
     },
     {
+      "name": "prompt-history",
+      "type": "registry:component",
+      "title": "Prompt history",
+      "description": "Version tabs with a full prompt preview and restore action.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/prompt-history.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-history.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt input",
+      "description": "An expanding composer with file selection, model and voice slots and a stop action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/attachment",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-input.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:component",
+      "title": "Prompt library",
+      "description": "Searchable saved prompts with a reuse action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/prompt-library.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-library.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "provider-keys",
+      "type": "registry:component",
+      "title": "Provider keys",
+      "description": "Masked key references with a management callback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/provider-keys.tsx",
+          "type": "registry:component",
+          "target": "components/ai/provider-keys.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "question-card",
+      "type": "registry:component",
+      "title": "Question card",
+      "description": "A single-choice question with an explicit confirmation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/question-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/question-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio group",
@@ -1255,6 +2439,25 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "rate-limits",
+      "type": "registry:component",
+      "title": "Rate limits",
+      "description": "Usage bars and reset times for multiple quotas.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/rate-limits.tsx",
+          "type": "registry:component",
+          "target": "components/ai/rate-limits.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1300,6 +2503,121 @@
       ],
       "categories": [
         "actions"
+      ]
+    },
+    {
+      "name": "reasoning-steps",
+      "type": "registry:component",
+      "title": "Reasoning steps",
+      "description": "A connected sequence of expandable summaries.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/reasoning-steps.tsx",
+          "type": "registry:component",
+          "target": "components/ai/reasoning-steps.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "response-feedback",
+      "type": "registry:component",
+      "title": "Response feedback",
+      "description": "A reversible helpful or unhelpful vote.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/response-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/ai/response-feedback.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:component",
+      "title": "Run controls",
+      "description": "Pause, resume and stop actions with elapsed time.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/run-controls.tsx",
+          "type": "registry:component",
+          "target": "components/ai/run-controls.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "run-timeline",
+      "type": "registry:component",
+      "title": "Run timeline",
+      "description": "Ordered milestones with duration and active marker.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/run-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/ai/run-timeline.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "scheduled-runs",
+      "type": "registry:component",
+      "title": "Scheduled runs",
+      "description": "Recurring tasks with independent enable switches.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/scheduled-runs.tsx",
+          "type": "registry:component",
+          "target": "components/ai/scheduled-runs.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1521,6 +2839,28 @@
       ]
     },
     {
+      "name": "source-cards",
+      "type": "registry:component",
+      "title": "Source cards",
+      "description": "Linked excerpts with publisher names.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/source-cards.tsx",
+          "type": "registry:component",
+          "target": "components/ai/source-cards.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1622,6 +2962,67 @@
       ]
     },
     {
+      "name": "stock-card",
+      "type": "registry:component",
+      "title": "Stock card",
+      "description": "A price series with signed change and range selection.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/stock-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/stock-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:component",
+      "title": "Streaming text",
+      "description": "Reserves space for an answer and announces the finished text once.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/streaming-text.tsx",
+          "type": "registry:component",
+          "target": "components/ai/streaming-text.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "suggestion-chips",
+      "type": "registry:component",
+      "title": "Suggestion chips",
+      "description": "Wrapping prompt shortcuts with optional icons.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/suggestion-chips.tsx",
+          "type": "registry:component",
+          "target": "components/ai/suggestion-chips.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
@@ -1703,6 +3104,27 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "task-list",
+      "type": "registry:component",
+      "title": "Task list",
+      "description": "Checkable tasks with a completion count.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/task-list.tsx",
+          "type": "registry:component",
+          "target": "components/ai/task-list.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -1831,6 +3253,26 @@
       ]
     },
     {
+      "name": "thinking-indicator",
+      "type": "registry:component",
+      "title": "Thinking indicator",
+      "description": "A quiet activity signal with an optional elapsed time.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/thinking-indicator.tsx",
+          "type": "registry:component",
+          "target": "components/ai/thinking-indicator.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "tilt-card",
       "type": "registry:ui",
       "title": "Tilt card",
@@ -1937,6 +3379,49 @@
       ]
     },
     {
+      "name": "token-budget",
+      "type": "registry:component",
+      "title": "Token budget",
+      "description": "Input and output totals against a run limit.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/token-budget.tsx",
+          "type": "registry:component",
+          "target": "components/ai/token-budget.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:component",
+      "title": "Tool call",
+      "description": "Expandable input and result with four execution states.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/tool-call.tsx",
+          "type": "registry:component",
+          "target": "components/ai/tool-call.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -1955,6 +3440,27 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace waterfall",
+      "description": "Selectable spans aligned on a time axis.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/tooltip",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/trace-waterfall.tsx",
+          "type": "registry:component",
+          "target": "components/ai/trace-waterfall.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -2000,6 +3506,18 @@
       ]
     },
     {
+      "name": "use-agent-value",
+      "type": "registry:hook",
+      "title": "use-agent-value",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/hooks/use-agent-value.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "utils",
       "type": "registry:lib",
       "title": "utils",
@@ -2013,6 +3531,140 @@
           "path": "registry/lib/utils.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "voice-input",
+      "type": "registry:component",
+      "title": "Voice input",
+      "description": "Live amplitude samples with cancel and finish controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-input.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-input.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:component",
+      "title": "Voice note",
+      "description": "Audio playback with a seek slider and transcript.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-note.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-note.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice orb",
+      "description": "Layered contours driven by voice amplitude.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-orb.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-orb.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "voice-session",
+      "type": "registry:component",
+      "title": "Voice session",
+      "description": "Live voice status with mute and end controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils",
+        "ZenishLLC/zenish-ui/voice-orb"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-session.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-session.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "weather-card",
+      "type": "registry:component",
+      "title": "Weather card",
+      "description": "Current conditions with an hourly forecast.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/weather-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/weather-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "web-search",
+      "type": "registry:component",
+      "title": "Web search",
+      "description": "Search query with live status and linked result snippets.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/web-search.tsx",
+          "type": "registry:component",
+          "target": "components/ai/web-search.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     }
   ]
