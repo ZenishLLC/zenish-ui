@@ -6,10 +6,25 @@ import { PricingTable } from "@/components/blocks/pricing-table";
 import { PricingCalculator } from "@/components/blocks/pricing-calculator";
 import { OnboardingFlow } from "@/components/blocks/onboarding-flow";
 import { KanbanBoard } from "@/components/blocks/kanban-board";
+import { Inbox } from "@/components/blocks/inbox";
+import { WeekCalendar, layoutDayEvents } from "@/components/blocks/week-calendar";
+import { SettingsPage } from "@/components/blocks/settings-page";
+import { TeamMembers } from "@/components/blocks/team-members";
+import { BillingOverview } from "@/components/blocks/billing-overview";
+import { ApiKeys } from "@/components/blocks/api-keys";
+import { Webhooks } from "@/components/blocks/webhooks";
+import { RolesPermissions } from "@/components/blocks/roles-permissions";
+import { TaskDetail } from "@/components/blocks/task-detail";
+import { FileManager } from "@/components/blocks/file-manager";
+import { SearchResults } from "@/components/blocks/search-results";
+import { ImportWizard } from "@/components/blocks/import-wizard";
+import { BookingPicker } from "@/components/blocks/booking-picker";
+import { NotificationCenter } from "@/components/blocks/notification-center";
 import { CartDrawer } from "@/components/blocks/cart-drawer";
 import { ProductGrid } from "@/components/blocks/product-grid";
 import { VerifyEmail } from "@/components/blocks/verify-email";
 import { Checkout } from "@/components/blocks/checkout";
+import { SeatMap } from "@/components/blocks/seat-map";
 
 it("keeps incomplete signups local and accepts valid details", async () => {
   const user = userEvent.setup(),
@@ -56,39 +71,184 @@ it("validates workspace details and retains them through review", async () => {
   expect(save).toHaveBeenCalledWith("Oak Press", "Review artwork");
 });
 
-it("moves a task with the keyboard", async () => {
+it("moves a task with the keyboard and adds an inline card", async () => {
   const user = userEvent.setup(),
     move = vi.fn();
   render(<KanbanBoard onValueChange={move} />);
-  screen.getByRole("button", { name: "Move Order cover stock" }).focus();
+  screen.getByRole("button", { name: "Move Audit webhook retry backoff window" }).focus();
   await user.keyboard("{ArrowDown}");
   const option = await screen.findByRole("menuitem", { name: "In progress" });
   expect(option).toHaveFocus();
   await user.keyboard("{Enter}");
-  expect(move.mock.calls[0]?.[0][0].stage).toBe("In progress");
-  expect(screen.getByRole("status")).toHaveTextContent("Order cover stock moved to In progress");
-  expect(screen.getByRole("button", { name: "Move Order cover stock" })).toHaveFocus();
+  expect(move.mock.calls[0]?.[0].find((t: { id: string }) => t.id === "ald-141")?.stage).toBe("In progress");
+  expect(screen.getByRole("status")).toHaveTextContent("Audit webhook retry backoff window moved to In progress");
+  expect(screen.getByRole("button", { name: "Move Audit webhook retry backoff window" })).toHaveFocus();
+
+  await user.click(screen.getByRole("button", { name: "Add task to Backlog" }));
+  await user.type(screen.getByLabelText("New task title for Backlog"), "Verify rate limiter");
+  await user.click(screen.getByRole("button", { name: "Save card" }));
+  expect(screen.getByText("Verify rate limiter")).toBeVisible();
 });
 
-it("recalculates the subtotal when cart lines change", async () => {
+it("navigates inbox with j/k keys and archives bulk-selected threads", async () => {
+  const user = userEvent.setup();
+  render(<Inbox />);
+  const section = document.querySelector("[data-slot=inbox]") as HTMLElement;
+  section.focus();
+  await user.keyboard("j");
+  expect(screen.getByRole("heading", { level: 2, name: /Berth 7 crane maintenance/ })).toBeVisible();
+  await user.click(screen.getByLabelText(/Select Rotterdam manifest clearance/));
+  await user.click(screen.getByRole("button", { name: /Archive$/ }));
+  expect(screen.getByRole("status")).toHaveTextContent("1 conversation archived.");
+});
+
+it("lays out overlapping calendar events side by side and creates an event from a slot", async () => {
+  const placed = layoutDayEvents([
+    { id: "a", date: "2027-05-10", start: "09:00", end: "10:30", title: "Alpha", category: "Client" },
+    { id: "b", date: "2027-05-10", start: "09:30", end: "11:00", title: "Beta", category: "Studio" },
+    { id: "c", date: "2027-05-10", start: "13:00", end: "14:00", title: "Solo", category: "Site" },
+  ]);
+  const a = placed.find((e) => e.id === "a")!;
+  const b = placed.find((e) => e.id === "b")!;
+  const c = placed.find((e) => e.id === "c")!;
+  expect(a.cols).toBe(2);
+  expect(b.cols).toBe(2);
+  expect(a.col).not.toBe(b.col);
+  expect(c.cols).toBe(1);
+
+  const user = userEvent.setup();
+  render(<WeekCalendar />);
+  await user.click(screen.getAllByRole("button", { name: "Add event on 2027-05-10 at 15:00" })[0]!);
+  await user.type(screen.getByLabelText("Event title"), "Permit handoff");
+  await user.click(screen.getByRole("button", { name: "Create event" }));
+  expect(screen.getAllByText("Permit handoff").length).toBeGreaterThan(0);
+});
+
+it("shows the settings save bar only after a change and hides it on save", async () => {
+  const user = userEvent.setup();
+  const onValueChange = vi.fn();
+  render(<SettingsPage onValueChange={onValueChange} />);
+  expect(screen.queryByText("You have unsaved changes")).not.toBeInTheDocument();
+  await user.type(screen.getByLabelText("Display name"), " Jr");
+  expect(screen.getByText("You have unsaved changes")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Save changes" }));
+  expect(onValueChange).toHaveBeenCalledOnce();
+  expect(screen.queryByText("You have unsaved changes")).not.toBeInTheDocument();
+});
+
+it("invites multiple team members via dialog and switches billing plans", async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  render(<TeamMembers onValueChange={onChange} />);
+  await user.click(screen.getByRole("button", { name: "Invite members" }));
+  await user.type(screen.getByLabelText("Email addresses"), "kai@cinder.example, jules@cinder.example");
+  await user.click(screen.getByRole("button", { name: "Send invites" }));
+  expect(onChange).toHaveBeenCalledOnce();
+  expect(screen.getByText("kai@cinder.example")).toBeVisible();
+
+  const onPlan = vi.fn();
+  render(<BillingOverview onPlanChange={onPlan} />);
+  await user.click(screen.getByRole("button", { name: "Change plan" }));
+  await user.click(screen.getByRole("radio", { name: /Enterprise/ }));
+  await user.click(screen.getByRole("button", { name: "Confirm plan" }));
+  expect(onPlan).toHaveBeenCalledWith("enterprise", "monthly");
+});
+
+it("creates scoped API keys, sends webhook test deliveries, and edits role matrices", async () => {
+  const user = userEvent.setup();
+  render(<ApiKeys />);
+  await user.click(screen.getByRole("button", { name: "Create API key" }));
+  await user.type(screen.getByLabelText("Key name"), "Analytics sync");
+  await user.click(screen.getByRole("button", { name: "Generate key" }));
+  expect(screen.getByText(/Copy your demo secret key now/)).toBeVisible();
+
+  render(<Webhooks />);
+  await user.click(screen.getByRole("button", { name: /Send test to https:\/\/hooks\.quarrypay\.example\/v2\/billing/ }));
+  expect(screen.getByText("Just now")).toBeVisible();
+
+  const onMatrix = vi.fn();
+  render(<RolesPermissions onValueChange={onMatrix} />);
+  await user.click(screen.getAllByLabelText("Invite members for Editor")[0]!);
+  expect(onMatrix).toHaveBeenCalledOnce();
+});
+
+it("adds subtasks in task detail and browses folders in file manager", async () => {
+  const user = userEvent.setup();
+  render(<TaskDetail />);
+  await user.type(screen.getByLabelText("Add a subtask"), "Verify Safari 18 beta");
+  await user.click(screen.getByRole("button", { name: "Add" }));
+  expect(screen.getByText("Verify Safari 18 beta")).toBeVisible();
+
+  render(<FileManager />);
+  await user.click(screen.getByRole("button", { name: /Elevations/ }));
+  expect(screen.getAllByText("West-Elevation-Section-A.pdf").length).toBeGreaterThan(0);
+});
+
+it("filters faceted search results and highlights matches", async () => {
+  const user = userEvent.setup();
+  render(<SearchResults />);
+  expect(screen.getByRole("status")).toHaveTextContent("8 results");
+  await user.click(screen.getByRole("checkbox", { name: "Docs" }));
+  expect(screen.getByRole("status")).toHaveTextContent("3 results");
+});
+
+it("maps CSV columns, resolves row errors, and completes import", async () => {
+  const user = userEvent.setup();
+  const submit = vi.fn();
+  render(<ImportWizard onSubmit={submit} />);
+  await user.click(screen.getByRole("button", { name: /Continue/ }));
+  expect(screen.getByText("Resolve validation errors")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: /Continue/ }));
+  expect(screen.getByRole("alert")).toHaveTextContent("Fix or skip the 2 remaining row errors");
+  await user.clear(screen.getByLabelText("Email for Marcus Grant"));
+  await user.type(screen.getByLabelText("Email for Marcus Grant"), "marcus@cinder.example");
+  await user.click(screen.getAllByRole("button", { name: "Skip" })[1]!);
+  await user.click(screen.getByRole("button", { name: /Continue/ }));
+  expect(screen.getByText("Preview and duplicate handling")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Import 142 contacts" }));
+  expect(submit).toHaveBeenCalledOnce();
+  expect(screen.getByText(/142 contacts imported/)).toBeVisible();
+});
+
+it("completes booking picker steps and inline notification approvals", async () => {
+  const user = userEvent.setup();
+  const onBook = vi.fn();
+  render(<BookingPicker onBook={onBook} />);
+  await user.click(screen.getByRole("radio", { name: "10:30" }));
+  await user.click(screen.getByRole("button", { name: "Continue with 10:30" }));
+  await user.type(screen.getByLabelText("Your name"), "Jordan Patel");
+  await user.type(screen.getByLabelText("Work email"), "jordan@cedar.example");
+  await user.click(screen.getByRole("button", { name: "Confirm booking" }));
+  expect(onBook).toHaveBeenCalledOnce();
+  expect(screen.getByText("Booking confirmed")).toBeVisible();
+
+  render(<NotificationCenter />);
+  await user.click(screen.getAllByRole("button", { name: "Approve" })[0]!);
+  expect(screen.getByText("Approved")).toBeVisible();
+});
+
+it("recalculates the subtotal and promo discount when cart lines change", async () => {
   const user = userEvent.setup();
   render(<CartDrawer />);
   await user.click(screen.getByText(/View cart/));
-  expect(await screen.findByText("$49.00")).toBeVisible();
+  expect(await screen.findByRole("status")).toHaveTextContent("$185.00");
   await user.click(screen.getAllByLabelText("Increase")[0]!);
-  expect(screen.getByText("$73.00")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Remove Pocket atlas" }));
-  expect(screen.getByRole("status")).toHaveTextContent("$48.00");
+  expect(screen.getByRole("status")).toHaveTextContent("$303.00");
+  await user.click(screen.getByRole("button", { name: "Remove Covered butter dish" }));
+  expect(screen.getByRole("status")).toHaveTextContent("$274.00");
 });
 
-it("combines category and price filters and recovers from an empty result", async () => {
+it("combines category and price facets, updates filter chips, and recovers from empty state", async () => {
+  const user = userEvent.setup();
   render(<ProductGrid />);
-  await userEvent.click(screen.getByText("Prints"));
-  expect(screen.getByText("West Pier")).toBeVisible();
-  await userEvent.click(screen.getByText("Under $20"));
-  expect(screen.getByRole("status")).toHaveTextContent("No editions match");
-  await userEvent.click(screen.getByText("Books"));
-  expect(screen.getByText("Pocket atlas")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: /Metal/ }));
+  expect(screen.getByText("Gooseneck stovetop kettle")).toBeVisible();
+  await user.click(screen.getByRole("checkbox", { name: "Under $40" }));
+  expect(screen.getByText("No pieces match these filters")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Reset filters" }));
+  expect(screen.getByText("Stoneware espresso cup set")).toBeVisible();
+  await user.click(screen.getAllByRole("button", { name: "Quick add" })[0]!);
+  expect(screen.getByText("Bag (1)")).toBeVisible();
 });
 
 it("submits a complete one-time code including the leading zero", async () => {
@@ -101,7 +261,7 @@ it("submits a complete one-time code including the leading zero", async () => {
   expect(save.mock.calls[0]?.[0].get("code")).toBe("012345");
 });
 
-it("includes express shipping once in the invoice total", async () => {
+it("includes express shipping once in the checkout total", async () => {
   const save = vi.fn(),
     user = userEvent.setup();
   render(<Checkout onSubmit={save} />);
@@ -109,6 +269,21 @@ it("includes express shipping once in the invoice total", async () => {
   await user.type(screen.getByLabelText("Delivery address"), "3 Mill St, Salem, OR 97301");
   await user.click(screen.getByText("Express"));
   await user.click(screen.getByText("Place order"));
-  expect(save).toHaveBeenCalledWith(expect.any(FormData), 6300);
+  expect(save).toHaveBeenCalledWith(expect.any(FormData), 26000);
   expect(save.mock.calls[0]?.[0].get("delivery")).toBe("Express");
+});
+
+it("navigates seat map with arrow keys and sums zone prices", async () => {
+  const user = userEvent.setup();
+  const onSelect = vi.fn();
+  render(<SeatMap onSelect={onSelect} />);
+  const b4 = screen.getByRole("button", { name: /Seat B4/ });
+  b4.focus();
+  await user.keyboard("{ArrowDown}");
+  const c4 = screen.getByRole("button", { name: /Seat C4/ });
+  expect(c4).toHaveFocus();
+  await user.click(screen.getByRole("button", { name: /Seat C3/ }));
+  expect(screen.getByRole("button", { name: "Confirm 3 seats" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Confirm 3 seats" }));
+  expect(onSelect).toHaveBeenCalledWith(["B4", "B5", "C3"]);
 });
