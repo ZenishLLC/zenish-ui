@@ -1010,11 +1010,15 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/bar-chart",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
-        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/dialog",
         "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/table",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3264,10 +3268,18 @@
       "type": "registry:block",
       "title": "Inbox",
       "description": "Message previews and a reading pane with read indicators.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/badge",
-        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/empty-state",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/textarea",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -3453,7 +3465,10 @@
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/empty-state",
+        "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5333,15 +5348,20 @@
       "type": "registry:block",
       "title": "Settings page",
       "description": "Tabbed profile, notification and theme preferences.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/list-item",
-        "ZenishLLC/zenish-ui/radio-group",
+        "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/switch",
-        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/textarea",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -6209,12 +6229,20 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert-dialog",
         "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/dialog",
+        "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/list-item",
         "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/textarea",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -7114,8 +7142,15 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/date",
+        "ZenishLLC/zenish-ui/dialog",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/popover",
+        "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],

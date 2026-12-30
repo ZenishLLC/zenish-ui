@@ -6,6 +6,11 @@ import { PricingTable } from "@/components/blocks/pricing-table";
 import { PricingCalculator } from "@/components/blocks/pricing-calculator";
 import { OnboardingFlow } from "@/components/blocks/onboarding-flow";
 import { KanbanBoard } from "@/components/blocks/kanban-board";
+import { Inbox } from "@/components/blocks/inbox";
+import { WeekCalendar, layoutDayEvents } from "@/components/blocks/week-calendar";
+import { SettingsPage } from "@/components/blocks/settings-page";
+import { TeamMembers } from "@/components/blocks/team-members";
+import { BillingOverview } from "@/components/blocks/billing-overview";
 import { CartDrawer } from "@/components/blocks/cart-drawer";
 import { ProductGrid } from "@/components/blocks/product-grid";
 import { VerifyEmail } from "@/components/blocks/verify-email";
@@ -56,18 +61,87 @@ it("validates workspace details and retains them through review", async () => {
   expect(save).toHaveBeenCalledWith("Oak Press", "Review artwork");
 });
 
-it("moves a task with the keyboard", async () => {
+it("moves a task with the keyboard and adds an inline card", async () => {
   const user = userEvent.setup(),
     move = vi.fn();
   render(<KanbanBoard onValueChange={move} />);
-  screen.getByRole("button", { name: "Move Order cover stock" }).focus();
+  screen.getByRole("button", { name: "Move Audit webhook retry backoff window" }).focus();
   await user.keyboard("{ArrowDown}");
   const option = await screen.findByRole("menuitem", { name: "In progress" });
   expect(option).toHaveFocus();
   await user.keyboard("{Enter}");
-  expect(move.mock.calls[0]?.[0][0].stage).toBe("In progress");
-  expect(screen.getByRole("status")).toHaveTextContent("Order cover stock moved to In progress");
-  expect(screen.getByRole("button", { name: "Move Order cover stock" })).toHaveFocus();
+  expect(move.mock.calls[0]?.[0].find((t: { id: string }) => t.id === "ald-141")?.stage).toBe("In progress");
+  expect(screen.getByRole("status")).toHaveTextContent("Audit webhook retry backoff window moved to In progress");
+  expect(screen.getByRole("button", { name: "Move Audit webhook retry backoff window" })).toHaveFocus();
+
+  await user.click(screen.getByRole("button", { name: "Add task to Backlog" }));
+  await user.type(screen.getByLabelText("New task title for Backlog"), "Verify rate limiter");
+  await user.click(screen.getByRole("button", { name: "Save card" }));
+  expect(screen.getByText("Verify rate limiter")).toBeVisible();
+});
+
+it("navigates inbox with j/k keys and archives bulk-selected threads", async () => {
+  const user = userEvent.setup();
+  render(<Inbox />);
+  const section = document.querySelector("[data-slot=inbox]") as HTMLElement;
+  section.focus();
+  await user.keyboard("j");
+  expect(screen.getByRole("heading", { level: 2, name: /Berth 7 crane maintenance/ })).toBeVisible();
+  await user.click(screen.getByLabelText(/Select Rotterdam manifest clearance/));
+  await user.click(screen.getByRole("button", { name: /Archive$/ }));
+  expect(screen.getByRole("status")).toHaveTextContent("1 conversation archived.");
+});
+
+it("lays out overlapping calendar events side by side and creates an event from a slot", async () => {
+  const placed = layoutDayEvents([
+    { id: "a", date: "2027-05-10", start: "09:00", end: "10:30", title: "Alpha", category: "Client" },
+    { id: "b", date: "2027-05-10", start: "09:30", end: "11:00", title: "Beta", category: "Studio" },
+    { id: "c", date: "2027-05-10", start: "13:00", end: "14:00", title: "Solo", category: "Site" },
+  ]);
+  const a = placed.find((e) => e.id === "a")!;
+  const b = placed.find((e) => e.id === "b")!;
+  const c = placed.find((e) => e.id === "c")!;
+  expect(a.cols).toBe(2);
+  expect(b.cols).toBe(2);
+  expect(a.col).not.toBe(b.col);
+  expect(c.cols).toBe(1);
+
+  const user = userEvent.setup();
+  render(<WeekCalendar />);
+  await user.click(screen.getAllByRole("button", { name: "Add event on 2027-05-10 at 15:00" })[0]!);
+  await user.type(screen.getByLabelText("Event title"), "Permit handoff");
+  await user.click(screen.getByRole("button", { name: "Create event" }));
+  expect(screen.getAllByText("Permit handoff").length).toBeGreaterThan(0);
+});
+
+it("shows the settings save bar only after a change and hides it on save", async () => {
+  const user = userEvent.setup();
+  const onValueChange = vi.fn();
+  render(<SettingsPage onValueChange={onValueChange} />);
+  expect(screen.queryByText("You have unsaved changes")).not.toBeInTheDocument();
+  await user.type(screen.getByLabelText("Display name"), " Jr");
+  expect(screen.getByText("You have unsaved changes")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Save changes" }));
+  expect(onValueChange).toHaveBeenCalledOnce();
+  expect(screen.queryByText("You have unsaved changes")).not.toBeInTheDocument();
+});
+
+it("invites multiple team members via dialog and switches billing plans", async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  render(<TeamMembers onValueChange={onChange} />);
+  await user.click(screen.getByRole("button", { name: "Invite members" }));
+  await user.type(screen.getByLabelText("Email addresses"), "kai@cinder.example, jules@cinder.example");
+  await user.click(screen.getByRole("button", { name: "Send invites" }));
+  expect(onChange).toHaveBeenCalledOnce();
+  expect(screen.getByText("kai@cinder.example")).toBeVisible();
+
+  const onPlan = vi.fn();
+  render(<BillingOverview onPlanChange={onPlan} />);
+  await user.click(screen.getByRole("button", { name: "Change plan" }));
+  await user.click(screen.getByRole("radio", { name: /Enterprise/ }));
+  await user.click(screen.getByRole("button", { name: "Confirm plan" }));
+  expect(onPlan).toHaveBeenCalledWith("enterprise", "monthly");
 });
 
 it("recalculates the subtotal when cart lines change", async () => {
