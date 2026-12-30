@@ -13,5 +13,11 @@ export const actions: Category = {
       keywords: ["cta", "icon button", "submit"],
     },
     { name: "toggle-group", title: "Toggle group", description: "On and off buttons, alone or in a bar.", use: "formatting tools and view options that can be combined.", avoid: "one choice from a set; use segmented-control.", keywords: ["toggle", "toolbar", "format bar"] },
+    { name: "copy-button", title: "Copy button", description: "Copies text and confirms with an icon swap and a spoken status.", use: "commands, keys, links and code.", keywords: ["clipboard"] },
+    { name: "split-button", title: "Split button", description: "A main action joined to a menu of close alternatives, plus a button group.", use: "an action with a common default and a few variations.", keywords: ["button group", "dropdown button"] },
+    { name: "hold-button", title: "Hold button", description: "A button that fills while held before it acts.", use: "destructive actions that should not need a dialog.", avoid: "actions that can be undone; act right away and offer Undo.", keywords: ["hold to confirm", "long press", "delete"] },
+    { name: "slide-to-confirm", title: "Slide to confirm", description: "A handle dragged across a track, with pending and done states.", use: "payments and other commitments, mostly on phones.", keywords: ["swipe to pay", "slide"] },
+    { name: "reactions", title: "Reactions", description: "Emoji counts with rolling numbers and a springy picker.", use: "quick responses to messages and posts.", keywords: ["emoji", "like"] },
+    { name: "theme-toggle", title: "Theme toggle", description: "Light, dark and system, remembered between visits.", use: "letting people choose a theme.", keywords: ["dark mode", "appearance"] },
   ],
 };

@@ -364,6 +364,29 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for one day or a range, with full keyboard control and limits.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/date",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -454,6 +477,66 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "Copies text and confirms with an icon swap and a spoken status.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ]
+    },
+    {
+      "name": "date",
+      "type": "registry:lib",
+      "title": "date",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/lib/date.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Fields that open a calendar for a date or a range, with presets.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/calendar",
+        "ZenishLLC/zenish-ui/date",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/popover",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -539,6 +622,49 @@
       ]
     },
     {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "A drop area with type and size checks, progress, retry and remove.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold button",
+      "description": "A button that fills while held before it acts.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover card",
@@ -558,6 +684,27 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Text that becomes a field where it stands.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -791,6 +938,51 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Stars to give a score, or to show an average with partial stars.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:ui",
+      "title": "Reactions",
+      "description": "Emoji counts with rolling numbers and a springy picker.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/popover",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/reactions.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll area",
@@ -895,6 +1087,30 @@
       ]
     },
     {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "Slide to confirm",
+      "description": "A handle dragged across a track, with pending and done states.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/slide-to-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
@@ -931,6 +1147,29 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split button",
+      "description": "A main action joined to a menu of close alternatives, plus a button group.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
       ]
     },
     {
@@ -1032,6 +1271,49 @@
       "files": [
         {
           "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme toggle",
+      "description": "Light, dark and system, remembered between visits.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "actions"
+      ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "Time field",
+      "description": "A time you type or nudge with arrow keys, in 12 or 24 hours.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/time-field.tsx",
           "type": "registry:ui"
         }
       ],

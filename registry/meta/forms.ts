@@ -19,5 +19,11 @@ export const forms: Category = {
     { name: "password-field", title: "Password field", description: "A password input with a show button and an optional strength meter.", use: "sign-in, sign-up and password changes.", keywords: ["password strength", "reveal"] },
     { name: "combobox", title: "Combobox", description: "A searchable picker for one option, or several shown as chips.", use: "choosing from more than about 10 options.", avoid: "short fixed lists; use select.", keywords: ["autocomplete", "multi-select", "search select"] },
     { name: "tag-input", title: "Tag input", description: "Free text that turns into removable tags, with validation.", use: "labels, email lists and keywords people make up.", avoid: "picking from known options; use combobox.", keywords: ["chips", "token input"] },
+    { name: "calendar", title: "Calendar", description: "A month grid for one day or a range, with full keyboard control and limits.", use: "picking dates inside a page or panel.", avoid: "a compact field; use date-picker.", keywords: ["month", "date grid", "range"] },
+    { name: "date-picker", title: "Date picker", description: "Fields that open a calendar for a date or a range, with presets.", use: "dates in forms and report filters.", keywords: ["date range picker", "datepicker", "presets"] },
+    { name: "time-field", title: "Time field", description: "A time you type or nudge with arrow keys, in 12 or 24 hours.", use: "start times, reminders and opening hours.", keywords: ["time picker", "clock"] },
+    { name: "file-upload", title: "File upload", description: "A drop area with type and size checks, progress, retry and remove.", use: "attaching documents and images.", keywords: ["dropzone", "upload", "drag and drop"] },
+    { name: "rating", title: "Rating", description: "Stars to give a score, or to show an average with partial stars.", use: "reviews and satisfaction scores.", keywords: ["stars", "review", "score"] },
+    { name: "inline-edit", title: "Inline edit", description: "Text that becomes a field where it stands.", use: "renaming titles and editing single values in place.", avoid: "several fields at once; use a form in a dialog.", keywords: ["editable", "rename"] },
   ],
 };
