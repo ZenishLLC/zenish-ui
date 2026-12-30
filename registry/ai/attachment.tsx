@@ -11,12 +11,12 @@ export function Attachment({ name, detail, href, onRemove, className, ...props }
     <div
       data-slot="attachment"
       className={cn(
-        "flex w-fit max-w-full items-center gap-2.5 rounded-xl border bg-card px-2.5 py-2 shadow-xs",
+        "flex w-fit max-w-full items-center gap-2.5 rounded-xl border bg-card px-4 py-3 shadow-xs",
         className,
       )}
       {...props}
     >
-      <FileTextIcon className="size-5 shrink-0 text-brand" />
+      <FileTextIcon className="size-5 shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <div className="truncate text-[13px] font-medium">
           {href ? (
@@ -30,7 +30,7 @@ export function Attachment({ name, detail, href, onRemove, className, ...props }
         <div className="text-xs text-muted-foreground">{detail}</div>
       </div>
       {onRemove && (
-        <Button size="icon-xs" variant="ghost" aria-label={"Remove " + name} onClick={onRemove}>
+        <Button size="icon-sm" variant="ghost" aria-label={"Remove " + name} onClick={onRemove}>
           <XIcon />
         </Button>
       )}

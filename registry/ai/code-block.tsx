@@ -3,6 +3,7 @@ import { type ComponentProps, useState, useEffect } from "react";
 import { Tabs, Tab, TabsList, TabsPanel } from "@/components/ui/tabs";
 import { MessageActions } from "@/components/ai/message-actions";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 type Token = { content: string; color?: string };
 export type CodeBlockProps = Omit<ComponentProps<"div">, keyof CodeBlockData> & CodeBlockData;
@@ -45,13 +46,13 @@ export function CodeBlock({
   const lines: Token[][] =
     result?.code === code && result.lang === lang ? result.lines : code.split("\n").map((content) => [{ content }]);
   return (
-    <div
+    <Card
       data-slot="code-block"
-      className={cn("w-full max-w-md min-w-0 overflow-hidden rounded-2xl border bg-card shadow-sm", className)}
+      className={cn("w-full max-w-md min-w-0 overflow-hidden", className)}
       {...props}
     >
       <Tabs value={file?.name} onValueChange={(v) => set(String(v))} className="gap-0">
-        <div className="flex items-center justify-between gap-2 border-b bg-tray px-3">
+        <div className="flex items-center justify-between gap-2 border-b px-(--pad) py-1">
           <TabsList variant="underline" aria-label="Files" className="border-0">
             {files.map((f) => (
               <Tab key={f.name} value={f.name}>
@@ -68,12 +69,13 @@ export function CodeBlock({
                 <code
                   key={i}
                   className={cn(
-                    "block min-h-6 whitespace-pre-wrap wrap-anywhere border-s-2 border-transparent px-3",
+                    "block min-h-6 whitespace-pre-wrap wrap-anywhere border-s-2 border-transparent px-(--pad)",
+                    lineNumbers && "ps-[calc(var(--pad)+1.5rem)] -indent-6 [&>span:first-child]:indent-0",
                     file.highlight?.includes(i + 1) && "border-brand bg-brand/8",
                   )}
                 >
                   {lineNumbers && (
-                    <span aria-hidden className="me-4 inline-block w-5 text-end text-muted-foreground">
+                    <span aria-hidden className="me-4 inline-block min-w-2 text-end text-muted-foreground">
                       {i + 1}
                     </span>
                   )}
@@ -94,6 +96,6 @@ export function CodeBlock({
           </TabsPanel>
         )}
       </Tabs>
-    </div>
+    </Card>
   );
 }

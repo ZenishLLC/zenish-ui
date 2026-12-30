@@ -2,6 +2,7 @@
 import { type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
@@ -26,10 +27,10 @@ export function QuestionCard({
 }: QuestionCardProps) {
   const [choice, set] = useAgentValue(value, defaultValue, onValueChange);
   return (
-    <div
+    <Card
       data-slot="question-card"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card p-4 text-sm shadow-sm wrap-anywhere",
+        "w-full max-w-md min-w-0 p-(--pad) text-sm wrap-anywhere",
         className,
       )}
       {...props}
@@ -39,10 +40,10 @@ export function QuestionCard({
         aria-label={question}
         value={choice}
         onValueChange={(v) => set(String(v))}
-        className="my-4 grid gap-3"
+        className="my-4 grid divide-y border-y"
       >
         {choices.map((c) => (
-          <label key={c} className="flex items-center gap-2">
+          <label key={c} className="flex items-center gap-3 py-3">
             <Radio.Root
               value={c}
               className="grid size-4 place-items-center rounded-full border border-foreground/30 data-checked:border-control"
@@ -53,9 +54,9 @@ export function QuestionCard({
           </label>
         ))}
       </RadioGroup>
-      <Button disabled={!choices.includes(choice)} onClick={() => onAnswer(choice)}>
+      <Button className="self-end" disabled={!choices.includes(choice)} onClick={() => onAnswer(choice)}>
         Continue
       </Button>
-    </div>
+    </Card>
   );
 }

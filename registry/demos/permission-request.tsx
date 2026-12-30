@@ -8,6 +8,6 @@ export default function PermissionRequestDemo() {
       {choice === "deny" ? "Access denied" : choice === "once" ? "Allowed once" : "Allowed for session"}
     </p>
   ) : (
-    <PermissionRequest tool="Read files" scope="research/interviews/*.md" onDecision={set} />
+    <PermissionRequest tool="access to interview notes" scope="research/interviews/*.md" onDecision={set} />
   );
 }

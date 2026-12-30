@@ -3,13 +3,14 @@ import { type ComponentProps } from "react";
 import { Rows2Icon, Columns2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 type Mode = "unified" | "split";
 function line(text: string | undefined, sign: string) {
   return (
     <div
       className={cn(
-        "flex gap-3 px-3 whitespace-pre-wrap",
+        "flex gap-3 px-(--pad) whitespace-pre-wrap",
         text === undefined ? "bg-tray" : sign === "+" ? "bg-success/8" : sign === "−" ? "bg-destructive/8" : "",
       )}
     >
@@ -38,22 +39,22 @@ export function DiffView({
   const [mode, set] = useAgentValue(value, defaultValue, onValueChange);
   const split = mode === "split";
   return (
-    <div
+    <Card
       data-slot="diff-view"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card overflow-hidden text-sm shadow-sm wrap-anywhere",
+        "w-full max-w-md min-w-0 overflow-hidden text-sm wrap-anywhere",
         className,
       )}
       {...props}
     >
-      <div className="flex items-center justify-between gap-2 border-b p-2 ps-3">
+      <div className="flex items-center justify-between gap-2 border-b px-(--pad) py-3">
         <span className="truncate font-mono text-xs">{file}</span>
         <Button size="xs" variant="outline" onClick={() => set(split ? "unified" : "split")}>
           {split ? <Rows2Icon /> : <Columns2Icon />}
           {split ? "Unified" : "Split"}
         </Button>
       </div>
-      <div dir="ltr" className="py-2 font-mono text-xs leading-6">
+      <div dir="ltr" className="py-3 font-mono text-xs leading-6">
         {rows.map(({ before, after }, i) => (
           <div key={i} className={cn(split && "grid grid-cols-2 divide-x")}>
             {(split || before !== undefined) && line(before, before === after ? " " : "−")}
@@ -61,6 +62,6 @@ export function DiffView({
           </div>
         ))}
       </div>
-    </div>
+    </Card>
   );
 }

@@ -14,12 +14,12 @@ export function PermissionRequest({ tool, scope, onDecision, className, ...props
   const [remembered, set] = useState<{ tool: string; scope: string } | null>(null);
   const remember = remembered?.tool === tool && remembered.scope === scope;
   return (
-    <div data-slot="permission-request" className={cn("w-full max-w-sm", className)} {...props}>
+    <div data-slot="permission-request" className={cn("w-full max-w-md", className)} {...props}>
       <ApprovalCard
         action={"Allow " + tool + "?"}
         detail={
           <>
-            <code className="mb-4 block rounded-md bg-tray p-2 text-foreground">{scope}</code>
+            <code className="mb-4 block border-b pb-4">{scope}</code>
             <Checkbox checked={remember} onCheckedChange={(v) => set(v ? { tool, scope } : null)}>
               Remember for this session
             </Checkbox>

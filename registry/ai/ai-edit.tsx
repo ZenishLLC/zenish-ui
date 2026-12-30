@@ -4,6 +4,7 @@ import { CheckIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, fieldSurface, fieldFocus } from "@/components/ui/input";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type AiEditProps = Omit<ComponentProps<"div">, keyof AiEditData> & AiEditData;
@@ -51,7 +52,7 @@ export function AiEdit({
     }
   }
   return (
-    <div data-slot="ai-edit" className={cn("w-full min-w-0 max-w-sm text-sm wrap-anywhere", className)} {...props}>
+    <Card data-slot="ai-edit" className={cn("w-full max-w-md min-w-0 p-(--pad) text-sm wrap-anywhere", className)} {...props}>
       <textarea
         aria-label="Original text"
         ref={field}
@@ -59,7 +60,7 @@ export function AiEdit({
         className={cn(
           fieldSurface,
           fieldFocus,
-          "block min-h-28 w-full resize-y rounded-xl p-3 text-sm leading-6 selection:bg-brand/20",
+          "block min-h-24 w-full resize-y rounded-none border-0 p-0 shadow-none text-sm leading-6 selection:bg-brand/20",
         )}
         value={text}
         onChange={(e) => set(e.target.value)}
@@ -97,7 +98,7 @@ export function AiEdit({
           </div>
         </div>
       ) : (
-        <form method="post" className="mt-3 flex gap-2" onSubmit={rewrite}>
+        <form method="post" className="mt-3 flex gap-2 border-t pt-4" onSubmit={rewrite}>
           <Input
             aria-label="Rewrite instructions"
             placeholder="Make it shorter"
@@ -117,6 +118,6 @@ export function AiEdit({
             ? "Review the highlighted change."
             : "Select a passage or rewrite the entire text."}
       </p>
-    </div>
+    </Card>
   );
 }
