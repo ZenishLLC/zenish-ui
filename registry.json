@@ -337,6 +337,33 @@
       ]
     },
     {
+      "name": "bump-chart",
+      "type": "registry:component",
+      "title": "Bump chart",
+      "description": "Smooth rank trajectory chart tracking leaderboard order across multiple periods.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/bump-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/bump-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -496,6 +523,27 @@
       ]
     },
     {
+      "name": "cohort-chart",
+      "type": "registry:component",
+      "title": "Cohort chart",
+      "description": "Retention matrix triangle with soft tint shading and tabular percentage cells.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/cohort-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/cohort-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "composed-chart",
       "type": "registry:component",
       "title": "Composed chart",
@@ -516,6 +564,33 @@
           "path": "registry/charts/composed-chart.tsx",
           "type": "registry:component",
           "target": "components/charts/composed-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "connected-scatter",
+      "type": "registry:component",
+      "title": "Connected scatter",
+      "description": "Ordered XY trajectory connecting sequential time points to show coupled evolution.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/connected-scatter.tsx",
+          "type": "registry:component",
+          "target": "components/charts/connected-scatter.tsx"
         }
       ],
       "categories": [
@@ -694,6 +769,31 @@
       ]
     },
     {
+      "name": "horizon-chart",
+      "type": "registry:component",
+      "title": "Horizon chart",
+      "description": "Multi-band folded area rows for compact comparison of positive and negative series.",
+      "dependencies": [
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/horizon-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/horizon-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -777,6 +877,31 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "race-bar-chart",
+      "type": "registry:component",
+      "title": "Race bar chart",
+      "description": "Animated time-stepping horizontal bar chart with play/pause and timeline scrubber.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/race-bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/race-bar-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
       ]
     },
     {
@@ -933,6 +1058,57 @@
       ]
     },
     {
+      "name": "slope-chart",
+      "type": "registry:component",
+      "title": "Slope chart",
+      "description": "Two-period comparison connecting start and end values with anti-collision labels.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/slope-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/slope-chart.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "small-multiples",
+      "type": "registry:component",
+      "title": "Small multiples",
+      "description": "Synchronized grid of mini area charts sharing one scale and linked hover crosshair.",
+      "dependencies": [
+        "d3-shape"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/small-multiples.tsx",
+          "type": "registry:component",
+          "target": "components/charts/small-multiples.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:component",
       "title": "Sparkline",
@@ -998,6 +1174,33 @@
           "path": "registry/charts/split-bar.tsx",
           "type": "registry:component",
           "target": "components/charts/split-bar.tsx"
+        }
+      ],
+      "categories": [
+        "charts"
+      ]
+    },
+    {
+      "name": "streamgraph",
+      "type": "registry:component",
+      "title": "Streamgraph",
+      "description": "Symmetrically centered stacked area chart showing organic flow across categories.",
+      "dependencies": [
+        "d3-shape",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/chart-frame",
+        "ZenishLLC/zenish-ui/chart-scales",
+        "ZenishLLC/zenish-ui/chart-utils",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/use-chart-interaction"
+      ],
+      "files": [
+        {
+          "path": "registry/charts/streamgraph.tsx",
+          "type": "registry:component",
+          "target": "components/charts/streamgraph.tsx"
         }
       ],
       "categories": [
