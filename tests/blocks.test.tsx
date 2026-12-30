@@ -14,6 +14,9 @@ import { BillingOverview } from "@/components/blocks/billing-overview";
 import { ApiKeys } from "@/components/blocks/api-keys";
 import { Webhooks } from "@/components/blocks/webhooks";
 import { RolesPermissions } from "@/components/blocks/roles-permissions";
+import { TaskDetail } from "@/components/blocks/task-detail";
+import { FileManager } from "@/components/blocks/file-manager";
+import { SearchResults } from "@/components/blocks/search-results";
 import { CartDrawer } from "@/components/blocks/cart-drawer";
 import { ProductGrid } from "@/components/blocks/product-grid";
 import { VerifyEmail } from "@/components/blocks/verify-email";
@@ -163,6 +166,26 @@ it("creates scoped API keys, sends webhook test deliveries, and edits role matri
   render(<RolesPermissions onValueChange={onMatrix} />);
   await user.click(screen.getAllByLabelText("Invite members for Editor")[0]!);
   expect(onMatrix).toHaveBeenCalledOnce();
+});
+
+it("adds subtasks in task detail and browses folders in file manager", async () => {
+  const user = userEvent.setup();
+  render(<TaskDetail />);
+  await user.type(screen.getByLabelText("Add a subtask"), "Verify Safari 18 beta");
+  await user.click(screen.getByRole("button", { name: "Add" }));
+  expect(screen.getByText("Verify Safari 18 beta")).toBeVisible();
+
+  render(<FileManager />);
+  await user.click(screen.getByRole("button", { name: /Elevations/ }));
+  expect(screen.getAllByText("West-Elevation-Section-A.pdf").length).toBeGreaterThan(0);
+});
+
+it("filters faceted search results and highlights matches", async () => {
+  const user = userEvent.setup();
+  render(<SearchResults />);
+  expect(screen.getByRole("status")).toHaveTextContent("8 results");
+  await user.click(screen.getByRole("checkbox", { name: "Docs" }));
+  expect(screen.getByRole("status")).toHaveTextContent("3 results");
 });
 
 it("recalculates the subtotal when cart lines change", async () => {

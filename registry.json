@@ -255,8 +255,16 @@
       "type": "registry:block",
       "title": "Activity feed",
       "description": "A dated timeline with a person filter.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/empty-state",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/timeline",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -2094,10 +2102,19 @@
       "type": "registry:block",
       "title": "Customer profile",
       "description": "Customer information, lifetime spend and order links.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/stat",
+        "ZenishLLC/zenish-ui/table",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/timeline",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2778,10 +2795,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/file-upload",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -4581,9 +4602,24 @@
       "type": "registry:block",
       "title": "Project list",
       "description": "A sortable project directory with search and status.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/data-table",
+        "ZenishLLC/zenish-ui/dialog",
+        "ZenishLLC/zenish-ui/empty-state",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/filter-chips",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/segmented-control",
+        "ZenishLLC/zenish-ui/select",
+        "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5243,9 +5279,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -6211,11 +6252,20 @@
       "type": "registry:block",
       "title": "Task detail",
       "description": "Editable task title, owner and completion state.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/breadcrumb",
+        "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
-        "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/inline-edit",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/progress",
+        "ZenishLLC/zenish-ui/segmented-control",
         "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/textarea",
         "ZenishLLC/zenish-ui/use-agent-value",
