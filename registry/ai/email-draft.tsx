@@ -4,6 +4,7 @@ import { SendIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, fieldSurface, fieldFocus } from "@/components/ui/input";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 type Draft = { to: string; subject: string; body: string };
 export type EmailDraftProps = Omit<ComponentProps<"div">, keyof EmailDraftData> & EmailDraftData;
@@ -25,10 +26,10 @@ export function EmailDraft({
 }: EmailDraftProps) {
   const [draft, set] = useAgentValue(value, defaultValue, onValueChange);
   return (
-    <div
+    <Card
       data-slot="email-draft"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card p-4 text-sm shadow-sm wrap-anywhere",
+        "w-full max-w-md min-w-0 px-(--pad) pt-2 pb-(--pad) text-sm wrap-anywhere",
         className,
       )}
       {...props}
@@ -58,7 +59,7 @@ export function EmailDraft({
           className={cn(
             fieldSurface,
             fieldFocus,
-            "my-3 block min-h-32 w-full resize-y rounded-lg p-2 text-sm leading-6",
+            "my-4 block min-h-28 w-full resize-y rounded-md border-0 p-0 shadow-none text-sm leading-6",
           )}
           value={draft.body}
           onChange={(e) => set({ ...draft, body: e.target.value })}
@@ -70,6 +71,6 @@ export function EmailDraft({
           </Button>
         </div>
       </form>
-    </div>
+    </Card>
   );
 }

@@ -3,6 +3,7 @@ import { type ComponentProps } from "react";
 import { MicOffIcon, MicIcon, PhoneOffIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VoiceOrb } from "@/components/ai/voice-orb";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type VoiceSessionProps = Omit<ComponentProps<"div">, keyof VoiceSessionData> & VoiceSessionData;
@@ -26,7 +27,7 @@ export function VoiceSession({
 }: VoiceSessionProps) {
   const state = muted ? "muted" : speaking ? "speaking" : "listening";
   return (
-    <div data-slot="voice-session" className={cn("grid justify-items-center gap-1 text-sm", className)} {...props}>
+    <Card data-slot="voice-session" className={cn("w-full max-w-xs items-center gap-1 p-(--pad) text-sm", className)} {...props}>
       <VoiceOrb level={level} state={state} />
       <p role="status" className="font-medium capitalize">
         {state}
@@ -47,6 +48,6 @@ export function VoiceSession({
           <PhoneOffIcon />
         </Button>
       </div>
-    </div>
+    </Card>
   );
 }

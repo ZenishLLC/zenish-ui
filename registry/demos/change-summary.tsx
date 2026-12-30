@@ -4,7 +4,7 @@ import { ChangeSummary } from "@/components/ai/change-summary";
 export default function ChangeSummaryDemo() {
   const [path, set] = useState("");
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full max-w-md">
       <ChangeSummary
         files={[
           { path: "src/retry.ts", added: 18, removed: 4 },

@@ -2,6 +2,7 @@
 import { type ComponentProps } from "react";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type TraceWaterfallProps = Omit<ComponentProps<"div">, keyof TraceWaterfallData> & TraceWaterfallData;
@@ -29,32 +30,36 @@ export function TraceWaterfall({
   const track = (s: (typeof spans)[number]) => s.lane ?? s.id;
   const rows = Array.from(new Set(spans.map(track)));
   return (
-    <div
+    <Card
       data-slot="trace-waterfall"
-      className={cn("w-full max-w-sm text-sm tabular-nums wrap-anywhere", className)}
+      className={cn("w-full max-w-md p-(--pad) text-sm tabular-nums wrap-anywhere", className)}
       {...props}
     >
-      <div className="mb-3 flex justify-between font-mono text-[11px] text-muted-foreground">
+      <div className="relative mb-3 h-4 text-xs text-muted-foreground">
         {[0, 0.25, 0.5, 0.75, 1].map((p) => (
-          <span key={p}>
+          <span
+            key={p}
+            style={{ insetInlineStart: p * 100 + "%" }}
+            className={cn("absolute whitespace-nowrap", p === 1 ? "-translate-x-full rtl:translate-x-full" : p > 0 && "-translate-x-1/2 rtl:translate-x-1/2")}
+          >
             {+(p * end).toFixed(2)}
-            {p === 1 ? unit : ""}
+            {p === 1 ? " " + unit : ""}
           </span>
         ))}
       </div>
-      <div className={cn("relative grid", layout === "stack" ? "gap-px" : "gap-2")}>
+      <div className={cn("relative grid", layout === "stack" ? "gap-1" : "gap-2")}>
         {[0, 25, 50, 75, 100].map((p) => (
           <span key={p} className="absolute inset-y-0 border-s border-dashed" style={{ insetInlineStart: p + "%" }} />
         ))}
         {rows.map((row) => (
-          <div key={row} className={cn("relative h-7", layout === "lanes" && "mt-5")}>
+          <div key={row} className={cn("relative h-8", layout === "lanes" && "mt-6")}>
             {layout === "lanes" && (
-              <span className="absolute bottom-full bg-background text-xs font-medium">{row}</span>
+              <span className="absolute bottom-full -ms-px w-[calc(100%+2px)] bg-card pb-1 text-[13px] font-medium">{row}</span>
             )}
             {spans
               .filter((s) => track(s) === row)
               .map((s) => (
-                <Tooltip key={s.id} content={s.label + " · " + s.duration + unit}>
+                <Tooltip key={s.id} content={s.label + ", " + s.duration + " " + unit}>
                   <button
                     type="button"
                     aria-pressed={chosen === s.id}
@@ -62,13 +67,22 @@ export function TraceWaterfall({
                     onClick={() => set(s.id)}
                     style={{ insetInlineStart: (s.start / end) * 100 + "%", width: (s.duration / end) * 100 + "%" }}
                     className={cn(
-                      "absolute h-full min-w-px truncate rounded-sm text-start text-xs font-medium transition-colors hover:ring-1 hover:ring-brand",
+                      "absolute h-full min-w-px truncate rounded-md border-e-2 border-card text-start text-xs transition-colors hover:brightness-95 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-ring",
+                      layout === "waterfall" && !s.lane && "@container/bar overflow-visible",
                       chosen === s.id
-                        ? "bg-brand text-brand-foreground"
-                        : "bg-secondary text-foreground ring-1 ring-border ring-inset",
+                        ? "bg-[color-mix(in_oklab,var(--brand)_17%,var(--card))] font-medium text-foreground before:absolute before:inset-y-0 before:start-0 before:w-1 before:rounded-s-md before:bg-brand"
+                        : "bg-[color-mix(in_oklab,var(--foreground)_8%,var(--card))] text-foreground",
                     )}
                   >
-                    <span className="px-2">{s.label}</span>
+                    <span className={cn(
+                      "block truncate px-2",
+                      layout === "waterfall" && !s.lane && [
+                        "@max-[4rem]/bar:absolute @max-[4rem]/bar:top-1/2 @max-[4rem]/bar:max-w-24 @max-[4rem]/bar:-translate-y-1/2 @max-[4rem]/bar:bg-card",
+                        s.start / end < 0.5 ? "@max-[4rem]/bar:start-full" : "@max-[4rem]/bar:end-full",
+                      ],
+                    )}>
+                      {s.label}
+                    </span>
                   </button>
                 </Tooltip>
               ))}
@@ -76,16 +90,17 @@ export function TraceWaterfall({
         ))}
       </div>
       {active && (
-        <div className="mt-4 flex items-center justify-between gap-2 border-t pt-3 text-[13px]">
+        <div role="status" className="mt-5 flex items-center justify-between gap-2 border-t pt-4 text-[13px]">
           <span>
-            {layout === "lanes" && active.lane + " · "}
+            {layout === "lanes" && <span className="me-2 text-muted-foreground">{active.lane}</span>}
             {active.label}
           </span>
-          <span className="font-mono text-xs">
+          <span className="shrink-0 font-medium">
+            <span className="me-1.5 font-normal text-muted-foreground">Duration</span>
             {active.duration} {unit}
           </span>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

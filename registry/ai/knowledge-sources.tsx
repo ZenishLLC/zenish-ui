@@ -1,9 +1,9 @@
 "use client";
 import { type ComponentProps } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type KnowledgeSourcesProps = Omit<ComponentProps<"div">, keyof KnowledgeSourcesData> & KnowledgeSourcesData;
@@ -23,13 +23,13 @@ export function KnowledgeSources({
 }: KnowledgeSourcesProps) {
   const [selected, set] = useAgentValue(value, defaultValue, onValueChange);
   return (
-    <div
+    <Card
       data-slot="knowledge-sources"
-      className={cn("grid w-full max-w-xs gap-4 text-sm wrap-anywhere", className)}
+      className={cn("w-full max-w-md divide-y text-sm wrap-anywhere [&>label]:w-full [&>label]:opacity-100 [&>label]:px-(--pad) [&>label]:py-3.5", className)}
       {...props}
     >
-      <h3 className="flex items-center justify-between font-medium">
-        Knowledge sources<Badge>{selected.length} selected</Badge>
+      <h3 className="flex items-center justify-between gap-2 px-(--pad) py-4 font-medium">
+        Knowledge sources<span className="text-[13px] font-normal text-muted-foreground tabular-nums">{selected.length} selected</span>
       </h3>
       {sources.map((s) => (
         <Checkbox
@@ -45,6 +45,6 @@ export function KnowledgeSources({
           </span>
         </Checkbox>
       ))}
-    </div>
+    </Card>
   );
 }

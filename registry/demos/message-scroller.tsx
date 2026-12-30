@@ -3,7 +3,7 @@ import { Message } from "@/components/ai/message";
 import { MessageScroller } from "@/components/ai/message-scroller";
 export default function MessageScrollerDemo() {
   return (
-    <MessageScroller>
+    <MessageScroller className="h-72 max-w-md rounded-2xl border bg-card p-3 shadow-xs">
       {[
         "Where are the notes?",
         "In the research folder under Interviews.",

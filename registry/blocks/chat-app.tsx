@@ -1,7 +1,9 @@
 "use client";
 
 import { SquarePenIcon } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AgentAvatar } from "@/components/ai/agent-avatar";
+import { ResponseFeedback } from "@/components/ai/response-feedback";
 import { ChatHistory } from "@/components/ai/chat-history";
 import { Message } from "@/components/ai/message";
 import { MessageActions } from "@/components/ai/message-actions";
@@ -12,7 +14,7 @@ import { SourceCards } from "@/components/ai/source-cards";
 import { SuggestionChips } from "@/components/ai/suggestion-chips";
 import { ToolCall } from "@/components/ai/tool-call";
 import { Button } from "@/components/ui/button";
-import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
 
 export type ChatTurn = {
   id: string;
@@ -34,26 +36,56 @@ export type ChatAppProps = {
 const defaultChats = [
   { id: "ferry", label: "Ferry times to the islands", group: "Today" },
   { id: "menu", label: "Menu for eight guests", group: "Today" },
+  { id: "hike", label: "Packing list for North Ridge", group: "Yesterday" },
+  { id: "maps", label: "Printing the trail map", group: "Yesterday" },
   { id: "lease", label: "Questions about my lease", group: "Last week" },
   { id: "tiles", label: "Bathroom tile options", group: "Last week" },
 ];
 const defaultTurns: ChatTurn[] = [
-  { id: "1", author: "user", text: "Can I get to Galiano and back on Saturday with a bike?" },
+  { id: "1", author: "user", text: "Can I cycle on Galiano this Saturday?" },
   {
     id: "2",
     author: "assistant",
-    text: "Yes. Take the 9:25 boat out and the 17:40 back. That gives you about seven hours on the island. Bikes board first, so be at the terminal 30 minutes early. Saturday looks dry until evening.",
-    tool: { name: "Search timetables", input: "Tsawwassen to Galiano, Saturday, bicycle", output: "3 sailings out, 2 sailings back", duration: "0.8 s" },
+    text: "Yes. The first ferry out and last one back give you seven hours on Galiano. Bikes board first, so arrive 30 minutes early.",
+    tool: { name: "Checked ferry times", input: "Tsawwassen to Galiano, Saturday, bicycle", output: "3 sailings out, 2 sailings back", duration: "0.8 s" },
     sources: [
-      { title: "Winter timetable", site: "Island ferries", href: "#timetable", excerpt: "Saturday sailings and boarding times." },
-      { title: "Travelling with a bike", site: "Island ferries", href: "#bikes", excerpt: "Fees, racks and where to line up." },
+      { title: "Winter schedule", site: "Island Ferries", href: "#timetable", excerpt: "Saturday sailings." },
+      { title: "Bike guide", site: "Island Ferries", href: "#bikes", excerpt: "Fees and racks." },
     ],
   },
+  { id: "3", author: "user", text: "How much riding can I fit in?" },
+  { id: "4", author: "assistant", text: "Allow four hours for riding. That leaves time for lunch, a stop at the beach and an hour to get back to the dock." },
 ];
 const defaultModels = [
   { id: "fast", name: "Fast", detail: "Everyday questions" },
   { id: "large", name: "Large", detail: "Harder problems" },
 ];
+
+function ChatSidebar({ name, chats, chat, onOpen }: { name: string; chats: NonNullable<ChatAppProps["chats"]>; chat: string; onOpen: (id: string) => void }) {
+  const { setMobileOpen } = useSidebar();
+  const select = (id: string) => {
+    setMobileOpen(false);
+    onOpen(id);
+  };
+  return (
+    <Sidebar className="group/history">
+      <SidebarHeader>
+        <div className="flex h-10 items-center justify-between gap-2 px-1 group-data-collapsed/history:justify-center">
+          <span className="flex min-w-0 items-center gap-2.5 text-sm font-medium group-data-collapsed/history:hidden">
+            <AgentAvatar name={name} aria-hidden className="size-7" />
+            <span className="truncate">{name}</span>
+          </span>
+          <Button variant="ghost" size="icon" aria-label="New chat" onClick={() => select("new")}>
+            <SquarePenIcon />
+          </Button>
+        </div>
+      </SidebarHeader>
+      <SidebarContent className="group-data-collapsed/history:hidden">
+        <ChatHistory items={chats} value={chat} onValueChange={select} />
+      </SidebarContent>
+    </Sidebar>
+  );
+}
 
 /** Stands in for a model so the block works before it is wired up. */
 async function* sample(text: string, { signal }: { signal: AbortSignal }) {
@@ -101,11 +133,6 @@ export function ChatApp({ name = "Harbor", chats = defaultChats, defaultTurns: s
       if (run.current === controller) setStreaming(undefined);
     }
   };
-  const extras = (turn: ChatTurn): ReactNode => (
-    <>
-      {turn.tool ? <ToolCall className="mb-3 max-w-none" name={turn.tool.name} state="done" input={turn.tool.input} output={turn.tool.output} duration={turn.tool.duration} defaultValue={false} /> : null}
-    </>
-  );
   const composer = (
     <PromptInput
       className="max-w-none"
@@ -118,34 +145,29 @@ export function ChatApp({ name = "Harbor", chats = defaultChats, defaultTurns: s
     />
   );
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex h-8 items-center justify-between ps-2">
-            <span className="font-medium">{name}</span>
-            <Button variant="ghost" size="icon-sm" aria-label="New chat" onClick={() => open("new")}>
-              <SquarePenIcon />
-            </Button>
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <ChatHistory items={chats} value={chat} onValueChange={open} />
-        </SidebarContent>
-      </Sidebar>
+    <SidebarProvider data-slot="chat-app">
+      <ChatSidebar name={name} chats={chats} chat={chat} onOpen={open} />
       <SidebarInset className="overflow-hidden">
-        <header className="flex h-12 shrink-0 items-center gap-2 px-3">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
           <SidebarTrigger />
-          <h1 className="truncate text-[13px] font-medium">{chats.find((item) => item.id === chat)?.label ?? "New chat"}</h1>
+          <h1 className="truncate text-sm font-medium">{chats.find((item) => item.id === chat)?.label ?? "New chat"}</h1>
         </header>
         {turns.length ? (
           <>
             <MessageScroller className="min-h-0 flex-1 max-w-none">
-              <div className="mx-auto flex w-full max-w-2xl flex-col gap-7 px-4 pt-4 pb-8">
+              <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-2 py-2 sm:gap-6 sm:px-4 sm:py-4">
                 {turns.map((turn) => (
                   <div key={turn.id} className="min-w-0">
-                    {extras(turn)}
-                    <Message className="max-w-none" author={turn.author} text={turn.text} streaming={turn.id === streaming} actions={turn.author === "assistant" && turn.id !== streaming ? <MessageActions text={turn.text} /> : undefined} />
-                    {turn.sources ? <SourceCards className="mt-3 max-w-none" sources={turn.sources} /> : null}
+                    {turn.tool && (
+                      <ToolCall className="mb-4 max-w-none" name={turn.tool.name} state="done" input={turn.tool.input} output={turn.tool.output} duration={turn.tool.duration} />
+                    )}
+                    <Message author={turn.author} text={turn.text} streaming={turn.id === streaming} />
+                    {turn.sources && (
+                      <SourceCards className="mt-4 max-w-none grid grid-cols-2 divide-x divide-y-0 max-sm:[&>a]:p-3" sources={turn.sources} />
+                    )}
+                    {turn.author === "assistant" && turn.id !== streaming && (
+                      <MessageActions className="mt-2" text={turn.text}><ResponseFeedback /></MessageActions>
+                    )}
                   </div>
                 ))}
               </div>
@@ -156,7 +178,7 @@ export function ChatApp({ name = "Harbor", chats = defaultChats, defaultTurns: s
             </div>
           </>
         ) : (
-          <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col justify-center gap-5 px-4 pb-24">
+          <div className="mx-auto flex w-full min-h-0 max-w-2xl flex-1 flex-col justify-center-safe gap-5 overflow-y-auto px-4 pb-24">
             <h2 className="text-2xl font-medium tracking-tight">What are you planning?</h2>
             {composer}
             <SuggestionChips className="max-w-none" items={suggestions.map((label) => ({ label }))} onPick={(label) => void send(label)} />

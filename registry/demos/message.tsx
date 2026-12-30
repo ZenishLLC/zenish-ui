@@ -1,15 +1,18 @@
 "use client";
-import { LayersIcon } from "lucide-react";
+import { AgentAvatar } from "@/components/ai/agent-avatar";
+import { MessageActions } from "@/components/ai/message-actions";
 import { Message } from "@/components/ai/message";
 export default function MessageDemo() {
+  const reply = "You can now pin a saved search and share it with your team. The search shortcut works again, too.";
   return (
     <div className="grid w-full max-w-sm gap-5">
       <Message author="user" text="What changed in the last release?" />
       <Message
         author="assistant"
-        avatar={<LayersIcon className="mt-1 size-4 shrink-0" />}
-        text="You can now pin saved searches and share them with teammates. I also fixed the shortcut for opening search."
+        avatar={<AgentAvatar name="Scout" className="size-6" />}
+        text={reply}
       />
+      <MessageActions className="ms-9 -mt-3" text={reply} />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { MaximizeIcon, MinusIcon, PlusIcon } from "lucide-react";
-import { useEffect, useRef, useState, type ComponentProps, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type PointerEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
@@ -19,9 +19,9 @@ export type WorkflowCanvasProps = Omit<ComponentProps<"div">, "onSelect" | "onCh
   /** Removes the selected node with Delete. */
   onDelete?: (id: string) => void;
   label?: string;
+  direction?: "right" | "down";
 };
 
-const W = 200;
 const H = 64;
 const snap = (n: number) => Math.round(n / 10) * 10;
 const curve = (x1: number, y1: number, x2: number, y2: number) => {
@@ -30,8 +30,16 @@ const curve = (x1: number, y1: number, x2: number, y2: number) => {
 };
 const states = { idle: "bg-foreground/25", running: "bg-brand", done: "bg-success", failed: "bg-destructive" };
 
-/** Drag nodes, pan the background, zoom with the wheel, and draw lines from the dot on the right. Arrow keys move a focused node. */
-export function WorkflowCanvas({ nodes, edges, onNodesChange, onConnect, onSelect, onDelete, label = "Workflow", className, ...props }: WorkflowCanvasProps) {
+/** Drag nodes, pan the background, zoom with the wheel, and draw lines from the output dot. Arrow keys move a focused node. */
+export function WorkflowCanvas({ nodes, edges, onNodesChange, onConnect, onSelect, onDelete, label = "Workflow", direction = "right", className, ...props }: WorkflowCanvasProps) {
+  const grid = useId();
+  const vertical = direction === "down";
+  const W = vertical ? 144 : 200;
+  const connect = (node: WorkflowNode, x: number, y: number) => {
+    if (!vertical) return curve(node.x + W, node.y + H / 2, x, y);
+    const start = node.x + W / 2, top = node.y + H, mid = (top + y) / 2;
+    return `M${start} ${top}C${start} ${mid} ${x} ${mid} ${x} ${y}`;
+  };
   const box = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ x: 0, y: 0, zoom: 1 });
   const [picked, setPicked] = useState<string | null>(null);
@@ -51,7 +59,7 @@ export function WorkflowCanvas({ nodes, edges, onNodesChange, onConnect, onSelec
     const top = Math.min(...nodes.map((node) => node.y));
     const width = Math.max(...nodes.map((node) => node.x + W)) - left;
     const height = Math.max(...nodes.map((node) => node.y + H)) - top;
-    const zoom = Math.max(0.3, Math.min(1, (frame.clientWidth - 48) / width, (frame.clientHeight - 48) / height));
+    const zoom = Math.max(0.3, Math.min(1, (frame.clientWidth - (vertical ? 20 : 48)) / width, (frame.clientHeight - 76) / height));
     setView({ zoom, x: (frame.clientWidth - width * zoom) / 2 - left * zoom, y: (frame.clientHeight - height * zoom) / 2 - top * zoom });
   };
   const zoomTo = (next: number, cx = (box.current?.clientWidth ?? 0) / 2, cy = (box.current?.clientHeight ?? 0) / 2) =>
@@ -83,7 +91,7 @@ export function WorkflowCanvas({ nodes, edges, onNodesChange, onConnect, onSelec
       observer.disconnect();
     };
     // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [direction]);
   const local = (event: PointerEvent) => {
     const frame = box.current!.getBoundingClientRect();
     return { x: (event.clientX - frame.left - view.x) / view.zoom, y: (event.clientY - frame.top - view.y) / view.zoom };
@@ -133,27 +141,31 @@ export function WorkflowCanvas({ nodes, edges, onNodesChange, onConnect, onSelec
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      className={cn("relative h-88 w-full touch-none cursor-grab overflow-hidden rounded-2xl border border-border bg-tray select-none active:cursor-grabbing", className)}
-      style={{ backgroundImage: "radial-gradient(color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1px)", backgroundSize: `${20 * view.zoom}px ${20 * view.zoom}px`, backgroundPosition: `${view.x}px ${view.y}px` }}
+      className={cn("relative h-88 w-full touch-none cursor-grab overflow-hidden rounded-2xl border border-border bg-background select-none active:cursor-grabbing", className)}
       {...props}
     >
+      <svg aria-hidden className="pointer-events-none absolute size-full fill-foreground/15">
+        <pattern id={grid} width="20" height="20" patternUnits="userSpaceOnUse" patternTransform={`translate(${view.x} ${view.y}) scale(${view.zoom})`}>
+          <circle cx="10" cy="10" r="1" />
+        </pattern>
+        <rect width="100%" height="100%" fill={`url(#${grid})`} />
+      </svg>
       <div dir="ltr" className="absolute top-0 left-0 origin-top-left" style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})` }}>
         <svg aria-hidden className="absolute size-px overflow-visible fill-none">
           {edges.map((edge) => {
             const a = byId.get(edge.from);
             const b = byId.get(edge.to);
             if (!a || !b) return null;
-            const d = curve(a.x + W, a.y + H / 2, b.x, b.y + H / 2);
+            const d = vertical ? connect(a, b.x + W / 2, b.y) : connect(a, b.x, b.y + H / 2);
             const live = a.state === "done" && b.state === "running";
             return (
               <g key={`${edge.from}-${edge.to}`}>
-                <path d={d} strokeWidth="1.75" className={cn("transition-colors", picked === edge.from || picked === edge.to ? "stroke-brand" : "stroke-foreground/25")} />
-                {live ? <path d={d} strokeWidth="1.75" strokeDasharray="5 9" className="animate-[workflow-run_0.7s_linear_infinite] stroke-brand" /> : null}
-                {edge.label ? <text x={(a.x + W + b.x) / 2} y={(a.y + b.y + H) / 2 - 7} textAnchor="middle" className="fill-muted-foreground stroke-tray text-[11px] [paint-order:stroke]" strokeWidth="4">{edge.label}</text> : null}
+                <path d={d} strokeWidth="1.75" className={cn("transition-colors", live || picked === edge.from || picked === edge.to ? "stroke-brand" : "stroke-foreground/30")} />
+                {edge.label ? <text x={(a.x + W + b.x) / 2} y={(a.y + b.y + H) / 2 - 7} textAnchor="middle" className="fill-muted-foreground stroke-background text-xs [paint-order:stroke]" strokeWidth="4">{edge.label}</text> : null}
               </g>
             );
           })}
-          {start && line ? <path d={curve(start.x + W, start.y + H / 2, line.x, line.y)} strokeWidth="1.75" strokeDasharray="4 5" className="stroke-brand" /> : null}
+          {start && line ? <path d={connect(start, line.x, line.y)} strokeWidth="1.75" strokeDasharray="4 5" className="stroke-brand" /> : null}
         </svg>
         {nodes.map((raw) => {
           const node = byId.get(raw.id)!;
@@ -174,18 +186,18 @@ export function WorkflowCanvas({ nodes, edges, onNodesChange, onConnect, onSelec
                 else return;
                 event.preventDefault();
               }}
-              className={cn("group/node absolute flex items-center gap-2.5 rounded-2xl border bg-card px-3 shadow-sm transition-[box-shadow,border-color] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", picked === node.id ? "border-brand shadow-md" : "border-border", drag?.id === node.id && "z-1 shadow-lg")}
+              className={cn("group/node absolute flex items-center gap-2 rounded-xl border bg-card px-3 shadow-sm transition-[box-shadow,border-color] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", picked === node.id ? "border-brand shadow-md" : "border-border", drag?.id === node.id && "z-1 shadow-lg")}
               style={{ left: node.x, top: node.y, width: W, height: H }}
             >
-              <span aria-hidden className="absolute top-1/2 -left-[5px] size-2.5 -translate-y-1/2 rounded-full border-2 border-card bg-foreground/35" />
-              {node.icon ? <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-foreground/6 text-muted-foreground [&_svg]:size-4.5">{node.icon}</span> : null}
-              <span className="min-w-0 flex-1 text-[13px]/4.5">
+              <span aria-hidden className={cn("absolute size-2.5 rounded-full border-2 border-card bg-foreground/35", vertical ? "-top-[5px] left-1/2 -translate-x-1/2" : "top-1/2 -left-[5px] -translate-y-1/2")} />
+              {node.icon && !vertical ? <span className="grid size-6 shrink-0 place-items-center text-muted-foreground [&_svg]:size-4.5">{node.icon}</span> : null}
+              <span className="min-w-0 flex-1 text-sm">
                 <span className="block truncate font-medium">{node.title}</span>
                 {node.detail ? <span className="block truncate text-xs text-muted-foreground">{node.detail}</span> : null}
               </span>
               {node.state && node.state !== "idle" ? <span className="sr-only">{node.state}</span> : null}
               {node.state === "running" ? <Spinner aria-hidden className="size-3.5 text-brand" /> : node.state ? <span aria-hidden className={cn("size-2 rounded-full", states[node.state])} /> : null}
-              {onConnect ? <span data-port aria-hidden className="absolute top-1/2 -right-2.5 grid size-5 -translate-y-1/2 cursor-crosshair place-items-center"><span className="size-2.5 rounded-full border-2 border-card bg-foreground/35 transition-[scale,background-color] group-hover/node:scale-140 group-hover/node:bg-brand" /></span> : null}
+              {onConnect ? <span data-port aria-hidden className={cn("absolute grid size-5 cursor-crosshair place-items-center", vertical ? "-bottom-2.5 left-1/2 -translate-x-1/2" : "top-1/2 -right-2.5 -translate-y-1/2")}><span className="size-2.5 rounded-full border-2 border-card bg-foreground/35 transition-[scale,background-color] group-hover/node:scale-140 group-hover/node:bg-brand" /></span> : null}
             </div>
           );
         })}
@@ -195,7 +207,6 @@ export function WorkflowCanvas({ nodes, edges, onNodesChange, onConnect, onSelec
         <Button size="icon-sm" variant="ghost" aria-label="Zoom in" onClick={() => zoomTo(view.zoom * 1.25)}><PlusIcon /></Button>
         <Button size="icon-sm" variant="ghost" aria-label="Fit to view" onClick={fit}><MaximizeIcon /></Button>
       </div>
-      <style href="zenish-workflow" precedence="default">{"@keyframes workflow-run{to{stroke-dashoffset:-14}}"}</style>
     </div>
   );
 }

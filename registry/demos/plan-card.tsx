@@ -8,8 +8,8 @@ export default function PlanCardDemo() {
   const steps = [
     "Measure the current load time",
     "Resize covers at upload",
-    "Compare both traces",
-    ...(short ? [] : ["Write a rollout note"]),
+    "Compare load times",
+    ...(short ? [] : ["Document the change"]),
   ];
   return started ? (
     <AgentProgress stages={steps} completed={1} />

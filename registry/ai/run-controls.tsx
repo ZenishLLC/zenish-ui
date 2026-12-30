@@ -9,22 +9,25 @@ export type RunControlsProps = Omit<ComponentProps<"div">, keyof RunControlsData
 type RunControlsData = {
   paused: boolean;
   elapsed: string;
+  showElapsed?: boolean;
   onPause: () => void;
   onResume: () => void;
   onStop: () => void;
 };
-export function RunControls({ paused, elapsed, onPause, onResume, onStop, className, ...props }: RunControlsProps) {
+export function RunControls({ paused, elapsed, showElapsed = true, onPause, onResume, onStop, className, ...props }: RunControlsProps) {
   return (
     <div
       data-slot="run-controls"
-      className={cn("inline-flex flex-wrap items-center gap-1 rounded-xl border bg-card p-1 shadow-sm", className)}
+      className={cn("inline-flex flex-wrap items-center gap-2", className)}
       {...props}
     >
-      <span className="flex items-center gap-2 px-2 text-xs tabular-nums">
-        {paused ? <PauseIcon className="size-3" /> : <Spinner />}
-        {elapsed}
-      </span>
-      <Button size="sm" variant="ghost" onClick={paused ? onResume : onPause}>
+      {showElapsed && (
+        <span className="flex items-center gap-2 pe-2 text-[13px] tabular-nums">
+          {paused ? <PauseIcon className="size-3" /> : <Spinner />}
+          {elapsed}
+        </span>
+      )}
+      <Button size="sm" variant="outline" onClick={paused ? onResume : onPause}>
         {paused ? <PlayIcon /> : <PauseIcon />}
         {paused ? "Resume" : "Pause"}
       </Button>

@@ -1,8 +1,8 @@
 "use client";
 import { type ComponentProps } from "react";
-import { CalendarClockIcon } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type ScheduledRunsProps = Omit<ComponentProps<"div">, keyof ScheduledRunsData> & ScheduledRunsData;
@@ -22,17 +22,16 @@ export function ScheduledRuns({
 }: ScheduledRunsProps) {
   const [enabled, set] = useAgentValue(value, defaultValue, onValueChange);
   return (
-    <div
+    <Card
       data-slot="scheduled-runs"
-      className={cn("w-full max-w-sm min-w-0 text-sm wrap-anywhere", className)}
+      className={cn("w-full max-w-md divide-y text-sm wrap-anywhere", className)}
       {...props}
     >
       {jobs.map((j) => (
-        <label key={j.id} className="flex items-center gap-3 border-b py-3 last:border-0">
-          <CalendarClockIcon className="size-4 text-muted-foreground" />
-          <span className="grow">
+        <label key={j.id} className="flex items-center gap-3 px-(--pad) py-3.5">
+          <span className="grow font-medium">
             {j.name}
-            <span className="mt-0.5 block text-xs text-muted-foreground">{j.schedule}</span>
+            <span className="mt-0.5 block text-[13px] font-normal text-muted-foreground">{j.schedule}</span>
           </span>
           <Switch
             checked={enabled.includes(j.id)}
@@ -40,6 +39,6 @@ export function ScheduledRuns({
           />
         </label>
       ))}
-    </div>
+    </Card>
   );
 }

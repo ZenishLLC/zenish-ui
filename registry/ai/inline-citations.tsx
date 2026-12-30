@@ -15,7 +15,7 @@ export function InlineCitations({ sources, start = 1, className, ...props }: Inl
       {sources.map((s, i) => (
         <Tooltip key={s.href} content={s.title}>
           <a
-            className="inline-flex min-w-4 justify-center rounded-md bg-foreground/8 px-1 text-[11px] font-medium hover:text-brand"
+            className="inline-flex min-w-5 items-center justify-center leading-5 rounded-md bg-foreground/8 px-1 text-[11px] font-medium hover:text-brand"
             href={s.href}
             aria-label={i + start + ". " + s.title}
           >

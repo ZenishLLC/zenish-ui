@@ -5,9 +5,9 @@ export default function GuardrailFunnelDemo() {
     <GuardrailFunnel
       stages={[
         { label: "Requests", count: 1500 },
-        { label: "Valid input", count: 1280 },
-        { label: "Policy allowed", count: 1056 },
-        { label: "Released", count: 982 },
+        { label: "Valid requests", count: 1280 },
+        { label: "Within policy", count: 1056 },
+        { label: "Responses sent", count: 982 },
       ]}
     />
   );

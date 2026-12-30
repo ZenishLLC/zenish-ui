@@ -1,6 +1,6 @@
 "use client";
 import { type ComponentProps, useState } from "react";
-import { SearchIcon, MessageSquareIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, InputGroup } from "@/components/ui/input";
 import { useAgentValue } from "@/hooks/use-agent-value";
@@ -35,18 +35,17 @@ export function ChatHistory({ items, value, defaultValue = "", onValueChange, cl
       )}
       {Array.from(new Set(matches.map((m) => m.group))).map((group) => (
         <section key={group}>
-          <h3 className="px-2 pt-5 pb-1 text-xs font-medium text-muted-foreground">{group}</h3>
+          <h3 className="px-3 pt-5 pb-1 text-xs font-medium text-muted-foreground">{group}</h3>
           {matches
             .filter((m) => m.group === group)
             .map((m) => (
               <Button
-                className="w-full justify-start"
+                className="h-9 w-full justify-start font-normal aria-[current=true]:bg-foreground/5 aria-[current=true]:font-medium"
                 key={m.id}
-                variant={current === m.id ? "secondary" : "ghost"}
+                variant="ghost"
                 aria-current={current === m.id}
                 onClick={() => set(m.id)}
               >
-                <MessageSquareIcon className="text-muted-foreground" />
                 <span className="truncate">{m.label}</span>
               </Button>
             ))}

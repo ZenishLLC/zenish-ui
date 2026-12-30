@@ -2,6 +2,7 @@
 import { type ComponentProps } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type TaskListProps = Omit<ComponentProps<"div">, keyof TaskListData> & TaskListData;
@@ -14,10 +15,10 @@ type TaskListData = {
 export function TaskList({ tasks, value, defaultValue = [], onValueChange, className, ...props }: TaskListProps) {
   const [done, set] = useAgentValue(value, defaultValue, onValueChange);
   return (
-    <div data-slot="task-list" className={cn("grid w-full max-w-xs gap-3 wrap-anywhere", className)} {...props}>
-      <div className="mb-1 flex justify-between text-[13px] font-medium">
+    <Card data-slot="task-list" className={cn("w-full max-w-md divide-y text-sm wrap-anywhere [&>label]:w-full [&>label]:px-(--pad) [&>label]:py-3.5", className)} {...props}>
+      <div className="flex justify-between px-(--pad) py-4 font-medium">
         Tasks
-        <span className="text-muted-foreground tabular-nums">
+        <span className="text-[13px] font-normal text-muted-foreground tabular-nums">
           {tasks.filter((t) => done.includes(t.id)).length} of {tasks.length}
         </span>
       </div>
@@ -30,6 +31,6 @@ export function TaskList({ tasks, value, defaultValue = [], onValueChange, class
           <span className={done.includes(t.id) ? "text-muted-foreground line-through" : ""}>{t.label}</span>
         </Checkbox>
       ))}
-    </div>
+    </Card>
   );
 }

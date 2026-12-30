@@ -18,7 +18,7 @@ export function AgentStatus({ state, className, ...props }: AgentStatusProps) {
   )[state];
   return (
     <span data-slot="agent-status" className={cn("inline-flex capitalize", className)} {...props}>
-      <Badge className="text-foreground" tone={tone} dot={state === "working" ? "pulse" : true}>
+      <Badge tone={tone} dot>
         {state}
       </Badge>
     </span>

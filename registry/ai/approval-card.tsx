@@ -1,7 +1,7 @@
 "use client";
 import { type ComponentProps, type ReactNode } from "react";
-import { CircleHelpIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type ApprovalCardProps = Omit<ComponentProps<"div">, keyof ApprovalCardData> & ApprovalCardData;
@@ -26,19 +26,18 @@ export function ApprovalCard({
   ...props
 }: ApprovalCardProps) {
   return (
-    <div
+    <Card
       data-slot="approval-card"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card p-4 text-sm shadow-sm wrap-anywhere",
+        "w-full max-w-md min-w-0 p-(--pad) text-sm wrap-anywhere",
         className,
       )}
       {...props}
     >
       <h3 className="flex items-center gap-2 font-medium">
-        <CircleHelpIcon className="size-4 shrink-0 text-muted-foreground" />
         {action}
       </h3>
-      <div className="my-3 text-[13px] leading-5 text-muted-foreground">{detail}</div>
+      <div className="mt-1.5 mb-5 text-pretty text-[13px] leading-5 text-muted-foreground">{detail}</div>
       <div className="flex flex-wrap justify-end gap-2">
         <Button disabled={disabled} variant="outline" onClick={onReject}>
           {rejectLabel}
@@ -47,6 +46,6 @@ export function ApprovalCard({
           {approveLabel}
         </Button>
       </div>
-    </div>
+    </Card>
   );
 }

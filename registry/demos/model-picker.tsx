@@ -1,14 +1,19 @@
 "use client";
+import { Card } from "@/components/ui/card";
 import { ModelPicker } from "@/components/ai/model-picker";
 export default function ModelPickerDemo() {
   return (
-    <ModelPicker
-      defaultValue="large"
-      models={[
-        { id: "fast", name: "Fast", detail: "Short tasks · Low cost" },
-        { id: "large", name: "Large", detail: "Complex reasoning · Higher cost" },
-        { id: "local", name: "Local", detail: "On this device · Offline", disabled: true },
-      ]}
-    />
+    <Card className="w-full max-w-md gap-1 p-(--pad) text-sm">
+      <h3 className="font-medium">Model for this conversation</h3>
+      <ModelPicker
+        inline
+        defaultValue="large"
+        models={[
+          { id: "fast", name: "Fast", detail: "Short replies and quick edits" },
+          { id: "large", name: "Large", detail: "Review code and longer documents" },
+          { id: "local", name: "Local", detail: "Unavailable on this device", disabled: true },
+        ]}
+      />
+    </Card>
   );
 }

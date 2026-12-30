@@ -457,9 +457,6 @@
       "type": "registry:component",
       "title": "Agent avatar",
       "description": "Deterministic radial marks with working and sleeping states.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -482,6 +479,7 @@
       "registryDependencies": [
         "ZenishLLC/zenish-ui/agent-avatar",
         "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -509,8 +507,8 @@
         "ZenishLLC/zenish-ui/agent-roster",
         "ZenishLLC/zenish-ui/agent-status",
         "ZenishLLC/zenish-ui/approval-card",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/change-summary",
         "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/run-controls",
@@ -537,6 +535,7 @@
       "description": "Connected workers on a normalized canvas with accessible relationships.",
       "registryDependencies": [
         "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -561,6 +560,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -583,6 +583,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/spinner",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -606,6 +607,7 @@
         "ZenishLLC/zenish-ui/agent-avatar",
         "ZenishLLC/zenish-ui/agent-status",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -694,6 +696,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -811,6 +814,7 @@
       "title": "Answer card",
       "description": "A concise answer with citations and sources.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/inline-citations",
         "ZenishLLC/zenish-ui/source-cards",
         "ZenishLLC/zenish-ui/utils"
@@ -868,11 +872,9 @@
       "type": "registry:component",
       "title": "Approval card",
       "description": "A proposed action with explicit approve and reject callbacks.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -1012,10 +1014,10 @@
       "title": "Autonomy dial",
       "description": "Discrete levels with a plain-language policy.",
       "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
+        "@base-ui/react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -1314,6 +1316,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -1620,11 +1623,9 @@
       "type": "registry:component",
       "title": "Change summary",
       "description": "Totals additions and deletions across files.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -1728,6 +1729,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/chat-history",
         "ZenishLLC/zenish-ui/message",
@@ -1735,6 +1737,7 @@
         "ZenishLLC/zenish-ui/message-scroller",
         "ZenishLLC/zenish-ui/model-picker",
         "ZenishLLC/zenish-ui/prompt-input",
+        "ZenishLLC/zenish-ui/response-feedback",
         "ZenishLLC/zenish-ui/sidebar",
         "ZenishLLC/zenish-ui/source-cards",
         "ZenishLLC/zenish-ui/suggestion-chips",
@@ -1834,12 +1837,10 @@
       "type": "registry:component",
       "title": "Checkpoints",
       "description": "Named snapshots with a restore callback.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -1891,6 +1892,7 @@
         "shiki"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/message-actions",
         "ZenishLLC/zenish-ui/tabs",
         "ZenishLLC/zenish-ui/use-agent-value",
@@ -2057,6 +2059,7 @@
       "title": "Comparison answer",
       "description": "A side-by-side feature table with a recommendation.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2143,6 +2146,7 @@
       "title": "Confidence meter",
       "description": "A segmented estimate with supporting evidence.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2254,6 +2258,7 @@
       "title": "Context window",
       "description": "Stacked token allocation with a numeric legend.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/context-meter",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -2318,6 +2323,7 @@
       "title": "Cost breakdown",
       "description": "Itemized spend with proportional bars and currency formatting.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2562,8 +2568,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -2631,6 +2637,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -2875,10 +2882,10 @@
       "title": "Effort slider",
       "description": "Stepped reasoning levels with tradeoffs.",
       "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
+        "@base-ui/react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -2903,6 +2910,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -2963,10 +2971,9 @@
       "type": "registry:component",
       "title": "Eval results",
       "description": "Pass counts with individual scores and thresholds.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3447,6 +3454,7 @@
       "title": "Guardrail funnel",
       "description": "Progressively narrowing stage counts with drop totals.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3736,6 +3744,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -4051,7 +4060,7 @@
       "title": "Knowledge sources",
       "description": "Selectable documents with indexing state.",
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/spinner",
         "ZenishLLC/zenish-ui/use-agent-value",
@@ -4308,10 +4317,8 @@
       "type": "registry:component",
       "title": "MCP servers",
       "description": "Server connections with tool counts and status.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/switch",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -4335,8 +4342,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -4428,6 +4435,7 @@
       "registryDependencies": [
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -4518,6 +4526,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -4537,10 +4546,8 @@
       "type": "registry:component",
       "title": "Model picker",
       "description": "A keyboard-accessible chooser with capabilities and cost hints.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/radio-group",
         "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5096,6 +5103,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5318,6 +5326,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5414,6 +5423,7 @@
       "registryDependencies": [
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/tabs",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5463,6 +5473,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5482,11 +5493,9 @@
       "type": "registry:component",
       "title": "Provider keys",
       "description": "Masked key references with a management callback.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5566,6 +5575,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -5758,6 +5768,7 @@
       "title": "Rate limits",
       "description": "Usage bars and reset times for multiple quotas.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -5852,6 +5863,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/spinner",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -6103,10 +6115,8 @@
       "type": "registry:component",
       "title": "Scheduled runs",
       "description": "Recurring tasks with independent enable switches.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/switch",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -6753,10 +6763,8 @@
       "type": "registry:component",
       "title": "Source cards",
       "description": "Linked excerpts with publisher names.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -7053,8 +7061,8 @@
       "title": "Stock card",
       "description": "A price series with signed change and range selection.",
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -7384,6 +7392,7 @@
       "title": "Task list",
       "description": "Checkable tasks with a completion count.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -7798,6 +7807,7 @@
       "title": "Token budget",
       "description": "Input and output totals against a run limit.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -7822,6 +7832,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -7887,6 +7898,7 @@
       "title": "Trace waterfall",
       "description": "Selectable spans aligned on a time axis.",
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/tooltip",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -8047,7 +8059,7 @@
       "title": "AI usage dashboard",
       "description": "Spend against a limit, tokens by model and cost by project.",
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/bar-chart",
         "ZenishLLC/zenish-ui/bar-list",
         "ZenishLLC/zenish-ui/button",
@@ -8228,6 +8240,8 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/slider",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -8270,6 +8284,7 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils",
         "ZenishLLC/zenish-ui/voice-orb"
       ],
@@ -8385,10 +8400,8 @@
       "type": "registry:component",
       "title": "Weather card",
       "description": "Current conditions with an hourly forecast.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -8411,6 +8424,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/spinner",
         "ZenishLLC/zenish-ui/utils"
       ],

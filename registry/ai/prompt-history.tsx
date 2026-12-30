@@ -3,6 +3,7 @@ import { type ComponentProps } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, Tab, TabsList, TabsPanel } from "@/components/ui/tabs";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type PromptHistoryProps = Omit<ComponentProps<"div">, keyof PromptHistoryData> & PromptHistoryData;
@@ -25,9 +26,9 @@ export function PromptHistory({
   ...props
 }: PromptHistoryProps) {
   return (
-    <div
+    <Card
       data-slot="prompt-history"
-      className={cn("w-full max-w-sm min-w-0 text-sm wrap-anywhere", className)}
+      className={cn("w-full max-w-md p-(--pad) text-sm wrap-anywhere", className)}
       {...props}
     >
       <Tabs value={value} defaultValue={defaultValue} onValueChange={(id) => onValueChange?.(String(id))}>
@@ -40,11 +41,11 @@ export function PromptHistory({
         </TabsList>
         {versions.map((v) => (
           <TabsPanel key={v.id} value={v.id}>
-            <p className="mb-3 rounded-xl border bg-card p-3 leading-6 whitespace-pre-wrap">{v.text}</p>
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <p className="mb-4 leading-6 whitespace-pre-wrap">{v.text}</p>
+            <div className="flex min-h-11 items-center justify-between border-t pt-4 text-[13px] text-muted-foreground">
               {v.date}
               {current === v.id ? (
-                <Badge>Current</Badge>
+                <Badge tone="success" dot>Current</Badge>
               ) : (
                 <Button size="sm" variant="outline" onClick={() => onRestore(v.id)}>
                   Restore
@@ -54,6 +55,6 @@ export function PromptHistory({
           </TabsPanel>
         ))}
       </Tabs>
-    </div>
+    </Card>
   );
 }

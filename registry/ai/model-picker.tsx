@@ -1,6 +1,6 @@
 "use client";
 import { type ComponentProps } from "react";
-import { BoxIcon } from "lucide-react";
+import { RadioGroup } from "@/components/ui/radio-group";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +11,8 @@ type ModelPickerData = {
   defaultValue?: string | null;
   onValueChange?: (v: string | null) => void;
   disabled?: boolean;
+  /** Show all choices without opening a popup. */
+  inline?: boolean;
 };
 export function ModelPicker({
   models,
@@ -18,26 +20,19 @@ export function ModelPicker({
   defaultValue,
   onValueChange,
   disabled,
+  inline,
   className,
   ...props
 }: ModelPickerProps) {
+  const options = models.map((m) => ({ value: m.id, label: m.name, description: m.detail, disabled: m.disabled }));
+  const field = { "aria-label": "Model", options, value, defaultValue, disabled, onValueChange: (next: string | null) => onValueChange?.(next) };
   return (
-    <div data-slot="model-picker" className={cn("w-36", className)} {...props}>
-      <Select
-        aria-label="Model"
-        placeholder="Choose a model"
-        options={models.map((m) => ({
-          value: m.id,
-          label: m.name,
-          description: m.detail,
-          disabled: m.disabled,
-          icon: <BoxIcon />,
-        }))}
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={(v) => onValueChange?.(v)}
-        disabled={disabled}
-      />
+    <div data-slot="model-picker" className={cn(inline ? "w-full" : "w-36", className)} {...props}>
+      {inline ? (
+        <RadioGroup {...field} className="gap-0 divide-y [&>label]:py-3.5 [&>label:last-child]:pb-0" />
+      ) : (
+        <Select {...field} placeholder="Choose a model" />
+      )}
     </div>
   );
 }

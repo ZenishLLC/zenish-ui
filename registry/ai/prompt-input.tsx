@@ -45,7 +45,7 @@ export function PromptInput({
     <div
       data-slot="prompt-input"
       className={cn(
-        "w-full max-w-md rounded-3xl border border-input bg-card p-2.5 shadow-md transition-shadow focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20",
+        "w-full max-w-md rounded-3xl border border-input bg-card p-3 shadow-sm transition-shadow focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20",
         className,
       )}
       {...props}
@@ -53,6 +53,7 @@ export function PromptInput({
       {attachments}
       {files.map((file, i) => (
         <Attachment
+          className="mb-2 border-0 bg-tray shadow-none"
           key={i}
           name={file.name}
           detail={Math.ceil(file.size / 1024) + " KB"}
@@ -62,7 +63,7 @@ export function PromptInput({
       <textarea
         aria-label="Message"
         rows={1}
-        className="my-2.5 block max-h-40 min-h-12 w-full resize-none px-1 text-sm outline-none [field-sizing:content] pointer-coarse:text-base"
+        className="mt-1 mb-3 block max-h-40 min-h-12 w-full resize-none px-2 text-sm leading-6 outline-none [field-sizing:content] pointer-coarse:text-base"
         placeholder={placeholder}
         value={text}
         onChange={(e) => setText(e.target.value)}

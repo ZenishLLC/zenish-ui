@@ -3,6 +3,7 @@ import { type ComponentProps } from "react";
 import { GitMergeIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type MergeQueueProps = Omit<ComponentProps<"div">, keyof MergeQueueData> & MergeQueueData;
@@ -12,22 +13,22 @@ type MergeQueueData = {
 };
 export function MergeQueue({ items, onMerge, className, ...props }: MergeQueueProps) {
   return (
-    <div data-slot="merge-queue" className={cn("w-full max-w-sm min-w-0 text-sm wrap-anywhere", className)} {...props}>
-      {!items.length && <p>Queue empty</p>}
+    <Card data-slot="merge-queue" className={cn("w-full max-w-md divide-y text-sm wrap-anywhere", className)} {...props}>
+      {!items.length && <p className="px-(--pad) py-4">Queue empty</p>}
       {items.map((item, i) => (
-        <div key={item.branch} className="flex items-center gap-2 border-b py-3 last:border-0">
+        <div key={item.branch} className="flex items-center min-h-15 gap-2 px-(--pad) py-3">
           <span className="w-5 text-xs text-muted-foreground tabular-nums">{i + 1}</span>
-          <span className="grow truncate font-mono text-xs">{item.branch}</span>
+          <span className="grow truncate font-mono text-[13px]">{item.branch}</span>
           {i === 0 && item.state === "ready" ? (
             <Button size="sm" onClick={() => onMerge(item.branch)}>
               <GitMergeIcon />
               Merge
             </Button>
           ) : (
-            <Badge>{item.state}</Badge>
+            <Badge dot tone={item.state === "ready" ? "success" : item.state === "blocked" ? "destructive" : "neutral"} className="min-w-20 capitalize">{item.state}</Badge>
           )}
         </div>
       ))}
-    </div>
+    </Card>
   );
 }

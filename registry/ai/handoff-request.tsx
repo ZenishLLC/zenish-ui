@@ -9,7 +9,7 @@ export function HandoffRequest({ agent, reason, onTakeOver, onDecline, className
   return (
     <div
       data-slot="handoff-request"
-      className={cn("w-full max-w-sm min-w-0 text-sm wrap-anywhere", className)}
+      className={cn("w-full max-w-md min-w-0 text-sm wrap-anywhere", className)}
       {...props}
     >
       <ApprovalCard

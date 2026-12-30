@@ -6,7 +6,7 @@ export default function EffortSliderDemo() {
       defaultValue={1}
       levels={[
         { label: "Low", description: "Quick answers for routine questions." },
-        { label: "Medium", description: "Spend more time on multi-step tasks." },
+        { label: "Medium", description: "Check the calculations before writing the report." },
         { label: "High", description: "Allow extra time to verify difficult work." },
       ]}
     />
