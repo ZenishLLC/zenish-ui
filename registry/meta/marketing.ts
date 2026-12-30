@@ -28,6 +28,12 @@ export const marketing: Category = {
     {"name": "not-found", "title": "Not found", "description": "An illustrated missing-page message with a return path.", "use": "recovering from outdated links."},
     {"name": "newsletter-signup", "title": "Newsletter signup", "description": "The Friday proof with inline validation and a confirmation.", "use": "get one practical print tip and a look inside a working bindery each Friday."},
     {"name": "contact-section", "title": "Contact section", "description": "Talk to a printer with inline validation and a confirmation.", "use": "share a trim size, a rough page count and when you need the books."},
-    {"name": "waitlist", "title": "Waitlist", "description": "Reserve early access with inline validation and a confirmation.", "use": "join the next group of studios testing Fold’s paper stock library."}
+    {"name": "waitlist", "title": "Waitlist", "description": "Reserve early access with inline validation and a confirmation.", "use": "join the next group of studios testing Fold’s paper stock library."},
+    {"name": "blog-index", "title": "Blog index", "description": "A filterable journal with summaries and section labels.", "use": "browsing a publication by topic."},
+    {"name": "article-page", "title": "Article page", "description": "A long-form reading layout with an illustrated plate.", "use": "publishing a workshop guide."},
+    {"name": "changelog", "title": "Changelog", "description": "A release timeline with version numbers and dates.", "use": "publishing product updates."},
+    {"name": "team-section", "title": "Team section", "description": "An editorial team introduction and roster.", "use": "introducing a small studio."},
+    {"name": "careers-list", "title": "Careers list", "description": "Job openings with location and schedule details.", "use": "recruiting for a team."},
+    {"name": "integrations-grid", "title": "Integrations grid", "description": "Searchable app connections with independent switches.", "use": "connecting tools to a workspace."}
   ],
 };

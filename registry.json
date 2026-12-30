@@ -586,6 +586,27 @@
       ]
     },
     {
+      "name": "article-page",
+      "type": "registry:block",
+      "title": "Article page",
+      "description": "A long-form reading layout with an illustrated plate.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/article-page.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/article-page.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "attachment",
       "type": "registry:component",
       "title": "Attachment",
@@ -694,6 +715,30 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "blog-index",
+      "type": "registry:block",
+      "title": "Blog index",
+      "description": "A filterable journal with summaries and section labels.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/blog-index.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/blog-index.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -831,6 +876,29 @@
       ]
     },
     {
+      "name": "careers-list",
+      "type": "registry:block",
+      "title": "Careers list",
+      "description": "Job openings with location and schedule details.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/list-item",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/careers-list.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/careers-list.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
@@ -873,6 +941,27 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:block",
+      "title": "Changelog",
+      "description": "A release timeline with version numbers and dates.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/timeline",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/changelog.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/changelog.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -2014,6 +2103,30 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "integrations-grid",
+      "type": "registry:block",
+      "title": "Integrations grid",
+      "description": "Searchable app connections with independent switches.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/switch",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/integrations-grid.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/integrations-grid.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -3734,6 +3847,26 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "team-section",
+      "type": "registry:block",
+      "title": "Team section",
+      "description": "An editorial team introduction and roster.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/avatar",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/team-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
