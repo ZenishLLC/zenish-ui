@@ -230,6 +230,49 @@
       ]
     },
     {
+      "name": "agent-avatar",
+      "type": "registry:component",
+      "title": "Agent avatar",
+      "description": "Deterministic radial marks with working and sleeping states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-avatar.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-avatar.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-card",
+      "type": "registry:component",
+      "title": "Agent card",
+      "description": "Agent identity, current task and run metrics.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "agent-progress",
       "type": "registry:component",
       "title": "Agent progress",
@@ -246,6 +289,49 @@
           "path": "registry/ai/agent-progress.tsx",
           "type": "registry:component",
           "target": "components/ai/agent-progress.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-roster",
+      "type": "registry:component",
+      "title": "Agent roster",
+      "description": "Selectable workers with live status and assignment.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/agent-avatar",
+        "ZenishLLC/zenish-ui/agent-status",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-roster.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-roster.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:component",
+      "title": "Agent status",
+      "description": "Compact state labels with distinct symbols.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-status.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-status.tsx"
         }
       ],
       "categories": [
@@ -313,6 +399,30 @@
           "path": "registry/ai/attachment.tsx",
           "type": "registry:component",
           "target": "components/ai/attachment.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "autonomy-dial",
+      "type": "registry:component",
+      "title": "Autonomy dial",
+      "description": "Discrete levels with a plain-language policy.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/autonomy-dial.tsx",
+          "type": "registry:component",
+          "target": "components/ai/autonomy-dial.tsx"
         }
       ],
       "categories": [
@@ -501,6 +611,49 @@
       ]
     },
     {
+      "name": "confidence-meter",
+      "type": "registry:component",
+      "title": "Confidence meter",
+      "description": "A segmented estimate with supporting evidence.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/confidence-meter.tsx",
+          "type": "registry:component",
+          "target": "components/ai/confidence-meter.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "decision-inbox",
+      "type": "registry:component",
+      "title": "Decision inbox",
+      "description": "Pending requests with requester and age.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/decision-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/ai/decision-inbox.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -566,6 +719,26 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "handoff-request",
+      "type": "registry:component",
+      "title": "Handoff request",
+      "description": "An agent asks for a person to take over.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/approval-card",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/handoff-request.tsx",
+          "type": "registry:component",
+          "target": "components/ai/handoff-request.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -806,6 +979,30 @@
       ]
     },
     {
+      "name": "question-card",
+      "type": "registry:component",
+      "title": "Question card",
+      "description": "A single-choice question with an explicit confirmation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/question-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/question-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "reasoning-steps",
       "type": "registry:component",
       "title": "Reasoning steps",
@@ -847,6 +1044,30 @@
           "path": "registry/ai/response-feedback.tsx",
           "type": "registry:component",
           "target": "components/ai/response-feedback.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:component",
+      "title": "Run controls",
+      "description": "Pause, resume and stop actions with elapsed time.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/run-controls.tsx",
+          "type": "registry:component",
+          "target": "components/ai/run-controls.tsx"
         }
       ],
       "categories": [
