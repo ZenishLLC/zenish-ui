@@ -211,6 +211,27 @@
       }
     },
     {
+      "name": "answer-card",
+      "type": "registry:component",
+      "title": "Answer card",
+      "description": "A concise answer with citations and sources.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/inline-citations",
+        "ZenishLLC/zenish-ui/source-cards",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/answer-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/answer-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "attachment",
       "type": "registry:component",
       "title": "Attachment",
@@ -299,6 +320,29 @@
       ]
     },
     {
+      "name": "change-summary",
+      "type": "registry:component",
+      "title": "Change summary",
+      "description": "Totals additions and deletions across files.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/change-summary.tsx",
+          "type": "registry:component",
+          "target": "components/ai/change-summary.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "chat-history",
       "type": "registry:component",
       "title": "Chat history",
@@ -345,6 +389,31 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code block",
+      "description": "Tabbed snippets with lazy highlighting, line numbers and copy.",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/message-actions",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/ai/code-block.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -368,6 +437,30 @@
       ]
     },
     {
+      "name": "diff-view",
+      "type": "registry:component",
+      "title": "Diff view",
+      "description": "Aligned before and after lines with a unified view toggle.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/diff-view.tsx",
+          "type": "registry:component",
+          "target": "components/ai/diff-view.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -386,6 +479,26 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "inline-citations",
+      "type": "registry:component",
+      "title": "Inline citations",
+      "description": "Numbered links with source previews on focus.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/tooltip",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/inline-citations.tsx",
+          "type": "registry:component",
+          "target": "components/ai/inline-citations.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -540,6 +653,30 @@
       ]
     },
     {
+      "name": "reasoning-steps",
+      "type": "registry:component",
+      "title": "Reasoning steps",
+      "description": "A connected sequence of expandable summaries.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/reasoning-steps.tsx",
+          "type": "registry:component",
+          "target": "components/ai/reasoning-steps.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "response-feedback",
       "type": "registry:component",
       "title": "Response feedback",
@@ -585,6 +722,28 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "source-cards",
+      "type": "registry:component",
+      "title": "Source cards",
+      "description": "Linked excerpts with publisher names.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/source-cards.tsx",
+          "type": "registry:component",
+          "target": "components/ai/source-cards.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -686,6 +845,50 @@
       ],
       "categories": [
         "navigation"
+      ]
+    },
+    {
+      "name": "thinking-indicator",
+      "type": "registry:component",
+      "title": "Thinking indicator",
+      "description": "A quiet activity signal with an optional elapsed time.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/thinking-indicator.tsx",
+          "type": "registry:component",
+          "target": "components/ai/thinking-indicator.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:component",
+      "title": "Tool call",
+      "description": "Expandable input and result with four execution states.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/tool-call.tsx",
+          "type": "registry:component",
+          "target": "components/ai/tool-call.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {

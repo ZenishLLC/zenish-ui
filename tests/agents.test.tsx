@@ -26,3 +26,12 @@ it("offers a way back after scrolling away", () => {
   expect(el.scrollTop).toBe(600);
   expect(screen.queryByRole("button")).toBeNull();
 });
+import { ToolCall } from "@/components/ai/tool-call";
+it("exposes tool details on demand", async () => {
+  render(<ToolCall name="Search docs" state="done" input="retry" output="Found" />);
+  const trigger = screen.getByRole("button");
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await userEvent.click(trigger);
+  expect(trigger).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByText("Found")).toBeVisible();
+});
