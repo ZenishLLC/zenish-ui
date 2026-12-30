@@ -1,6 +1,7 @@
 "use client";
 import { type ComponentProps } from "react";
 import { ImageIcon, DownloadIcon } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type ImageGenerationProps = Omit<ComponentProps<"div">, keyof ImageGenerationData> & ImageGenerationData;
@@ -16,15 +17,15 @@ export function ImageGeneration({
 }: ImageGenerationProps) {
   const percent = Math.min(100, Math.max(0, Math.round(progress)));
   return (
-    <div
+    <Card
       data-slot="image-generation"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card p-1.5 text-sm shadow-sm wrap-anywhere",
+        "w-full max-w-md min-w-0 overflow-hidden text-sm wrap-anywhere",
         className,
       )}
       {...props}
     >
-      <div className="relative grid aspect-[5/3] place-items-center overflow-hidden rounded-xl bg-tray">
+      <div className="relative grid aspect-[5/3] place-items-center overflow-hidden bg-tray">
         {children ??
           (src ? (
             <img src={src} alt={prompt} className="absolute size-full object-cover" />
@@ -33,7 +34,7 @@ export function ImageGeneration({
               <ImageIcon className="size-6 text-muted-foreground" />
               {error ?? (
                 <>
-                  Rendering · {percent}%
+                  Rendering {percent}%
                   <div className="h-1 w-32 overflow-hidden rounded-full bg-foreground/10">
                     <div className="h-full bg-brand transition-[width]" style={{ width: percent + "%" }} />
                   </div>
@@ -42,7 +43,7 @@ export function ImageGeneration({
             </div>
           ))}
       </div>
-      <div className="flex items-center justify-between gap-2 px-2 pt-2 pb-1 text-[13px]">
+      <div className="flex items-center justify-between gap-2 min-h-14 px-(--pad) py-2 text-[13px]">
         {prompt}
         {src && (
           <a href={src} download aria-label="Download image" className="rounded-lg p-2 hover:bg-accent">
@@ -50,6 +51,6 @@ export function ImageGeneration({
           </a>
         )}
       </div>
-    </div>
+    </Card>
   );
 }
