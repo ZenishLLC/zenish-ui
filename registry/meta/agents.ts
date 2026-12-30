@@ -412,5 +412,41 @@ export const agents: Category = {
       description: "Live voice status with mute and end controls.",
       use: "holding a hands-free conversation.",
     },
+    {
+      name: "weather-card",
+      title: "Weather card",
+      description: "Current conditions with an hourly forecast.",
+      use: "answering local weather questions.",
+    },
+    {
+      name: "stock-card",
+      title: "Stock card",
+      description: "A price series with signed change and range selection.",
+      use: "summarizing market movements.",
+    },
+    {
+      name: "product-results",
+      title: "Product results",
+      description: "Product links with thumbnails, prices and distinctions.",
+      use: "presenting a shopping shortlist.",
+    },
+    {
+      name: "email-draft",
+      title: "Email draft",
+      description: "Editable recipient, subject and body with an explicit send action.",
+      use: "reviewing a generated email before sending.",
+    },
+    {
+      name: "comparison-answer",
+      title: "Comparison answer",
+      description: "A side-by-side feature table with a recommendation.",
+      use: "answering a choice between alternatives.",
+    },
+    {
+      name: "ai-edit",
+      title: "AI edit",
+      description: "Selection-based rewrite previews with accept and reject controls.",
+      use: "editing a passage without replacing the surrounding text.",
+    },
   ],
 };

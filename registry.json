@@ -427,6 +427,31 @@
       ]
     },
     {
+      "name": "ai-edit",
+      "type": "registry:component",
+      "title": "AI edit",
+      "description": "Selection-based rewrite previews with accept and reject controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/ai-edit.tsx",
+          "type": "registry:component",
+          "target": "components/ai/ai-edit.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "answer-card",
       "type": "registry:component",
       "title": "Answer card",
@@ -725,6 +750,25 @@
       ]
     },
     {
+      "name": "comparison-answer",
+      "type": "registry:component",
+      "title": "Comparison answer",
+      "description": "A side-by-side feature table with a recommendation.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/comparison-answer.tsx",
+          "type": "registry:component",
+          "target": "components/ai/comparison-answer.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "computer-use",
       "type": "registry:component",
       "title": "Computer use",
@@ -912,6 +956,31 @@
           "path": "registry/ai/effort-slider.tsx",
           "type": "registry:component",
           "target": "components/ai/effort-slider.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "email-draft",
+      "type": "registry:component",
+      "title": "Email draft",
+      "description": "Editable recipient, subject and body with an explicit send action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/email-draft.tsx",
+          "type": "registry:component",
+          "target": "components/ai/email-draft.tsx"
         }
       ],
       "categories": [
@@ -1375,6 +1444,28 @@
       ]
     },
     {
+      "name": "product-results",
+      "type": "registry:component",
+      "title": "Product results",
+      "description": "Product links with thumbnails, prices and distinctions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/product-results.tsx",
+          "type": "registry:component",
+          "target": "components/ai/product-results.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "prompt-history",
       "type": "registry:component",
       "title": "Prompt history",
@@ -1688,6 +1779,28 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "stock-card",
+      "type": "registry:component",
+      "title": "Stock card",
+      "description": "A price series with signed change and range selection.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/stock-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/stock-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -2010,6 +2123,28 @@
           "path": "registry/ai/voice-session.tsx",
           "type": "registry:component",
           "target": "components/ai/voice-session.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "weather-card",
+      "type": "registry:component",
+      "title": "Weather card",
+      "description": "Current conditions with an hourly forecast.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/weather-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/weather-card.tsx"
         }
       ],
       "categories": [

@@ -66,3 +66,20 @@ it("changes the model with the keyboard", async () => {
   await user.keyboard("{End}{Enter}");
   expect(change).toHaveBeenCalledWith("large");
 });
+import { AiEdit } from "@/components/ai/ai-edit";
+it.each(["Accept", "Reject"])("%s a selected rewrite without touching adjacent text", async (action) => {
+  const user = userEvent.setup(),
+    rewrite = vi.fn(() => "new"),
+    accept = vi.fn(),
+    reject = vi.fn();
+  render(<AiEdit defaultValue="The old trail" onRewrite={rewrite} onAccept={accept} onReject={reject} />);
+  const field = screen.getByLabelText<HTMLTextAreaElement>("Original text");
+  field.setSelectionRange(4, 7);
+  await user.type(screen.getByLabelText("Rewrite instructions"), "Update");
+  await user.click(screen.getByText("Rewrite"));
+  expect(rewrite).toHaveBeenCalledWith("old", "Update");
+  await user.click(await screen.findByText(action));
+  expect(field).toHaveValue(action === "Accept" ? "The new trail" : "The old trail");
+  expect(accept).toHaveBeenCalledTimes(action === "Accept" ? 1 : 0);
+  expect(reject).toHaveBeenCalledTimes(action === "Reject" ? 1 : 0);
+});
