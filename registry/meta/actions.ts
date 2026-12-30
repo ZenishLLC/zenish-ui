@@ -12,5 +12,6 @@ export const actions: Category = {
       use: "any action a person triggers, from the main call to action to icon buttons.",
       keywords: ["cta", "icon button", "submit"],
     },
+    { name: "toggle-group", title: "Toggle group", description: "On and off buttons, alone or in a bar.", use: "formatting tools and view options that can be combined.", avoid: "one choice from a set; use segmented-control.", keywords: ["toggle", "toolbar", "format bar"] },
   ],
 };

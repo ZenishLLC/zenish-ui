@@ -6,5 +6,10 @@ export const feedback: Category = {
   description: "Status, progress and results.",
   items: [
     { name: "spinner", title: "Spinner", description: "An eight-blade spinner that inherits text color.", use: "short waits with no known progress.", keywords: ["loader", "loading"] },
+    { name: "toast", title: "Toast", description: "Stacked notifications with tones, actions, promises and swipe to dismiss.", use: "confirming a finished action or reporting a background result.", avoid: "errors tied to one field; use field.", keywords: ["notification", "snackbar", "sonner"] },
+    { name: "alert", title: "Alert", description: "An inline message in five tones with room for one action.", use: "a condition that affects the page the person is on.", keywords: ["callout", "banner"] },
+    { name: "progress", title: "Progress", description: "A labeled bar with known or unknown progress.", use: "uploads, imports and quotas.", keywords: ["loading bar", "meter"] },
+    { name: "skeleton", title: "Skeleton", description: "Shimmering placeholders for boxes and text.", use: "holding the layout while content loads.", keywords: ["placeholder", "loading"] },
+    { name: "empty-state", title: "Empty state", description: "An illustration, a reason and one next step.", use: "lists and pages with nothing in them yet.", keywords: ["blank slate", "no results"] },
   ],
 };

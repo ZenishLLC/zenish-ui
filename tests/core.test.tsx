@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { MultiCombobox } from "@/components/ui/combobox";
+import { OtpInput } from "@/components/ui/otp-input";
+import { passwordScore } from "@/components/ui/password-field";
+import { TagInput } from "@/components/ui/tag-input";
 import { Select } from "@/components/ui/select";
 import { Tab, Tabs, TabsList, TabsPanel } from "@/components/ui/tabs";
 
@@ -54,5 +58,48 @@ describe("Tabs", () => {
     await userEvent.click(screen.getByRole("tab", { name: "One" }));
     await userEvent.keyboard("{ArrowRight}{Enter}");
     expect(await screen.findByText("Second")).toBeVisible();
+  });
+});
+
+describe("OtpInput", () => {
+  it("names every box and reports a pasted code", async () => {
+    const onValueComplete = vi.fn();
+    render(<OtpInput aria-label="Verification code" onValueComplete={(value) => onValueComplete(value)} />);
+    const first = screen.getByRole("textbox", { name: "Verification code" });
+    expect(screen.getAllByRole("textbox", { name: /Digit \d of 6|Verification code/ })).toHaveLength(6);
+    await userEvent.click(first);
+    await userEvent.paste("482913");
+    expect(onValueComplete).toHaveBeenCalledWith("482913");
+  });
+});
+
+describe("TagInput", () => {
+  it("splits a pasted list, refuses repeats and removes with Backspace", async () => {
+    const onValueChange = vi.fn();
+    render(<TagInput aria-label="Tags" defaultValue={["one"]} onValueChange={onValueChange} />);
+    const input = screen.getByLabelText("Tags");
+    await userEvent.type(input, "two,");
+    expect(onValueChange).toHaveBeenLastCalledWith(["one", "two"]);
+    await userEvent.type(input, "ONE{Enter}");
+    expect(screen.getByRole("status")).toHaveTextContent("ONE is already here.");
+    await userEvent.clear(input);
+    await userEvent.type(input, "{Backspace}");
+    expect(onValueChange).toHaveBeenLastCalledWith(["one"]);
+  });
+});
+
+describe("MultiCombobox", () => {
+  it("removes a chip by its button", async () => {
+    const onValueChange = vi.fn();
+    render(<MultiCombobox aria-label="Skills" options={[{ value: "a", label: "Animation" }, { value: "d", label: "Data" }]} defaultValue={["a", "d"]} onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByLabelText("Remove Animation"));
+    expect(onValueChange).toHaveBeenLastCalledWith(["d"]);
+  });
+});
+
+describe("passwordScore", () => {
+  it("rewards length over symbols", () => {
+    expect(passwordScore("aB1!")).toBe(0);
+    expect(passwordScore("correct horse battery")).toBeGreaterThan(passwordScore("Passw0rd!"));
   });
 });

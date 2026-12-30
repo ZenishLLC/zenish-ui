@@ -8,5 +8,10 @@ export const overlays: Category = {
     { name: "dialog", title: "Dialog", description: "A centered modal with header, body and footer parts.", use: "a short task or decision that needs full attention.", keywords: ["modal", "popup"] },
     { name: "menu", title: "Menu", description: "Dropdown and right-click menus with submenus, checkboxes and shortcuts.", use: "a list of actions behind one button or a right click.", avoid: "choosing a form value; use select.", keywords: ["dropdown menu", "context menu"] },
     { name: "tooltip", title: "Tooltip", description: "A short label on hover and focus.", use: "naming icon buttons and explaining truncated text.", avoid: "content people need to read or click.", keywords: ["hint"] },
+    { name: "alert-dialog", title: "Alert dialog", description: "A confirmation that must be answered, with a pending state for async actions.", use: "confirming something hard to undo.", avoid: "routine forms; use dialog.", keywords: ["confirm", "delete"] },
+    { name: "drawer", title: "Drawer", description: "A panel from the right, left or bottom that can be swiped away.", use: "editing details without leaving the page, and sheets on phones.", keywords: ["sheet", "side panel", "bottom sheet"] },
+    { name: "popover", title: "Popover", description: "A small anchored panel for settings or a short form.", use: "controls that belong to one button.", avoid: "plain text hints; use tooltip.", keywords: ["dropdown"] },
+    { name: "hover-card", title: "Hover card", description: "A preview that appears when someone rests on a link.", use: "previewing a person, page or record behind a link.", avoid: "information found nowhere else.", keywords: ["preview", "link preview"] },
+    { name: "command-palette", title: "Command palette", description: "A keyboard-first search over commands, with groups and shortcuts.", use: "fast access to actions and pages in an app.", keywords: ["cmdk", "spotlight", "search"] },
   ],
 };

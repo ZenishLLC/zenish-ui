@@ -78,7 +78,10 @@ async function worker() {
       await tab.waitForFunction(() => !document.querySelector("[data-preview]") || !!document.querySelector("[data-preview] [data-ready]"), undefined, { timeout: 10_000 });
       await tab.evaluate(() => document.fonts.ready);
       await tab.waitForTimeout(900);
-      if (open) await tab.locator("main button, main [role=combobox]").first().click();
+      if (open) {
+        await tab.evaluate(() => document.querySelectorAll("[aria-hidden=true]").forEach((e) => e.setAttribute("data-always-hidden", "")));
+        await tab.locator("main button, main [role=combobox]").first().click();
+      }
       for (scheme of ["light", "dark"] as const) {
         await tab.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), scheme === "dark");
         await tab.waitForTimeout(350);
@@ -86,6 +89,12 @@ async function worker() {
         if (spill > 1) fail(`page scrolls sideways by ${spill}px`);
         const axe = await new AxeBuilder({ page: tab }).exclude("[data-base-ui-focus-guard]").disableRules(["page-has-heading-one", "region", "landmark-one-main"]).analyze();
         for (const v of axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical")) {
+          // An open popup hides the page behind it and unhides it before focus leaves, so only judge what was hidden before.
+          if (open && v.id === "aria-hidden-focus") {
+            const always = await tab.evaluate((targets) => targets.map((t) => !!document.querySelector(t)?.hasAttribute("data-always-hidden")), v.nodes.map((n) => String(n.target[0])));
+            v.nodes = v.nodes.filter((_, i) => always[i]);
+          }
+          if (!v.nodes.length) continue;
           fail(`${v.id} on ${v.nodes.slice(0, 3).map((n) => `${n.target.join(" ")} [${(n.any[0]?.message ?? n.all[0]?.message ?? "").slice(0, 150)}]`).join("; ")}`);
         }
         const file = `${name}-${scheme}${open ? "-open" : ""}${width ? `-${width}` : ""}.png`;
@@ -106,7 +115,7 @@ if (!page && jobs.length > 1) {
     const cells = small.slice(i, i + 24).map((s) => `<figure><img src="data:image/png;base64,${readFileSync(join(shots, s.file)).toString("base64")}"><figcaption>${s.name}</figcaption></figure>`);
     const sheet = await browser.newPage({ viewport: { width: 1640, height: 900 } });
     await sheet.setContent(`<style>body{margin:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font:12px sans-serif;background:#888}figure{margin:0}img{width:100%;display:block}figcaption{color:#fff}</style>${cells.join("")}`);
-    const name = `sheet${tag}-${i / 24 + 1}${open ? "-open" : ""}.png`;
+    const name = `sheet${tag}-${i / 24 + 1}${open ? "-open" : ""}${width ? `-${width}` : ""}.png`;
     await sheet.screenshot({ path: join(shots, name), fullPage: true });
     await sheet.close();
     console.log(`.shots/${name}`);
@@ -114,6 +123,6 @@ if (!page && jobs.length > 1) {
 }
 await browser.close();
 server.close();
-writeFileSync(join(shots, `failures${tag}.txt`), [...new Set(failures)].join("\n"));
+writeFileSync(join(shots, `failures${tag}${open ? "-open" : ""}${width ? `-${width}` : ""}.txt`), [...new Set(failures)].join("\n"));
 console.log(failures.length ? `${failures.length} problem(s):\n${[...new Set(failures)].join("\n")}` : `${jobs.length} item(s) clean in light and dark.`);
 process.exit(failures.length ? 1 : 0);

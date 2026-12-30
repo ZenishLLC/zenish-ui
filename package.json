@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --deny-warnings registry src scripts tests",
     "test": "vitest run",
-    "test:visual": "node scripts/shoot.ts",
+    "verify": "scripts/verify.sh",
     "check": "pnpm registry:check && pnpm typecheck && pnpm lint && pnpm test"
   },
   "dependencies": {
