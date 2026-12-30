@@ -211,6 +211,48 @@
       }
     },
     {
+      "name": "activity-log",
+      "type": "registry:component",
+      "title": "Activity log",
+      "description": "Chronological events with actor, timestamp and outcome.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/activity-log.tsx",
+          "type": "registry:component",
+          "target": "components/ai/activity-log.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "agent-progress",
+      "type": "registry:component",
+      "title": "Agent progress",
+      "description": "Segmented progress with a current task and elapsed time.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/agent-progress.tsx",
+          "type": "registry:component",
+          "target": "components/ai/agent-progress.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "answer-card",
       "type": "registry:component",
       "title": "Answer card",
@@ -225,6 +267,29 @@
           "path": "registry/ai/answer-card.tsx",
           "type": "registry:component",
           "target": "components/ai/answer-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:component",
+      "title": "Approval card",
+      "description": "A proposed action with explicit approve and reject callbacks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/approval-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/approval-card.tsx"
         }
       ],
       "categories": [
@@ -414,6 +479,28 @@
       ]
     },
     {
+      "name": "computer-use",
+      "type": "registry:component",
+      "title": "Computer use",
+      "description": "A live viewport with a normalized pointer and action caption.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/computer-use.tsx",
+          "type": "registry:component",
+          "target": "components/ai/computer-use.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
@@ -479,6 +566,28 @@
       ],
       "categories": [
         "forms"
+      ]
+    },
+    {
+      "name": "image-generation",
+      "type": "registry:component",
+      "title": "Image generation",
+      "description": "Stable image frame with progress and download.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/image-generation.tsx",
+          "type": "registry:component",
+          "target": "components/ai/image-generation.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -625,6 +734,50 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "permission-request",
+      "type": "registry:component",
+      "title": "Permission request",
+      "description": "Scoped access with one-time and session choices.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/approval-card",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/permission-request.tsx",
+          "type": "registry:component",
+          "target": "components/ai/permission-request.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "plan-card",
+      "type": "registry:component",
+      "title": "Plan card",
+      "description": "A numbered proposal with a revision path.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/plan-card.tsx",
+          "type": "registry:component",
+          "target": "components/ai/plan-card.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -848,6 +1001,27 @@
       ]
     },
     {
+      "name": "task-list",
+      "type": "registry:component",
+      "title": "Task list",
+      "description": "Checkable tasks with a completion count.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/task-list.tsx",
+          "type": "registry:component",
+          "target": "components/ai/task-list.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "thinking-indicator",
       "type": "registry:component",
       "title": "Thinking indicator",
@@ -938,6 +1112,29 @@
           "path": "registry/lib/utils.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "web-search",
+      "type": "registry:component",
+      "title": "Web search",
+      "description": "Search query with live status and linked result snippets.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/web-search.tsx",
+          "type": "registry:component",
+          "target": "components/ai/web-search.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     }
   ]

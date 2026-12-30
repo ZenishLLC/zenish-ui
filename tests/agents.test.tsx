@@ -35,3 +35,14 @@ it("exposes tool details on demand", async () => {
   expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(screen.getByText("Found")).toBeVisible();
 });
+import { ApprovalCard } from "@/components/ai/approval-card";
+it("routes approval and rejection separately", async () => {
+  const approve = vi.fn(),
+    reject = vi.fn();
+  render(<ApprovalCard action="Publish?" detail="Public" onApprove={approve} onReject={reject} />);
+  await userEvent.click(screen.getByText("Reject"));
+  expect(reject).toHaveBeenCalledOnce();
+  expect(approve).not.toHaveBeenCalled();
+  await userEvent.click(screen.getByText("Approve"));
+  expect(approve).toHaveBeenCalledOnce();
+});
