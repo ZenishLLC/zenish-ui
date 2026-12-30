@@ -12,7 +12,7 @@ export function ContextMeter({ used, limit, className, ...props }: ContextMeterP
       className={cn("inline-flex items-center gap-3 text-sm tabular-nums", className)}
       {...props}
     >
-      <svg aria-hidden viewBox="0 0 36 36" className="size-10 -rotate-90 fill-none stroke-4">
+      <svg aria-hidden viewBox="0 0 36 36" className="size-12 -rotate-90 fill-none stroke-4">
         <circle cx="18" cy="18" r="15" className="stroke-foreground/10" />
         <circle
           cx="18"
@@ -25,7 +25,7 @@ export function ContextMeter({ used, limit, className, ...props }: ContextMeterP
       </svg>
       <div>
         <div className="font-medium">{percent}% context used</div>
-        <div className="text-xs text-muted-foreground">
+        <div className="mt-0.5 text-[13px] text-muted-foreground">
           {used.toLocaleString("en-US")} of {limit.toLocaleString("en-US")} tokens
         </div>
       </div>
