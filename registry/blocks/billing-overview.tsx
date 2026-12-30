@@ -1,320 +1,251 @@
 "use client";
 
-import { Radio } from "@base-ui/react/radio";
-import { RadioGroup } from "@base-ui/react/radio-group";
-import { CheckIcon, CreditCardIcon, DownloadIcon, ReceiptIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { BarChart } from "@/components/charts/bar-chart";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
+import { RadioGroup } from "@/components/ui/radio-group";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Stat } from "@/components/ui/stat";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
-export type BillingInvoice = {
-  id: string;
-  date: string;
-  description: string;
-  amount: string;
-  status: "Paid" | "Open" | "Void";
-  url?: string;
-};
-export type BillingMeter = {
-  label: string;
-  used: number;
-  limit: number;
-  unit: string;
-};
-export type BillingOverviewProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "plan" | "renewal" | "seats" | "limit" | "href" | "invoices"
-> & {
+export type BillingInvoice = { id: string; date: string; amount: string; status: "Paid" | "Open" | "Void"; /** Link to the PDF. */ url?: string };
+export type BillingMeter = { label: string; used: number; limit: number; unit?: string };
+export type BillingPlan = { id: string; name: string; monthly: number; yearly: number; summary: string };
+export type BillingSpend = { month: string; plan: number; extra: number };
+
+export type BillingOverviewProps = ComponentProps<"section"> & {
   heading?: string;
-  workspace?: string;
   plan?: string;
+  plans?: BillingPlan[];
   renewal?: string;
+  /** What the next bill will be, more or less. */
+  estimate?: string;
+  /** How it is paid, such as "Visa ending in 4242". */
+  payment?: string;
+  /** Page where the card can be changed. */
+  href?: string;
   seats?: number;
   limit?: number;
-  href?: string;
-  invoices?: BillingInvoice[] | [string, string, string][];
   meters?: BillingMeter[];
-  onPlanChange?: (planId: string, interval: "monthly" | "yearly") => void;
+  spend?: BillingSpend[];
+  invoices?: BillingInvoice[] | [date: string, amount: string, url: string][];
+  /** Changes the plan on your server. Throw when it fails. Leave out to hide the button. */
+  onPlanChange?: (planId: string, interval: "monthly" | "yearly") => void | Promise<void>;
 };
 
-const plans = [
-  { id: "starter", name: "Starter", monthly: 49, yearly: 39, seats: 5, summary: "Core workspaces, 100K API requests, 25 GB storage." },
-  { id: "scale", name: "Scale", monthly: 149, yearly: 119, seats: 12, summary: "12 seats, 500K API requests, SSO, priority webhooks." },
-  { id: "enterprise", name: "Enterprise", monthly: 399, yearly: 329, seats: 40, summary: "Dedicated region, audit exports, custom SLA." },
-] as const;
-
+const defaultPlans: BillingPlan[] = [
+  { id: "starter", name: "Starter", monthly: 49, yearly: 39, summary: "5 people and 100 invoices a month" },
+  { id: "scale", name: "Scale", monthly: 149, yearly: 119, summary: "12 people and 500 invoices a month" },
+  { id: "enterprise", name: "Enterprise", monthly: 399, yearly: 319, summary: "40 people, no invoice limit and phone support" },
+];
 const defaultMeters: BillingMeter[] = [
-  { label: "Team seats", used: 9, limit: 12, unit: "seats" },
-  { label: "API requests", used: 412, limit: 500, unit: "K calls" },
-  { label: "Build minutes", used: 1840, limit: 2000, unit: "min" },
-  { label: "Object storage", used: 68, limit: 100, unit: "GB" },
+  { label: "People", used: 9, limit: 12 },
+  { label: "Invoices sent", used: 412, limit: 500 },
+  { label: "Payment reminders", used: 1840, limit: 2000 },
+  { label: "File storage", used: 68, limit: 100, unit: "GB" },
 ];
-
-const spendHistory = [
-  { month: "Sep", base: 149, usage: 18 },
-  { month: "Oct", base: 149, usage: 26 },
-  { month: "Nov", base: 149, usage: 34 },
-  { month: "Dec", base: 149, usage: 22 },
-  { month: "Jan", base: 149, usage: 41 },
-  { month: "Feb", base: 149, usage: 29 },
+const defaultSpend: BillingSpend[] = [
+  { month: "Sep", plan: 149, extra: 18 },
+  { month: "Oct", plan: 149, extra: 26 },
+  { month: "Nov", plan: 149, extra: 34 },
+  { month: "Dec", plan: 149, extra: 22 },
+  { month: "Jan", plan: 149, extra: 41 },
+  { month: "Feb", plan: 149, extra: 29 },
 ];
-
 const defaultInvoices: BillingInvoice[] = [
-  { id: "INV-2027-02", date: "Feb 1, 2027", description: "Scale plan + metered overage", amount: "$178.00", status: "Paid" },
-  { id: "INV-2027-01", date: "Jan 1, 2027", description: "Scale plan + metered overage", amount: "$190.00", status: "Paid" },
-  { id: "INV-2026-12", date: "Dec 1, 2026", description: "Scale plan + metered overage", amount: "$171.00", status: "Paid" },
-  { id: "INV-2026-11", date: "Nov 1, 2026", description: "Scale plan + metered overage", amount: "$183.00", status: "Paid" },
-  { id: "INV-2026-10", date: "Oct 1, 2026", description: "Scale plan + metered overage", amount: "$175.00", status: "Paid" },
-  { id: "INV-2026-09", date: "Sep 1, 2026", description: "Scale plan + metered overage", amount: "$167.00", status: "Paid" },
+  { id: "2027-02", date: "Feb 1, 2027", amount: "$178.00", status: "Open", url: "#invoice-2027-02" },
+  { id: "2027-01", date: "Jan 1, 2027", amount: "$190.00", status: "Paid", url: "#invoice-2027-01" },
+  { id: "2026-12", date: "Dec 1, 2026", amount: "$171.00", status: "Paid", url: "#invoice-2026-12" },
+  { id: "2026-11", date: "Nov 1, 2026", amount: "$183.00", status: "Paid", url: "#invoice-2026-11" },
+  { id: "2026-10", date: "Oct 1, 2026", amount: "$175.00", status: "Paid", url: "#invoice-2026-10" },
+  { id: "2026-09", date: "Sep 1, 2026", amount: "$167.00", status: "Paid", url: "#invoice-2026-09" },
 ];
-
-const statusTone = { Paid: "success", Open: "warning", Void: "neutral" } as const;
+const tones = { Paid: "success", Open: "warning", Void: "neutral" } as const;
 
 export function BillingOverview({
-  heading = "Billing and usage",
-  workspace = "Vesper Cloud",
+  heading = "Billing",
   plan = "Scale",
-  renewal = "Mar 1, 2027",
+  plans = defaultPlans,
+  renewal = "March 1",
+  estimate = "$178",
+  payment = "Visa ending in 4242",
+  href = "#payment",
   seats,
   limit,
-  invoices: providedInvoices,
-  meters: providedMeters,
+  meters: given = defaultMeters,
+  spend = defaultSpend,
+  invoices = defaultInvoices,
   onPlanChange,
   className,
   ...rest
 }: BillingOverviewProps) {
-  const [activePlan, setActivePlan] = useState(plan);
+  const [active, setActive] = useState(plan);
   const [interval, setInterval] = useState<"monthly" | "yearly">("monthly");
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [pickedPlan, setPickedPlan] = useState("scale");
+  const current = plans.find((item) => item.name.toLowerCase() === active.toLowerCase()) ?? plans[0];
+  const [picked, setPicked] = useState(current?.id ?? "");
+  const [draft, setDraft] = useState(interval);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const meters = seats !== undefined && limit !== undefined ? [{ label: "People", used: seats, limit }, ...given.slice(1)] : given;
+  const rows = invoices.map((item): BillingInvoice => (Array.isArray(item) ? { id: item[0], date: item[0], amount: item[1], status: "Paid", url: item[2] } : item));
 
-  const currentPlanObj = plans.find((p) => p.name.toLowerCase() === activePlan.toLowerCase()) ?? plans[1];
-  const price = interval === "yearly" ? currentPlanObj.yearly : currentPlanObj.monthly;
-
-  const meters = providedMeters ?? (seats !== undefined && limit !== undefined
-    ? [{ label: "Team seats", used: seats, limit, unit: "seats" }, ...defaultMeters.slice(1)]
-    : defaultMeters);
-
-  const invoiceRows: BillingInvoice[] = providedInvoices
-    ? providedInvoices.map((entry, idx) =>
-        Array.isArray(entry)
-          ? { id: `INV-${idx + 1}`, date: entry[0], description: `${activePlan} subscription`, amount: entry[1], status: "Paid", url: entry[2] }
-          : entry,
-      )
-    : defaultInvoices;
-
-  function confirmPlan() {
-    const next = plans.find((p) => p.id === pickedPlan);
-    if (!next) return;
-    setActivePlan(next.name);
-    onPlanChange?.(next.id, interval);
-    setDialogOpen(false);
-    setNotice(`Switched workspace to ${next.name} (${interval}).`);
+  async function confirm() {
+    const next = plans.find((item) => item.id === picked);
+    if (!next || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await onPlanChange?.(next.id, draft);
+      setActive(next.name);
+      setInterval(draft);
+      setOpen(false);
+      setNotice(`You are now on the ${next.name} plan.`);
+    } catch {
+      setError("Your plan was not changed. Try again in a minute.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
-    <section
-      data-slot="billing-overview"
-      className={cn("mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-8", className)}
-      {...rest}
-    >
-      <p role="status" className="sr-only">
-        {notice}
-      </p>
-
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
-          <p className="mt-1 text-muted-foreground">{workspace} · Subscription, metered usage and invoice history.</p>
-        </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger render={<Button />}>Change plan</DialogTrigger>
-          <DialogContent className="max-w-lg">
-            <DialogHeader>
-              <DialogTitle>Choose a plan</DialogTitle>
-              <DialogDescription>Changes prorate automatically on your next statement.</DialogDescription>
-            </DialogHeader>
-            <DialogBody>
-              <SegmentedControl
-                size="sm"
-                aria-label="Billing interval"
-                value={interval}
-                onValueChange={(next) => setInterval(next as "monthly" | "yearly")}
-                options={[
-                  { value: "monthly", label: "Monthly" },
-                  { value: "yearly", label: "Yearly (save 20%)" },
-                ]}
-              />
-              <RadioGroup aria-label="Plan tier" value={pickedPlan} onValueChange={(next) => setPickedPlan(next as typeof pickedPlan)} className="flex flex-col gap-2">
-                {plans.map((tier) => {
-                  const chosen = pickedPlan === tier.id;
-                  const amount = interval === "yearly" ? tier.yearly : tier.monthly;
-                  return (
-                    <Radio.Root
-                      key={tier.id}
-                      value={tier.id}
-                      className={cn(
-                        "flex items-start justify-between gap-3 rounded-xl border p-3.5 text-start transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                        chosen ? "border-brand bg-brand/5 shadow-[0_0_0_1px_var(--brand)]" : "border-border bg-card hover:border-foreground/20",
-                      )}
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{tier.name}</span>
-                          {tier.name === activePlan ? <Badge size="sm" tone="brand">Current</Badge> : null}
-                        </div>
-                        <p className="mt-0.5 text-xs text-muted-foreground">{tier.summary}</p>
-                      </div>
-                      <div className="shrink-0 text-end tabular-nums">
-                        <span className="text-base font-medium">${amount}</span>
-                        <span className="block text-[11px] text-muted-foreground">/ month</span>
-                      </div>
-                    </Radio.Root>
-                  );
-                })}
-              </RadioGroup>
-            </DialogBody>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
-                Cancel
-              </Button>
-              <Button type="button" onClick={confirmPlan}>
-                <CheckIcon /> Confirm plan
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+    <section data-slot="billing-overview" className={cn("mx-auto w-full max-w-5xl px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-10", className)} {...rest}>
+      <p role="status" className="sr-only">{notice}</p>
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
+        {onPlanChange ? (
+          <Dialog
+            open={open}
+            onOpenChange={(next) => {
+              setOpen(next);
+              setPicked(current?.id ?? "");
+              setDraft(interval);
+              setError("");
+            }}
+          >
+            <DialogTrigger render={<Button />}>Change plan</DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Choose a plan</DialogTitle>
+                <DialogDescription>You pay only for the days left this month.</DialogDescription>
+              </DialogHeader>
+              <DialogBody>
+                <SegmentedControl
+                  fill
+                  aria-label="Pay"
+                  value={draft}
+                  onValueChange={setDraft}
+                  options={[
+                    { value: "monthly", label: "Monthly" },
+                    { value: "yearly", label: "Yearly, 20% less" },
+                  ]}
+                />
+                <RadioGroup
+                  aria-label="Plan"
+                  variant="cards"
+                  value={picked}
+                  onValueChange={setPicked}
+                  options={plans.map((item) => ({ value: item.id, label: item === current ? `${item.name}, your plan` : item.name, description: item.summary, trailing: <span className="font-medium">${item[draft]}</span> }))}
+                />
+                {error ? <p role="alert" className="text-[13px] text-destructive">{error}</p> : null}
+              </DialogBody>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+                <Button loading={busy} onClick={() => void confirm()}>Confirm plan</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        ) : null}
       </header>
 
-      {/* Top row: plan + payment method */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="mt-6 grid gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              {activePlan} plan
-              <Badge tone="success" dot>Active</Badge>
-            </CardTitle>
-            <CardDescription>Billed {interval} · Renews {renewal}</CardDescription>
-            <CardAction>
-              <span className="text-2xl font-medium tracking-tight tabular-nums">${price}</span>
-              <span className="text-xs text-muted-foreground">/ mo</span>
-            </CardAction>
+            <CardTitle>{current?.name} plan</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-4 border-t border-border pt-4 sm:grid-cols-2">
+          <CardContent>
+            <p className="flex items-baseline gap-1.5">
+              <span className="text-4xl font-medium tracking-[-0.03em] tabular-nums">${current?.[interval]}</span>
+              <span className="text-muted-foreground">a month</span>
+            </p>
+            <p className="mt-3 text-pretty text-muted-foreground">
+              Renews on {renewal}. With extras, the next bill will be about <span className="font-medium text-foreground tabular-nums">{estimate}</span>.
+            </p>
+          </CardContent>
+          <CardFooter className="justify-between text-foreground">
+            {payment}
+            <ButtonLink href={href} variant="ghost" size="sm" className="-me-2.5">Change card</ButtonLink>
+          </CardFooter>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Used this month</CardTitle>
+          </CardHeader>
+          <CardContent className="grid flex-1 content-around gap-x-10 gap-y-6 sm:grid-cols-2">
             {meters.map((meter) => {
-              const pct = meter.limit ? Math.min(100, (meter.used / meter.limit) * 100) : 0;
+              const share = meter.limit ? Math.min(100, (meter.used / meter.limit) * 100) : 0;
               return (
                 <Progress
                   key={meter.label}
                   label={meter.label}
-                  value={pct}
-                  valueLabel={`${meter.used.toLocaleString("en-US")} / ${meter.limit.toLocaleString("en-US")} ${meter.unit}`}
-                  tone={pct >= 90 ? "warning" : "brand"}
+                  value={share}
+                  valueLabel={`${meter.used.toLocaleString("en-US")} of ${meter.limit.toLocaleString("en-US")}${meter.unit ? ` ${meter.unit}` : ""}`}
+                  tone={share >= 90 ? "warning" : "ink"}
                 />
               );
             })}
           </CardContent>
-          <CardFooter>Meters reset with each statement. Extra usage is billed at the end of the month.</CardFooter>
         </Card>
 
-        <Card variant="tray" className="justify-between">
-          <CardHeader className="px-3 pt-2.5 pb-2">
-            <CardTitle>Payment method</CardTitle>
-          </CardHeader>
-          <div className="flex flex-1 flex-col gap-2">
-            <div className="flex items-center gap-3 rounded-[calc(var(--radius-2xl)-4px)] border border-border bg-card p-3.5 shadow-xs">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tray text-foreground">
-                <CreditCardIcon className="size-5" aria-hidden />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">Visa ending in 4242</p>
-                <p className="text-xs text-muted-foreground tabular-nums">Expires 09/2029 · Default</p>
-              </div>
-              <Button variant="outline" size="xs" onClick={() => setNotice("Card update flow opened.")}>
-                Edit
-              </Button>
-            </div>
-            <div className="grid grid-cols-2 gap-2 rounded-[calc(var(--radius-2xl)-4px)] border border-border bg-card p-3.5 shadow-xs">
-              <Stat label="Next estimate" value="$178.00" />
-              <Stat label="Last 6 months" value="$1,064" />
-            </div>
-            <p className="px-2 pb-1 text-xs text-muted-foreground">Receipts sent to finance@vespercloud.example</p>
-          </div>
-        </Card>
-      </div>
-
-      {/* Spend chart + Invoices */}
-      <div className="grid gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <Card className="min-w-0">
           <CardHeader>
-            <CardTitle>Monthly spend</CardTitle>
-            <CardDescription>Base plan and metered usage</CardDescription>
+            <CardTitle>What you paid</CardTitle>
           </CardHeader>
           <CardContent>
             <BarChart
-              label="Monthly spend"
-              data={spendHistory}
+              label="What you paid each month"
+              data={spend}
               index="month"
+              layout="stacked"
               series={[
-                { key: "base", label: "Base plan", color: "var(--chart-1)" },
-                { key: "usage", label: "Usage", color: "var(--chart-2)" },
+                { key: "plan", label: "Plan" },
+                { key: "extra", label: "Extras" },
               ]}
               format="currency"
-              height={224}
+              height={236}
             />
           </CardContent>
         </Card>
 
         <Card className="min-w-0 overflow-hidden">
-          <CardHeader>
+          <CardHeader className="pb-1.5">
             <CardTitle>Invoices</CardTitle>
-            <CardDescription>Receipts for the last six billing cycles.</CardDescription>
           </CardHeader>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Invoice</TableHead>
-                <TableHead className="hidden sm:table-cell">Date</TableHead>
+                <TableHead>Date</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead numeric>Amount</TableHead>
-                <TableHead className="w-24 text-end">Receipt</TableHead>
+                <TableHead className="w-20"><span className="sr-only">File</span></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {invoiceRows.map((inv) => (
-                <TableRow key={inv.id}>
+              {rows.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell className="tabular-nums">{item.date}</TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2">
-                      <ReceiptIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
-                      <div className="min-w-0">
-                        <span className="block font-medium tabular-nums">{inv.id}</span>
-                        <span className="block text-xs text-muted-foreground sm:hidden">{inv.date}</span>
-                      </div>
-                    </div>
+                    <Badge dot tone={tones[item.status]}>{item.status}</Badge>
                   </TableCell>
-                  <TableCell className="hidden text-muted-foreground tabular-nums sm:table-cell">{inv.date}</TableCell>
-                  <TableCell>
-                    <Badge tone={statusTone[inv.status]} dot>{inv.status}</Badge>
-                  </TableCell>
-                  <TableCell numeric className="font-medium">{inv.amount}</TableCell>
+                  <TableCell numeric>{item.amount}</TableCell>
                   <TableCell className="text-end">
-                    <Button
-                      variant="ghost"
-                      size="xs"
-                      aria-label={`Download PDF ${inv.id}`}
-                      onClick={() => setNotice(`Downloaded ${inv.id}.pdf`)}
-                    >
-                      <DownloadIcon /> PDF
-                    </Button>
+                    {item.url ? <ButtonLink href={item.url} variant="ghost" size="sm" className="-me-2.5" aria-label={`PDF of the ${item.date} invoice`}>PDF</ButtonLink> : null}
                   </TableCell>
                 </TableRow>
               ))}
