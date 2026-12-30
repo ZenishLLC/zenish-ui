@@ -211,6 +211,24 @@
       }
     },
     {
+      "name": "skill",
+      "type": "registry:item",
+      "title": "Agent skill",
+      "description": "Teaches a coding agent the Zenish catalog and design rules. Installs to .claude/skills/zenish-ui.",
+      "files": [
+        {
+          "path": "skills/zenish-ui/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/zenish-ui/SKILL.md"
+        },
+        {
+          "path": "skills/zenish-ui/catalog.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/zenish-ui/catalog.md"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",

@@ -1,6 +1,7 @@
 /**
  * Builds every machine-readable output from the source tree:
  *   registry.json          GitHub registry (committed)
+ *   skills/zenish-ui/*     agent skill (committed)
  *   public/r/*.json        hosted shadcn registry
  *   public/llms.txt, public/docs/*.md   agent docs
  *   src/generated/*        gallery imports and catalog
@@ -165,18 +166,78 @@ function registryItem(item: (typeof items)[number], address: (name: string) => s
 }
 
 const theme = themeItem();
+const skillFiles = ["SKILL.md", "catalog.md"];
+const skill = (inline: boolean) => ({
+  name: "skill",
+  type: "registry:item",
+  title: "Agent skill",
+  description: "Teaches a coding agent the Zenish catalog and design rules. Installs to .claude/skills/zenish-ui.",
+  files: skillFiles.map((file) => ({
+    path: `skills/zenish-ui/${file}`,
+    type: "registry:file",
+    target: `~/.claude/skills/zenish-ui/${file}`,
+    ...(inline ? { content: outputs.get(`skills/zenish-ui/${file}`) } : {}),
+  })),
+});
+const rules = read("registry/meta/rules.md").trim();
+const add = (name: string) => `npx shadcn@latest add ${GITHUB}/${name}`;
+emit(
+  "skills/zenish-ui/SKILL.md",
+  `---
+name: zenish-ui
+description: Build React interfaces with Zenish UI components, charts, agent interfaces and full screens. Use when creating or changing any UI in a React and Tailwind CSS v4 project, before writing a component by hand.
+---
+
+# Zenish UI
+
+Zenish UI items are source files you install into the project and own. They need React 19, Tailwind CSS v4 and a \`components.json\` (run \`npx shadcn@latest init\` if it is missing).
+
+## Workflow
+
+1. Search [catalog.md](catalog.md) for what you need. It lists every item with when to use it. Prefer a block over assembling a screen, and a component over writing markup.
+2. Install the theme once per project: \`${add("theme")}\`
+3. Install items by name, several at a time: \`${add("button")} ${GITHUB}/dialog\`. Anything they build on is installed too.
+4. Read the installed file before using it. Its exported types are the API. Do not guess props.
+5. To see an item first, run \`npx shadcn@latest view ${GITHUB}/button\`.
+6. Run the app and look at the result in light and dark, and at 360px wide.
+
+Files land in \`components/ui\`, \`components/ai\`, \`components/charts\` and \`components/blocks\`. If a file already exists, review the diff before overwriting it.
+
+## Rules
+
+${rules}
+`,
+);
+emit(
+  "skills/zenish-ui/catalog.md",
+  [
+    "# Zenish UI catalog",
+    "",
+    `Install any item with \`${add("<name>")}\`.`,
+    "",
+    ...categories
+      .filter((c) => c.items.length)
+      .flatMap((c) => [
+        `## ${c.title}`,
+        "",
+        ...c.items.map((i) => `- **${i.name}**: ${i.description} Use it for ${i.use.replace(/\.$/, "")}.${i.avoid ? ` Not for ${i.avoid.replace(/\.$/, "")}.` : ""}`),
+        "",
+      ]),
+  ].join("\n"),
+);
 emit(
   "registry.json",
   json({
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "zenish",
     homepage: HOMEPAGE,
-    items: [theme, ...items.map((i) => registryItem(i, (n) => `${GITHUB}/${n}`, false))],
+    items: [theme, skill(false), ...items.map((i) => registryItem(i, (n) => `${GITHUB}/${n}`, false))],
   }),
 );
 
 const itemSchema = "https://ui.shadcn.com/schema/registry-item.json";
 emit("public/r/theme.json", json({ $schema: itemSchema, ...theme }));
+emit("public/r/skill.json", json({ $schema: itemSchema, ...skill(true) }));
 for (const item of items) {
   emit(`public/r/${item.name}.json`, json({ $schema: itemSchema, ...registryItem(item, (n) => `@zenish/${n}`, true) }));
 }
@@ -186,12 +247,11 @@ emit(
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "zenish",
     homepage: HOMEPAGE,
-    items: [theme, ...items.map((i) => registryItem(i, (n) => `@zenish/${n}`, false))],
+    items: [theme, skill(false), ...items.map((i) => registryItem(i, (n) => `@zenish/${n}`, false))],
   }),
 );
 
 const listed = items.filter((i) => i.info);
-const install = (name: string) => `npx shadcn@latest add ${GITHUB}/${name}`;
 for (const item of listed) {
   const demo = join(root, "registry/demos", `${item.name}.tsx`);
   const info = item.info!;
@@ -204,7 +264,7 @@ for (const item of listed) {
       "",
       `- Use it for: ${info.use}`,
       ...(info.avoid ? [`- Not for: ${info.avoid}`] : []),
-      `- Install: \`${install(item.name)}\``,
+      `- Install: \`${add(item.name)}\``,
       ...(item.npm.length ? [`- Packages: ${item.npm.join(", ")}`] : []),
       ...(item.local.length ? [`- Also installs: ${item.local.join(", ")}`] : []),
       "",
@@ -232,14 +292,14 @@ emit(
     "",
     "## Setup",
     "",
-    `1. Install the theme once: \`${install("theme")}\``,
-    `2. Add items by name: \`${install("button")}\`. Anything they build on is installed too.`,
+    `1. Install the theme once: \`${add("theme")}\``,
+    `2. Add items by name: \`${add("button")}\`. Anything they build on is installed too.`,
     "",
     "## Rules",
     "",
-    ...read("registry/meta/rules.md").trim().split("\n"),
+    ...rules.split("\n"),
     "",
-    ...categories.flatMap((c) => [
+    ...categories.filter((c) => c.items.length).flatMap((c) => [
       `## ${c.title}`,
       "",
       ...c.items.map((i) => `- [${i.name}](docs/${i.name}.md): ${i.description} Use it for ${i.use.replace(/\.$/, "")}.`),
@@ -251,7 +311,7 @@ emit(
 emit(
   "src/generated/catalog.json",
   json(
-    categories.map((c) => ({
+    categories.filter((c) => c.items.length).map((c) => ({
       slug: c.slug,
       title: c.title,
       description: c.description,
@@ -281,9 +341,9 @@ if (problems.length) {
   process.exit(1);
 }
 if (check) {
-  const current = existsSync(join(root, "registry.json")) ? read("registry.json") : "";
-  if (current !== outputs.get("registry.json")) {
-    console.error("registry.json is out of date. Run pnpm registry.");
+  const stale = [...outputs.keys()].filter((path) => /^(registry\.json|skills\/)/.test(path) && (existsSync(join(root, path)) ? read(path) : "") !== outputs.get(path));
+  if (stale.length) {
+    console.error(`${stale.join(", ")} out of date. Run pnpm registry.`);
     process.exit(1);
   }
 } else {

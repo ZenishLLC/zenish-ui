@@ -1,0 +1,183 @@
+# Zenish UI catalog
+
+Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
+
+## Actions
+
+- **button**: A button with eight variants, eight sizes and a built-in loading state. Use it for any action a person triggers, from the main call to action to icon buttons.
+- **toggle-group**: On and off buttons, alone or in a bar. Use it for formatting tools and view options that can be combined. Not for one choice from a set; use segmented-control.
+- **copy-button**: Copies text and confirms with an icon swap and a spoken status. Use it for commands, keys, links and code.
+- **split-button**: A main action joined to a menu of close alternatives, plus a button group. Use it for an action with a common default and a few variations.
+- **hold-button**: A button that fills while held before it acts. Use it for destructive actions that should not need a dialog. Not for actions that can be undone; act right away and offer Undo.
+- **slide-to-confirm**: A handle dragged across a track, with pending and done states. Use it for payments and other commitments, mostly on phones.
+- **reactions**: Emoji counts with rolling numbers and a springy picker. Use it for quick responses to messages and posts.
+- **theme-toggle**: Light, dark and system, remembered between visits. Use it for letting people choose a theme.
+- **like-button**: A heart that pops, with a rolling count. Use it for liking or saving one thing. Not for several kinds of response; use reactions.
+
+## Forms
+
+- **field**: A label, help text and error message wired to one control. Use it for every labeled input, select or textarea in a form.
+- **input**: A text input in three sizes, with a group for icons and trailing controls. Use it for single-line text, email, search and URL entry.
+- **select**: A menu for picking one option, with icons and descriptions. Use it for choosing one of about 4 to 15 known options. Not for long lists that need search.
+- **checkbox**: A checkbox whose mark draws itself, with label, description and mixed state. Use it for turning independent options on or off inside a form. Not for settings that apply immediately; use switch.
+- **switch**: A toggle whose thumb stretches while pressed. Use it for a setting that takes effect right away. Not for options saved with a form; use checkbox.
+- **textarea**: A text box that grows with its content up to a limit. Use it for notes, comments and descriptions. Not for a chat box; use prompt-input.
+- **radio-group**: One choice from a few, as a list or as selectable cards. Use it for two to six options that deserve to be seen together. Not for long lists; use select.
+- **segmented-control**: A compact choice whose highlight glides between options. Use it for two to five short modes, such as Day, Week and Month. Not for switching whole panels; use tabs.
+- **slider**: A slider for one value or a range, with live values and marks. Use it for picking an approximate amount. Not for exact amounts; use number-field.
+- **number-field**: A number input with steppers, keyboard steps and currency or unit formats. Use it for exact quantities, prices and percentages.
+- **otp-input**: Separate boxes for a one-time code, with paste and autofill. Use it for two-factor and email verification codes.
+- **password-field**: A password input with a show button and an optional strength meter. Use it for sign-in, sign-up and password changes.
+- **combobox**: A searchable picker for one option, or several shown as chips. Use it for choosing from more than about 10 options. Not for short fixed lists; use select.
+- **tag-input**: Free text that turns into removable tags, with validation. Use it for labels, email lists and keywords people make up. Not for picking from known options; use combobox.
+- **calendar**: A month grid for one day or a range, with full keyboard control and limits. Use it for picking dates inside a page or panel. Not for a compact field; use date-picker.
+- **date-picker**: Fields that open a calendar for a date or a range, with presets. Use it for dates in forms and report filters.
+- **time-field**: A time you type or nudge with arrow keys, in 12 or 24 hours. Use it for start times, reminders and opening hours.
+- **file-upload**: A drop area with type and size checks, progress, retry and remove. Use it for attaching documents and images.
+- **rating**: Stars to give a score, or to show an average with partial stars. Use it for reviews and satisfaction scores.
+- **inline-edit**: Text that becomes a field where it stands. Use it for renaming titles and editing single values in place. Not for several fields at once; use a form in a dialog.
+
+## Navigation
+
+- **tabs**: Tabs with a sliding indicator in segmented, underline and pill styles. Use it for switching between views of the same thing.
+- **breadcrumb**: A path back up, with middle levels folded into a menu. Use it for showing where a page sits in a hierarchy.
+- **pagination**: Page buttons whose arrows never shift. Use it for moving through numbered pages of results.
+- **sidebar**: App navigation that collapses to an icon rail and becomes a drawer on phones. Use it for the main navigation of a web app. Not for marketing sites; use navigation-menu.
+- **navigation-menu**: A site header menu whose panel slides and resizes between sections. Use it for the top navigation of a marketing or docs site.
+- **stepper**: Numbered steps with done, active and upcoming states. Use it for checkout, setup and other flows with a fixed order.
+- **dock**: Icons that swell under the pointer. Use it for a small set of tools or apps in a playful interface. Not for primary navigation with more than about 8 items; use sidebar.
+- **tree-view**: Nested items with guides and the full tree keyboard pattern. Use it for files, folders and other deep hierarchies.
+
+## Overlays
+
+- **dialog**: A centered modal with header, body and footer parts. Use it for a short task or decision that needs full attention.
+- **menu**: Dropdown and right-click menus with submenus, checkboxes and shortcuts. Use it for a list of actions behind one button or a right click. Not for choosing a form value; use select.
+- **tooltip**: A short label on hover and focus. Use it for naming icon buttons and explaining truncated text. Not for content people need to read or click.
+- **alert-dialog**: A confirmation that must be answered, with a pending state for async actions. Use it for confirming something hard to undo. Not for routine forms; use dialog.
+- **drawer**: A panel from the right, left or bottom that can be swiped away. Use it for editing details without leaving the page, and sheets on phones.
+- **popover**: A small anchored panel for settings or a short form. Use it for controls that belong to one button. Not for plain text hints; use tooltip.
+- **hover-card**: A preview that appears when someone rests on a link. Use it for previewing a person, page or record behind a link. Not for information found nowhere else.
+- **command-palette**: A keyboard-first search over commands, with groups and shortcuts. Use it for fast access to actions and pages in an app.
+
+## Feedback
+
+- **spinner**: An eight-blade spinner that inherits text color. Use it for short waits with no known progress.
+- **toast**: Stacked notifications with tones, actions, promises and swipe to dismiss. Use it for confirming a finished action or reporting a background result. Not for errors tied to one field; use field.
+- **alert**: An inline message in five tones with room for one action. Use it for a condition that affects the page the person is on.
+- **progress**: A labeled bar with known or unknown progress. Use it for uploads, imports and quotas.
+- **skeleton**: Shimmering placeholders for boxes and text. Use it for holding the layout while content loads.
+- **empty-state**: An illustration, a reason and one next step. Use it for lists and pages with nothing in them yet.
+
+## Data display
+
+- **card**: A surface in raised, tray and outline styles, with header, footer and inset parts. Use it for grouping one piece of related content.
+- **badge**: A small label in seven tones with an optional live dot. Use it for status, category and version labels.
+- **avatar**: A picture or tinted initials with presence, plus an overlapping group. Use it for people, teams and workspaces.
+- **table**: Table parts with aligned numbers and sideways scrolling. Use it for simple read-only rows. Not for sorting, filtering or selection; use data-table.
+- **accordion**: Sections that open and close, as lines or cards. Use it for FAQs and optional details.
+- **scroll-area**: A scroll container with a quiet scrollbar and faded edges. Use it for lists that scroll inside a fixed panel.
+- **separator**: A hairline, with an optional label. Use it for dividing groups when spacing alone is not enough.
+- **kbd**: Keyboard keys that screen readers can name. Use it for showing a shortcut.
+- **data-table**: A table with search, sorting, selection, bulk actions, paging and loading rows. Use it for managing a list of records. Not for a few read-only rows; use table.
+- **list-item**: A row with media, text and trailing content, as a plain row, link or button. Use it for settings, people, files and search results.
+- **stat**: A figure with its change and room for a small chart. Use it for headline numbers on a dashboard.
+- **timeline**: Events in order, with icons, tones and attached content. Use it for history, audit logs and activity.
+- **carousel**: Slides on native scroll snapping, with dots and arrows. Use it for photos, quotes and cards that do not all need to be seen.
+- **sortable-list**: Rows reordered by drag or arrow keys, with spoken updates. Use it for priorities, playlists and field order.
+- **image-compare**: Two images under a draggable divider. Use it for before and after views.
+
+## AI and agents
+
+- **streaming-text**: Reserves space for an answer and announces the finished text once. Use it for token streams in a conversation.
+- **message**: Pairs an author and optional avatar with a chat turn. Use it for user prompts and streaming assistant replies.
+- **attachment**: Shows a file with metadata, a download link and a remove action. Use it for files attached to a prompt.
+- **prompt-input**: An expanding composer with file selection, model and voice slots and a stop action. Use it for sending messages with Shift+Enter for a new line.
+- **message-scroller**: Follows growing messages until the reader scrolls away. Use it for long conversations with a jump to latest button.
+- **response-feedback**: A reversible helpful or unhelpful vote. Use it for rating a single answer.
+- **message-actions**: Copy feedback and named actions with keyboard tooltips. Use it for retrying, sharing or saving a response.
+- **suggestion-chips**: Wrapping prompt shortcuts with optional icons. Use it for starting a conversation or suggesting follow-up questions.
+- **chat-history**: Searchable threads grouped by recency with a current marker. Use it for returning to earlier conversations.
+- **inline-citations**: Numbered links with source previews on focus. Use it for citing evidence inside a sentence.
+- **source-cards**: Linked excerpts with publisher names. Use it for showing evidence behind a response.
+- **answer-card**: A concise answer with citations and sources. Use it for grounded answers to research questions.
+- **code-block**: Tabbed snippets with lazy highlighting, line numbers and copy. Use it for sharing runnable examples.
+- **diff-view**: Aligned before and after lines with a unified view toggle. Use it for reviewing generated patches.
+- **change-summary**: Totals additions and deletions across files. Use it for opening a file from a patch summary.
+- **thinking-indicator**: A quiet activity signal with an optional elapsed time. Use it for waiting for the first response.
+- **tool-call**: Expandable input and result with four execution states. Use it for inspecting a tool invocation or diagnosing a failure.
+- **reasoning-steps**: A connected sequence of expandable summaries. Use it for explaining how a conclusion was reached.
+- **web-search**: Search query with live status and linked result snippets. Use it for following a web research task.
+- **computer-use**: A live viewport with a normalized pointer and action caption. Use it for monitoring browser automation.
+- **image-generation**: Stable image frame with progress and download. Use it for following an image render through completion.
+- **task-list**: Checkable tasks with a completion count. Use it for working through an editable checklist.
+- **agent-progress**: Segmented progress with a current task and elapsed time. Use it for tracking work across discrete stages.
+- **activity-log**: Chronological events with actor, timestamp and outcome. Use it for auditing a run.
+- **approval-card**: A proposed action with explicit approve and reject callbacks. Use it for pausing a run for consent.
+- **permission-request**: Scoped access with one-time and session choices. Use it for requesting a tool permission.
+- **plan-card**: A numbered proposal with a revision path. Use it for agreeing on a plan before a run.
+- **question-card**: A single-choice question with an explicit confirmation. Use it for resolving ambiguity before work continues.
+- **decision-inbox**: Pending requests with requester and age. Use it for triaging decisions across runs.
+- **autonomy-dial**: Discrete levels with a plain-language policy. Use it for choosing when a run should ask first.
+- **run-controls**: Pause, resume and stop actions with elapsed time. Use it for controlling an active run.
+- **handoff-request**: An agent asks for a person to take over. Use it for manual steps that block automation.
+- **confidence-meter**: A segmented estimate with supporting evidence. Use it for communicating uncertainty in a prediction.
+- **agent-avatar**: Deterministic radial marks with working and sleeping states. Use it for recognizing agents without profile pictures.
+- **agent-status**: Compact state labels with colored indicators. Use it for scanning run health.
+- **agent-card**: Agent identity, current task and run metrics. Use it for checking one worker at a glance.
+- **agent-roster**: Selectable workers with live status and assignment. Use it for switching between agents.
+- **trace-waterfall**: Selectable spans aligned on a time axis. Use it for finding slow calls in a trace.
+- **flame-graph**: Nested spans stacked by depth. Use it for profiling parent and child calls.
+- **agent-swimlanes**: Timed work grouped by agent. Use it for spotting overlapping assignments.
+- **agent-tree**: Nested disclosures with live worker states. Use it for following delegated work.
+- **agent-graph**: Connected workers on a normalized canvas with accessible relationships. Use it for exploring a delegation network.
+- **agent-handoff**: A transfer between two workers with a payload summary. Use it for showing who takes the next step.
+- **run-timeline**: Ordered milestones with duration and active marker. Use it for reading a run from start to finish.
+- **checkpoints**: Named snapshots with a restore callback. Use it for returning to an earlier run state.
+- **branch-explorer**: Selectable branches with divergence counts and latest changes. Use it for comparing parallel attempts.
+- **merge-queue**: Ordered changes with check gates and a merge action. Use it for integrating agent branches in sequence.
+- **scheduled-runs**: Recurring tasks with independent enable switches. Use it for managing unattended runs.
+- **model-picker**: A keyboard-accessible chooser with capabilities and cost hints. Use it for switching the model for a conversation.
+- **effort-slider**: Stepped reasoning levels with tradeoffs. Use it for balancing latency and depth.
+- **model-comparison**: Model outputs with latency, cost and an explicit choice. Use it for choosing between candidate responses.
+- **context-meter**: Compact circular token counter. Use it for showing remaining room beside a composer.
+- **context-window**: Stacked token allocation with a numeric legend. Use it for finding what occupies the context window.
+- **token-budget**: Input and output totals against a run limit. Use it for tracking remaining tokens and overruns.
+- **cost-breakdown**: Itemized spend with proportional bars and currency formatting. Use it for explaining the total cost of a run.
+- **rate-limits**: Usage bars and reset times for multiple quotas. Use it for anticipating throttling.
+- **provider-keys**: Masked key references with a management callback. Use it for opening provider settings without passing secrets.
+- **mcp-servers**: Server connections with tool counts and status. Use it for managing context providers.
+- **guardrail-funnel**: Progressively narrowing stage counts with drop totals. Use it for inspecting how many requests clear each policy.
+- **eval-results**: Pass counts with individual scores and thresholds. Use it for checking model quality before release.
+- **memory-panel**: Saved preferences with individual removal. Use it for managing what an assistant remembers.
+- **prompt-library**: Searchable saved prompts with a reuse action. Use it for starting a task from a template.
+- **prompt-history**: Version tabs with a full prompt preview and restore action. Use it for comparing earlier instructions.
+- **knowledge-sources**: Selectable documents with indexing state. Use it for choosing which sources an answer may use.
+- **voice-orb**: Layered contours driven by voice amplitude. Use it for indicating listening and speaking states.
+- **voice-input**: Live amplitude samples with cancel and finish controls. Use it for capturing a dictated prompt.
+- **voice-note**: Audio playback with a seek slider and transcript. Use it for reviewing a recorded message.
+- **voice-session**: Live voice status with mute and end controls. Use it for holding a hands-free conversation.
+- **weather-card**: Current conditions with an hourly forecast. Use it for answering local weather questions.
+- **stock-card**: A price series with signed change and range selection. Use it for summarizing market movements.
+- **product-results**: Product links with thumbnails, prices and distinctions. Use it for presenting a shopping shortlist.
+- **email-draft**: Editable recipient, subject and body with an explicit send action. Use it for reviewing a generated email before sending.
+- **comparison-answer**: A side-by-side feature table with a recommendation. Use it for answering a choice between alternatives.
+- **ai-edit**: Selection-based rewrite previews with accept and reject controls. Use it for editing a passage without replacing the surrounding text.
+
+## Motion and text
+
+- **text-reveal**: Text that arrives word by word or letter by letter, once, in view. Use it for one headline per page. Not for body text or anything people need right away.
+- **text-shimmer**: A light that passes across muted text. Use it for labels for work in progress, such as Thinking. Not for headings and static labels.
+- **text-morph**: Text whose shared letters slide to their new place. Use it for button and status labels that change. Not for long sentences.
+- **text-scramble**: Letters that settle from random glyphs. Use it for codes, IDs and playful labels in monospace. Not for body text.
+- **typewriter**: Words typed and replaced in a slot that never changes width. Use it for a rotating word in a headline.
+- **number-ticker**: Digits that roll to a new value in any number format. Use it for live counts, totals and prices. Not for values that change several times a second.
+- **marquee**: A looping row that pauses on hover and focus. Use it for logos and short quotes. Not for content people must read.
+- **confetti**: A burst of paper from a button or point. Use it for a rare moment worth celebrating. Not for routine success; use toast.
+- **tilt-card**: A surface that leans toward the pointer with a soft glare. Use it for a single hero object, such as a pass or a card. Not for lists of cards.
+- **spotlight-card**: A card whose edge lights up near the pointer. Use it for feature grids on marketing pages. Not for dense product screens; use card.
+- **border-beam**: A light that travels around an edge. Use it for showing that a card or input is working. Not for decoration on idle surfaces.
+- **magnetic**: A wrapper that pulls its child toward the pointer. Use it for one standout button on a landing page. Not for controls inside forms and toolbars.
+- **dot-field**: A dot grid that parts around the pointer. Use it for the background of a hero or empty canvas.
+- **icon-swap**: One icon turning into another in place. Use it for toggles such as play and pause.
+- **auto-height**: A box that glides to the height of its content. Use it for forms and panels whose content changes.
+- **scroll-progress**: A line that fills as the page scrolls. Use it for long articles.

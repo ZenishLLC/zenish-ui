@@ -12,3 +12,23 @@ html {
   font-feature-settings: "cv11", "ss03";
   -webkit-font-smoothing: antialiased;
 }
+
+.zenish-code pre {
+  width: max-content;
+  min-width: 100%;
+  padding: 1rem 3.5rem 1rem 1.125rem;
+  outline: none;
+}
+.zenish-code pre:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.zenish-code code {
+  font-family: var(--font-mono);
+}
+.zenish-code span {
+  color: var(--shiki-light);
+}
+.dark .zenish-code span {
+  color: var(--shiki-dark);
+}
