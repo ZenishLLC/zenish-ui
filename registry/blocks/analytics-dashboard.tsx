@@ -70,9 +70,9 @@ const defaultLists: AnalyticsList[] = [
 export function AnalyticsDashboard({ site = "northwind.example", live = 214, metrics = defaultMetrics, lists = defaultLists, onRangeChange }: AnalyticsDashboardProps) {
   const [active, setActive] = useState(metrics[0]?.id);
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6 sm:py-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-medium tracking-tight">{site}</h1>
+        <h1 className="text-2xl font-medium tracking-tight">{site}</h1>
         <Badge tone="success" dot="pulse">
           {live.toLocaleString("en-US")} online now
         </Badge>
@@ -99,21 +99,21 @@ export function AnalyticsDashboard({ site = "northwind.example", live = 214, met
                 <Tab
                   key={metric.id}
                   value={metric.id}
-                  className="relative h-auto flex-col items-start justify-start gap-0.5 rounded-none border-border px-4 py-3.5 text-start font-normal after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-foreground after:transition-transform after:duration-300 after:ease-out hover:bg-foreground/[0.02] data-active:after:scale-x-100 max-md:odd:border-e max-md:nth-[-n+2]:border-b md:not-last:border-e"
+                  className="relative h-auto flex-col items-start justify-start gap-0.5 rounded-none border-border px-5 py-4 text-start font-normal after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-foreground after:transition-transform after:duration-300 after:ease-out hover:bg-foreground/[0.02] data-active:after:scale-x-100 max-md:odd:border-e max-md:nth-[-n+2]:border-b md:not-last:border-e"
                 >
                   <span className="text-[13px]">{metric.label}</span>
                   <span className="text-2xl/8 font-medium tracking-tight text-foreground tabular-nums">{metric.value}</span>
-                  <span className={cn("flex items-center gap-0.5 text-xs font-medium tabular-nums", good ? "text-success" : "text-destructive")}>
+                  <span className={cn("flex items-center gap-0.5 text-xs text-foreground tabular-nums [&_svg]:-ms-0.5", good ? "[&_svg]:text-success" : "text-destructive")}>
                     <Arrow className="size-3.5" aria-hidden />
+                    {metric.change > 0 ? "+" : "−"}
                     {Math.abs(metric.change * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%
-                    <span className="sr-only">{metric.change > 0 ? "up" : "down"}</span>
                   </span>
                 </Tab>
               );
             })}
           </TabsList>
           {metrics.map((metric) => (
-            <TabsPanel key={metric.id} value={metric.id} className="p-4">
+            <TabsPanel key={metric.id} value={metric.id} className="p-5">
               <LineChart
                 label={metric.label}
                 data={metric.points}
@@ -129,7 +129,7 @@ export function AnalyticsDashboard({ site = "northwind.example", live = 214, met
           ))}
         </Tabs>
       </Card>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {lists.map((group) => (
           <Card key={group.title} className="min-w-0">
             <CardContent>

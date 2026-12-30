@@ -3,8 +3,7 @@
 import {
   ArrowDownIcon,
   ArrowUpIcon,
-  CalendarIcon,
-  ChevronDownIcon,
+  EllipsisIcon,
   GripVerticalIcon,
   MessageSquareIcon,
   PlusIcon,
@@ -13,7 +12,6 @@ import {
 } from "lucide-react";
 import { type ComponentProps, type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -41,7 +39,8 @@ export type KanbanBoardProps = Omit<
   "heading" | "stages" | "limits" | "value" | "defaultValue" | "onValueChange"
 > & {
   heading?: string;
-  sprint?: string;
+  /** Dates or a short line beside the heading. */
+  detail?: string;
   stages?: string[];
   limits?: Record<string, number>;
   value?: KanbanTask[];
@@ -49,28 +48,21 @@ export type KanbanBoardProps = Omit<
   onValueChange?: (next: KanbanTask[]) => void;
 };
 
-const defaultStages = ["Backlog", "In progress", "In review", "Done"];
-const defaultLimits: Record<string, number> = { Backlog: 6, "In progress": 4, "In review": 3 };
+const defaultStages = ["To do", "Doing", "To check", "Done"];
+const defaultLimits: Record<string, number> = { Doing: 4, "To check": 3 };
 const defaultTasks: KanbanTask[] = [
-  { id: "ald-141", code: "ALD-141", title: "Audit webhook retry backoff window", owner: "Hannah Cho", stage: "Backlog", labels: ["API", "Reliability"], due: "May 19", comments: 4, priority: "High" },
-  { id: "ald-142", code: "ALD-142", title: "Add CSV export to audit log view", owner: "Devon Brooks", stage: "Backlog", labels: ["Web"], due: "May 21", comments: 2, priority: "Medium" },
-  { id: "ald-143", code: "ALD-143", title: "Document seat proration rules", owner: "Claire Lin", stage: "Backlog", labels: ["Docs", "Billing"], due: "May 22", comments: 1, priority: "Low" },
-  { id: "ald-136", code: "ALD-136", title: "Fix SSO callback loop on Safari", owner: "Priya Nair", stage: "In progress", labels: ["Auth"], due: "May 14", overdue: true, comments: 7, priority: "Urgent" },
-  { id: "ald-137", code: "ALD-137", title: "Stream usage deltas to billing cache", owner: "Sam Osei", stage: "In progress", labels: ["Billing", "API"], due: "May 15", comments: 5, priority: "High" },
-  { id: "ald-138", code: "ALD-138", title: "Keyboard reorder on project lists", owner: "Devon Brooks", stage: "In progress", labels: ["Web", "A11y"], due: "May 16", comments: 3, priority: "Medium" },
-  { id: "ald-133", code: "ALD-133", title: "Rotate signing keys with zero downtime", owner: "Hannah Cho", stage: "In review", labels: ["Security"], due: "May 14", comments: 9, priority: "High" },
-  { id: "ald-134", code: "ALD-134", title: "Tighten empty-state spacing on mobile", owner: "Claire Lin", stage: "In review", labels: ["Design", "Mobile"], due: "May 15", comments: 4, priority: "Medium" },
-  { id: "ald-129", code: "ALD-129", title: "Migrate invoices to ledger v2", owner: "Sam Osei", stage: "Done", labels: ["Billing"], due: "May 12", comments: 6, priority: "High" },
-  { id: "ald-130", code: "ALD-130", title: "Cache workspace avatars at the edge", owner: "Priya Nair", stage: "Done", labels: ["Perf"], due: "May 11", comments: 2, priority: "Low" },
-  { id: "ald-131", code: "ALD-131", title: "Ship team seat warnings at 90%", owner: "Devon Brooks", stage: "Done", labels: ["Web", "Billing"], due: "May 12", comments: 3, priority: "Medium" },
+  { id: "lamb", title: "Taste the new lamb dish", owner: "Hannah Cho", stage: "To do", labels: ["Kitchen"], due: "May 19", comments: 4, priority: "High" },
+  { id: "photos", title: "Book a photographer", owner: "Devon Brooks", stage: "To do", labels: ["Photos"], due: "May 21", comments: 2 },
+  { id: "allergy", title: "Write the allergy notes", owner: "Claire Lin", stage: "To do", labels: ["Menu", "Kitchen"], due: "May 22", comments: 1 },
+  { id: "prices", title: "Agree on prices with both restaurants", owner: "Priya Nair", stage: "Doing", labels: ["Menu"], due: "May 14", overdue: true, comments: 7, priority: "Urgent" },
+  { id: "supplier", title: "Find a second supplier for asparagus", owner: "Sam Osei", stage: "Doing", labels: ["Kitchen"], due: "May 15", comments: 5, priority: "High" },
+  { id: "website", title: "Update the menu page", owner: "Devon Brooks", stage: "Doing", labels: ["Website"], due: "May 16", comments: 3 },
+  { id: "proof", title: "Check the printed proof", owner: "Hannah Cho", stage: "To check", labels: ["Print"], due: "May 14", comments: 9, priority: "High" },
+  { id: "wine", title: "Match two wines to the fish", owner: "Claire Lin", stage: "To check", labels: ["Wine"], due: "May 15", comments: 4 },
+  { id: "paper", title: "Choose the paper", owner: "Sam Osei", stage: "Done", labels: ["Print"], due: "May 12", comments: 6 },
+  { id: "names", title: "Name the set menus", owner: "Priya Nair", stage: "Done", labels: ["Menu"], due: "May 11", comments: 2 },
+  { id: "staff", title: "Plan the staff tasting", owner: "Devon Brooks", stage: "Done", labels: ["Team"], due: "May 12", comments: 3 },
 ];
-
-const priorityDot: Record<KanbanPriority, string> = {
-  Urgent: "bg-destructive",
-  High: "bg-chart-3",
-  Medium: "bg-brand",
-  Low: "bg-muted-foreground/45",
-};
 
 /** Puts a card before another one, or last when `before` is null. Naming the neighbor keeps the result right while filters hide cards. */
 function moveTaskTo(list: KanbanTask[], id: string, stage: string, before: string | null = null): KanbanTask[] {
@@ -84,47 +76,40 @@ function moveTaskTo(list: KanbanTask[], id: string, stage: string, before: strin
 
 /** What a card shows, shared by the card and the copy that follows the pointer. */
 function CardFace({ task, action }: { task: KanbanTask; action?: ReactNode }) {
-  const priority = task.priority ?? "Medium";
+  const pressing = task.priority === "Urgent" || task.priority === "High";
   return (
     <>
       <div className="flex items-start justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span data-grip className="-m-1.5 touch-none p-1.5">
-            <GripVerticalIcon className="size-3.5 opacity-45 group-hover/card:opacity-90" aria-hidden />
+        <p className="min-w-0 text-sm/5 font-medium text-pretty">{task.title}</p>
+        <span className="flex shrink-0 items-center">
+          <span data-grip className="touch-none p-1.5 text-muted-foreground pointer-fine:hidden">
+            <GripVerticalIcon className="size-4" aria-hidden />
           </span>
-          {task.code ? <span className="font-mono text-[11px]">{task.code}</span> : null}
-          <span className={cn("size-1.5 rounded-full", priorityDot[priority])} aria-hidden />
-          <span>{priority}</span>
-        </div>
-        {action}
+          {action}
+        </span>
       </div>
-      <p className="text-[13px]/5 font-medium text-foreground">{task.title}</p>
-      {task.labels?.length ? (
-        <div className="flex flex-wrap gap-1">
-          {task.labels.map((label) => (
-            <Badge key={label} tone="neutral" size="sm">
-              {label}
-            </Badge>
-          ))}
-        </div>
-      ) : null}
-      <div className="mt-0.5 flex items-center justify-between gap-2 pt-1 text-xs text-muted-foreground">
-        <div className="flex items-center gap-2.5 tabular-nums">
-          {task.due ? (
-            <span className={cn("inline-flex items-center gap-1", task.overdue && "font-medium text-destructive")}>
-              <CalendarIcon className="size-3" aria-hidden />
-              {task.due}
-            </span>
-          ) : null}
+      <p className="flex flex-wrap items-center gap-x-3 text-[13px] text-muted-foreground">
+        {task.code ? <span className="font-mono text-xs">{task.code}</span> : null}
+        {task.labels?.map((label) => <span key={label}>{label}</span>)}
+        {pressing ? (
+          <span className="flex items-center gap-1.5 text-foreground">
+            <span aria-hidden className={cn("size-1.5 rounded-full", task.priority === "Urgent" ? "bg-destructive" : "bg-chart-3")} />
+            {task.priority}
+          </span>
+        ) : null}
+      </p>
+      <div className="mt-1.5 flex items-center justify-between gap-3 text-[13px] text-muted-foreground tabular-nums">
+        <span className={cn(task.overdue && "text-destructive")}>{task.due}</span>
+        <span className="flex items-center gap-3">
           {task.comments ? (
-            <span className="inline-flex items-center gap-1">
-              <MessageSquareIcon className="size-3" aria-hidden />
+            <span className="flex items-center gap-1">
+              <MessageSquareIcon className="size-3.5" aria-hidden />
               {task.comments}
               <span className="sr-only">comments</span>
             </span>
           ) : null}
-        </div>
-        <Avatar size="xs" name={task.owner} />
+          <Avatar size="sm" name={task.owner} />
+        </span>
       </div>
     </>
   );
@@ -134,8 +119,8 @@ type Press = { id: string; startX: number; startY: number; offsetX: number; offs
 type DragState = Press & { x: number; y: number; stage: string; before: string | null };
 
 export function KanbanBoard({
-  heading = "Alder release 4.2",
-  sprint = "Sprint 19 · May 11 – May 22",
+  heading = "Spring menu",
+  detail = "Opens May 28",
   stages = defaultStages,
   limits = defaultLimits,
   value,
@@ -148,7 +133,7 @@ export function KanbanBoard({
   const [query, setQuery] = useState("");
   const [person, setPerson] = useState<string>("all");
   const [priorityFilter, setPriorityFilter] = useState<string>("all");
-  const [mobileStage, setMobileStage] = useState<string>(stages[0] ?? "Backlog");
+  const [mobileStage, setMobileStage] = useState<string>(stages[0] ?? "");
   const [notice, setNotice] = useState("");
   const [addingStage, setAddingStage] = useState<string | null>(null);
   const [draftTitle, setDraftTitle] = useState("");
@@ -274,16 +259,14 @@ export function KanbanBoard({
     >
       <header className="sticky top-0 z-10 border-b border-border bg-background/90 px-4 py-3.5 backdrop-blur-lg sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-            <h1 className="text-lg font-medium tracking-tight">{heading}</h1>
-            <Badge tone="outline">{sprint}</Badge>
-            <span className="text-[13px] text-muted-foreground tabular-nums">{visible.length} of {current.length} tasks</span>
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
+            <h1 className="text-xl font-medium tracking-tight">{heading}</h1>
+            <p className="text-muted-foreground">{detail}</p>
           </div>
           <Button
-            size="sm"
             onClick={() => {
-              setAddingStage(stages[0] ?? "Backlog");
-              setMobileStage(stages[0] ?? "Backlog");
+              setAddingStage(stages[0] ?? "");
+              setMobileStage(stages[0] ?? "");
               setDraftOwner(people[0] ?? "Hannah Cho");
             }}
           >
@@ -292,11 +275,11 @@ export function KanbanBoard({
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <InputGroup leading={<SearchIcon />} className="w-full sm:max-w-60">
+          <InputGroup leading={<SearchIcon />} className="w-full sm:max-w-52">
             <Input
               type="search"
               aria-label="Filter tasks"
-              placeholder="Search tasks or labels"
+              placeholder="Search"
               value={query}
               onValueChange={setQuery}
             />
@@ -308,8 +291,8 @@ export function KanbanBoard({
               aria-pressed={person === "all"}
               onClick={() => setPerson("all")}
               className={cn(
-                "inline-flex h-8 shrink-0 items-center rounded-full border px-2.5 text-[13px] font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                person === "all" ? "border-brand/40 bg-brand/10 text-brand" : "border-border bg-card text-muted-foreground hover:text-foreground",
+                "inline-flex h-8 shrink-0 items-center rounded-full border px-3 text-[13px] font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
+                person === "all" ? "border-foreground bg-foreground/5" : "border-border bg-card text-muted-foreground hover:text-foreground",
               )}
             >
               Everyone
@@ -324,7 +307,7 @@ export function KanbanBoard({
                   onClick={() => setPerson(on ? "all" : name)}
                   className={cn(
                     "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border ps-1 pe-2.5 text-[13px] font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                    on ? "border-brand/40 bg-brand/10 text-brand" : "border-border bg-card text-muted-foreground hover:text-foreground",
+                    on ? "border-foreground bg-foreground/5" : "border-border bg-card text-muted-foreground hover:text-foreground",
                   )}
                 >
                   <Avatar name={name} size="xs" />
@@ -341,7 +324,7 @@ export function KanbanBoard({
               value={priorityFilter}
               onValueChange={(next) => setPriorityFilter(next ?? "all")}
               options={[
-                { value: "all", label: "All priorities" },
+                { value: "all", label: "Any priority" },
                 { value: "Urgent", label: "Urgent" },
                 { value: "High", label: "High" },
                 { value: "Medium", label: "Medium" },
@@ -403,31 +386,30 @@ export function KanbanBoard({
           const allInStage = current.filter((task) => task.stage === stage);
           const tasks = visible.filter((task) => task.stage === stage);
           const limit = limits[stage];
-          const overLimit = limit !== undefined && allInStage.length > limit;
-          const atLimit = limit !== undefined && allInStage.length === limit;
           const isDropColumn = drag?.stage === stage;
-          const slot = isDropColumn ? <div style={{ height: drag?.height }} className="rounded-[calc(var(--radius-2xl)-5px)] border-2 border-dashed border-brand/50 bg-brand/8" aria-hidden /> : null;
+          const slot = isDropColumn ? <div style={{ height: drag?.height }} className="rounded-xl border border-dashed border-foreground/35 bg-foreground/3" aria-hidden /> : null;
 
           return (
             <div
               key={stage}
               data-column={stage}
               className={cn(
-                "flex min-h-72 min-w-0 flex-col rounded-2xl bg-tray p-2.5 ring-1 ring-border/70 ring-inset transition-colors",
-                isDropColumn && "bg-brand/6 ring-brand/40",
+                "flex min-h-72 min-w-0 flex-col rounded-2xl bg-tray p-2 transition-shadow",
+                isDropColumn && "shadow-[inset_0_0_0_1px_var(--input)]",
                 mobileStage !== stage && "max-md:hidden",
               )}
             >
-              <div className="mb-2.5 flex items-center justify-between gap-2 px-1.5 pt-0.5">
-                <div className="flex min-w-0 items-center gap-2">
-                  <h2 className="truncate text-[13px] font-medium">{stage}</h2>
-                  <Badge tone={overLimit ? "destructive" : atLimit ? "warning" : "neutral"} size="sm">
-                    {limit ? `${allInStage.length}/${limit}` : allInStage.length}
-                  </Badge>
-                </div>
+              <div className="mb-1.5 flex items-center justify-between gap-2 ps-2">
+                <h2 className="flex min-w-0 items-baseline gap-2 font-medium">
+                  <span className="truncate">{stage}</span>
+                  <span className={cn("text-[13px] font-normal tabular-nums", limit && allInStage.length > limit ? "text-destructive" : "text-muted-foreground")}>
+                    {limit ? `${allInStage.length} of ${limit}` : allInStage.length}
+                  </span>
+                </h2>
                 <Button
                   variant="ghost"
-                  size="icon-xs"
+                  size="icon-sm"
+                  className="text-muted-foreground"
                   aria-label={`Add task to ${stage}`}
                   onClick={() => {
                     setAddingStage(stage);
@@ -447,7 +429,7 @@ export function KanbanBoard({
                       <Card
                         data-card-id={task.id}
                         onPointerDown={(event) => startPointer(event, task.id)}
-                        className="group/card relative cursor-grab gap-2.5 rounded-[calc(var(--radius-2xl)-5px)] p-3 transition-[border-color,box-shadow] select-none hover:border-foreground/18"
+                        className="relative cursor-grab gap-1 rounded-xl p-3.5 transition-[border-color] select-none hover:border-foreground/20"
                       >
                         <CardFace
                           task={task}
@@ -463,14 +445,13 @@ export function KanbanBoard({
                                       }
                                     }}
                                     variant="ghost"
-                                    size="xs"
+                                    size="icon-sm"
                                     aria-label={`Move ${task.title}`}
-                                    className="-me-1 -mt-1 text-muted-foreground"
+                                    className="-my-1 -me-1.5 text-muted-foreground"
                                   />
                                 }
                               >
-                                Move
-                                <ChevronDownIcon />
+                                <EllipsisIcon />
                               </MenuTrigger>
                               <MenuContent align="end">
                                 {stages
@@ -507,7 +488,7 @@ export function KanbanBoard({
                 {addingStage === stage ? (
                   <form
                     method="post"
-                    className="flex flex-col gap-2 rounded-[calc(var(--radius-2xl)-5px)] border border-brand/40 bg-card p-3 shadow-xs"
+                    className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3 shadow-sm"
                     onSubmit={(event) => {
                       event.preventDefault();
                       addCard(stage);
@@ -546,7 +527,7 @@ export function KanbanBoard({
                         Cancel
                       </Button>
                       <Button type="submit" size="xs" disabled={!draftTitle.trim()}>
-                        Save card
+                        Add task
                       </Button>
                     </div>
                   </form>
@@ -555,8 +536,8 @@ export function KanbanBoard({
                 {tasks.length === 0 && !isDropColumn && addingStage !== stage ? (
                   <EmptyState
                     className="my-auto py-8"
-                    title={activeFilters ? "No matching tasks" : "No tasks here"}
-                    description={activeFilters ? "Clear a filter to view hidden items." : "Add a card or drop one here."}
+                    title={activeFilters ? "Nothing matches" : "Nothing here"}
+                    description={activeFilters ? "Clear the filters to see the rest." : "Add a task or drop one here."}
                   />
                 ) : null}
               </div>
@@ -568,10 +549,10 @@ export function KanbanBoard({
                     setAddingStage(stage);
                     setDraftOwner(people[0] ?? "Hannah Cho");
                   }}
-                  className="mt-2 flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] text-muted-foreground transition-colors outline-none hover:bg-card hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                  className="mt-1.5 flex h-8 cursor-default items-center gap-1.5 rounded-xl px-2 text-[13px] text-muted-foreground transition-colors outline-none hover:bg-card hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <PlusIcon className="size-3.5" aria-hidden />
-                  Add card
+                  Add a task
                 </button>
               ) : null}
             </div>
@@ -583,7 +564,7 @@ export function KanbanBoard({
         <Card
           aria-hidden
           style={{ left: drag.x - drag.offsetX, top: drag.y - drag.offsetY, width: drag.width, height: drag.height }}
-          className="pointer-events-none fixed z-50 scale-[1.02] rotate-[1.2deg] gap-2.5 rounded-[calc(var(--radius-2xl)-5px)] border-brand/45 p-3 shadow-xl"
+          className="pointer-events-none fixed z-50 rotate-1 gap-1 rounded-xl p-3.5 shadow-xl"
         >
           <CardFace task={draggedTask} />
         </Card>

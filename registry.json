@@ -1229,15 +1229,14 @@
       "title": "Booking picker",
       "description": "Host summary, duration and time zone selectors, calendar slots, confirm step and success state.",
       "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
+        "@base-ui/react"
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/calendar",
         "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/date",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
         "ZenishLLC/zenish-ui/segmented-control",
@@ -2386,9 +2385,6 @@
       "type": "registry:block",
       "title": "Customer profile",
       "description": "Account KPIs, stakeholder directory, itemized orders, internal notes and timeline.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
         "ZenishLLC/zenish-ui/badge",
@@ -2396,9 +2392,7 @@
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/stat",
         "ZenishLLC/zenish-ui/table",
-        "ZenishLLC/zenish-ui/tabs",
         "ZenishLLC/zenish-ui/textarea",
-        "ZenishLLC/zenish-ui/timeline",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
@@ -3143,9 +3137,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/alert-dialog",
         "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/file-upload",
@@ -3215,9 +3209,6 @@
       "type": "registry:block",
       "title": "Finance dashboard",
       "description": "Balance, cash flow, budgets and searchable transactions.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/bar-chart",
         "ZenishLLC/zenish-ui/button",
@@ -3791,7 +3782,6 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/empty-state",
@@ -3981,7 +3971,6 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/empty-state",
@@ -6152,13 +6141,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/checkbox",
         "ZenishLLC/zenish-ui/empty-state",
         "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/radio-group",
         "ZenishLLC/zenish-ui/select",
         "ZenishLLC/zenish-ui/use-agent-value",
         "ZenishLLC/zenish-ui/utils"
@@ -6944,17 +6931,12 @@
       "type": "registry:block",
       "title": "Status page",
       "description": "Overall health, uptime per service and an incident history.",
-      "dependencies": [
-        "lucide-react"
-      ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
-        "ZenishLLC/zenish-ui/card",
         "ZenishLLC/zenish-ui/dialog",
         "ZenishLLC/zenish-ui/field",
         "ZenishLLC/zenish-ui/input",
-        "ZenishLLC/zenish-ui/timeline",
         "ZenishLLC/zenish-ui/uptime-bars",
         "ZenishLLC/zenish-ui/utils"
       ],
@@ -8407,7 +8389,6 @@
       ],
       "registryDependencies": [
         "ZenishLLC/zenish-ui/avatar",
-        "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/button",
         "ZenishLLC/zenish-ui/date",
         "ZenishLLC/zenish-ui/dialog",

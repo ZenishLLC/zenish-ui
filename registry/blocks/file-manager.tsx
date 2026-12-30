@@ -1,24 +1,10 @@
 "use client";
 
-import {
-  ChevronRightIcon,
-  DownloadIcon,
-  FileCodeIcon,
-  FileImageIcon,
-  FileSpreadsheetIcon,
-  FileTextIcon,
-  FolderIcon,
-  LayoutGridIcon,
-  ListIcon,
-  SearchIcon,
-  Share2Icon,
-  Trash2Icon,
-  UploadIcon,
-} from "lucide-react";
-import { type ComponentProps, useMemo, useRef, useState } from "react";
-import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ArrowLeftIcon, FileImageIcon, FileSpreadsheetIcon, FileTextIcon, FolderIcon, LayoutGridIcon, ListIcon, SearchIcon, UploadIcon } from "lucide-react";
+import { type ComponentProps, type ReactNode, useRef, useState } from "react";
+import { AlertDialog } from "@/components/ui/alert-dialog";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatBytes } from "@/components/ui/file-upload";
@@ -30,373 +16,286 @@ import { cn } from "@/lib/utils";
 export type ManagedFile = {
   id: string;
   name: string;
-  size: number;
-  file?: File;
+  kind: "folder" | "document" | "image" | "sheet";
+  /** The id of the folder it is in. Leave out for the top level. */
   folder?: string;
-  kind?: "folder" | "pdf" | "image" | "sheet" | "code" | "doc";
+  size?: number;
   modified?: string;
   owner?: string;
-  version?: string;
-  dimensions?: string;
+  /** Pages, pixels or rows, written out. */
+  detail?: string;
+  /** Adds an Open button. */
+  href?: string;
+  /** A picture of the file. */
+  preview?: ReactNode;
+  /** Set on files people just added. */
+  file?: File;
 };
 
-export type FileManagerProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "accept" | "onFiles" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type FileManagerProps = Omit<ComponentProps<"section">, "defaultValue"> & {
   heading?: string;
   accept?: string;
-  onFiles?: (files: File[]) => void;
+  /** Adds the upload button. Files show up once this resolves. */
+  onUpload?: (files: File[], folder?: string) => void | Promise<void>;
+  /** Adds delete. Files leave the list once this resolves. */
+  onDelete?: (ids: string[]) => void | Promise<void>;
   value?: ManagedFile[];
   defaultValue?: ManagedFile[];
   onValueChange?: (next: ManagedFile[]) => void;
 };
 
-const defaultFiles: ManagedFile[] = [
-  { id: "dir-elev", name: "Elevations", size: 0, folder: "root", kind: "folder", modified: "Today, 09:40", owner: "Mina Sato" },
-  { id: "dir-permits", name: "City permits", size: 0, folder: "root", kind: "folder", modified: "Yesterday", owner: "Callum Reid" },
-  { id: "dir-photos", name: "Site photos", size: 0, folder: "root", kind: "folder", modified: "May 10", owner: "Nora Hayes" },
-  { id: "f1", name: "Oakview-Library-Schematic-v4.pdf", size: 6840000, folder: "root", kind: "pdf", modified: "Today, 10:12", owner: "Mina Sato", version: "v4", dimensions: "38 pages" },
-  { id: "f2", name: "North-Facade-Daylight-Study.png", size: 2420000, folder: "root", kind: "image", modified: "Today, 08:55", owner: "Ravi Patel", version: "v2", dimensions: "3840 × 2160" },
-  { id: "f3", name: "Timber-Schedule-Q2.csv", size: 148000, folder: "root", kind: "sheet", modified: "Yesterday", owner: "Callum Reid", version: "v3", dimensions: "412 rows" },
-  { id: "f4", name: "Acoustic-Baffle-Spec.md", size: 42000, folder: "root", kind: "doc", modified: "May 11", owner: "Nora Hayes", version: "v1", dimensions: "2,180 words" },
-  { id: "f5", name: "BIM-Export-Config.json", size: 18400, folder: "root", kind: "code", modified: "May 9", owner: "Ravi Patel", version: "v2", dimensions: "UTF-8 JSON" },
-  { id: "f6", name: "West-Elevation-Section-A.pdf", size: 4920000, folder: "Elevations", kind: "pdf", modified: "Today, 09:40", owner: "Mina Sato", version: "v3", dimensions: "14 pages" },
-  { id: "f7", name: "Roof-Truss-Detail-04.png", size: 1890000, folder: "Elevations", kind: "image", modified: "Yesterday", owner: "Callum Reid", version: "v1", dimensions: "2400 × 1600" },
-  { id: "f8", name: "Zoning-Variance-Filing.pdf", size: 1320000, folder: "City permits", kind: "pdf", modified: "Yesterday", owner: "Callum Reid", version: "v2", dimensions: "11 pages" },
-  { id: "f9", name: "Lot-Survey-Corner-01.jpg", size: 3150000, folder: "Site photos", kind: "image", modified: "May 10", owner: "Nora Hayes", version: "v1", dimensions: "4032 × 3024" },
+const FloorPlan = () => (
+  <svg viewBox="0 0 240 180" aria-hidden className="size-full bg-[oklch(0.98_0.004_90)]" fill="none" stroke="oklch(0.3 0.01 260)">
+    <path d="M28 26h184v128H28z" strokeWidth="5" />
+    <path d="M122 26v44M122 98v56M122 98h38M184 98h28M28 104h40" strokeWidth="3" />
+    <g strokeWidth="1.2" opacity="0.65">
+      <path d="M68 104a26 26 0 0 1 26 26M160 98a24 24 0 0 0 24-24M122 98a28 28 0 0 1-28-28" />
+      <path d="M36 34h34v44H36zM36 46h34M150 34h54v18h-54zM158 34v18M170 34v18M182 34v18M138 118h50v24h-50zM144 118v24M182 118v24" />
+      <circle cx="52" cy="132" r="10" />
+    </g>
+    <path d="M28 168h184M28 164v8M212 164v8" strokeWidth="1" opacity="0.5" />
+  </svg>
+);
+const LivingRoom = () => (
+  <svg viewBox="0 0 240 180" aria-hidden className="size-full" preserveAspectRatio="xMidYMid slice">
+    <path d="M0 0h240v126H0z" fill="oklch(0.88 0.022 85)" />
+    <path d="M0 126h240v54H0z" fill="oklch(0.68 0.05 62)" />
+    <path d="M134 18h76v72h-76z" fill="oklch(0.86 0.045 225)" />
+    <path d="M134 66c18-12 28 0 42-8s22-4 34-10v42h-76z" fill="oklch(0.62 0.06 145)" />
+    <path d="M134 18h76v72h-76zM172 18v72" fill="none" stroke="oklch(0.97 0.006 90)" strokeWidth="5" />
+    <path d="M134 126 118 180h88l-14-54z" fill="oklch(0.95 0.02 90)" opacity="0.28" />
+    <path d="M28 92q0-12 12-12h62q12 0 12 12v14H28z" fill="oklch(0.46 0.045 160)" />
+    <path d="M20 104q0-7 7-7t7 7v10h74v-10q0-7 7-7t7 7v28H20z" fill="oklch(0.52 0.05 160)" />
+    <path d="M27 132v8M115 132v8" stroke="oklch(0.4 0.05 50)" strokeWidth="4" />
+    <path d="M44 92l16-4 5 20-17 3z" fill="oklch(0.78 0.09 70)" />
+    <path d="M60 14v26" stroke="oklch(0.35 0.01 60)" strokeWidth="1.4" />
+    <path d="M42 54q0-15 18-15t18 15z" fill="oklch(0.95 0.02 90)" />
+  </svg>
+);
+const Budget = () => (
+  <svg viewBox="0 0 240 180" aria-hidden className="size-full bg-[oklch(0.99_0.002_90)]">
+    <path d="M0 0h240v28H0z" fill="oklch(0.93 0.008 90)" />
+    <path d="M0 28h240M0 52h240M0 76h240M0 100h240M0 124h240M0 148h240M0 172h240M108 0v180M174 0v180" stroke="oklch(0.87 0.006 90)" fill="none" />
+    <g fill="oklch(0.42 0.01 80)" opacity="0.62">
+      {[58, 74, 46, 66, 52, 78, 40].map((width, i) => (
+        <g key={i}>
+          <rect x="14" y={12 + i * 24} width={width} height="5" rx="2" />
+          <rect x={160 - width / 2.4} y={12 + i * 24} width={width / 2.4} height="5" rx="2" />
+          <rect x={226 - width / 2} y={12 + i * 24} width={width / 2} height="5" rx="2" />
+        </g>
+      ))}
+    </g>
+  </svg>
+);
+
+const house: ManagedFile[] = [
+  { id: "drawings", name: "Drawings", kind: "folder", modified: "Today" },
+  { id: "permits", name: "Permits", kind: "folder", modified: "Yesterday" },
+  { id: "photos", name: "Photos", kind: "folder", modified: "May 10" },
+  { id: "plan", name: "Ground floor plan.pdf", kind: "document", size: 6_840_000, modified: "Today", owner: "Mina Sato", detail: "4 pages", href: "#plan", preview: <FloorPlan /> },
+  { id: "room", name: "Living room idea.png", kind: "image", size: 2_420_000, modified: "Today", owner: "Ravi Patel", detail: "3840 by 2160", href: "#room", preview: <LivingRoom /> },
+  { id: "budget", name: "Budget.xlsx", kind: "sheet", size: 148_000, modified: "Yesterday", owner: "Callum Reid", detail: "42 rows", href: "#budget", preview: <Budget /> },
+  { id: "builder", name: "Questions for the builder.docx", kind: "document", size: 42_000, modified: "May 11", owner: "Nora Hayes", detail: "2 pages", href: "#builder" },
+  { id: "elevation", name: "Street side.pdf", kind: "document", folder: "drawings", size: 4_920_000, modified: "Today", owner: "Mina Sato", detail: "2 pages", href: "#elevation", preview: <FloorPlan /> },
+  { id: "roof", name: "Roof.pdf", kind: "document", folder: "drawings", size: 1_890_000, modified: "Yesterday", owner: "Callum Reid", detail: "1 page", href: "#roof" },
+  { id: "permit", name: "Building permit.pdf", kind: "document", folder: "permits", size: 1_320_000, modified: "Yesterday", owner: "Callum Reid", detail: "11 pages", href: "#permit" },
+  { id: "corner", name: "Garden corner.jpg", kind: "image", folder: "photos", size: 3_150_000, modified: "May 10", owner: "Nora Hayes", detail: "4032 by 3024", href: "#corner" },
 ];
 
-function inferKind(name: string): ManagedFile["kind"] {
-  if (/\.pdf$/i.test(name)) return "pdf";
-  if (/\.(png|jpe?g|webp|svg)$/i.test(name)) return "image";
-  if (/\.(csv|xlsx?)$/i.test(name)) return "sheet";
-  if (/\.(json|ts|tsx|js|yml)$/i.test(name)) return "code";
-  return "doc";
+const icons = { folder: FolderIcon, document: FileTextIcon, image: FileImageIcon, sheet: FileSpreadsheetIcon };
+const kindOf = (name: string): ManagedFile["kind"] => (/\.(png|jpe?g|webp|gif|svg)$/i.test(name) ? "image" : /\.(csv|xlsx?)$/i.test(name) ? "sheet" : "document");
+const items = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
+
+function Thumb({ item }: { item: ManagedFile }) {
+  const Icon = icons[item.kind];
+  return <div className="grid aspect-4/3 w-full place-items-center overflow-hidden rounded-xl bg-tray text-muted-foreground">{item.preview ?? <Icon className={cn("size-9 stroke-1", item.kind === "folder" && "fill-foreground/6")} aria-hidden />}</div>;
 }
 
-function FileKindIcon({ kind }: { kind?: ManagedFile["kind"] }) {
-  if (kind === "folder") return <FolderIcon className="size-4 text-brand" aria-hidden />;
-  if (kind === "image") return <FileImageIcon className="size-4 text-success" aria-hidden />;
-  if (kind === "sheet") return <FileSpreadsheetIcon className="size-4 text-warning" aria-hidden />;
-  if (kind === "code") return <FileCodeIcon className="size-4 text-muted-foreground" aria-hidden />;
-  return <FileTextIcon className="size-4 text-muted-foreground" aria-hidden />;
-}
-
-function FilePreviewArtwork({ file }: { file: ManagedFile }) {
-  return (
-    <svg viewBox="0 0 240 132" className="h-32 w-full rounded-xl border border-border bg-tray" aria-hidden>
-      {file.kind === "image" ? (
-        <>
-          <rect x="18" y="16" width="204" height="100" rx="8" fill="var(--card)" stroke="var(--border)" />
-          <path d="M26 98 L82 54 L126 84 L164 62 L214 98 Z" fill="var(--brand)" opacity="0.18" />
-          <circle cx="176" cy="40" r="10" fill="var(--chart-3)" opacity="0.45" />
-          <path d="M26 98 L82 54 L126 84 L164 62 L214 98" fill="none" stroke="var(--brand)" strokeWidth="2" />
-        </>
-      ) : file.kind === "sheet" ? (
-        <>
-          <rect x="18" y="16" width="204" height="100" rx="8" fill="var(--card)" stroke="var(--border)" />
-          {[36, 56, 76, 96].map((y) => (
-            <line key={y} x1="18" y1={y} x2="222" y2={y} stroke="var(--border)" />
-          ))}
-          {[86, 152].map((x) => (
-            <line key={x} x1={x} y1="16" x2={x} y2="116" stroke="var(--border)" />
-          ))}
-          <rect x="24" y="22" width="54" height="8" rx="3" fill="var(--brand)" opacity="0.28" />
-          <rect x="94" y="42" width="44" height="7" rx="3" fill="var(--muted-foreground)" opacity="0.3" />
-          <rect x="160" y="62" width="48" height="7" rx="3" fill="var(--muted-foreground)" opacity="0.3" />
-        </>
-      ) : (
-        <>
-          <rect x="52" y="12" width="136" height="108" rx="8" fill="var(--card)" stroke="var(--border)" />
-          <rect x="68" y="28" width="62" height="7" rx="3" fill="var(--foreground)" opacity="0.35" />
-          <rect x="68" y="44" width="104" height="5" rx="2.5" fill="var(--muted-foreground)" opacity="0.28" />
-          <rect x="68" y="56" width="92" height="5" rx="2.5" fill="var(--muted-foreground)" opacity="0.24" />
-          <rect x="68" y="68" width="98" height="5" rx="2.5" fill="var(--muted-foreground)" opacity="0.24" />
-          <rect x="68" y="84" width="76" height="20" rx="4" fill="var(--brand)" opacity="0.14" />
-        </>
-      )}
-    </svg>
-  );
-}
-
-export function FileManager({
-  heading = "Fieldstone Drive",
-  accept = ".pdf,image/*,.csv,.json,.md",
-  onFiles,
-  value,
-  defaultValue = defaultFiles,
-  onValueChange,
-  className,
-  ...rest
-}: FileManagerProps) {
-  const [current, change] = useAgentValue(value, defaultValue, onValueChange);
-  const [folder, setFolder] = useState("root");
+export function FileManager({ heading = "House on Mill Lane", accept, onUpload, onDelete, value, defaultValue = house, onValueChange, className, ...props }: FileManagerProps) {
+  const [files, setFiles] = useAgentValue(value, defaultValue, onValueChange);
+  const [folder, setFolder] = useState<string>();
   const [query, setQuery] = useState("");
-  const [view, setView] = useState<"list" | "grid">("list");
-  const [selected, setSelected] = useState<string[]>([]);
-  const [activeId, setActiveId] = useState<string>(defaultValue.find((f) => f.kind !== "folder")?.id ?? defaultValue[0]?.id ?? "");
-  const [notice, setNotice] = useState("");
-  const uploadRef = useRef<HTMLInputElement>(null);
-  const seq = useRef(0);
+  const [view, setView] = useState("list");
+  const [picked, setPicked] = useState<string[]>([]);
+  const [activeId, setActiveId] = useState(files.find((file) => file.kind !== "folder")?.id);
+  const [removing, setRemoving] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+  const upload = useRef<HTMLInputElement>(null);
 
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return current.filter((item) => {
-      if (q) return item.name.toLowerCase().includes(q) || (item.owner ?? "").toLowerCase().includes(q);
-      return (item.folder ?? "root") === folder;
-    });
-  }, [current, folder, query]);
+  const words = query.trim().toLowerCase();
+  const visible = files.filter((file) => (words ? file.name.toLowerCase().includes(words) : file.folder === folder));
+  const active = files.find((file) => file.id === activeId);
+  const here = files.find((file) => file.id === folder);
+  const sizeOf = (item: ManagedFile) => (item.kind === "folder" ? items(files.filter((file) => file.folder === item.id).length) : item.size === undefined ? "" : formatBytes(item.size));
+  const chosen = visible.filter((file) => picked.includes(file.id)).map((file) => file.id);
 
-  const activeFile = current.find((f) => f.id === activeId && f.kind !== "folder") ?? visible.find((f) => f.kind !== "folder") ?? null;
-
-  function addUploaded(files: FileList | null) {
-    if (!files || !files.length) return;
-    const arr = Array.from(files);
-    onFiles?.(arr);
-    const added: ManagedFile[] = arr.map((f, i) => ({
-      id: `up-${seq.current++}-${i}`,
-      name: f.name,
-      size: f.size,
-      file: f,
-      folder,
-      kind: inferKind(f.name),
-      modified: "Just now",
-      owner: "You",
-      version: "v1",
-    }));
-    change([...added, ...current]);
-    setActiveId(added[0]!.id);
-    setNotice(`Uploaded ${added.length} ${added.length === 1 ? "file" : "files"}.`);
+  function open(item: ManagedFile) {
+    if (item.kind !== "folder") return setActiveId(item.id);
+    setFolder(item.id);
+    setQuery("");
+    setPicked([]);
   }
-
-  function removeIds(ids: string[]) {
-    change(current.filter((f) => !ids.includes(f.id)));
-    setSelected((prev) => prev.filter((id) => !ids.includes(id)));
-    setNotice(`Removed ${ids.length} ${ids.length === 1 ? "item" : "items"}.`);
+  async function add(list: FileList | null) {
+    const added = [...(list ?? [])];
+    if (!added.length) return;
+    setBusy(true);
+    setProblem("");
+    try {
+      await onUpload?.(added, folder);
+      setFiles([...files, ...added.map((file, i) => ({ id: `${file.name}-${files.length + i}`, name: file.name, kind: kindOf(file.name), folder, size: file.size, modified: "Just now", owner: "You", file }))]);
+    } catch {
+      setProblem("The upload did not finish. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function remove() {
+    try {
+      await onDelete?.(removing);
+      setFiles(files.filter((file) => !removing.includes(file.id) && !(file.folder && removing.includes(file.folder))));
+      setPicked([]);
+      setProblem("");
+    } catch {
+      setProblem("Nothing was deleted. Try again.");
+    }
   }
 
   return (
-    <section
-      data-slot="file-manager"
-      className={cn("grid min-h-dvh w-full bg-background text-sm [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1fr)_19rem]", className)}
-      {...rest}
-    >
-      <p role="status" className="sr-only">
-        {notice}
-      </p>
-
-      {/* Main file workspace */}
-      <div className="flex min-w-0 flex-col">
-        <header className="flex flex-wrap items-center gap-3 border-b border-border bg-card px-4 py-3.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-1.5 text-[13px]">
-            <button
-              type="button"
-              onClick={() => setFolder("root")}
-              className="font-medium text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              {heading}
-            </button>
-            {folder !== "root" ? (
-              <>
-                <ChevronRightIcon className="size-3.5 text-muted-foreground rtl:-scale-x-100" aria-hidden />
-                <span className="truncate font-medium text-muted-foreground">{folder}</span>
-              </>
-            ) : null}
-          </div>
-
-          <div className="ms-auto flex w-full flex-wrap items-center gap-2 sm:w-auto">
-            <InputGroup leading={<SearchIcon />} className="min-w-40 flex-1 sm:w-56">
-              <Input type="search" aria-label="Search files" placeholder="Search files" value={query} onValueChange={setQuery} />
-            </InputGroup>
-            <SegmentedControl
-              size="sm"
-              aria-label="File layout"
-              value={view}
-              onValueChange={(next) => setView(next as "list" | "grid")}
-              options={[
-                { value: "list", label: <span className="inline-flex items-center gap-1"><ListIcon className="size-3.5" aria-hidden /> List</span> },
-                { value: "grid", label: <span className="inline-flex items-center gap-1"><LayoutGridIcon className="size-3.5" aria-hidden /> Grid</span> },
-              ]}
-            />
-            <input
-              ref={uploadRef}
-              type="file"
-              multiple
-              accept={accept}
-              className="sr-only"
-              aria-label="Upload files"
-              onChange={(event) => {
-                addUploaded(event.target.files);
-                event.target.value = "";
-              }}
-            />
-            <Button size="sm" onClick={() => uploadRef.current?.click()}>
-              <UploadIcon /> Upload
+    <section data-slot="file-manager" className={cn("grid min-h-dvh w-full text-sm [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1fr)_20rem]", className)} {...props}>
+      <div className="min-w-0 px-4 py-5 sm:px-8 sm:py-8">
+        <header className="flex flex-wrap items-center gap-2">
+          {here ? (
+            <Button variant="ghost" size="icon" className="-ms-2" aria-label={`Back to ${heading}`} onClick={() => setFolder(undefined)}>
+              <ArrowLeftIcon className="rtl:-scale-x-100" />
             </Button>
-          </div>
+          ) : null}
+          <h1 className="me-auto text-2xl font-medium tracking-tight max-sm:w-[calc(100%-8rem)]">{here?.name ?? heading}</h1>
+          <InputGroup leading={<SearchIcon />} className="max-sm:order-1 max-sm:w-auto max-sm:flex-1 sm:w-48">
+            <Input type="search" aria-label="Search files" placeholder="Search" value={query} onValueChange={setQuery} />
+          </InputGroup>
+          <SegmentedControl
+            aria-label="Layout"
+            className="max-sm:order-1"
+            value={view}
+            onValueChange={setView}
+            options={[
+              { value: "list", label: <><ListIcon className="size-4" aria-hidden /><span className="sr-only">List</span></> },
+              { value: "grid", label: <><LayoutGridIcon className="size-4" aria-hidden /><span className="sr-only">Pictures</span></> },
+            ]}
+          />
+          {onUpload ? (
+            <>
+              <input
+                ref={upload}
+                type="file"
+                multiple
+                hidden
+                accept={accept}
+                aria-label="Files to upload"
+                onChange={(event) => {
+                  void add(event.target.files);
+                  event.target.value = "";
+                }}
+              />
+              <Button loading={busy} onClick={() => upload.current?.click()}>
+                <UploadIcon /> Upload
+              </Button>
+            </>
+          ) : null}
         </header>
+        <p role="alert" className={cn("mt-3 text-[13px] text-destructive", !problem && "sr-only")}>{problem}</p>
 
-        {/* Selection bar */}
-        {selected.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 border-b border-border bg-brand/6 px-4 py-2 sm:px-6">
-            <span className="text-xs font-medium tabular-nums">{selected.length} selected</span>
-            <Button variant="outline" size="xs" onClick={() => setNotice(`Downloaded ${selected.length} items.`)}>
-              <DownloadIcon /> Download
-            </Button>
-            <Button variant="destructive-soft" size="xs" onClick={() => removeIds(selected)}>
-              <Trash2Icon /> Delete
-            </Button>
-            <Button variant="ghost" size="xs" className="ms-auto" onClick={() => setSelected([])}>
-              Clear
-            </Button>
-          </div>
-        ) : null}
-
-        {/* File listing */}
-        <div className="flex-1 p-4 sm:p-6">
-          {visible.length === 0 ? (
-            <EmptyState
-              className="py-16"
-              icon={<FolderIcon />}
-              title={query ? `No files match “${query}”` : "This folder is empty"}
-              description={query ? "Try another filename or clear search." : "Upload documents, drawings or images to get started."}
-            />
-          ) : view === "list" ? (
-            <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
-              <div className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-tray/60 px-3.5 py-2 text-xs font-medium text-muted-foreground sm:grid-cols-[2rem_minmax(0,1fr)_6.5rem_6rem]">
-                <Checkbox
-                  aria-label="Select all items"
-                  checked={visible.length > 0 && visible.every((f) => selected.includes(f.id))}
-                  indeterminate={visible.some((f) => selected.includes(f.id)) && !visible.every((f) => selected.includes(f.id))}
-                  onCheckedChange={(on) => setSelected(on ? visible.map((f) => f.id) : [])}
-                />
-                <span>Name</span>
-                <span className="hidden sm:inline">Modified</span>
-                <span className="text-end">Size</span>
-              </div>
-              <ul className="divide-y divide-border">
-                {visible.map((item) => {
-                  const isFolder = item.kind === "folder";
-                  const isSelected = selected.includes(item.id);
-                  const isActive = activeFile?.id === item.id;
-                  return (
-                    <li
-                      key={item.id}
-                      className={cn(
-                        "grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 px-3.5 py-2.5 transition-colors sm:grid-cols-[2rem_minmax(0,1fr)_6.5rem_6rem]",
-                        isActive ? "bg-brand/6" : "hover:bg-accent/50",
-                      )}
-                    >
-                      <Checkbox
-                        aria-label={`Select ${item.name}`}
-                        checked={isSelected}
-                        onCheckedChange={(on) =>
-                          setSelected((prev) => (on ? [...prev, item.id] : prev.filter((id) => id !== item.id)))
-                        }
-                      />
-                      <button
-                        type="button"
-                        onClick={() => (isFolder ? setFolder(item.name) : setActiveId(item.id))}
-                        className="flex min-w-0 items-center gap-2.5 text-start outline-none focus-visible:underline"
-                      >
-                        <FileKindIcon kind={item.kind} />
-                        <span className="truncate font-medium">{item.name}</span>
-                        {item.version ? <Badge size="sm" tone="outline" className="hidden sm:inline-flex">{item.version}</Badge> : null}
-                      </button>
-                      <span className="hidden text-xs text-muted-foreground tabular-nums sm:inline">{item.modified ?? "—"}</span>
-                      <span className="text-end text-xs text-muted-foreground tabular-nums">
-                        {isFolder
-                          ? (() => {
-                              const count = current.filter((f) => f.folder === item.name).length;
-                              return `${count} ${count === 1 ? "item" : "items"}`;
-                            })()
-                          : formatBytes(item.size)}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
+        {visible.length === 0 ? (
+          <EmptyState className="py-24" title={words ? "Nothing matches" : "This folder is empty"} description={words ? "Try part of the name." : undefined} />
+        ) : view === "list" ? (
+          <Card size="sm" className="mt-6 overflow-hidden">
+            <div className="grid h-11 grid-cols-[1rem_minmax(0,1fr)_5rem] items-center gap-4 border-b border-border px-(--pad) text-[13px] text-muted-foreground sm:grid-cols-[1rem_minmax(0,1fr)_6rem_8rem_5rem]">
+              <Checkbox aria-label="Select everything" checked={chosen.length === visible.length} indeterminate={!!chosen.length && chosen.length < visible.length} onCheckedChange={(on) => setPicked(on ? visible.map((file) => file.id) : [])} />
+              {chosen.length ? (
+                <div className="col-span-full col-start-2 flex items-center gap-1 text-foreground">
+                  <span className="me-auto tabular-nums">{chosen.length} selected</span>
+                  {onDelete ? <Button variant="ghost" size="sm" onClick={() => setRemoving(chosen)}>Delete</Button> : null}
+                </div>
+              ) : (
+                <>
+                  <span>Name</span>
+                  <span className="max-sm:hidden">Changed</span>
+                  <span className="max-sm:hidden">Owner</span>
+                  <span className="text-end">Size</span>
+                </>
+              )}
             </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            <ul>
               {visible.map((item) => {
-                const isFolder = item.kind === "folder";
-                const isActive = activeFile?.id === item.id;
+                const Icon = icons[item.kind];
                 return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => (isFolder ? setFolder(item.name) : setActiveId(item.id))}
-                    className={cn(
-                      "flex flex-col gap-2.5 rounded-2xl border bg-card p-3.5 text-start shadow-xs transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                      isActive ? "border-brand bg-brand/5" : "border-border hover:border-foreground/20",
-                    )}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="grid size-9 place-items-center rounded-xl bg-tray">
-                        <FileKindIcon kind={item.kind} />
-                      </span>
-                      {item.version ? <Badge size="sm" tone="outline">{item.version}</Badge> : null}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-[13px] font-medium">{item.name}</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
-                        {isFolder ? `${current.filter((f) => f.folder === item.name).length} items` : formatBytes(item.size)}
-                      </p>
-                    </div>
-                  </button>
+                  <li key={item.id} className={cn("relative grid h-12 grid-cols-[1rem_minmax(0,1fr)_5rem] items-center gap-4 border-b border-border px-(--pad) text-muted-foreground transition-colors last:border-0 hover:bg-accent/60 sm:grid-cols-[1rem_minmax(0,1fr)_6rem_8rem_5rem]", item.id === activeId && "bg-accent")}>
+                    <Checkbox className="relative z-1" aria-label={`Select ${item.name}`} checked={picked.includes(item.id)} onCheckedChange={(on) => setPicked(on ? [...picked, item.id] : picked.filter((id) => id !== item.id))} />
+                    <button type="button" onClick={() => open(item)} aria-current={item.id === activeId ? "true" : undefined} className="flex min-w-0 cursor-default items-center gap-3 text-start text-foreground outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring">
+                      <Icon className={cn("size-[18px] shrink-0 stroke-[1.5] text-muted-foreground", item.kind === "folder" && "fill-foreground/8")} aria-hidden />
+                      <span className="truncate">{item.name}</span>
+                    </button>
+                    <span className="text-[13px] max-sm:hidden">{item.modified}</span>
+                    <span className="truncate text-[13px] max-sm:hidden">{item.owner}</span>
+                    <span className="text-end text-[13px] tabular-nums">{sizeOf(item)}</span>
+                  </li>
                 );
               })}
-            </div>
-          )}
-        </div>
+            </ul>
+          </Card>
+        ) : (
+          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 xl:grid-cols-4">
+            {visible.map((item) => (
+              <li key={item.id}>
+                <button type="button" onClick={() => open(item)} aria-current={item.id === activeId ? "true" : undefined} className="group/file block w-full cursor-default text-start outline-none">
+                  <div className="rounded-xl ring-offset-3 ring-offset-background transition-shadow group-focus-visible/file:ring-2 group-focus-visible/file:ring-ring group-aria-[current]/file:ring-2 group-aria-[current]/file:ring-foreground">
+                    <Thumb item={item} />
+                  </div>
+                  <span className="mt-3 block truncate">{item.name}</span>
+                  <span className="block text-[13px] text-muted-foreground tabular-nums">{sizeOf(item)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      {/* Details rail */}
-      <aside aria-label="File details" className="border-t border-border bg-sidebar p-4 sm:p-5 lg:border-s lg:border-t-0">
-        {activeFile ? (
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xs font-medium text-muted-foreground">Details</h2>
-              {activeFile.version ? <Badge size="sm" tone="brand">{activeFile.version}</Badge> : null}
-            </div>
-            <FilePreviewArtwork file={activeFile} />
-            <div>
-              <p className="font-medium break-words">{activeFile.name}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {formatBytes(activeFile.size)} {activeFile.dimensions ? `· ${activeFile.dimensions}` : ""}
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <Button size="sm" onClick={() => setNotice(`Downloaded ${activeFile.name}.`)}>
-                <DownloadIcon /> Download
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => setNotice(`Copied share link for ${activeFile.name}.`)}>
-                <Share2Icon /> Share
-              </Button>
-            </div>
-            <dl className="grid grid-cols-[5.5rem_1fr] gap-y-2.5 border-t border-border pt-3.5 text-xs">
-              <dt className="text-muted-foreground">Location</dt>
-              <dd className="text-end font-medium">{activeFile.folder === "root" ? heading : activeFile.folder}</dd>
-              <dt className="text-muted-foreground">Modified</dt>
-              <dd className="text-end font-medium tabular-nums">{activeFile.modified ?? "Today"}</dd>
-              <dt className="text-muted-foreground">Owner</dt>
-              <dd className="flex items-center justify-end gap-1.5 font-medium">
-                <Avatar name={activeFile.owner ?? "Team"} size="xs" />
-                {activeFile.owner ?? "Team"}
-              </dd>
+      <aside aria-label="File details" className="border-border bg-sidebar p-5 max-lg:border-t lg:border-s lg:p-6">
+        {active ? (
+          <>
+            <div className="overflow-hidden rounded-xl border border-border"><Thumb item={active} /></div>
+            <h2 className="mt-5 text-base font-medium text-pretty">{active.name}</h2>
+            <dl className="mt-4">
+              {[["Size", [sizeOf(active), active.detail].filter(Boolean).join(", ")], ["Changed", active.modified], ["Owner", active.owner], ["Folder", files.find((file) => file.id === active.folder)?.name ?? heading]].map(([term, detail]) =>
+                detail ? (
+                  <div key={term} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-3 border-t border-border py-2.5">
+                    <dt className="text-muted-foreground">{term}</dt>
+                    <dd className="tabular-nums">{detail}</dd>
+                  </div>
+                ) : null,
+              )}
             </dl>
-            <div className="border-t border-border pt-3.5">
-              <Button variant="destructive-soft" size="sm" className="w-full" onClick={() => removeIds([activeFile.id])}>
-                <Trash2Icon /> Delete file
-              </Button>
+            <div className="mt-3 flex gap-2">
+              {active.href ? <ButtonLink className="flex-1" href={active.href}>Open</ButtonLink> : null}
+              {onDelete ? <Button className="flex-1" variant="outline" onClick={() => setRemoving([active.id])}>Delete</Button> : null}
             </div>
-          </div>
+          </>
         ) : (
-          <EmptyState className="py-12" icon={<FileTextIcon />} title="No file selected" description="Choose a file to inspect metadata and versions." />
+          <EmptyState className="py-16" title="No file chosen" description="Choose one to see its details." />
         )}
       </aside>
+
+      <AlertDialog
+        open={!!removing.length}
+        onOpenChange={(next) => !next && setRemoving([])}
+        title={`Delete ${removing.length === 1 ? files.find((file) => file.id === removing[0])?.name : items(removing.length)}?`}
+        description={`Everyone in ${heading} loses access. Folders go with everything in them.`}
+        confirmLabel="Delete"
+        cancelLabel="Keep"
+        tone="destructive"
+        onConfirm={remove}
+      />
     </section>
   );
 }

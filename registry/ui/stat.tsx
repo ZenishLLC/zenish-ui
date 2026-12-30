@@ -43,7 +43,7 @@ export function StatGroup({ className, children, ...props }: ComponentProps<"div
   return (
     <div data-slot="stat-group" className={cn("@container w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs", className)} {...props}>
       {/* The grid is pulled out by a pixel, so only the lines between cells show. */}
-      <div className="-me-px -mb-px grid grid-cols-2 @2xl:auto-cols-fr @2xl:grid-flow-col @2xl:grid-cols-none [&>*]:border-e [&>*]:border-b [&>*]:border-border [&>*]:px-5 [&>*]:py-4">{children}</div>
+      <div className="-me-px -mb-px grid grid-cols-2 @2xl:auto-cols-fr @2xl:grid-flow-col @2xl:grid-cols-none [&>*]:border-e [&>*]:border-b [&>*]:border-border [&>*]:px-5 [&>*]:py-4 @max-2xl:[&>*:last-child:nth-child(odd)]:col-span-2">{children}</div>
     </div>
   );
 }

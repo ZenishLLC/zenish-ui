@@ -2,10 +2,8 @@
 
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
-import { ArrowLeftIcon, CalendarCheckIcon, ClockIcon, GlobeIcon, VideoIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Card } from "@/components/ui/card";
@@ -15,277 +13,189 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAgentValue } from "@/hooks/use-agent-value";
+import { plainSpaces } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
-const firstDay = new Date(2027, 4, 12);
+export type Booking = { start: Date; minutes: number; name: string; email: string; notes: string };
 
-export type BookingPickerProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "minDate" | "zone" | "slots" | "onBook" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type BookingPickerProps = Omit<ComponentProps<"section">, "defaultValue"> & {
   heading?: string;
-  hostName?: string;
-  hostRole?: string;
+  description?: string;
+  host?: { name: string; role: string; src?: string };
   minDate?: Date;
+  /** Where the host works. `slots` are in this zone. */
   zone?: string;
+  /** Free times on the chosen day, such as "09:30". */
   slots?: string[];
-  onBook?: (date: Date, time: string) => void | Promise<void>;
+  /** Lengths to choose from, in minutes. */
+  lengths?: number[];
+  /** Zones people can read the times in. */
+  zones?: { value: string; label: string }[];
+  /** Throw when the time is gone, and people can choose another. */
+  onBook?: (booking: Booking) => void | Promise<void>;
+  /** The chosen day. */
   value?: Date;
   defaultValue?: Date;
   onValueChange?: (next: Date) => void;
 };
 
-const defaultSlots = ["09:00", "09:30", "10:30", "11:00", "13:30", "14:30", "16:00"];
-const zones = [
-  { value: "America/Los_Angeles", label: "Pacific Time (PT)" },
-  { value: "America/New_York", label: "Eastern Time (ET)" },
-  { value: "Europe/London", label: "London (BST)" },
-  { value: "Asia/Tokyo", label: "Tokyo (JST)" },
-];
+/** Minutes between a zone and UTC at one moment. */
+function offset(at: number, zone: string) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(at).map((part) => [part.type, Number(part.value)]));
+  return (Date.UTC(parts.year!, parts.month! - 1, parts.day, parts.hour, parts.minute) - Math.floor(at / 60_000) * 60_000) / 60_000;
+}
+/** The moment a clock in `zone` shows this day and time. */
+function moment(day: Date, time: string, zone: string) {
+  const [hour = 0, minute = 0] = time.split(":").map(Number);
+  const guess = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate(), hour, minute);
+  return new Date(guess - offset(guess - offset(guess, zone) * 60_000, zone) * 60_000);
+}
 
 export function BookingPicker({
-  heading = "Architecture review call",
-  hostName = "Claire Lindholm",
-  hostRole = "Principal Solutions Architect · Cedar Advisory",
+  heading = "Talk through your kitchen",
+  description = "Tell us how you cook and what has to stay. Have a few photos and rough sizes ready.",
+  host = { name: "Claire Lindholm", role: "Lindholm Kitchens" },
   minDate,
   zone = "America/Los_Angeles",
-  slots = defaultSlots,
+  slots = ["09:00", "09:30", "10:30", "11:00", "13:30", "14:30", "16:00"],
+  lengths = [15, 30, 60],
+  zones = [
+    { value: "America/Los_Angeles", label: "Los Angeles" },
+    { value: "America/New_York", label: "New York" },
+    { value: "Europe/London", label: "London" },
+    { value: "Asia/Tokyo", label: "Tokyo" },
+  ],
   onBook,
   value,
-  defaultValue = minDate ?? firstDay,
+  defaultValue = minDate ?? new Date(2027, 4, 12),
   onValueChange,
   className,
-  ...rest
+  ...props
 }: BookingPickerProps) {
-  const [current, change] = useAgentValue(value, defaultValue, onValueChange);
-  const [duration, setDuration] = useState("30");
-  const [timezone, setTimezone] = useState(zones.some((z) => z.value === zone) ? zone : "America/Los_Angeles");
-  const [time, setTime] = useState(slots[1] ?? slots[0] ?? "");
-  const [step, setStep] = useState<"pick" | "confirm" | "done">("pick");
-  const [guestName, setGuestName] = useState("");
-  const [guestEmail, setGuestEmail] = useState("");
-  const [guestNotes, setGuestNotes] = useState("");
-  const [error, setError] = useState("");
+  const [day, setDay] = useAgentValue(value, defaultValue, onValueChange);
+  const [minutes, setMinutes] = useState(lengths[1] ?? lengths[0] ?? 30);
+  const [viewZone, setViewZone] = useState(zone);
+  const [slot, setSlot] = useState(slots[1] ?? slots[0] ?? "");
+  const [step, setStep] = useState<"pick" | "details" | "done">("pick");
+  const [guest, setGuest] = useState({ name: "", email: "", notes: "" });
+  const [error, setError] = useState<{ field?: "name" | "email"; text: string }>();
   const [busy, setBusy] = useState(false);
 
-  const dateText = current.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  const zoneLabel = zones.find((z) => z.value === timezone)?.label ?? zone;
+  const start = moment(day, slot, zone);
+  const clock = (at: Date) => plainSpaces(at.toLocaleTimeString("en-US", { timeZone: viewZone, hour: "numeric", minute: "2-digit" }));
+  const date = (at: Date) => at.toLocaleDateString("en-US", { timeZone: viewZone, weekday: "long", month: "long", day: "numeric" });
+  const zoneName = zones.find((entry) => entry.value === viewZone)?.label ?? viewZone;
+  const change = (key: keyof typeof guest) => (next: string) => {
+    setGuest((current) => ({ ...current, [key]: next }));
+    setError(undefined);
+  };
 
-  async function confirmBooking() {
-    if (!guestName.trim()) {
-      setError("Enter your name to confirm the booking.");
-      return;
-    }
-    if (!/^\S+@\S+\.\S+$/.test(guestEmail.trim())) {
-      setError("Enter a valid email address for the calendar invite.");
-      return;
-    }
+  async function book() {
+    if (!guest.name.trim()) return setError({ field: "name", text: "Enter your name." });
+    if (!/^\S+@\S+\.\S+$/.test(guest.email.trim())) return setError({ field: "email", text: "Enter a full email address." });
     setBusy(true);
-    setError("");
     try {
-      await onBook?.(current, time);
+      await onBook?.({ start, minutes, name: guest.name.trim(), email: guest.email.trim(), notes: guest.notes.trim() });
       setStep("done");
     } catch {
-      setError("That slot was just taken. Choose another time and try again.");
+      setError({ text: "Someone just took that time. Go back and choose another." });
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section
-      data-slot="booking-picker"
-      className={cn("flex min-h-dvh w-full items-center justify-center bg-background px-4 py-8 text-sm [overflow-wrap:anywhere] sm:px-6", className)}
-      {...rest}
-    >
-      <Card className="w-full max-w-4xl overflow-hidden">
-        <div className="grid md:grid-cols-[17.5rem_minmax(0,1fr)]">
-          {/* Host & session summary rail */}
-          <aside className="flex flex-col gap-5 border-b border-border bg-tray/60 p-5 md:border-e md:border-b-0">
-            <div className="flex items-center gap-3">
-              <Avatar name={hostName} size="md" />
-              <div className="min-w-0">
-                <p className="truncate font-medium">{hostName}</p>
-                <p className="truncate text-xs text-muted-foreground">{hostRole}</p>
-              </div>
-            </div>
-
-            <div>
-              <h1 className="text-lg font-medium tracking-tight">{heading}</h1>
-              <p className="mt-1.5 text-xs/5 text-muted-foreground">
-                Walk through your deployment topology, security requirements and migration timeline.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-medium text-muted-foreground">Duration</span>
-              <SegmentedControl
-                size="sm"
-                aria-label="Meeting duration"
-                value={duration}
-                onValueChange={setDuration}
-                options={[
-                  { value: "15", label: "15m" },
-                  { value: "30", label: "30m" },
-                  { value: "60", label: "60m" },
-                ]}
-              />
-            </div>
-
-            <div className="flex flex-col gap-2 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-2"><ClockIcon className="size-3.5" aria-hidden /> {duration} minutes</span>
-              <span className="inline-flex items-center gap-2"><VideoIcon className="size-3.5" aria-hidden /> Video link sent on confirm</span>
-            </div>
-
-            <div className="mt-auto flex flex-col gap-1.5 border-t border-border pt-4">
-              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                <GlobeIcon className="size-3.5" aria-hidden /> Time zone
-              </span>
-              <Select
-                size="sm"
-                aria-label="Time zone"
-                value={timezone}
-                onValueChange={(next) => next && setTimezone(next)}
-                options={zones}
-              />
-            </div>
-          </aside>
-
-          {/* Right interactive area */}
-          <div className="p-5 sm:p-6">
-            {step === "pick" ? (
-              <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
-                <div className="flex flex-col items-center">
-                  <Calendar
-                    min={minDate}
-                    value={current}
-                    onValueChange={(d) => {
-                      change(d);
-                      setError("");
-                    }}
-                  />
-                </div>
-                <div className="flex min-w-0 flex-col gap-3">
-                  <div>
-                    <h2 className="text-[13px] font-medium">{dateText}</h2>
-                    <p className="text-xs text-muted-foreground">{zoneLabel}</p>
-                  </div>
-                  <RadioGroup aria-label="Available times" value={time} onValueChange={(next) => setTime(next as string)} className="grid grid-cols-2 gap-2">
-                    {slots.map((slot) => {
-                      const active = time === slot;
-                      return (
-                        <Radio.Root
-                          key={slot}
-                          value={slot}
-                          className={cn(
-                            "grid h-9 cursor-default place-items-center rounded-lg border text-[13px] font-medium tabular-nums transition-colors outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                            active
-                              ? "border-brand bg-brand/10 text-brand shadow-[0_0_0_1px_var(--brand)]"
-                              : "border-border bg-card text-foreground hover:border-foreground/25",
-                          )}
-                        >
-                          {slot}
-                        </Radio.Root>
-                      );
-                    })}
-                  </RadioGroup>
-                  <Button
-                    className="mt-auto w-full"
-                    disabled={!time || Boolean(minDate && current < minDate)}
-                    onClick={() => setStep("confirm")}
-                  >
-                    Continue with {time}
-                  </Button>
-                </div>
-              </div>
-            ) : step === "confirm" ? (
-              <form
-                method="post"
-                noValidate
-                className="flex flex-col gap-4"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  void confirmBooking();
-                }}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Button type="button" variant="ghost" size="sm" onClick={() => setStep("pick")}>
-                    <ArrowLeftIcon className="rtl:-scale-x-100" /> Change time
-                  </Button>
-                  <Badge tone="brand">{duration} min · {time}</Badge>
-                </div>
-
-                <div className="rounded-xl bg-tray px-3.5 py-2.5 text-xs">
-                  <p className="font-medium text-foreground">{dateText} at {time}</p>
-                  <p className="text-muted-foreground">{zoneLabel}</p>
-                </div>
-
-                <Field label="Your name">
-                  <Input
-                    autoFocus
-                    autoComplete="name"
-                    placeholder="Jordan Patel"
-                    value={guestName}
-                    onValueChange={(next) => { setGuestName(next); setError(""); }}
-                  />
-                </Field>
-                <Field label="Work email">
-                  <Input
-                    type="email"
-                    autoComplete="email"
-                    placeholder="jordan@company.example"
-                    value={guestEmail}
-                    onValueChange={(next) => { setGuestEmail(next); setError(""); }}
-                  />
-                </Field>
-                <Field label="Topics to cover (optional)">
-                  <Textarea
-                    rows={2}
-                    placeholder="Share links or questions ahead of the call..."
-                    value={guestNotes}
-                    onChange={(event) => setGuestNotes(event.target.value)}
-                  />
-                </Field>
-
-                {error ? <p role="alert" className="text-xs text-destructive">{error}</p> : null}
-
-                <div className="flex justify-end gap-2 pt-1">
-                  <Button type="button" variant="outline" onClick={() => setStep("pick")}>Back</Button>
-                  <Button type="submit" loading={busy}>Confirm booking</Button>
-                </div>
-              </form>
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-4 py-8 text-center" role="status">
-                <span className="grid size-12 place-items-center rounded-full bg-success/12 text-success">
-                  <CalendarCheckIcon className="size-6" aria-hidden />
-                </span>
-                <div>
-                  <h2 className="text-lg font-medium tracking-tight">Booking confirmed</h2>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Calendar invitation sent to <span className="font-medium text-foreground">{guestEmail}</span>
-                  </p>
-                </div>
-                <div className="w-full max-w-xs rounded-xl border border-border bg-tray/60 p-3.5 text-start text-xs">
-                  <p className="font-medium text-foreground">{heading} ({duration} min)</p>
-                  <p className="mt-1 text-muted-foreground">{dateText} · {time}</p>
-                  <p className="text-muted-foreground">{zoneLabel}</p>
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    setStep("pick");
-                    setGuestName("");
-                    setGuestEmail("");
-                    setGuestNotes("");
-                  }}
-                >
-                  Schedule another session
-                </Button>
-              </div>
-            )}
+    <section data-slot="booking-picker" className={cn("grid min-h-dvh w-full place-items-center px-4 py-8 text-sm [overflow-wrap:anywhere] sm:px-6", className)} {...props}>
+      <Card className="w-full max-w-5xl md:grid md:grid-cols-[17rem_minmax(0,1fr)]">
+        <div className="flex flex-col p-6 border-border max-md:border-b md:border-e md:p-7">
+          <div className="flex items-center gap-3">
+            <Avatar name={host.name} src={host.src} size="lg" />
+            <p>
+              <span className="block font-medium">{host.name}</span>
+              <span className="block text-[13px] text-muted-foreground">{host.role}</span>
+            </p>
           </div>
+          <h1 className="mt-6 text-xl font-medium tracking-tight text-balance">{heading}</h1>
+          <p className="mt-2 text-pretty text-muted-foreground">{description}</p>
+          {step === "pick" ? (
+            <div className="mt-6 grid gap-5 md:mt-auto md:pt-8">
+              <Field label="How long">
+                <SegmentedControl aria-label="How long" value={String(minutes)} onValueChange={(next) => setMinutes(Number(next))} options={lengths.map((length) => ({ value: String(length), label: `${length} min` }))} />
+              </Field>
+              <Field label="Show times for">
+                <Select aria-label="Show times for" value={viewZone} onValueChange={(next) => setViewZone(next ?? zone)} options={zones} />
+              </Field>
+            </div>
+          ) : (
+            <dl className="mt-6 grid gap-1 border-t border-border pt-5 md:mt-8">
+              <dt className="sr-only">When</dt>
+              <dd className="font-medium">{date(start)}</dd>
+              <dd className="tabular-nums">{clock(start)} to {clock(new Date(start.getTime() + minutes * 60_000))}</dd>
+              <dd className="text-muted-foreground">{zoneName} time</dd>
+            </dl>
+          )}
         </div>
+
+        {step === "pick" ? (
+          <div className="grid gap-x-8 gap-y-6 p-6 sm:grid-cols-[auto_minmax(0,1fr)] md:p-7">
+            <Calendar className="mx-auto self-start" min={minDate} value={day} onValueChange={setDay} />
+            <div className="flex min-w-0 flex-col">
+              <h2 className="mb-3 font-medium">{day.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</h2>
+              <RadioGroup aria-label="Free times" value={slot} onValueChange={(next) => setSlot(next as string)} className="grid grid-cols-2 gap-2">
+                {slots.map((entry) => {
+                  const at = moment(day, entry, zone);
+                  const otherDay = at.toLocaleDateString("en-US", { timeZone: viewZone }) !== day.toLocaleDateString("en-US");
+                  return (
+                    <Radio.Root
+                      key={entry}
+                      value={entry}
+                      className="flex h-10 cursor-default items-center justify-center gap-1.5 rounded-xl border border-input tabular-nums transition-[background-color,color,border-color] duration-150 outline-none hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground"
+                    >
+                      {clock(at)}
+                      {otherDay ? <span className="text-xs opacity-75">{at.toLocaleDateString("en-US", { timeZone: viewZone, weekday: "short" })}</span> : null}
+                    </Radio.Root>
+                  );
+                })}
+              </RadioGroup>
+              <Button size="lg" className="mt-6" disabled={!slot || !!(minDate && day < minDate)} onClick={() => setStep("details")}>
+                Continue with {clock(start)}
+              </Button>
+            </div>
+          </div>
+        ) : step === "details" ? (
+          <form
+            method="post"
+            noValidate
+            className="grid content-start gap-4 p-6 md:p-7"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!busy) void book();
+            }}
+          >
+            <h2 className="text-base font-medium">Who is coming?</h2>
+            <Field label="Your name" error={error?.field === "name" ? error.text : undefined}>
+              <Input autoFocus inputSize="lg" autoComplete="name" value={guest.name} onValueChange={change("name")} />
+            </Field>
+            <Field label="Email" error={error?.field === "email" ? error.text : undefined}>
+              <Input inputSize="lg" type="email" autoComplete="email" value={guest.email} onValueChange={change("email")} />
+            </Field>
+            <Field label="Anything we should know?">
+              <Textarea rows={3} value={guest.notes} onChange={(event) => change("notes")(event.target.value)} />
+            </Field>
+            {error && !error.field ? <p role="alert" className="text-[13px] text-destructive">{error.text}</p> : null}
+            <div className="mt-2 flex justify-between gap-2">
+              <Button variant="ghost" size="lg" className="-ms-4" onClick={() => setStep("pick")}>Back</Button>
+              <Button type="submit" size="lg" loading={busy}>Confirm booking</Button>
+            </div>
+          </form>
+        ) : (
+          <div role="status" className="grid content-center p-6 md:p-10">
+            <h2 className="text-3xl font-medium tracking-tight text-balance">See you on {date(start).split(",")[0]}</h2>
+            <p className="mt-3 max-w-sm text-base/7 text-pretty text-muted-foreground">
+              We sent the details to <span className="text-foreground">{guest.email}</span>. You can move or cancel from there.
+            </p>
+          </div>
+        )}
       </Card>
     </section>
   );

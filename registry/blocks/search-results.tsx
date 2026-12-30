@@ -1,14 +1,12 @@
 "use client";
 
-import { ArrowUpRightIcon, BookOpenIcon, FileTextIcon, MessageSquareIcon, SearchIcon, WrenchIcon, XIcon } from "lucide-react";
-import { type ComponentProps, type ReactNode, useMemo, useState } from "react";
-import { Avatar } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { SearchIcon, XIcon } from "lucide-react";
+import { type ComponentProps, Fragment, type ReactNode, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input, InputGroup } from "@/components/ui/input";
+import { RadioGroup } from "@/components/ui/radio-group";
 import { Select } from "@/components/ui/select";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
@@ -16,291 +14,142 @@ import { cn } from "@/lib/utils";
 export type SearchResultItem = {
   id: string;
   title: string;
-  category: "Docs" | "Issues" | "Threads" | "Files";
+  /** The kind of thing: a page, a photo, a message. */
+  category: string;
   href: string;
   excerpt: string;
+  /** Where it lives. */
   path: string;
   author: string;
   updated: string;
   daysAgo: number;
 };
 
-export type SearchResultsProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "results" | "value" | "defaultValue" | "onValueChange"
-> & {
-  heading?: string;
-  /** Supports rich SearchResultItem entries or legacy [title, category, url] tuples. */
-  results?: (SearchResultItem | [string, string, string])[];
+export type SearchResultsProps = Omit<ComponentProps<"section">, "defaultValue" | "results"> & {
+  results?: SearchResultItem[];
+  /** The search text. */
   value?: string;
   defaultValue?: string;
   onValueChange?: (next: string) => void;
 };
 
-const defaultResults: SearchResultItem[] = [
-  { id: "r1", title: "Webhook signing and retry verification", category: "Docs", href: "#doc-webhook", excerpt: "Verify HMAC-SHA256 webhook signatures with constant-time comparison and exponential retry windows.", path: "Guides / Developers / Webhooks", author: "Hannah Cho", updated: "2 hours ago", daysAgo: 1 },
-  { id: "r2", title: "ALD-141 · Audit webhook retry backoff window", category: "Issues", href: "#iss-141", excerpt: "Cap webhook delivery retries at six attempts over 12 hours and surface dead-letter payloads in the dashboard.", path: "Alder / Sprint 19", author: "Hannah Cho", updated: "5 hours ago", daysAgo: 1 },
-  { id: "r3", title: "Webhook delivery latency postmortem (Feb 24)", category: "Threads", href: "#thr-24", excerpt: "Queue workers scaled from 6 to 14 after a burst of webhook timeouts from a downstream partner.", path: "Incidents / 2027", author: "Sam Osei", updated: "2 days ago", daysAgo: 2 },
-  { id: "r4", title: "webhook-payload-schemas-v2.json", category: "Files", href: "#file-schema", excerpt: "OpenAPI and JSON Schema definitions for invoice.paid, dispute.opened and payout.sent webhook events.", path: "Assets / API Specs", author: "Devon Brooks", updated: "4 days ago", daysAgo: 4 },
-  { id: "r5", title: "Testing local webhook handlers with CLI forwarding", category: "Docs", href: "#doc-cli", excerpt: "Forward live test-mode webhook events to localhost using kestrel listen and replay failed deliveries.", path: "Guides / CLI", author: "Priya Nair", updated: "6 days ago", daysAgo: 6 },
-  { id: "r6", title: "Idempotency keys for billing webhook consumers", category: "Docs", href: "#doc-idem", excerpt: "Prevent duplicate ledger entries when the same webhook event is delivered more than once.", path: "Guides / Billing", author: "Sam Osei", updated: "12 days ago", daysAgo: 12 },
-  { id: "r7", title: "ALD-118 · Add per-endpoint webhook pause toggle", category: "Issues", href: "#iss-118", excerpt: "Allow admins to pause an endpoint without deleting its signing secret or subscribed event list.", path: "Alder / Sprint 18", author: "Claire Lin", updated: "18 days ago", daysAgo: 18 },
-  { id: "r8", title: "Customer migration notes · Harborline webhook cutover", category: "Threads", href: "#thr-hl", excerpt: "Switched Harborline staging and production webhook endpoints to TLS 1.3 with zero dropped events.", path: "Accounts / Harborline", author: "Devon Brooks", updated: "24 days ago", daysAgo: 24 },
+const garden: SearchResultItem[] = [
+  { id: "r1", title: "When to plant tomatoes", category: "Guides", href: "#plant", excerpt: "Wait until nights stay above 50°F. Tomatoes planted too early sit still for weeks, and later ones overtake them.", path: "Vegetables", author: "Hannah Cho", updated: "2 hours ago", daysAgo: 0 },
+  { id: "r2", title: "Why are my tomatoes splitting?", category: "Questions", href: "#split", excerpt: "Heavy rain after a dry week makes tomatoes swell faster than the skin can stretch. Water a little every day instead.", path: "Plant problems", author: "Sam Osei", updated: "Yesterday", daysAgo: 1 },
+  { id: "r3", title: "Seed order for spring", category: "Files", href: "#seeds", excerpt: "Four kinds of tomatoes, two beans, one squash. Prices include delivery.", path: "Shared orders", author: "Devon Brooks", updated: "4 days ago", daysAgo: 4 },
+  { id: "r4", title: "Tying up tall plants", category: "Guides", href: "#tie", excerpt: "Cucumbers climb by themselves. Tomatoes need a soft tie every foot or so, loose enough for the stem to thicken.", path: "Tools and supports", author: "Priya Nair", updated: "6 days ago", daysAgo: 6 },
+  { id: "r5", title: "Swap: basil for tomato seedlings", category: "Questions", href: "#swap", excerpt: "I have twelve strong basil plants and no tomatoes. Bed 14, most evenings after six.", path: "Swaps", author: "Claire Lin", updated: "12 days ago", daysAgo: 12 },
+  { id: "r6", title: "Saving seeds from your best plants", category: "Guides", href: "#save", excerpt: "Pick a ripe tomato from the strongest plant. Rinse the seeds, dry them on a plate and write the year on the packet.", path: "Vegetables", author: "Hannah Cho", updated: "18 days ago", daysAgo: 18 },
+  { id: "r7", title: "Bed plan 2027", category: "Files", href: "#beds", excerpt: "Move the tomatoes to the south beds this year, and give the old ones to beans.", path: "Planning", author: "Sam Osei", updated: "24 days ago", daysAgo: 24 },
+  { id: "r8", title: "What grows well next to tomatoes", category: "Guides", href: "#next", excerpt: "Basil, onions and marigolds are good neighbors. Keep potatoes on the other side of the garden.", path: "Vegetables", author: "Priya Nair", updated: "5 weeks ago", daysAgo: 35 },
 ];
 
-const categoryIcons: Record<string, typeof BookOpenIcon> = {
-  Docs: BookOpenIcon,
-  Issues: WrenchIcon,
-  Threads: MessageSquareIcon,
-  Files: FileTextIcon,
+const ages: Record<string, { label: string; days: number }> = {
+  any: { label: "Any time", days: Infinity },
+  week: { label: "Past week", days: 7 },
+  month: { label: "Past month", days: 30 },
 };
 
-function highlightMatch(text: string, query: string): ReactNode {
-  const clean = query.trim();
+function mark(text: string, words: string): ReactNode {
+  const clean = words.trim();
   if (!clean) return text;
-  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const parts = text.split(new RegExp(`(${escaped})`, "gi"));
-  return parts.map((part, i) =>
-    part.toLowerCase() === clean.toLowerCase() ? (
-      <mark key={i} className="rounded-xs bg-brand/16 px-0.5 font-medium text-foreground">
-        {part}
-      </mark>
-    ) : (
-      part
-    ),
-  );
+  const parts = text.split(new RegExp(`(${clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"));
+  return parts.map((part, i) => (i % 2 ? <mark key={i} className="rounded-xs bg-chart-3/30 text-inherit">{part}</mark> : <Fragment key={i}>{part}</Fragment>));
 }
 
-export function SearchResults({
-  heading = "Workspace search",
-  results: provided = defaultResults,
-  value,
-  defaultValue = "webhook",
-  onValueChange,
-  className,
-  ...rest
-}: SearchResultsProps) {
-  const items = useMemo<SearchResultItem[]>(
-    () =>
-      provided.map((entry, idx) =>
-        Array.isArray(entry)
-          ? { id: `res-${idx}`, title: entry[0], category: (entry[1] as SearchResultItem["category"]) || "Docs", href: entry[2], excerpt: entry[1], path: entry[1], author: "Team", updated: "Recent", daysAgo: 1 }
-          : entry,
-      ),
-    [provided],
-  );
+export function SearchResults({ results = garden, value, defaultValue = "tomato", onValueChange, className, ...props }: SearchResultsProps) {
+  const [query, setQuery] = useAgentValue(value, defaultValue, onValueChange);
+  const [kinds, setKinds] = useState<string[]>([]);
+  const [age, setAge] = useState("any");
+  const [sort, setSort] = useState("best");
 
-  const [current, change] = useAgentValue(value, defaultValue, onValueChange);
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [selectedAuthors, setSelectedAuthors] = useState<string[]>([]);
-  const [timeframe, setTimeframe] = useState("all");
-  const [sort, setSort] = useState("relevance");
-
-  const categories = useMemo(() => Array.from(new Set(items.map((i) => i.category))), [items]);
-  const authors = useMemo(() => Array.from(new Set(items.map((i) => i.author))), [items]);
-
-  const matches = useMemo(() => {
-    const q = current.trim().toLowerCase();
-    const list = items.filter((item) => {
-      if (selectedCategories.length && !selectedCategories.includes(item.category)) return false;
-      if (selectedAuthors.length && !selectedAuthors.includes(item.author)) return false;
-      if (timeframe === "7d" && item.daysAgo > 7) return false;
-      if (timeframe === "30d" && item.daysAgo > 30) return false;
-      if (!q) return true;
-      return `${item.title} ${item.excerpt} ${item.path} ${item.author}`.toLowerCase().includes(q);
-    });
-    if (sort === "newest") return [...list].sort((a, b) => a.daysAgo - b.daysAgo);
-    return list;
-  }, [items, current, selectedCategories, selectedAuthors, timeframe, sort]);
-
-  const activeFilterCount = selectedCategories.length + selectedAuthors.length + (timeframe !== "all" ? 1 : 0);
+  const words = query.trim().toLowerCase();
+  const found = results.filter((item) => `${item.title} ${item.excerpt} ${item.path} ${item.author}`.toLowerCase().includes(words) && item.daysAgo <= ages[age]!.days);
+  const inKind = found.filter((item) => !kinds.length || kinds.includes(item.category));
+  const shown = sort === "newest" ? inKind.toSorted((a, b) => a.daysAgo - b.daysAgo) : inKind;
 
   return (
-    <section
-      data-slot="search-results"
-      className={cn("mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-8", className)}
-      {...rest}
-    >
-      <header className="flex flex-col gap-3">
-        <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <InputGroup
-            leading={<SearchIcon />}
-            trailing={
-              current ? (
-                <Button variant="ghost" size="icon-xs" aria-label="Clear search" onClick={() => change("")}>
-                  <XIcon />
-                </Button>
-              ) : null
-            }
-            className="h-10 min-w-56 flex-1 rounded-xl"
-          >
-            <Input
-              type="search"
-              aria-label="Search workspace"
-              placeholder="Search docs, issues, threads and files..."
-              value={current}
-              onValueChange={change}
-            />
-          </InputGroup>
-          <div className="w-40">
-            <Select
-              aria-label="Sort results"
-              value={sort}
-              onValueChange={(v) => v && setSort(v)}
-              options={[
-                { value: "relevance", label: "Best match" },
-                { value: "newest", label: "Most recent" },
-              ]}
-            />
-          </div>
-        </div>
-      </header>
+    <section data-slot="search-results" className={cn("mx-auto w-full max-w-5xl px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-10", className)} {...props}>
+      <InputGroup
+        leading={<SearchIcon />}
+        trailing={
+          query ? (
+            <Button variant="ghost" size="icon-sm" aria-label="Clear the search" onClick={() => setQuery("")}>
+              <XIcon />
+            </Button>
+          ) : null
+        }
+        className="h-11 rounded-xl"
+      >
+        <Input type="search" aria-label="Search" placeholder="Search guides, questions and files" value={query} onValueChange={setQuery} className="[&::-webkit-search-cancel-button]:hidden" />
+      </InputGroup>
 
-      <div className="grid gap-6 md:grid-cols-[14.5rem_minmax(0,1fr)]">
-        {/* Facets */}
-        <aside aria-label="Search filters" className="flex flex-col gap-5">
-          <Card className="p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-medium text-muted-foreground">Category</h2>
-              {activeFilterCount > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategories([]);
-                    setSelectedAuthors([]);
-                    setTimeframe("all");
-                  }}
-                  className="text-xs text-brand hover:underline"
-                >
-                  Reset
-                </button>
-              ) : null}
-            </div>
-            <div className="flex flex-col gap-2">
-              {categories.map((cat) => {
-                const count = items.filter((i) => i.category === cat).length;
-                return (
-                  <div key={cat} className="flex items-center justify-between gap-2">
-                    <Checkbox
-                      checked={selectedCategories.includes(cat)}
-                      onCheckedChange={(on) =>
-                        setSelectedCategories((prev) => (on ? [...prev, cat] : prev.filter((c) => c !== cat)))
-                      }
-                    >
-                      {cat}
-                    </Checkbox>
-                    <span className="text-xs text-muted-foreground tabular-nums">{count}</span>
-                  </div>
-                );
-              })}
-            </div>
-
-            <h2 className="mt-5 mb-2.5 border-t border-border pt-4 text-xs font-medium text-muted-foreground">Updated</h2>
-            <Select
-              size="sm"
-              aria-label="Filter by time range"
-              value={timeframe}
-              onValueChange={(v) => v && setTimeframe(v)}
-              options={[
-                { value: "all", label: "Any time" },
-                { value: "7d", label: "Past 7 days" },
-                { value: "30d", label: "Past 30 days" },
-              ]}
-            />
-
-            <h2 className="mt-5 mb-2.5 border-t border-border pt-4 text-xs font-medium text-muted-foreground">Author</h2>
-            <div className="flex flex-col gap-2">
-              {authors.map((author) => (
-                <Checkbox
-                  key={author}
-                  checked={selectedAuthors.includes(author)}
-                  onCheckedChange={(on) =>
-                    setSelectedAuthors((prev) => (on ? [...prev, author] : prev.filter((a) => a !== author)))
-                  }
-                >
-                  {author}
-                </Checkbox>
+      <div className="mt-8 grid items-start gap-x-16 gap-y-8 md:grid-cols-[11rem_minmax(0,1fr)]">
+        <aside aria-label="Filters" className="grid gap-7 max-md:grid-cols-2 md:sticky md:top-8">
+          <fieldset>
+            <legend className="mb-3 font-medium">Show</legend>
+            <div className="grid gap-2.5">
+              {[...new Set(results.map((item) => item.category))].map((kind) => (
+                <div key={kind} className="flex items-center justify-between gap-2">
+                  <Checkbox checked={kinds.includes(kind)} onCheckedChange={(on) => setKinds(on ? [...kinds, kind] : kinds.filter((entry) => entry !== kind))}>
+                    {kind}
+                  </Checkbox>
+                  <span aria-hidden className="text-[13px] text-muted-foreground tabular-nums">{found.filter((item) => item.category === kind).length}</span>
+                </div>
               ))}
             </div>
-          </Card>
+          </fieldset>
+          <div>
+            <p className="mb-3 font-medium">Changed</p>
+            <RadioGroup aria-label="Changed" className="gap-2.5" value={age} onValueChange={setAge} options={Object.entries(ages).map(([key, entry]) => ({ value: key, label: entry.label }))} />
+          </div>
         </aside>
 
-        {/* Results */}
-        <div className="flex min-w-0 flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-muted-foreground tabular-nums" role="status">
-              {matches.length} {matches.length === 1 ? "result" : "results"}
-              {current.trim() ? ` for “${current.trim()}”` : ""}
+        <div className="min-w-0">
+          <div className="flex items-center justify-between gap-4 border-b border-border pb-3">
+            <p role="status" className="text-muted-foreground tabular-nums">
+              {shown.length} {shown.length === 1 ? "result" : "results"}
             </p>
-            {selectedCategories.length > 0 ? (
-              <div className="flex flex-wrap gap-1.5">
-                {selectedCategories.map((cat) => (
-                  <Badge key={cat} tone="brand" size="sm">
-                    {cat}
-                  </Badge>
-                ))}
-              </div>
-            ) : null}
-          </div>
-
-          {matches.length ? (
-            <div className="flex flex-col gap-2.5">
-              {matches.map((item) => {
-                const Icon = categoryIcons[item.category] ?? FileTextIcon;
-                return (
-                  <Card key={item.id} className="p-4 transition-colors hover:border-foreground/20">
-                    <a href={item.href} className="group/res flex flex-col gap-2 outline-none">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex min-w-0 items-center gap-2">
-                          <Badge tone="outline" size="sm">
-                            <Icon className="size-3" aria-hidden />
-                            {item.category}
-                          </Badge>
-                          <span className="truncate text-xs text-muted-foreground">{item.path}</span>
-                        </div>
-                        <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover/res:translate-x-0.5 group-hover/res:-translate-y-0.5" aria-hidden />
-                      </div>
-                      <h2 className="text-[15px] font-medium group-hover/res:text-brand">
-                        {highlightMatch(item.title, current)}
-                      </h2>
-                      <p className="text-[13px]/5.5 text-muted-foreground">
-                        {highlightMatch(item.excerpt, current)}
-                      </p>
-                      <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-                        <Avatar name={item.author} size="xs" />
-                        <span>{item.author}</span>
-                        <span>·</span>
-                        <span className="tabular-nums">{item.updated}</span>
-                      </div>
-                    </a>
-                  </Card>
-                );
-              })}
+            <div className="w-32">
+              <Select aria-label="Sort results" value={sort} onValueChange={(next) => setSort(next ?? "best")} options={[{ value: "best", label: "Best match" }, { value: "newest", label: "Newest" }]} />
             </div>
+          </div>
+          {shown.length ? (
+            <ol>
+              {shown.map((item) => (
+                <li key={item.id} className="group/result relative border-b border-border py-5">
+                  <h2 className="text-base font-medium">
+                    <a href={item.href} className="underline-offset-4 outline-none group-hover/result:underline after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-ring">
+                      {mark(item.title, query)}
+                    </a>
+                  </h2>
+                  <p className="mt-1 max-w-xl text-pretty">{mark(item.excerpt, query)}</p>
+                  <div className="mt-2.5 grid grid-cols-2 gap-x-4 text-[13px] text-muted-foreground sm:grid-cols-[6rem_9rem_1fr_auto]">
+                    <span>{item.category}</span>
+                    <span className="max-sm:hidden">{item.path}</span>
+                    <span className="max-sm:hidden">{item.author}</span>
+                    <span className="text-end tabular-nums">{item.updated}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
           ) : (
-            <Card>
-              <EmptyState
-                className="py-14"
-                icon={<SearchIcon />}
-                title="No matching results"
-                description="Try fewer keywords or clear active category filters."
-                action={
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      change("");
-                      setSelectedCategories([]);
-                      setSelectedAuthors([]);
-                      setTimeframe("all");
-                    }}
-                  >
-                    Clear search and filters
-                  </Button>
-                }
-              />
-            </Card>
+            <EmptyState
+              className="py-20"
+              title={words ? `Nothing for “${query.trim()}”` : "Nothing here"}
+              description="Check the spelling, or search everything."
+              action={
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setKinds([]);
+                    setAge("any");
+                  }}
+                >
+                  Clear the filters
+                </Button>
+              }
+            />
           )}
         </div>
       </div>
