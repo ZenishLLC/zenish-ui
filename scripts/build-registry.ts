@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join, relative } from "node:path";
 import postcss, { type ChildNode, type Container } from "postcss";
 import { categories } from "../registry/meta/index.ts";
+import { presets, presetVars } from "../registry/meta/themes.ts";
 import type { ItemMeta } from "../registry/meta/types.ts";
 
 const root = join(import.meta.dirname, "..");
@@ -169,6 +170,14 @@ function registryItem(item: (typeof items)[number], address: (name: string) => s
 }
 
 const theme = themeItem();
+const presetItems = presets.map((preset) => ({
+  name: `theme-${preset.name}`,
+  type: "registry:theme",
+  title: `${preset.title} accent`,
+  description: `Changes the accent to ${preset.title.toLowerCase()}. Install after the theme.`,
+  cssVars: { light: presetVars(preset.light), dark: presetVars(preset.dark) },
+}));
+const accentList = presets.map((preset) => "`theme-" + preset.name + "`").join(", ");
 const skillFiles = ["SKILL.md", "catalog.md"];
 const skill = (inline: boolean) => ({
   name: "skill",
@@ -199,6 +208,7 @@ Zenish UI items are source files you install into the project and own. They need
 
 1. Search [catalog.md](catalog.md) for what you need. It lists every item with when to use it. Prefer a block over assembling a screen, and a component over writing markup.
 2. Install the theme once per project: \`${add("theme")}\`
+   To change the accent from blue, also install ${accentList}.
 3. Install items by name, several at a time: \`${add("button")} ${GITHUB}/dialog\`. Anything they build on is installed too.
 4. Read the installed file before using it. Its exported types are the API. Do not guess props.
 5. To see an item first, run \`npx shadcn@latest view ${GITHUB}/button\`.
@@ -234,12 +244,13 @@ emit(
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "zenish",
     homepage: HOMEPAGE,
-    items: [theme, skill(false), ...items.map((i) => registryItem(i, (n) => `${GITHUB}/${n}`, false))],
+    items: [theme, ...presetItems, skill(false), ...items.map((i) => registryItem(i, (n) => `${GITHUB}/${n}`, false))],
   }),
 );
 
 const itemSchema = "https://ui.shadcn.com/schema/registry-item.json";
 emit("public/r/theme.json", json({ $schema: itemSchema, ...theme }));
+for (const preset of presetItems) emit(`public/r/${preset.name}.json`, json({ $schema: itemSchema, ...preset }));
 emit("public/r/skill.json", json({ $schema: itemSchema, ...skill(true) }));
 for (const item of items) {
   emit(`public/r/${item.name}.json`, json({ $schema: itemSchema, ...registryItem(item, (n) => `@zenish/${n}`, true) }));
@@ -250,7 +261,7 @@ emit(
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "zenish",
     homepage: HOMEPAGE,
-    items: [theme, skill(false), ...items.map((i) => registryItem(i, (n) => `@zenish/${n}`, false))],
+    items: [theme, ...presetItems, skill(false), ...items.map((i) => registryItem(i, (n) => `@zenish/${n}`, false))],
   }),
 );
 

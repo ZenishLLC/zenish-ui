@@ -11,6 +11,7 @@ Zenish UI items are source files you install into the project and own. They need
 
 1. Search [catalog.md](catalog.md) for what you need. It lists every item with when to use it. Prefer a block over assembling a screen, and a component over writing markup.
 2. Install the theme once per project: `npx shadcn@latest add ZenishLLC/zenish-ui/theme`
+   To change the accent from blue, also install `theme-jade`, `theme-persimmon`, `theme-plum`, `theme-graphite`.
 3. Install items by name, several at a time: `npx shadcn@latest add ZenishLLC/zenish-ui/button ZenishLLC/zenish-ui/dialog`. Anything they build on is installed too.
 4. Read the installed file before using it. Its exported types are the API. Do not guess props.
 5. To see an item first, run `npx shadcn@latest view ZenishLLC/zenish-ui/button`.

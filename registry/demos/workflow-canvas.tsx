@@ -23,7 +23,9 @@ export default function WorkflowCanvasDemo() {
   const [nodes, setNodes] = useState(start);
   const [edges, setEdges] = useState(lines);
   return (
+    <div className="p-4 sm:p-8">
     <WorkflowCanvas
+      className="h-[30rem]"
       label="Insurance claim"
       nodes={nodes}
       edges={edges}
@@ -34,5 +36,6 @@ export default function WorkflowCanvasDemo() {
         setEdges((list) => list.filter((edge) => edge.from !== id && edge.to !== id));
       }}
     />
+    </div>
   );
 }

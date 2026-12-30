@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AccentPicker } from "@/site/components/accent-picker";
 import { Code, Command } from "@/site/components/code";
 import { SiteFooter } from "@/site/components/site-footer";
 import { SiteHeader } from "@/site/components/site-header";
@@ -87,6 +88,9 @@ export default function DocsPage() {
           </Section>
           <Section id="theme">
             <p>Everything reads from CSS variables, so a new look is a few lines in your stylesheet. Dark mode turns on with a <code>dark</code> class on the page.</p>
+            <p>Try a ready-made accent. This page changes with it.</p>
+            <AccentPicker />
+            <p>Or set your own.</p>
             <Code code={themeExample} lang="css" />
             <p>Names follow shadcn/ui, so existing themes and components work together. Zenish adds <code>tray</code> for recessed groups, <code>brand</code> for selection, and <code>success</code> and <code>warning</code> for status.</p>
           </Section>

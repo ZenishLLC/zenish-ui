@@ -23,7 +23,8 @@ Zenish UI is a library of React components people and coding agents install as s
 
 1. Create `registry/<kind>/<name>.tsx`, `registry/demos/<name>.tsx` and an entry in `registry/meta/<category>.ts`.
 2. Import only through `@/components/...`, `@/lib/...` and `@/hooks/...`. Dependencies are read from imports.
-3. Run `pnpm check`, then `pnpm exec next build && node scripts/shoot.ts <name>`, and look at the images in `.shots/`.
+3. Run `pnpm verify <name>`. It runs types, lint, tests and the build side by side, then shoots light and dark at desktop and phone width. Look at the images in `.shots/`.
+4. After changing imports or the registry build, run `scripts/try-install.sh <name>`. It installs into a fresh app the way a reader would.
 
 ## Code rules
 

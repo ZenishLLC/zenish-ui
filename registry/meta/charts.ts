@@ -365,6 +365,6 @@ export const charts: Category = {
       avoid: "choropleth country shading or street-level mapping.",
       keywords: ["world", "map", "geo", "regions", "markers"],
     },
-    { name: "gantt-chart", title: "Gantt chart", description: "Tasks on a time line with progress, owners and dependencies.", use: "project plans and schedules.", avoid: "a single list of dates; use timeline.", keywords: ["schedule", "roadmap", "project plan"] },
+    { name: "gantt-chart", wide: true, title: "Gantt chart", description: "Tasks on a time line with progress, owners and dependencies.", use: "project plans and schedules.", avoid: "a single list of dates; use timeline.", keywords: ["schedule", "roadmap", "project plan"] },
   ],
 };
