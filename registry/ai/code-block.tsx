@@ -68,7 +68,7 @@ export function CodeBlock({
                 <code
                   key={i}
                   className={cn(
-                    "block min-h-6 border-s-2 border-transparent px-3",
+                    "block min-h-6 whitespace-pre-wrap wrap-anywhere border-s-2 border-transparent px-3",
                     file.highlight?.includes(i + 1) && "border-brand bg-brand/8",
                   )}
                 >

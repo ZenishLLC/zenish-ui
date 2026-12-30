@@ -211,7 +211,7 @@ export const agents: Category = {
     {
       name: "agent-status",
       title: "Agent status",
-      description: "Compact state labels with distinct symbols.",
+      description: "Compact state labels with colored indicators.",
       use: "scanning run health.",
     },
     {
@@ -367,7 +367,7 @@ export const agents: Category = {
     {
       name: "memory-panel",
       title: "Memory panel",
-      description: "Editable saved preferences with individual removal.",
+      description: "Saved preferences with individual removal.",
       use: "managing what an assistant remembers.",
     },
     {

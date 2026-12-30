@@ -1,8 +1,13 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { PromptInput } from "@/components/ai/prompt-input";
 import { MessageScroller } from "@/components/ai/message-scroller";
+import { ToolCall } from "@/components/ai/tool-call";
+import { ApprovalCard } from "@/components/ai/approval-card";
+import { ModelPicker } from "@/components/ai/model-picker";
+import { AiEdit } from "@/components/ai/ai-edit";
+
 it("keeps newlines, sends once and stops generation", async () => {
   const user = userEvent.setup(),
     send = vi.fn(),
@@ -17,6 +22,7 @@ it("keeps newlines, sends once and stops generation", async () => {
   expect(stop).toHaveBeenCalledOnce();
   expect(send).toHaveBeenCalledOnce();
 });
+
 it("offers a way back after scrolling away", () => {
   render(<MessageScroller>History</MessageScroller>);
   const el = screen.getByRole("region");
@@ -26,7 +32,7 @@ it("offers a way back after scrolling away", () => {
   expect(el.scrollTop).toBe(600);
   expect(screen.queryByRole("button")).toBeNull();
 });
-import { ToolCall } from "@/components/ai/tool-call";
+
 it("exposes tool details on demand", async () => {
   render(<ToolCall name="Search docs" state="done" input="retry" output="Found" />);
   const trigger = screen.getByRole("button");
@@ -35,7 +41,7 @@ it("exposes tool details on demand", async () => {
   expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(screen.getByText("Found")).toBeVisible();
 });
-import { ApprovalCard } from "@/components/ai/approval-card";
+
 it("routes approval and rejection separately", async () => {
   const approve = vi.fn(),
     reject = vi.fn();
@@ -46,7 +52,7 @@ it("routes approval and rejection separately", async () => {
   await userEvent.click(screen.getByText("Approve"));
   expect(approve).toHaveBeenCalledOnce();
 });
-import { ModelPicker } from "@/components/ai/model-picker";
+
 it("changes the model with the keyboard", async () => {
   const user = userEvent.setup(),
     change = vi.fn();
@@ -66,7 +72,7 @@ it("changes the model with the keyboard", async () => {
   await user.keyboard("{End}{Enter}");
   expect(change).toHaveBeenCalledWith("large");
 });
-import { AiEdit } from "@/components/ai/ai-edit";
+
 it.each(["Accept", "Reject"])("%s a selected rewrite without touching adjacent text", async (action) => {
   const user = userEvent.setup(),
     rewrite = vi.fn(() => "new"),
@@ -82,4 +88,36 @@ it.each(["Accept", "Reject"])("%s a selected rewrite without touching adjacent t
   expect(field).toHaveValue(action === "Accept" ? "The new trail" : "The old trail");
   expect(accept).toHaveBeenCalledTimes(action === "Accept" ? 1 : 0);
   expect(reject).toHaveBeenCalledTimes(action === "Reject" ? 1 : 0);
+});
+it("follows growing content only while pinned, then resumes after a jump", () => {
+  let resize = () => {};
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        resize = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  try {
+    render(<MessageScroller>Live</MessageScroller>);
+    const el = screen.getByRole("region");
+    let height = 300;
+    Object.defineProperties(el, { scrollHeight: { get: () => height }, clientHeight: { value: 100 } });
+    act(resize);
+    expect(el.scrollTop).toBe(300);
+    el.scrollTop = 40;
+    fireEvent.scroll(el);
+    height = 450;
+    act(resize);
+    expect(el.scrollTop).toBe(40);
+    fireEvent.click(screen.getByRole("button", { name: /latest/ }));
+    height = 500;
+    act(resize);
+    expect(el.scrollTop).toBe(500);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

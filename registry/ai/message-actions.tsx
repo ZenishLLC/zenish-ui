@@ -28,16 +28,18 @@ export function MessageActions({ text, actions = [], children, className, ...pro
   }
   return (
     <div data-slot="message-actions" className={cn("inline-flex items-center gap-0.5", className)} {...props}>
-      {[{ label: status, icon: status === "Copied" ? <CheckIcon /> : <CopyIcon />, run: copy }, ...actions].map((a) => (
-        <Tooltip key={a.label} content={a.label}>
-          <Button size="icon" variant="ghost" aria-label={a.label} onClick={a.run}>
-            {a.icon}
-          </Button>
-        </Tooltip>
-      ))}
+      {[{ label: status, icon: status === "Copied" ? <CheckIcon /> : <CopyIcon />, run: copy }, ...actions].map(
+        (a, i) => (
+          <Tooltip key={i === 0 ? "copy" : a.label} content={a.label}>
+            <Button size="icon" variant="ghost" aria-label={a.label} onClick={a.run}>
+              {a.icon}
+            </Button>
+          </Tooltip>
+        ),
+      )}
       {children}
       <span role="status" className="sr-only">
-        {status}
+        {status === "Copy" ? "" : status}
       </span>
     </div>
   );

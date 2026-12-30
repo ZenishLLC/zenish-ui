@@ -51,7 +51,7 @@ export function AiEdit({
     }
   }
   return (
-    <div data-slot="ai-edit" className={cn("null", className)} {...props}>
+    <div data-slot="ai-edit" className={cn("w-full min-w-0 max-w-sm text-sm wrap-anywhere", className)} {...props}>
       <textarea
         aria-label="Original text"
         ref={field}

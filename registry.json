@@ -366,7 +366,7 @@
       "name": "agent-status",
       "type": "registry:component",
       "title": "Agent status",
-      "description": "Compact state labels with distinct symbols.",
+      "description": "Compact state labels with colored indicators.",
       "registryDependencies": [
         "ZenishLLC/zenish-ui/badge",
         "ZenishLLC/zenish-ui/utils"
@@ -1202,7 +1202,7 @@
       "name": "memory-panel",
       "type": "registry:component",
       "title": "Memory panel",
-      "description": "Editable saved preferences with individual removal.",
+      "description": "Saved preferences with individual removal.",
       "dependencies": [
         "lucide-react"
       ],

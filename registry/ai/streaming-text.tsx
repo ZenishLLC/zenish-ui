@@ -11,7 +11,7 @@ export function StreamingText({ text, streaming = true, lines = 1, className, ..
       className={cn("block max-w-sm whitespace-pre-wrap text-sm leading-6 wrap-anywhere", className)}
       {...props}
     >
-      <span className="block" style={{ minHeight: Math.max(1, lines) + "lh" }}>
+      <span aria-hidden className="block" style={{ minHeight: Math.max(1, lines) + "lh" }}>
         {text}
         {streaming && (
           <span aria-hidden className="relative">

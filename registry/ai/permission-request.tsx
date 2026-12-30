@@ -11,7 +11,8 @@ type PermissionRequestData = {
   onDecision: (decision: "once" | "session" | "deny") => void;
 };
 export function PermissionRequest({ tool, scope, onDecision, className, ...props }: PermissionRequestProps) {
-  const [remember, set] = useState(false);
+  const [remembered, set] = useState<{ tool: string; scope: string } | null>(null);
+  const remember = remembered?.tool === tool && remembered.scope === scope;
   return (
     <div data-slot="permission-request" className={cn("w-full max-w-sm", className)} {...props}>
       <ApprovalCard
@@ -19,7 +20,7 @@ export function PermissionRequest({ tool, scope, onDecision, className, ...props
         detail={
           <>
             <code className="mb-4 block rounded-md bg-tray p-2 text-foreground">{scope}</code>
-            <Checkbox checked={remember} onCheckedChange={set}>
+            <Checkbox checked={remember} onCheckedChange={(v) => set(v ? { tool, scope } : null)}>
               Remember for this session
             </Checkbox>
           </>

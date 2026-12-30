@@ -15,7 +15,7 @@ export function Message({ author, avatar, text, streaming = false, actions, clas
   return (
     <article
       data-slot="message"
-      className={cn("flex w-full items-start gap-3 ", author === "user" && "justify-end", className)}
+      className={cn("flex w-full items-start gap-3", author === "user" && "justify-end", className)}
       {...props}
     >
       <span className="sr-only">{author}</span>
