@@ -211,6 +211,29 @@
       }
     },
     {
+      "name": "attachment",
+      "type": "registry:component",
+      "title": "Attachment",
+      "description": "Shows a file with metadata, a download link and a remove action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/attachment.tsx",
+          "type": "registry:component",
+          "target": "components/ai/attachment.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
@@ -273,6 +296,31 @@
       ],
       "categories": [
         "data"
+      ]
+    },
+    {
+      "name": "chat-history",
+      "type": "registry:component",
+      "title": "Chat history",
+      "description": "Searchable threads grouped by recency with a current marker.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/chat-history.tsx",
+          "type": "registry:component",
+          "target": "components/ai/chat-history.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -385,6 +433,73 @@
       ]
     },
     {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "Pairs an author and optional avatar with a chat turn.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/streaming-text",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/message.tsx",
+          "type": "registry:component",
+          "target": "components/ai/message.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:component",
+      "title": "Message actions",
+      "description": "Copy feedback and named actions with keyboard tooltips.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/tooltip",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/message-actions.tsx",
+          "type": "registry:component",
+          "target": "components/ai/message-actions.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:component",
+      "title": "Message scroller",
+      "description": "Follows growing messages until the reader scrolls away.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/message-scroller.tsx",
+          "type": "registry:component",
+          "target": "components/ai/message-scroller.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "motion",
       "type": "registry:lib",
       "title": "motion",
@@ -397,6 +512,55 @@
           "path": "registry/lib/motion.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:component",
+      "title": "Prompt input",
+      "description": "An expanding composer with file selection, model and voice slots and a stop action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/attachment",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/prompt-input.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-input.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "response-feedback",
+      "type": "registry:component",
+      "title": "Response feedback",
+      "description": "A reversible helpful or unhelpful vote.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/response-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/ai/response-feedback.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -439,6 +603,45 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:component",
+      "title": "Streaming text",
+      "description": "Reserves space for an answer and announces the finished text once.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/streaming-text.tsx",
+          "type": "registry:component",
+          "target": "components/ai/streaming-text.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "suggestion-chips",
+      "type": "registry:component",
+      "title": "Suggestion chips",
+      "description": "Wrapping prompt shortcuts with optional icons.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/suggestion-chips.tsx",
+          "type": "registry:component",
+          "target": "components/ai/suggestion-chips.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
@@ -504,6 +707,18 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "use-agent-value",
+      "type": "registry:hook",
+      "title": "use-agent-value",
+      "description": "Shared helper used by Zenish components.",
+      "files": [
+        {
+          "path": "registry/hooks/use-agent-value.ts",
+          "type": "registry:hook"
+        }
       ]
     },
     {

@@ -1,0 +1,28 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+import { PromptInput } from "@/components/ai/prompt-input";
+import { MessageScroller } from "@/components/ai/message-scroller";
+it("keeps newlines, sends once and stops generation", async () => {
+  const user = userEvent.setup(),
+    send = vi.fn(),
+    stop = vi.fn();
+  const view = render(<PromptInput onSend={send} />);
+  await user.type(screen.getByRole("textbox"), "One{Shift>}{Enter}{/Shift}Two{Enter}");
+  expect(send).toHaveBeenCalledWith("One\nTwo", []);
+  expect(screen.getByRole("textbox")).toHaveValue("");
+  view.rerender(<PromptInput onSend={send} onStop={stop} />);
+  await user.type(screen.getByRole("textbox"), "Wait{Enter}");
+  await user.click(screen.getByRole("button", { name: "Stop" }));
+  expect(stop).toHaveBeenCalledOnce();
+  expect(send).toHaveBeenCalledOnce();
+});
+it("offers a way back after scrolling away", () => {
+  render(<MessageScroller>History</MessageScroller>);
+  const el = screen.getByRole("region");
+  Object.defineProperties(el, { scrollHeight: { value: 600 }, clientHeight: { value: 200 } });
+  fireEvent.scroll(el);
+  fireEvent.click(screen.getByRole("button", { name: /latest/ }));
+  expect(el.scrollTop).toBe(600);
+  expect(screen.queryByRole("button")).toBeNull();
+});
