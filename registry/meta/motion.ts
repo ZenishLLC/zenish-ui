@@ -28,5 +28,6 @@ export const motion: Category = {
     { name: "spoiler", title: "Spoiler", description: "Words hidden under dust that scatters when pressed.", use: "answers, plot twists and surprises.", avoid: "private data; do not send it to the page at all.", keywords: ["hidden text", "reveal", "particles"] },
     { name: "shader-gradient", title: "Shader gradient", description: "Slow ribbons of color drawn on the GPU.", use: "the backdrop of one hero or cover.", avoid: "behind body text.", keywords: ["webgl", "background", "mesh gradient"] },
     { name: "sound", title: "Sound", description: "Twelve quiet interface sounds with a remembered mute.", use: "optional feedback for key moments.", avoid: "every click; people will turn it off.", keywords: ["audio", "feedback", "ui sounds"] },
+    { name: "progressive-blur", title: "Progressive blur", description: "Blur that builds up toward one edge.", use: "the end of a scrolling list or text over a picture.", keywords: ["fade", "blur", "scroll edge"] },
   ],
 };

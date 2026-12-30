@@ -14,7 +14,7 @@ export type TableOfContentsProps = {
 
 /** Marks the section being read. Each id must match a heading on the page. */
 export function TableOfContents({ items, container, title = "On this page", className }: TableOfContentsProps) {
-  const [active, setActive] = useState(items[0]?.id);
+  const [active, setActive] = useState<string | undefined>(items[0]?.id);
   useEffect(() => {
     const root = container?.current ?? null;
     const target: HTMLElement | Window = root ?? window;

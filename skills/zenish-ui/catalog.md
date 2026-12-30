@@ -60,6 +60,8 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **dock**: Icons that swell under the pointer. Use it for a small set of tools or apps in a playful interface. Not for primary navigation with more than about 8 items; use sidebar.
 - **tree-view**: Nested items with guides and the full tree keyboard pattern. Use it for files, folders and other deep hierarchies.
 - **table-of-contents**: Section links with a marker that follows the reader. Use it for docs and long articles.
+- **bottom-nav**: A floating tab bar whose active item widens to show its name. Use it for the main sections of a phone app. Not for desktop; use sidebar.
+- **menubar**: A row of menus like a desktop app. Use it for editors and tools with many commands. Not for websites; use navigation-menu.
 
 ## Overlays
 
@@ -72,6 +74,8 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **hover-card**: A preview that appears when someone rests on a link. Use it for previewing a person, page or record behind a link. Not for information found nowhere else.
 - **command-palette**: A keyboard-first search over commands, with groups and shortcuts. Use it for fast access to actions and pages in an app.
 - **tour**: A spotlight that steps through parts of the page. Use it for introducing a new screen in under five steps. Not for permanent help; use tooltip or docs.
+- **confirm-popover**: A small confirmation next to the button that was pressed. Use it for light confirmations, such as removing one row. Not for serious or irreversible actions; use alert-dialog.
+- **radial-menu**: Actions in a ring around the pointer on right-click or long press. Use it for three to eight frequent actions on a canvas or picture. Not for long lists; use menu.
 
 ## Feedback
 
@@ -83,6 +87,8 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **empty-state**: An illustration, a reason and one next step. Use it for lists and pages with nothing in them yet.
 - **live-island**: A dark pill for one ongoing activity that opens in place. Use it for a call, timer or upload that continues while people work.
 - **countdown**: Days to seconds with rolling digits. Use it for launches, sales and deadlines.
+- **loader**: Six animated ways to wait that scale with text. Use it for a page, panel or button that is loading. Not for content whose shape is known; use skeleton.
+- **notification-stack**: Notifications resting in a pile that fans out, with swipe to dismiss. Use it for grouping several notices from one source. Not for a full history; use notification-center.
 
 ## Data display
 
@@ -108,6 +114,14 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **swipe-deck**: Cards thrown left or right, with buttons and undo. Use it for quick yes or no sorting.
 - **audio-player**: Playback with seeking, speed and skip. Use it for podcasts, music and recordings. Not for short clips in a chat; use voice-note.
 - **qr-code**: A real, scannable code in dots or squares, with room for a mark. Use it for opening a link or joining a network from a phone.
+- **video-player**: Playback with quiet controls, captions, buffering and keyboard keys. Use it for product tours, lessons and recordings.
+- **cover-flow**: Covers that turn aside around the one in front. Use it for albums, books and posters. Not for comparing details; use a grid.
+- **folder**: A folder whose papers lift out on hover. Use it for collections of files or projects. Not for dense file lists; use tree-view.
+- **ticket**: A pass with notches cut from its shape and a stub. Use it for events, travel and bookings.
+- **payment-card**: A card that mirrors a form and turns over for the security code. Use it for checkout and saved payment methods.
+- **device-frame**: A browser window or phone around your content. Use it for screenshots on marketing pages.
+- **poll**: A question whose results appear once someone votes. Use it for quick opinions inside a post or page.
+- **flip-card**: A card that turns over to show its back. Use it for flashcards and short reveals. Not for information people need to compare.
 
 ## AI and agents
 
@@ -259,6 +273,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 - **spoiler**: Words hidden under dust that scatters when pressed. Use it for answers, plot twists and surprises. Not for private data; do not send it to the page at all.
 - **shader-gradient**: Slow ribbons of color drawn on the GPU. Use it for the backdrop of one hero or cover. Not for behind body text.
 - **sound**: Twelve quiet interface sounds with a remembered mute. Use it for optional feedback for key moments. Not for every click; people will turn it off.
+- **progressive-blur**: Blur that builds up toward one edge. Use it for the end of a scrolling list or text over a picture.
 
 ## Dashboards and agent screens
 

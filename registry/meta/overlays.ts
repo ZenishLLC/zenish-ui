@@ -14,5 +14,7 @@ export const overlays: Category = {
     { name: "hover-card", title: "Hover card", description: "A preview that appears when someone rests on a link.", use: "previewing a person, page or record behind a link.", avoid: "information found nowhere else.", keywords: ["preview", "link preview"] },
     { name: "command-palette", title: "Command palette", description: "A keyboard-first search over commands, with groups and shortcuts.", use: "fast access to actions and pages in an app.", keywords: ["cmdk", "spotlight", "search"] },
     { name: "tour", title: "Tour", description: "A spotlight that steps through parts of the page.", use: "introducing a new screen in under five steps.", avoid: "permanent help; use tooltip or docs.", keywords: ["onboarding", "walkthrough", "coach marks"] },
+    { name: "confirm-popover", title: "Confirm popover", description: "A small confirmation next to the button that was pressed.", use: "light confirmations, such as removing one row.", avoid: "serious or irreversible actions; use alert-dialog.", keywords: ["popconfirm", "inline confirm"] },
+    { name: "radial-menu", title: "Radial menu", description: "Actions in a ring around the pointer on right-click or long press.", use: "three to eight frequent actions on a canvas or picture.", avoid: "long lists; use menu.", keywords: ["pie menu", "context menu"] },
   ],
 };

@@ -1124,6 +1124,28 @@
       ]
     },
     {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom navigation",
+      "description": "A floating tab bar whose active item widens to show its name.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/bottom-nav.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
       "name": "branch-explorer",
       "type": "registry:component",
       "title": "Branch explorer",
@@ -1944,6 +1966,25 @@
       ]
     },
     {
+      "name": "confirm-popover",
+      "type": "registry:ui",
+      "title": "Confirm popover",
+      "description": "A small confirmation next to the button that was pressed.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/confirm-popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
+      ]
+    },
+    {
       "name": "connected-scatter",
       "type": "registry:component",
       "title": "Connected scatter",
@@ -2119,6 +2160,28 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "cover-flow",
+      "type": "registry:ui",
+      "title": "Cover flow",
+      "description": "Covers that turn aside around the one in front.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/cover-flow.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
       ]
     },
     {
@@ -2310,6 +2373,27 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "device-frame",
+      "type": "registry:ui",
+      "title": "Device frame",
+      "description": "A browser window or phone around your content.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/device-frame.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
       ]
     },
     {
@@ -2946,6 +3030,46 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "flip-card",
+      "type": "registry:ui",
+      "title": "Flip card",
+      "description": "A card that turns over to show its back.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/flip-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "folder",
+      "type": "registry:ui",
+      "title": "Folder",
+      "description": "A folder whose papers lift out on hover.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/folder.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
       ]
     },
     {
@@ -3744,6 +3868,24 @@
       ]
     },
     {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "Six animated ways to wait that scale with text.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
       "name": "logo-cloud",
       "type": "registry:block",
       "title": "Logo cloud",
@@ -3892,6 +4034,28 @@
       ],
       "categories": [
         "overlays"
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A row of menus like a desktop app.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "navigation"
       ]
     },
     {
@@ -4192,6 +4356,30 @@
       ]
     },
     {
+      "name": "notification-stack",
+      "type": "registry:ui",
+      "title": "Notification stack",
+      "description": "Notifications resting in a pile that fans out, with swipe to dismiss.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/notification-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number field",
@@ -4449,6 +4637,28 @@
       ]
     },
     {
+      "name": "payment-card",
+      "type": "registry:ui",
+      "title": "Payment card",
+      "description": "A card that mirrors a form and turns over for the security code.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/motion",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/payment-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
       "name": "permission-request",
       "type": "registry:component",
       "title": "Permission request",
@@ -4533,6 +4743,28 @@
       ],
       "categories": [
         "marketing"
+      ]
+    },
+    {
+      "name": "poll",
+      "type": "registry:ui",
+      "title": "Poll",
+      "description": "A question whose results appear once someone votes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/number-ticker",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/poll.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
       ]
     },
     {
@@ -4696,6 +4928,24 @@
       ],
       "categories": [
         "feedback"
+      ]
+    },
+    {
+      "name": "progressive-blur",
+      "type": "registry:ui",
+      "title": "Progressive blur",
+      "description": "Blur that builds up toward one edge.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/progressive-blur.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "motion"
       ]
     },
     {
@@ -4945,6 +5195,27 @@
       ],
       "categories": [
         "charts"
+      ]
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:ui",
+      "title": "Radial menu",
+      "description": "Actions in a ring around the pointer on right-click or long press.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radial-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "overlays"
       ]
     },
     {
@@ -6826,6 +7097,24 @@
       ]
     },
     {
+      "name": "ticket",
+      "type": "registry:ui",
+      "title": "Ticket",
+      "description": "A pass with notches cut from its shape and a stub.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ticket.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
       "name": "tilt-card",
       "type": "registry:ui",
       "title": "Tilt card",
@@ -7257,6 +7546,30 @@
       ],
       "categories": [
         "blocks"
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:ui",
+      "title": "Video player",
+      "description": "Playback with quiet controls, captions, buffering and keyboard keys.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/audio-player",
+        "ZenishLLC/zenish-ui/icon-swap",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/video-player.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "data"
       ]
     },
     {

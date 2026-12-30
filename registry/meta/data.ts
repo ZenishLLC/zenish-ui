@@ -27,5 +27,13 @@ export const data: Category = {
     { name: "swipe-deck", title: "Swipe deck", description: "Cards thrown left or right, with buttons and undo.", use: "quick yes or no sorting.", keywords: ["tinder", "cards", "triage"] },
     { name: "audio-player", title: "Audio player", description: "Playback with seeking, speed and skip.", use: "podcasts, music and recordings.", avoid: "short clips in a chat; use voice-note.", keywords: ["podcast", "music"] },
     { name: "qr-code", title: "QR code", description: "A real, scannable code in dots or squares, with room for a mark.", use: "opening a link or joining a network from a phone.", keywords: ["barcode", "scan"] },
+    { name: "video-player", title: "Video player", description: "Playback with quiet controls, captions, buffering and keyboard keys.", use: "product tours, lessons and recordings.", keywords: ["video", "media"] },
+    { name: "cover-flow", title: "Cover flow", description: "Covers that turn aside around the one in front.", use: "albums, books and posters.", avoid: "comparing details; use a grid.", keywords: ["3d carousel", "albums"] },
+    { name: "folder", title: "Folder", description: "A folder whose papers lift out on hover.", use: "collections of files or projects.", avoid: "dense file lists; use tree-view.", keywords: ["files", "collection"] },
+    { name: "ticket", title: "Ticket", description: "A pass with notches cut from its shape and a stub.", use: "events, travel and bookings.", keywords: ["boarding pass", "event", "coupon"] },
+    { name: "payment-card", title: "Payment card", description: "A card that mirrors a form and turns over for the security code.", use: "checkout and saved payment methods.", keywords: ["credit card", "checkout"] },
+    { name: "device-frame", title: "Device frame", description: "A browser window or phone around your content.", use: "screenshots on marketing pages.", keywords: ["mockup", "browser", "phone"] },
+    { name: "poll", title: "Poll", description: "A question whose results appear once someone votes.", use: "quick opinions inside a post or page.", keywords: ["vote", "survey"] },
+    { name: "flip-card", title: "Flip card", description: "A card that turns over to show its back.", use: "flashcards and short reveals.", avoid: "information people need to compare.", keywords: ["flashcard", "3d"] },
   ],
 };

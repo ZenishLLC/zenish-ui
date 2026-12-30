@@ -32,6 +32,8 @@ finish() {
 
 node scripts/build-registry.ts || exit 1
 start types pnpm exec tsc --noEmit
+# Most projects leave this option off, and installed source must compile there too.
+start types-loose pnpm exec tsc --noEmit --incremental false --noUncheckedIndexedAccess false
 start lint pnpm -s lint
 start tests pnpm -s test
 start build pnpm exec next build

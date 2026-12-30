@@ -11,7 +11,7 @@
     "start": "next start",
     "registry": "node scripts/build-registry.ts",
     "registry:check": "node scripts/build-registry.ts --check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit --incremental false --noUncheckedIndexedAccess false",
     "lint": "oxlint --deny-warnings registry src scripts tests",
     "test": "vitest run",
     "verify": "scripts/verify.sh",

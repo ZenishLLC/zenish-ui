@@ -92,7 +92,7 @@ async function worker() {
       }
       if (open) {
         await tab.evaluate(() => document.querySelectorAll("[aria-hidden=true]").forEach((e) => e.setAttribute("data-always-hidden", "")));
-        await tab.locator("main button, main [role=combobox]").first().click({ position: { x: 10, y: 10 }, timeout: 4000 });
+        await tab.locator("main button, main [role=combobox]").filter({ visible: true }).first().click({ position: { x: 10, y: 10 }, timeout: 4000 });
       }
       for (scheme of ["light", "dark"] as const) {
         await tab.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), scheme === "dark");
