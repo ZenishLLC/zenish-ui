@@ -316,11 +316,11 @@ export function WeekCalendar({
               key={isoDay(day)}
               type="button"
               aria-pressed={i === open}
-              aria-label={longDay(isoDay(day))}
               onClick={() => setPhoneDay(i)}
               className="grid cursor-default justify-items-center gap-1 rounded-xl py-1 text-xs text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring"
             >
-              {day.toLocaleDateString("en-US", { weekday: "narrow" })}
+              <span aria-hidden>{day.toLocaleDateString("en-US", { weekday: "narrow" })}</span>
+              <span className="sr-only">{day.toLocaleDateString("en-US", { weekday: "long" })}, {month(day)} </span>
               <span className={cn("grid size-9 place-items-center rounded-full text-sm text-foreground tabular-nums", isoDay(day) === today && "font-semibold", i === open && "bg-primary text-primary-foreground")}>{day.getDate()}</span>
               <span aria-hidden className={cn("size-1 rounded-full", shown.some((event) => event.date === isoDay(day)) && "bg-muted-foreground")} />
             </button>

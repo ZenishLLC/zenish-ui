@@ -76,16 +76,15 @@ export function ReviewList({ heading = "Reviews", reviews = kettleReviews, value
                 key={score}
                 type="button"
                 aria-pressed={on}
-                aria-label={`${score} ${score === 1 ? "star" : "stars"}, ${count} ${count === 1 ? "review" : "reviews"}`}
                 disabled={!count}
                 onClick={() => setStars(on ? "all" : String(score))}
                 className="-mx-2 grid cursor-default grid-cols-[0.75rem_minmax(0,1fr)_1.25rem] items-center gap-3 rounded-lg px-2 py-1.5 text-[13px] tabular-nums transition-colors outline-none not-disabled:hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring disabled:text-muted-foreground aria-pressed:bg-foreground/6"
               >
-                <span>{score}</span>
+                <span>{score}<span className="sr-only"> {score === 1 ? "star" : "stars"},</span></span>
                 <span className="h-1 overflow-hidden rounded-full bg-foreground/9">
                   <span className="block h-full rounded-full bg-foreground" style={{ width: `${(count / (reviews.length || 1)) * 100}%` }} />
                 </span>
-                <span className="text-end text-muted-foreground">{count}</span>
+                <span className="text-end text-muted-foreground">{count}<span className="sr-only"> {count === 1 ? "review" : "reviews"}</span></span>
               </button>
             );
           })}

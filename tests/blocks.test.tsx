@@ -282,12 +282,12 @@ it("navigates seat map with arrow keys and sums zone prices", async () => {
   const user = userEvent.setup();
   const onSelect = vi.fn();
   render(<SeatMap onSelect={onSelect} />);
-  const b4 = screen.getByRole("button", { name: /Seat B4/ });
+  const b4 = screen.getByRole("button", { name: /Row B, seat 4,/ });
   b4.focus();
   await user.keyboard("{ArrowDown}");
   // Row C has one more seat on each side, so the seat behind B4 is C5.
-  expect(screen.getByRole("button", { name: /Seat C5/ })).toHaveFocus();
-  await user.click(screen.getByRole("button", { name: /Seat C3/ }));
+  expect(screen.getByRole("button", { name: /Row C, seat 5,/ })).toHaveFocus();
+  await user.click(screen.getByRole("button", { name: /Row C, seat 3,/ }));
   expect(screen.getByRole("button", { name: "Confirm 3 seats" })).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Confirm 3 seats" }));
   expect(onSelect).toHaveBeenCalledWith(["B4", "B5", "C3"]);

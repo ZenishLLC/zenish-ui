@@ -2,7 +2,7 @@
   <a href="https://zenishllc.github.io/zenish-ui/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png">
-      <img src="assets/preview-light.png" width="960" alt="A wall of Zenish UI components: a prompt box, charts, a calendar, a timeline and file upload">
+      <img src="assets/preview-light.png" width="960" alt="A wall of Zenish UI components: a prompt box, charts, a calendar, a weather card, a concert ticket and a list of agents">
     </picture>
   </a>
 </p>

@@ -119,13 +119,13 @@ export function SeatMap({
                             tabIndex={id === focusable ? 0 : -1}
                             aria-pressed={gone ? undefined : on}
                             aria-disabled={gone || undefined}
-                            aria-label={`Seat ${id}, ${zone.name}, ${usd(zone.cents)}${chair ? ", wheelchair space" : ""}${gone ? ", taken" : ""}`}
+                            aria-label={`Row ${row}, seat ${i + 1}, ${zone.name}, ${usd(zone.cents)}${chair ? ", wheelchair space" : ""}${gone ? ", taken" : ""}`}
                             onKeyDown={(event) => move(event, rows.findIndex((entry) => entry.row === row), i + 1)}
                             onClick={() => toggle(id)}
                             className={cn(
                               "grid h-7 min-w-0 flex-[0_1_2.25rem] cursor-default place-items-center rounded-t-lg rounded-b-sm text-[11px] tabular-nums transition-[background-color,color,box-shadow] duration-150 outline-none focus-visible:z-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-9 sm:rounded-t-xl sm:text-xs [&_svg]:size-3.5",
                               i === zone.seats / 2 && "ms-2 sm:ms-5",
-                              gone ? "bg-foreground/5 text-transparent" : on ? "bg-primary text-primary-foreground" : "bg-card text-foreground/70 shadow-[inset_0_0_0_1px_var(--input)] hover:text-foreground hover:shadow-[inset_0_0_0_1px_var(--foreground)]",
+                              gone ? "bg-foreground/5 text-transparent" : on ? "bg-primary text-primary-foreground" : "bg-card text-foreground/70 shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_26%,transparent)] hover:text-foreground hover:shadow-[inset_0_0_0_1px_var(--foreground)]",
                             )}
                           >
                             {chair && !gone ? <AccessibilityIcon aria-hidden /> : i + 1}
@@ -140,7 +140,7 @@ export function SeatMap({
             ))}
           </div>
           <ul aria-label="Key" className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-muted-foreground">
-            <li className="flex items-center gap-2"><span aria-hidden className="size-3.5 rounded-t-[5px] rounded-b-xs bg-card shadow-[inset_0_0_0_1px_var(--input)]" /> Free</li>
+            <li className="flex items-center gap-2"><span aria-hidden className="size-3.5 rounded-t-[5px] rounded-b-xs bg-card shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_26%,transparent)]" /> Free</li>
             <li className="flex items-center gap-2"><span aria-hidden className="size-3.5 rounded-t-[5px] rounded-b-xs bg-primary" /> Yours</li>
             <li className="flex items-center gap-2"><span aria-hidden className="size-3.5 rounded-t-[5px] rounded-b-xs bg-foreground/8" /> Taken</li>
             {accessible.length ? <li className="flex items-center gap-1.5"><AccessibilityIcon aria-hidden className="size-3.5" /> Wheelchair space</li> : null}
