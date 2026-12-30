@@ -8,6 +8,8 @@ export type ItemMeta = {
   use: string;
   /** Finishes "Not for ...", naming the better item when there is one. */
   avoid?: string;
+  /** Shows the demo on a full page instead of a small frame. Blocks always do. */
+  wide?: boolean;
   /** Other words people search for. */
   keywords?: string[];
 };

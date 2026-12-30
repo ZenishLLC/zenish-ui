@@ -45,7 +45,7 @@ const server = createServer((req, res) => {
 await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
 const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
 
-const known = catalog.flatMap((c) => c.items.map((i) => ({ name: i.name, wide: i.kind === "blocks" })));
+const known = catalog.flatMap((c) => c.items.map((i) => ({ name: i.name, wide: i.kind === "blocks" || !!(i as { wide?: boolean }).wide })));
 const wanted = (args.length ? known.filter((i) => args.includes(i.name)) : known).filter((_, i) => i % parts === part - 1);
 const jobs = page
   ? [{ name: `page${page.replace(/\W+/g, "-")}`, url: page, wide: true }]
@@ -109,6 +109,7 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, worker));
 
+console.log(images.filter((i) => jobs.length === 1 || jobs.find((j) => j.name === i.name)?.wide).map((i) => `.shots/${i.file}`).join("\n"));
 if (!page && jobs.length > 1) {
   const small = images.filter((i) => !jobs.find((j) => j.name === i.name)?.wide).sort((a, b) => a.name.localeCompare(b.name) || b.scheme.localeCompare(a.scheme));
   for (let i = 0; i < small.length; i += 24) {
