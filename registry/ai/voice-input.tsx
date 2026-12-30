@@ -10,7 +10,7 @@ export function VoiceInput({ levels, elapsed, onCancel, onFinish, className, ...
   return (
     <div
       data-slot="voice-input"
-      className={cn("flex w-full max-w-sm items-center gap-3 rounded-full border bg-card p-1.5 shadow-sm", className)}
+      className={cn("flex w-full max-w-md items-center gap-3 rounded-full border bg-card p-2 shadow-xs", className)}
       {...props}
     >
       <Button size="icon" variant="ghost" shape="pill" aria-label="Cancel recording" onClick={onCancel}>
@@ -20,12 +20,12 @@ export function VoiceInput({ levels, elapsed, onCancel, onFinish, className, ...
         {levels.slice(-48).map((v, i) => (
           <span
             key={i}
-            className="min-h-0.5 min-w-px flex-1 rounded-full bg-brand transition-[height] duration-100"
+            className="min-h-0.5 min-w-px flex-1 rounded-full bg-foreground/75 transition-[height] duration-100"
             style={{ height: Math.max(0, Math.min(1, v)) * 100 + "%" }}
           />
         ))}
       </div>
-      <span className="text-xs tabular-nums">{elapsed}</span>
+      <span className="text-[13px] text-muted-foreground tabular-nums">{elapsed}</span>
       <Button size="icon" shape="pill" aria-label="Finish recording" onClick={onFinish}>
         <CheckIcon />
       </Button>

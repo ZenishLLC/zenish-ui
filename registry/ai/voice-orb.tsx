@@ -17,16 +17,16 @@ export function VoiceOrb({ level, state, className, ...props }: VoiceOrbProps) {
           state === "muted" ? "text-muted-foreground" : state === "speaking" ? "text-brand" : "text-foreground",
         )}
       >
-        {Array.from({ length: 22 }, (_, i) => (
+        {Array.from({ length: 14 }, (_, i) => (
           <ellipse
             key={i}
             cx="50"
             cy="50"
-            rx={42 - i * 0.48}
-            ry={38 - energy * 19 - i * 0.5}
-            strokeWidth=".8"
-            opacity={0.25 + i * 0.028}
-            transform={"rotate(" + (i * 8 + energy * 45) + " 50 50)"}
+            rx={42 - i * 0.72}
+            ry={38 - energy * 19 - i * 0.72}
+            strokeWidth="1.1"
+            opacity={0.25 + i * 0.046}
+            transform={"rotate(" + (i * 12 + energy * 45) + " 50 50)"}
             className="transition-all duration-150"
           />
         ))}

@@ -1,7 +1,9 @@
 "use client";
 import { type ComponentProps, useState, useEffect, useRef } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 export type VoiceNoteProps = Omit<ComponentProps<"div">, keyof VoiceNoteData> & VoiceNoteData;
@@ -20,10 +22,10 @@ export function VoiceNote({ src, transcript, className, ...props }: VoiceNotePro
     fail(false);
   }, [src]);
   return (
-    <div
+    <Card
       data-slot="voice-note"
       className={cn(
-        "w-full max-w-sm min-w-0 rounded-2xl border bg-card p-4 text-sm shadow-sm wrap-anywhere",
+        "w-full max-w-md min-w-0 p-(--pad) text-sm wrap-anywhere",
         className,
       )}
       {...props}
@@ -59,26 +61,25 @@ export function VoiceNote({ src, transcript, className, ...props }: VoiceNotePro
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </Button>
-        <input
-          className="min-w-0 grow accent-brand"
-          type="range"
-          min="0"
+        <Slider
+          className="min-w-0 flex-1"
+          min={0}
           max={duration || 1}
-          step=".01"
+          step={0.01}
           disabled={!duration}
           aria-label="Playback position"
           value={time}
-          onChange={(e) => {
-            if (audio.current) audio.current.currentTime = e.target.valueAsNumber;
-            setTime(e.target.valueAsNumber);
+          onValueChange={(next) => {
+            if (audio.current) audio.current.currentTime = next;
+            setTime(next);
           }}
         />
-        <span className="text-xs tabular-nums">
+        <span className="text-xs text-muted-foreground tabular-nums">
           {time.toFixed(1)} / {duration.toFixed(1)}s
         </span>
       </div>
       {error && <p role="alert">Could not play audio. Check the file and try again.</p>}
-      <p className="mt-3 text-[13px] leading-5">{transcript}</p>
-    </div>
+      <p className="mt-4 border-t pt-4 leading-6">{transcript}</p>
+    </Card>
   );
 }
