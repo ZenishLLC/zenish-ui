@@ -59,3 +59,24 @@ it("moves a task with the keyboard", async () => {
   expect(move.mock.calls[0]?.[0][0].stage).toBe("In progress");
   expect(screen.getByRole("status")).toHaveTextContent("Order cover stock moved to In progress");
 });
+import { CartDrawer } from "@/components/blocks/cart-drawer";
+import { ProductGrid } from "@/components/blocks/product-grid";
+it("recalculates the subtotal when cart lines change", async () => {
+  const user = userEvent.setup();
+  render(<CartDrawer />);
+  await user.click(screen.getByText(/View cart/));
+  expect(await screen.findByText("$49.00")).toBeVisible();
+  await user.click(screen.getAllByLabelText("Increase")[0]!);
+  expect(screen.getByText("$73.00")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Remove Pocket atlas" }));
+  expect(screen.getByRole("status")).toHaveTextContent("$48.00");
+});
+it("combines category and price filters and recovers from an empty result", async () => {
+  render(<ProductGrid />);
+  await userEvent.click(screen.getByText("Prints"));
+  expect(screen.getByText("West Pier")).toBeVisible();
+  await userEvent.click(screen.getByText("Under $20"));
+  expect(screen.getByRole("status")).toHaveTextContent("No editions match");
+  await userEvent.click(screen.getByText("Books"));
+  expect(screen.getByText("Pocket atlas")).toBeVisible();
+});

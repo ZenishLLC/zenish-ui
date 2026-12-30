@@ -37,6 +37,15 @@ export const blocks: Category = {
     {"name": "week-calendar", "title": "Week calendar", "description": "A navigable weekly agenda with dated events.", "use": "planning production slots."},
     {"name": "booking-picker", "title": "Booking picker", "description": "A calendar and time slots with a confirmation step.", "use": "scheduling appointments."},
     {"name": "customer-profile", "title": "Customer profile", "description": "Customer information, lifetime spend and order links.", "use": "reviewing a client relationship."},
-    {"name": "search-results", "title": "Search results", "description": "Live search with category filters and linked results.", "use": "searching across projects and documentation."}
+    {"name": "search-results", "title": "Search results", "description": "Live search with category filters and linked results.", "use": "searching across projects and documentation."},
+    {"name": "product-page", "title": "Product page", "description": "An illustrated product detail with edition and quantity choices.", "use": "adding a print edition to a cart."},
+    {"name": "product-grid", "title": "Product grid", "description": "An illustrated catalog with category and price filtering.", "use": "browsing a collection of goods."},
+    {"name": "cart-drawer", "title": "Cart drawer", "description": "A shopping drawer with adjustable quantities and live subtotal.", "use": "reviewing a basket before checkout."},
+    {"name": "order-summary", "title": "Order summary", "description": "An itemized order with shipping and final total.", "use": "confirming the cost of a purchase."},
+    {"name": "invoice", "title": "Invoice", "description": "A printable invoice with recipient and line items.", "use": "issuing a sales invoice."},
+    {"name": "checkout", "title": "Checkout", "description": "An invoice checkout with customer details and delivery options.", "use": "placing orders on account."},
+    {"name": "order-tracking", "title": "Order tracking", "description": "A shipment milestone list with a tracking reference.", "use": "following an order from receipt to delivery."},
+    {"name": "seat-map", "title": "Seat map", "description": "A seat selection grid with an aisle and unavailable places.", "use": "choosing workshop or theatre seats."},
+    {"name": "review-list", "title": "Review list", "description": "Customer ratings with a calculated average and score filter.", "use": "reading product feedback."}
   ],
 };
