@@ -1,30 +1,27 @@
 "use client";
 
-import { LockIcon, PlusIcon, RotateCcwIcon, SearchIcon } from "lucide-react";
-import { type ComponentProps, useMemo, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { CheckIcon, PlusIcon, SearchIcon } from "lucide-react";
+import { type ComponentProps, Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Field } from "@/components/ui/field";
 import { Input, InputGroup } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { useAgentValue } from "@/hooks/use-agent-value";
 import { cn } from "@/lib/utils";
 
-export type PermissionGroup = {
-  group: string;
-  items: { key: string; label: string; description: string }[];
-};
+export type PermissionGroup = { group: string; items: { key: string; label: string; description?: string }[] };
 
-export type RolesPermissionsProps = Omit<
-  ComponentProps<"section">,
-  "heading" | "permissions" | "value" | "defaultValue" | "onValueChange"
-> & {
+export type RolesPermissionsProps = Omit<ComponentProps<"section">, "value" | "defaultValue"> & {
   heading?: string;
-  workspace?: string;
-  permissions?: string[];
+  /** Plain names, or groups with descriptions. */
+  permissions?: string[] | PermissionGroup[];
+  /** People in each role. */
+  members?: Record<string, number>;
+  /** Permission keys by role. "Owner" always has everything and cannot be changed. */
   value?: Record<string, string[]>;
   defaultValue?: Record<string, string[]>;
   onValueChange?: (next: Record<string, string[]>) => void;
@@ -32,50 +29,45 @@ export type RolesPermissionsProps = Omit<
 
 const defaultGroups: PermissionGroup[] = [
   {
-    group: "Projects and content",
+    group: "Projects",
     items: [
-      { key: "projects.view", label: "View projects", description: "Browse dashboards, briefs and release timelines." },
-      { key: "projects.edit", label: "Edit projects", description: "Create tasks, update specs and attach files." },
-      { key: "projects.publish", label: "Publish releases", description: "Approve and push changes to production." },
-      { key: "projects.archive", label: "Archive or delete", description: "Move completed workspaces to cold storage." },
+      { key: "projects.view", label: "View projects", description: "Open boards, briefs and timelines" },
+      { key: "projects.edit", label: "Edit projects", description: "Add tasks, change text and attach files" },
+      { key: "projects.publish", label: "Publish", description: "Make changes visible to customers" },
+      { key: "projects.archive", label: "Archive and delete", description: "Remove projects for everyone" },
     ],
   },
   {
-    group: "Team and security",
+    group: "People",
     items: [
-      { key: "team.invite", label: "Invite members", description: "Send invitations and assign non-owner roles." },
-      { key: "team.roles", label: "Manage roles", description: "Modify capability grants for custom roles." },
-      { key: "security.audit", label: "View audit log", description: "Inspect sign-ins, token usage and exports." },
-      { key: "security.sso", label: "Configure SSO", description: "Manage SAML providers and domain verification." },
+      { key: "team.invite", label: "Invite members", description: "Add people in any role except owner" },
+      { key: "team.roles", label: "Change roles", description: "Edit this page" },
+      { key: "security.audit", label: "See the activity log", description: "Who signed in and what they changed" },
     ],
   },
   {
-    group: "Billing and developer tools",
+    group: "Money and connections",
     items: [
-      { key: "billing.view", label: "View invoices", description: "Download receipts and review usage meters." },
-      { key: "billing.manage", label: "Change plan", description: "Upgrade seats, update cards and set spend caps." },
-      { key: "dev.keys", label: "Manage API keys", description: "Create, rotate and revoke server tokens." },
-      { key: "dev.webhooks", label: "Manage webhooks", description: "Register endpoints and replay failed events." },
+      { key: "billing.view", label: "View invoices", description: "Download bills and receipts" },
+      { key: "billing.manage", label: "Change the plan", description: "Add seats and update the card" },
+      { key: "dev.keys", label: "Manage connections", description: "Link other apps to this workspace" },
     ],
   },
 ];
-
-const allKeys = defaultGroups.flatMap((g) => g.items.map((i) => i.key));
-
+const allKeys = defaultGroups.flatMap((group) => group.items.map((item) => item.key));
 const defaultMatrix: Record<string, string[]> = {
   Owner: allKeys,
-  Admin: allKeys.filter((k) => k !== "billing.manage"),
-  Editor: ["projects.view", "projects.edit", "projects.publish", "dev.webhooks"],
+  Admin: allKeys.filter((key) => key !== "billing.manage"),
+  Editor: ["projects.view", "projects.edit", "projects.publish"],
   Analyst: ["projects.view", "security.audit", "billing.view"],
   Viewer: ["projects.view"],
 };
-
-const roleCounts: Record<string, number> = { Owner: 1, Admin: 2, Editor: 5, Analyst: 3, Viewer: 4 };
+const defaultMembers = { Owner: 1, Admin: 2, Editor: 5, Analyst: 3, Viewer: 4 };
 
 export function RolesPermissions({
-  heading = "Roles and permissions",
-  workspace = "Cinder Analytics",
-  permissions,
+  heading = "Roles",
+  permissions = defaultGroups,
+  members = defaultMembers,
   value,
   defaultValue = defaultMatrix,
   onValueChange,
@@ -84,279 +76,169 @@ export function RolesPermissions({
 }: RolesPermissionsProps) {
   const [current, change] = useAgentValue(value, defaultValue, onValueChange);
   const [query, setQuery] = useState("");
-  const [mobileRole, setMobileRole] = useState("Admin");
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [roleName, setRoleName] = useState("");
-  const [cloneFrom, setCloneFrom] = useState("Editor");
+  const [picked, setPicked] = useState("Editor");
+  const [creating, setCreating] = useState(false);
+  const [name, setName] = useState("");
+  const [base, setBase] = useState("Viewer");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const roles = Object.keys(current);
+  const shownRole = roles.includes(picked) ? picked : (roles[0] ?? "");
+  const roleOptions = roles.map((role) => ({ value: role, label: role }));
+  const named = permissions.filter((item) => typeof item === "string");
+  const groups: PermissionGroup[] = named.length ? [{ group: "", items: named.map((item) => ({ key: item, label: item })) }] : permissions.filter((item) => typeof item !== "string");
+  const search = query.trim().toLowerCase();
+  const shown = groups.map((group) => ({ ...group, items: group.items.filter((item) => `${item.label} ${item.description ?? ""} ${group.group}`.toLowerCase().includes(search)) })).filter((group) => group.items.length);
 
-  const groups: PermissionGroup[] = useMemo(() => {
-    if (!permissions) return defaultGroups;
-    return [{ group: "Capabilities", items: permissions.map((p) => ({ key: p, label: p, description: "" })) }];
-  }, [permissions]);
-
-  const roleNames = Object.keys(current);
-  const activeMobileRole = roleNames.includes(mobileRole) ? mobileRole : roleNames[0] ?? "";
-  const q = query.trim().toLowerCase();
-
-  const filteredGroups = useMemo(
-    () =>
-      groups
-        .map((g) => ({
-          ...g,
-          items: q ? g.items.filter((i) => `${i.label} ${i.description} ${g.group}`.toLowerCase().includes(q)) : g.items,
-        }))
-        .filter((g) => g.items.length > 0),
-    [groups, q],
-  );
-
-  function togglePermission(role: string, permKey: string, enabled: boolean) {
-    if (role === "Owner") return;
-    const prev = current[role] ?? [];
-    const next = enabled ? Array.from(new Set([...prev, permKey])) : prev.filter((k) => k !== permKey);
-    change({ ...current, [role]: next });
-    setNotice(`${enabled ? "Granted" : "Removed"} ${permKey} for ${role}.`);
+  function toggle(role: string, item: { key: string; label: string }, on: boolean) {
+    const held = current[role] ?? [];
+    change({ ...current, [role]: on ? [...new Set([...held, item.key])] : held.filter((key) => key !== item.key) });
+    setNotice(`${item.label} is ${on ? "on" : "off"} for ${role}.`);
   }
 
-  function addRole() {
-    const clean = roleName.trim();
-    if (!clean) {
-      setError("Enter a role name.");
-      return;
-    }
-    if (roleNames.some((r) => r.toLowerCase() === clean.toLowerCase())) {
-      setError("That role already exists.");
-      return;
-    }
-    change({ ...current, [clean]: [...(current[cloneFrom] ?? [])] });
-    setMobileRole(clean);
-    setRoleName("");
-    setError("");
-    setDialogOpen(false);
-    setNotice(`Created role ${clean} from ${cloneFrom}.`);
+  function create() {
+    const clean = name.trim();
+    if (!clean) return setError("Enter a name for the role.");
+    if (roles.some((role) => role.toLowerCase() === clean.toLowerCase())) return setError("There is already a role with that name.");
+    change({ ...current, [clean]: [...(current[base] ?? [])] });
+    setPicked(clean);
+    setName("");
+    setCreating(false);
+    setNotice(`Created the role ${clean}.`);
   }
 
   return (
-    <section
-      data-slot="roles-permissions"
-      className={cn("mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-8", className)}
-      {...rest}
-    >
-      <p role="status" className="sr-only">
-        {notice}
-      </p>
-
+    <section data-slot="roles-permissions" className={cn("mx-auto w-full max-w-5xl px-4 py-6 text-sm [overflow-wrap:anywhere] sm:px-6 sm:py-10", className)} {...rest}>
+      <p role="status" className="sr-only">{notice}</p>
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-medium tracking-tight">{heading}</h1>
-          <p className="mt-1 text-muted-foreground">{workspace} · Configure capability grants across built-in and custom roles.</p>
+          <p className="mt-1 text-muted-foreground">Decide what each role can do. Owners can do everything.</p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              change(defaultValue);
-              setNotice("Restored default role permissions.");
-            }}
-          >
-            <RotateCcwIcon /> Reset defaults
-          </Button>
-          <Dialog open={dialogOpen} onOpenChange={(next) => { setDialogOpen(next); if (!next) setError(""); }}>
-            <DialogTrigger render={<Button size="sm" />}>
-              <PlusIcon /> New role
-            </DialogTrigger>
-            <DialogContent className="max-w-sm">
-              <form
-                method="post"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  addRole();
-                }}
-              >
-                <DialogHeader>
-                  <DialogTitle>Create custom role</DialogTitle>
-                  <DialogDescription>Start from an existing role template and tailor its permissions.</DialogDescription>
-                </DialogHeader>
-                <DialogBody>
-                  <Field label="Role name" error={error}>
-                    <Input
-                      autoFocus
-                      placeholder="Release manager"
-                      value={roleName}
-                      onValueChange={(next) => { setRoleName(next); setError(""); }}
-                    />
-                  </Field>
-                  <Field label="Base role template">
-                    <Select
-                      aria-label="Template role"
-                      value={cloneFrom}
-                      onValueChange={(next) => next && setCloneFrom(next)}
-                      options={roleNames.map((r) => ({ value: r, label: r }))}
-                    />
-                  </Field>
-                </DialogBody>
-                <DialogFooter>
-                  <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
-                    Cancel
-                  </Button>
-                  <Button type="submit">Create role</Button>
-                </DialogFooter>
-              </form>
-            </DialogContent>
-          </Dialog>
-        </div>
+        <Dialog
+          open={creating}
+          onOpenChange={(open) => {
+            setCreating(open);
+            setError("");
+          }}
+        >
+          <DialogTrigger render={<Button />}>
+            <PlusIcon /> New role
+          </DialogTrigger>
+          <DialogContent className="max-w-sm">
+            <form
+              method="post"
+              noValidate
+              onSubmit={(event) => {
+                event.preventDefault();
+                create();
+              }}
+            >
+              <DialogHeader>
+                <DialogTitle>New role</DialogTitle>
+                <DialogDescription>Copy a role you have, then change what differs.</DialogDescription>
+              </DialogHeader>
+              <DialogBody>
+                <Field label="Role name" error={error}>
+                  <Input
+                    autoFocus
+                    placeholder="Release manager"
+                    value={name}
+                    onValueChange={(next) => {
+                      setName(next);
+                      setError("");
+                    }}
+                  />
+                </Field>
+                <Field label="Copy from">
+                  <Select aria-label="Copy from" value={base} onValueChange={(next) => next && setBase(next)} options={roleOptions} />
+                </Field>
+              </DialogBody>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setCreating(false)}>Cancel</Button>
+                <Button type="submit">Create role</Button>
+              </DialogFooter>
+            </form>
+          </DialogContent>
+        </Dialog>
       </header>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <InputGroup leading={<SearchIcon />} className="w-full sm:max-w-72">
-          <Input
-            type="search"
-            aria-label="Filter permissions"
-            placeholder="Search permissions"
-            value={query}
-            onValueChange={setQuery}
-          />
+      <div className="mt-6 mb-4 flex flex-wrap items-center gap-2.5">
+        <InputGroup leading={<SearchIcon />} className="sm:max-w-64">
+          <Input type="search" aria-label="Find a permission" placeholder="Find a permission" value={query} onValueChange={setQuery} />
         </InputGroup>
-        <span className="text-xs text-muted-foreground">Owner grants are locked to prevent accidental workspace lockout.</span>
-      </div>
-
-      {/* Mobile role switcher (<md) */}
-      <div className="flex flex-col gap-3 md:hidden">
-        <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Choose role">
-          {roleNames.map((role) => {
-            const active = role === activeMobileRole;
-            return (
-              <button
-                key={role}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setMobileRole(role)}
-                className={cn(
-                  "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                  active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground",
-                )}
-              >
-                {role}
-                <span className={cn("text-xs tabular-nums", active ? "text-primary-foreground" : "text-muted-foreground")}>
-                  {(current[role] ?? []).length}
-                </span>
-              </button>
-            );
-          })}
+        {/* Phones show one role at a time. */}
+        <div className="min-w-0 flex-1 md:hidden">
+          <Select aria-label="Role to show" value={shownRole} onValueChange={(next) => next && setPicked(next)} options={roleOptions} />
         </div>
-        {filteredGroups.map((group) => (
-          <Card key={group.group} className="overflow-hidden">
-            <div className="border-b border-border bg-tray px-4 py-2.5 text-xs font-medium text-muted-foreground">
-              {group.group}
-            </div>
-            <ul className="divide-y divide-border">
-              {group.items.map((item) => {
-                const locked = activeMobileRole === "Owner";
-                const checked = (current[activeMobileRole] ?? []).includes(item.key);
-                return (
-                  <li key={item.key} className="flex items-start justify-between gap-3 px-4 py-3">
-                    <div className="min-w-0">
-                      <p className="text-[13px] font-medium">{item.label}</p>
-                      {item.description ? <p className="text-xs text-muted-foreground">{item.description}</p> : null}
-                    </div>
-                    <Checkbox
-                      aria-label={`${item.label} for ${activeMobileRole}`}
-                      disabled={locked}
-                      checked={checked}
-                      onCheckedChange={(on) => togglePermission(activeMobileRole, item.key, !!on)}
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          </Card>
-        ))}
+        {JSON.stringify(current) === JSON.stringify(defaultValue) ? null : (
+          <Button
+            variant="outline"
+            className="ms-auto"
+            onClick={() => {
+              change(defaultValue);
+              setNotice("Every role is back to how it started.");
+            }}
+          >
+            Undo changes
+          </Button>
+        )}
       </div>
 
-      {/* Desktop full matrix (md+) */}
-      <Card className="hidden overflow-hidden md:block">
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-start">
+      <Card className="overflow-x-auto">
+        {shown.length ? (
+          <table className="w-full border-collapse">
             <thead>
-              <tr className="border-b border-border bg-tray/70">
-                <th className="px-5 py-3.5 text-start text-xs font-medium text-muted-foreground">Permission</th>
-                {roleNames.map((role) => (
-                  <th key={role} className="w-28 px-3 py-3.5 text-center">
-                    <div className="inline-flex flex-col items-center gap-1">
-                      <span className="inline-flex items-center gap-1 text-[13px] font-medium text-foreground">
-                        {role}
-                        {role === "Owner" ? <LockIcon className="size-3 text-muted-foreground" aria-hidden /> : null}
-                      </span>
-                      <Badge tone="neutral" size="sm">
-                        {roleCounts[role] ?? 0} {(roleCounts[role] ?? 0) === 1 ? "member" : "members"}
-                      </Badge>
-                    </div>
+              <tr>
+                <th scope="col" className="ps-(--pad) text-start text-xs font-medium text-muted-foreground">
+                  <span className="max-md:sr-only">Permission</span>
+                  <span className="md:hidden">What {shownRole} can do</span>
+                </th>
+                {roles.map((role, i) => (
+                  <th key={role} scope="col" className={cn("h-10 w-16 px-2 font-medium md:h-15 md:w-24", role !== shownRole && "max-md:hidden", i === roles.length - 1 && "md:pe-(--pad)")}>
+                    <span className="max-md:sr-only">{role}</span>
+                    <span className="block text-xs font-normal text-muted-foreground tabular-nums max-md:hidden">
+                      {members[role] ?? 0} {members[role] === 1 ? "person" : "people"}
+                    </span>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {filteredGroups.map((group) => (
-                <FragmentGroup
-                  key={group.group}
-                  group={group}
-                  roleNames={roleNames}
-                  matrix={current}
-                  onToggle={togglePermission}
-                />
+              {shown.map((group) => (
+                <Fragment key={group.group}>
+                  <tr className="border-t border-border">
+                    <th scope="colgroup" colSpan={roles.length + 1} className={cn("px-(--pad) text-start text-[13px] font-normal text-muted-foreground", group.group ? "pt-5 pb-1" : "h-2")}>{group.group}</th>
+                  </tr>
+                  {group.items.map((item) => (
+                    <tr key={item.key} className="transition-colors hover:bg-foreground/[0.025]">
+                      <th scope="row" className="py-2.5 ps-(--pad) pe-4 text-start font-medium">
+                        {item.label}
+                        {item.description ? <span className="block text-[13px] font-normal text-muted-foreground">{item.description}</span> : null}
+                      </th>
+                      {roles.map((role, i) => (
+                        <td key={role} className={cn("px-2 text-center max-md:pe-(--pad)", role !== shownRole && "max-md:hidden", i === roles.length - 1 && "md:pe-(--pad)")}>
+                          {role === "Owner" ? (
+                            <>
+                              <CheckIcon className="ms-auto size-4 text-muted-foreground md:me-auto" aria-hidden />
+                              <span className="sr-only">Always on</span>
+                            </>
+                          ) : (
+                            <Checkbox className="ms-auto md:me-auto" aria-label={`${item.label} for ${role}`} checked={(current[role] ?? []).includes(item.key)} onCheckedChange={(on) => toggle(role, item, on)} />
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                  <tr aria-hidden><td className="h-2.5" /></tr>
+                </Fragment>
               ))}
             </tbody>
           </table>
-        </div>
+        ) : (
+          <EmptyState title="No permission by that name" description="Try a shorter word, such as invite or plan." />
+        )}
       </Card>
     </section>
-  );
-}
-
-function FragmentGroup({
-  group,
-  roleNames,
-  matrix,
-  onToggle,
-}: {
-  group: PermissionGroup;
-  roleNames: string[];
-  matrix: Record<string, string[]>;
-  onToggle: (role: string, key: string, on: boolean) => void;
-}) {
-  return (
-    <>
-      <tr className="border-b border-border bg-tray/45">
-        <td colSpan={roleNames.length + 1} className="px-5 py-2 text-xs font-medium text-muted-foreground">
-          {group.group}
-        </td>
-      </tr>
-      {group.items.map((item) => (
-        <tr key={item.key} className="border-b border-border last:border-b-0 hover:bg-accent/40">
-          <td className="px-5 py-3">
-            <p className="text-[13px] font-medium">{item.label}</p>
-            {item.description ? <p className="text-xs text-muted-foreground">{item.description}</p> : null}
-          </td>
-          {roleNames.map((role) => {
-            const locked = role === "Owner";
-            const checked = (matrix[role] ?? []).includes(item.key);
-            return (
-              <td key={role} className="px-3 py-3 text-center">
-                <div className="inline-flex justify-center">
-                  <Checkbox
-                    aria-label={`${item.label} for ${role}`}
-                    disabled={locked}
-                    checked={checked}
-                    onCheckedChange={(on) => onToggle(role, item.key, !!on)}
-                  />
-                </div>
-              </td>
-            );
-          })}
-        </tr>
-      ))}
-    </>
   );
 }
