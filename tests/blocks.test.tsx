@@ -200,17 +200,17 @@ it("maps CSV columns, resolves row errors, and completes import", async () => {
   const submit = vi.fn();
   render(<ImportWizard onSubmit={submit} />);
   await user.click(screen.getByRole("button", { name: /Continue/ }));
-  expect(screen.getByText("Resolve validation errors")).toBeVisible();
+  expect(screen.getByText("2 rows need your help")).toBeVisible();
   await user.click(screen.getByRole("button", { name: /Continue/ }));
-  expect(screen.getByRole("alert")).toHaveTextContent("Fix or skip the 2 remaining row errors");
+  expect(screen.getByRole("alert")).toHaveTextContent("Fix or skip the 2 rows left");
   await user.clear(screen.getByLabelText("Email for Marcus Grant"));
   await user.type(screen.getByLabelText("Email for Marcus Grant"), "marcus@cinder.example");
-  await user.click(screen.getAllByRole("button", { name: "Skip" })[1]!);
+  await user.click(screen.getByRole("button", { name: "Skip Sonia Patel" }));
   await user.click(screen.getByRole("button", { name: /Continue/ }));
-  expect(screen.getByText("Preview and duplicate handling")).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Import 142 contacts" }));
+  expect(screen.getByText("If someone is already in your contacts")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Import 141 contacts" }));
   expect(submit).toHaveBeenCalledOnce();
-  expect(screen.getByText(/142 contacts imported/)).toBeVisible();
+  expect(screen.getByText(/141 contacts imported/)).toBeVisible();
 });
 
 it("completes booking picker steps and inline notification approvals", async () => {
