@@ -518,6 +518,30 @@
       ]
     },
     {
+      "name": "announcement-bar",
+      "type": "registry:block",
+      "title": "Announcement bar",
+      "description": "A dismissible notice with a destination link.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/announcement-bar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/announcement-bar.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "answer-card",
       "type": "registry:component",
       "title": "Answer card",
@@ -1070,6 +1094,33 @@
       ]
     },
     {
+      "name": "contact-section",
+      "type": "registry:block",
+      "title": "Contact section",
+      "description": "Talk to a printer with inline validation and a confirmation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/textarea",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact-section.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact-section.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "context-meter",
       "type": "registry:component",
       "title": "Context meter",
@@ -1106,6 +1157,28 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:block",
+      "title": "Cookie consent",
+      "description": "Consent choices with optional analytics.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/card",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/cookie-consent.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/cookie-consent.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -2336,6 +2409,55 @@
       ]
     },
     {
+      "name": "newsletter-signup",
+      "type": "registry:block",
+      "title": "Newsletter signup",
+      "description": "The Friday proof with inline validation and a confirmation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/newsletter-signup.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/newsletter-signup.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "not-found",
+      "type": "registry:block",
+      "title": "Not found",
+      "description": "An illustrated missing-page message with a return path.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/not-found.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/not-found.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
       "name": "number-field",
       "type": "registry:ui",
       "title": "Number field",
@@ -3171,6 +3293,52 @@
       ],
       "categories": [
         "blocks"
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site footer",
+      "description": "Grouped site links and a company signature.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/site-footer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-footer.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "Site header",
+      "description": "A compact navigation bar with a mobile menu.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/menu",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/site-header.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/site-header.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {
@@ -4155,6 +4323,32 @@
       ],
       "categories": [
         "agents"
+      ]
+    },
+    {
+      "name": "waitlist",
+      "type": "registry:block",
+      "title": "Waitlist",
+      "description": "Reserve early access with inline validation and a confirmation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/alert",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/field",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/waitlist.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/waitlist.tsx"
+        }
+      ],
+      "categories": [
+        "marketing"
       ]
     },
     {

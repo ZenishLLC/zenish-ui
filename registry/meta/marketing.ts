@@ -20,6 +20,14 @@ export const marketing: Category = {
     {"name": "stats-band", "title": "Stats band", "description": "A ruled strip of publication figures.", "use": "reporting a season’s output."},
     {"name": "testimonial-wall", "title": "Testimonial wall", "description": "A responsive collection of attributed quotes.", "use": "sharing customer stories."},
     {"name": "testimonial-spotlight", "title": "Testimonial spotlight", "description": "A large pull quote paired with a print illustration.", "use": "highlighting one customer’s experience."},
-    {"name": "cta-section", "title": "CTA section", "description": "A compact call to action with supporting text.", "use": "closing a product or campaign page."}
+    {"name": "cta-section", "title": "CTA section", "description": "A compact call to action with supporting text.", "use": "closing a product or campaign page."},
+    {"name": "site-header", "title": "Site header", "description": "A compact navigation bar with a mobile menu.", "use": "linking primary pages and a sign-in route."},
+    {"name": "site-footer", "title": "Site footer", "description": "Grouped site links and a company signature.", "use": "closing a site with product and policy links."},
+    {"name": "announcement-bar", "title": "Announcement bar", "description": "A dismissible notice with a destination link.", "use": "announcing events and releases."},
+    {"name": "cookie-consent", "title": "Cookie consent", "description": "Consent choices with optional analytics.", "use": "collecting a visitor’s cookie preference."},
+    {"name": "not-found", "title": "Not found", "description": "An illustrated missing-page message with a return path.", "use": "recovering from outdated links."},
+    {"name": "newsletter-signup", "title": "Newsletter signup", "description": "The Friday proof with inline validation and a confirmation.", "use": "get one practical print tip and a look inside a working bindery each Friday."},
+    {"name": "contact-section", "title": "Contact section", "description": "Talk to a printer with inline validation and a confirmation.", "use": "share a trim size, a rough page count and when you need the books."},
+    {"name": "waitlist", "title": "Waitlist", "description": "Reserve early access with inline validation and a confirmation.", "use": "join the next group of studios testing Fold’s paper stock library."}
   ],
 };
