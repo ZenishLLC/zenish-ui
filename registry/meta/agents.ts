@@ -364,5 +364,53 @@ export const agents: Category = {
       description: "Pass counts with individual scores and thresholds.",
       use: "checking model quality before release.",
     },
+    {
+      name: "memory-panel",
+      title: "Memory panel",
+      description: "Editable saved preferences with individual removal.",
+      use: "managing what an assistant remembers.",
+    },
+    {
+      name: "prompt-library",
+      title: "Prompt library",
+      description: "Searchable saved prompts with a reuse action.",
+      use: "starting a task from a template.",
+    },
+    {
+      name: "prompt-history",
+      title: "Prompt history",
+      description: "Version tabs with a full prompt preview and restore action.",
+      use: "comparing earlier instructions.",
+    },
+    {
+      name: "knowledge-sources",
+      title: "Knowledge sources",
+      description: "Selectable documents with indexing state.",
+      use: "choosing which sources an answer may use.",
+    },
+    {
+      name: "voice-orb",
+      title: "Voice orb",
+      description: "Layered contours driven by voice amplitude.",
+      use: "indicating listening and speaking states.",
+    },
+    {
+      name: "voice-input",
+      title: "Voice input",
+      description: "Live amplitude samples with cancel and finish controls.",
+      use: "capturing a dictated prompt.",
+    },
+    {
+      name: "voice-note",
+      title: "Voice note",
+      description: "Audio playback with a seek slider and transcript.",
+      use: "reviewing a recorded message.",
+    },
+    {
+      name: "voice-session",
+      title: "Voice session",
+      description: "Live voice status with mute and end controls.",
+      use: "holding a hands-free conversation.",
+    },
   ],
 };

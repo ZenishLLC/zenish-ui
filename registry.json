@@ -1084,6 +1084,29 @@
       ]
     },
     {
+      "name": "knowledge-sources",
+      "type": "registry:component",
+      "title": "Knowledge sources",
+      "description": "Selectable documents with indexing state.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/checkbox",
+        "ZenishLLC/zenish-ui/spinner",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/knowledge-sources.tsx",
+          "type": "registry:component",
+          "target": "components/ai/knowledge-sources.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "mcp-servers",
       "type": "registry:component",
       "title": "MCP servers",
@@ -1100,6 +1123,32 @@
           "path": "registry/ai/mcp-servers.tsx",
           "type": "registry:component",
           "target": "components/ai/mcp-servers.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "memory-panel",
+      "type": "registry:component",
+      "title": "Memory panel",
+      "description": "Editable saved preferences with individual removal.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/use-agent-value",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/memory-panel.tsx",
+          "type": "registry:component",
+          "target": "components/ai/memory-panel.tsx"
         }
       ],
       "categories": [
@@ -1326,6 +1375,28 @@
       ]
     },
     {
+      "name": "prompt-history",
+      "type": "registry:component",
+      "title": "Prompt history",
+      "description": "Version tabs with a full prompt preview and restore action.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/badge",
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/tabs",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/prompt-history.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-history.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
       "name": "prompt-input",
       "type": "registry:component",
       "title": "Prompt input",
@@ -1344,6 +1415,30 @@
           "path": "registry/ai/prompt-input.tsx",
           "type": "registry:component",
           "target": "components/ai/prompt-input.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "prompt-library",
+      "type": "registry:component",
+      "title": "Prompt library",
+      "description": "Searchable saved prompts with a reuse action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/input",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/prompt-library.tsx",
+          "type": "registry:component",
+          "target": "components/ai/prompt-library.tsx"
         }
       ],
       "categories": [
@@ -1830,6 +1925,95 @@
           "path": "registry/lib/utils.ts",
           "type": "registry:lib"
         }
+      ]
+    },
+    {
+      "name": "voice-input",
+      "type": "registry:component",
+      "title": "Voice input",
+      "description": "Live amplitude samples with cancel and finish controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-input.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-input.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:component",
+      "title": "Voice note",
+      "description": "Audio playback with a seek slider and transcript.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-note.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-note.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice orb",
+      "description": "Layered contours driven by voice amplitude.",
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-orb.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-orb.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
+      ]
+    },
+    {
+      "name": "voice-session",
+      "type": "registry:component",
+      "title": "Voice session",
+      "description": "Live voice status with mute and end controls.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "ZenishLLC/zenish-ui/button",
+        "ZenishLLC/zenish-ui/utils",
+        "ZenishLLC/zenish-ui/voice-orb"
+      ],
+      "files": [
+        {
+          "path": "registry/ai/voice-session.tsx",
+          "type": "registry:component",
+          "target": "components/ai/voice-session.tsx"
+        }
+      ],
+      "categories": [
+        "agents"
       ]
     },
     {
