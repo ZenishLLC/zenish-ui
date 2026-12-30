@@ -9,24 +9,24 @@ export function ComputerUse({ location, action, pointer, children, className, ..
   return (
     <div
       data-slot="computer-use"
-      className={cn("w-full max-w-sm rounded-2xl bg-tray p-1 text-sm ring-1 ring-border wrap-anywhere", className)}
+      className={cn("w-full max-w-md overflow-hidden rounded-2xl border bg-card text-sm wrap-anywhere shadow-xs [--pad:1.25rem]", className)}
       {...props}
     >
-      <div className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
+      <div className="flex items-center gap-2 px-(--pad) py-3 text-[13px] text-muted-foreground">
         <MonitorIcon className="size-4" />
         {location}
       </div>
-      <div className="relative overflow-hidden rounded-xl bg-card shadow-xs">
+      <div className="relative overflow-hidden border-y">
         {children}
         {pointer && (
           <MousePointer2Icon
             aria-hidden
-            className="absolute size-6 fill-brand text-card drop-shadow-sm transition-[left,top] duration-300"
+            className="pointer-events-none absolute size-6 fill-brand text-card drop-shadow-sm transition-[left,top] duration-300"
             style={{ left: pointer.x * 100 + "%", top: pointer.y * 100 + "%" }}
           />
         )}
       </div>
-      <div role="status" className="flex items-center gap-2 px-3 py-2 text-xs">
+      <div role="status" className="flex items-center gap-2 px-(--pad) py-3 text-[13px]">
         <span className="size-1.5 rounded-full bg-brand" />
         {action}
       </div>
