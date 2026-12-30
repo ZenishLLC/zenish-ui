@@ -1,8 +1,9 @@
 "use client";
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
@@ -76,4 +77,18 @@ export function Button({ className, variant, size, shape, loading = false, disab
       )}
     </ButtonPrimitive>
   );
+}
+
+export type ButtonLinkProps = ComponentProps<"a"> &
+  VariantProps<typeof buttonVariants> & {
+    /** Router link: `render={<Link href="/pricing" />}`. */
+    render?: ReactElement;
+  };
+
+/** A link that looks like a button. Use it for anything that goes to another page. */
+export function ButtonLink({ className, variant, size, shape, render, ...props }: ButtonLinkProps) {
+  return useRender({
+    render: render ?? <a />,
+    props: { "data-slot": "button-link", className: cn(buttonVariants({ variant, size, shape }), className), ...props } as Record<string, unknown>,
+  });
 }

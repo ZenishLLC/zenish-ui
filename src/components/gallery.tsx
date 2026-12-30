@@ -31,7 +31,7 @@ export function Gallery() {
         <nav aria-label="Categories" className="mt-2.5 flex gap-1 overflow-x-auto [scrollbar-width:none]">
           {shown.map((category) => (
             <a key={category.slug} href={`#${category.slug}`} className="shrink-0 rounded-full px-2.5 py-1 text-[13px] text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
-              {category.title} <span className="tabular-nums opacity-80">{category.items.length}</span>
+              {category.title} <span className="tabular-nums">{category.items.length}</span>
             </a>
           ))}
         </nav>

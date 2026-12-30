@@ -8,7 +8,7 @@ export const actions: Category = {
     {
       name: "button",
       title: "Button",
-      description: "A button with eight variants, eight sizes and a built-in loading state.",
+      description: "A button with eight variants, eight sizes and a loading state, plus a matching ButtonLink.",
       use: "any action a person triggers, from the main call to action to icon buttons.",
       keywords: ["cta", "icon button", "submit"],
     },

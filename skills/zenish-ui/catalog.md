@@ -4,7 +4,7 @@ Install any item with `npx shadcn@latest add ZenishLLC/zenish-ui/<name>`.
 
 ## Actions
 
-- **button**: A button with eight variants, eight sizes and a built-in loading state. Use it for any action a person triggers, from the main call to action to icon buttons.
+- **button**: A button with eight variants, eight sizes and a loading state, plus a matching ButtonLink. Use it for any action a person triggers, from the main call to action to icon buttons.
 - **toggle-group**: On and off buttons, alone or in a bar. Use it for formatting tools and view options that can be combined. Not for one choice from a set; use segmented-control.
 - **copy-button**: Copies text and confirms with an icon swap and a spoken status. Use it for commands, keys, links and code.
 - **split-button**: A main action joined to a menu of close alternatives, plus a button group. Use it for an action with a common default and a few variations.

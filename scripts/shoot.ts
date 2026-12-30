@@ -72,6 +72,7 @@ async function worker() {
     let scheme: "light" | "dark" = "light";
     const fail = (text: string) => failures.push(`${name} (${scheme}): ${text}`);
     tab.on("console", (m) => m.type() === "error" && fail(m.text().slice(0, 300)));
+    tab.on("response", (r) => r.status() >= 400 && fail(`${r.status()} for ${new URL(r.url()).pathname}`));
     tab.on("pageerror", (e) => fail(e.message.slice(0, 300)));
     try {
       await tab.goto(base + url, { waitUntil: "load" });

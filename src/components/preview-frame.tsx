@@ -2,7 +2,7 @@
 
 import { ExternalLinkIcon, MonitorIcon, SmartphoneIcon, TabletIcon } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Demo } from "./demo";
 
@@ -25,9 +25,9 @@ export function PreviewFrame({ name, title, page }: { name: string; title: strin
             { value: "phone", label: <SmartphoneIcon />, "aria-label": "Phone" },
           ]}
         />
-        <Button size="sm" variant="ghost" nativeButton={false} render={<a href={`/preview/${name}`} target="_blank" rel="noreferrer" />}>
+        <ButtonLink size="sm" variant="ghost" href={`/preview/${name}`} target="_blank" rel="noreferrer">
           Full page <ExternalLinkIcon className="size-3.5" />
-        </Button>
+        </ButtonLink>
       </div>
       <div className="overflow-hidden rounded-[14px] bg-tray">
         {framed ? (

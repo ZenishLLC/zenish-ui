@@ -945,7 +945,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button with eight variants, eight sizes and a built-in loading state.",
+      "description": "A button with eight variants, eight sizes and a loading state, plus a matching ButtonLink.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"

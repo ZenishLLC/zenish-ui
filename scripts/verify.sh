@@ -2,14 +2,15 @@
 # Runs every check with independent steps side by side.
 #   scripts/verify.sh button menu            check these items' screenshots
 #   scripts/verify.sh button menu -- menu    also shoot "menu" with its popup open
+#   scripts/verify.sh /docs                  check a site page
 #   scripts/verify.sh                        check the whole catalog in shards
 set -uo pipefail
 cd "$(dirname "$0")/.."
 log=$(mktemp -d)
 trap 'rm -rf "$log"' EXIT
-closed=(); open=(); target=closed
+closed=(); open=(); pages=(); target=closed
 for arg in "$@"; do
-  if [ "$arg" = "--" ]; then target=open; elif [ $target = open ]; then open+=("$arg"); else closed+=("$arg"); fi
+  if [[ "$arg" = /* ]]; then pages+=("$arg"); elif [ "$arg" = "--" ]; then target=open; elif [ $target = open ]; then open+=("$arg"); else closed+=("$arg"); fi
 done
 
 failed=0
@@ -35,8 +36,13 @@ if [ ${#closed[@]} -gt 0 ]; then
   start shots node scripts/shoot.ts "${closed[@]}"
   start phone node scripts/shoot.ts "${closed[@]}" --width 360
   [ ${#open[@]} -gt 0 ] && start opened node scripts/shoot.ts "${open[@]}" --open
-else
+elif [ ${#pages[@]} -eq 0 ]; then
   for i in 1 2; do start "shots$i" node scripts/shoot.ts --shard "$i/2"; done
 fi
+for page in "${pages[@]}"; do
+  name="${page//\//_}"
+  start "page$name" node scripts/shoot.ts --page "$page"
+  start "phone$name" node scripts/shoot.ts --page "$page" --width 390
+done
 finish
 exit $failed

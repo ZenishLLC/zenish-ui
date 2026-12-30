@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -20,6 +20,14 @@ describe("Button", () => {
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
     expect(button).toHaveAttribute("aria-busy", "true");
+  });
+});
+
+describe("ButtonLink", () => {
+  it("stays a link for assistive tech", () => {
+    render(<ButtonLink render={<a href="/pricing" />}>See pricing</ButtonLink>);
+    expect(screen.getByRole("link", { name: "See pricing" })).toHaveAttribute("href", "/pricing");
+    expect(screen.queryByRole("button")).toBeNull();
   });
 });
 
