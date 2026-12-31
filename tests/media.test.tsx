@@ -75,6 +75,14 @@ describe("other pieces", () => {
     await userEvent.click(screen.getByRole("button", { name: "Alerts, 120 new" }));
     expect(onValueChange).toHaveBeenCalledWith("alerts");
   });
+  it("moves the bottom navigation pill to the active item without scaling it", async () => {
+    const { container } = render(<BottomNav items={["Home", "Search", "You"].map((label) => ({ id: label, label, icon: <i /> }))} />);
+    const pill = container.querySelector<HTMLElement>("[data-slot=bottom-nav-pill]")!;
+    expect([pill.style.insetInlineStart, pill.style.insetInlineEnd]).toEqual(["0rem", "6rem"]);
+    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect([pill.style.insetInlineStart, pill.style.insetInlineEnd]).toEqual(["3rem", "3rem"]);
+    expect(pill.style.transform).toBe("");
+  });
   it("runs a radial action", async () => {
     const onSelect = vi.fn();
     render(<RadialMenu items={["Like", "Share", "Copy"].map((label) => ({ label, icon: <i />, onSelect: () => onSelect(label) }))}>Canvas</RadialMenu>);

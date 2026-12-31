@@ -1282,11 +1282,7 @@
       "type": "registry:ui",
       "title": "Bottom navigation",
       "description": "A floating tab bar whose active item widens to show its name.",
-      "dependencies": [
-        "motion"
-      ],
       "registryDependencies": [
-        "ZenishLLC/zenish-ui/motion",
         "ZenishLLC/zenish-ui/utils"
       ],
       "files": [
